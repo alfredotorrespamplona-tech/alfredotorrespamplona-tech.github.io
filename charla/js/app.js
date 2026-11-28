@@ -33,6 +33,9 @@ import * as ayuda from './ayuda.js';
 
 // v72: cada sección trae su botón «?» y, la primera vez que se abre, el aviso de qué trata y para qué niveles.
 onMount(el => ayuda.decorate(el));
+// v75: el reloj Pomodoro (relojito en la barra de título mientras corre; botón ⏱ en la portada y el menú).
+import * as pomo from './pomodoroui.js';
+onMount(() => pomo.decorate());
 import { workshop } from './workshop.js';
 import { tecnicasScreen } from './tecnicasscreen.js';
 import { TECHNIQUES } from './tecnicas.js';
@@ -1182,6 +1185,7 @@ export function boot() {
   const recent = away && Date.now() - away.at < RETURN_WINDOW_MS;
   const s = store.get();
   if (s.onboarded) ensureNav();
+  try { pomo.init(); } catch {}
   sync.watchStore();
   runSync();
   if (recent && away.screen === 'convo' && s.onboarded && s.draft) return resumeDraft(s.draft);

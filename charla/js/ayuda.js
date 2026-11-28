@@ -17,6 +17,7 @@ export const SECTION_HELP = [
       'Toque «Empezar a hablar» para una charla, o «Siguiente» en Mi ruta para el paso que toca.',
       'Haga el «Plan de hoy»: cada tarea se marca sola cuando la termina.',
       'Más abajo están las demás secciones, ordenadas por grupos.',
+      'Para estudiar con descansos, toque ⏱ (Pomodoro): el relojito sigue arriba en cada sección.',
       'Vuelva cada día: la racha 🔥 cuenta los días seguidos.'], 'dashboard'),
   S('ruta', 'Mi ruta', '🧭',
     'El camino de su nivel, paso a paso: un tema de gramática, frases y palabras, otro tema, una técnica y una charla para usar lo aprendido. Al final, el examen del nivel.',
