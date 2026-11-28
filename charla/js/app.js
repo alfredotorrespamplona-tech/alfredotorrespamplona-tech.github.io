@@ -933,7 +933,6 @@ function settings({ back = home } = {}) {
     refreshCheck();
   });
   const auto = h('input', { type: 'checkbox', checked: s.settings.autoListen });
-  const ideasAfter = h('input', { type: 'checkbox', checked: s.settings.ideasAfter !== false });
   const pauseSel = h('select', { 'aria-label': 'Pausa para enviar' }, SEND_PAUSES.map(ms => h('option', { value: ms, selected: ms === sendPauseMs() },
     `${(ms / 1000).toLocaleString('es')} s${ms === 2000 ? ' (rápido)' : ms === 3000 ? ' (normal)' : ms === 6000 ? ' (para pensar con calma)' : ''}`)));
   const haptics = h('input', { type: 'checkbox', checked: s.settings.haptics !== false });
@@ -973,7 +972,6 @@ function settings({ back = home } = {}) {
     h('label.check', {}, auto, ' 🎙 Manos libres: escuchar solo cuando termina el personaje y enviar tras una pausa'),
     h('small.muted', {}, 'Sin manos libres: mantenga presionado 🎤 mientras habla y suéltelo para enviar (una pausa no envía nada).'),
     h('label', {}, 'En manos libres, enviar tras un silencio de'), pauseSel,
-    h('label.check', {}, ideasAfter, ' 💬 Después de responder, mostrar otra forma de decirlo'),
     h('p.muted', {}, 'Antes de su primera palabra tiene 20 segundos para pensar. Si le corta las frases mientras piensa, súbalo. Para enviar sin esperar, toque el micrófono.'),
     h('h3', {}, 'Charlas'),
     h('label.check', {}, solo, ' 👩 Una sola compañera en todas las charlas: Amy, con voz de mujer y los labios al ritmo de la voz'),
@@ -994,7 +992,6 @@ function settings({ back = home } = {}) {
           saveVoice(st);
           st.settings.autoListen = auto.checked;
           st.settings.sendPauseMs = +pauseSel.value;
-          st.settings.ideasAfter = ideasAfter.checked;
           st.settings.haptics = haptics.checked;
           st.settings.whisper = whisper.checked;
           st.settings.comedy = comedy.checked;

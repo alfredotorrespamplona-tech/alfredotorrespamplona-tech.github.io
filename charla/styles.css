@@ -1207,3 +1207,6 @@ html { background: var(--bg); }
 .idea-pop .row { display: flex; gap: 6px; flex-wrap: wrap; }
 @keyframes idea-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .idea-pop { animation: none; } }
+/* v77: el 💡 se marca cuando ya hay una sugerencia para su respuesta (no se abre sola) */
+.idea-btn { position: relative; }
+.idea-btn.has-idea::after { content: ''; position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 2px var(--surface); }

@@ -111,7 +111,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     oncontextmenu: e => e.preventDefault(),
     onpointerdown: e => micDown(e), onpointerup: e => micUp(e), onpointercancel: e => micUp(e) }, '🎤');
   const keyBtn = h('button.round', { 'aria-label': 'Escribir', onclick: () => toggleKeyboard() }, '⌨️');
-  const hintBtn = h('button.round', { 'aria-label': 'Sugerencias', onclick: () => showSuggestions() }, '💡');
+  const hintBtn = h('button.round.idea-btn', { 'aria-label': 'Mostrar sugerencia', title: 'Mostrar sugerencia', onclick: () => showSuggestions() }, '💡');
   const endBtn = h('button.round', { 'aria-label': 'Terminar', onclick: () => finish() }, '🏁');
   const input = h('input.text-input', { placeholder: 'Escriba en inglés (o en español y toque 🔁)', enterkeyhint: 'send' });
   input.addEventListener('keydown', e => { if (e.key === 'Enter') sendTyped(); });
@@ -593,9 +593,8 @@ export function startConversation({ place, character, mission, onFinish, onExit,
       historyIndex, newly, affectionDelta, els: [learnerEl], freshWords: [], removed: false };
     session.turns.push(turn);
     busy = false;
-    // v76: ya que usted respondió, salen otras formas de decirlo (la recomendación nunca va antes de su respuesta).
-    const exchange = answeredExchange();
-    if (exchange && !session.finished && store.get().settings.ideasAfter !== false) { lastIdea = ''; otherWays(exchange, false, { pop: true }); }
+    // v77: la sugerencia nunca sale sola: el 💡 se marca y la ventanita se abre solo si usted lo toca.
+    hintBtn.classList.toggle('has-idea', !session.finished);
     const speakingDone = characterSays(reply.reply || '…', reply.mood, { early });
     turn.els.push(lastCharacterBubble);
     saveDraft();
@@ -805,16 +804,18 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   let lastIdea = '';
   function showSuggestions() {
     if (busy || session.finished) return;
+    if (!ideaPop.classList.contains('hidden')) { closeIdea(); return; }   // tocarlo otra vez la cierra
+    hintBtn.classList.remove('has-idea');
     lastIdea = '';
-    suggestBox.classList.remove('hidden');
-    suggestBox.innerHTML = '';
-    const steal = stealLine();
     const done = answeredExchange();
-    suggestBox.append(...[
+    if (done) { otherWays(done, false, { pop: true }); return; }
+    // Todavía no ha respondido: solo ayuda para EMPEZAR (sin la respuesta).
+    ideaPop.classList.remove('hidden');
+    ideaPop.replaceChildren(...[
+      h('div.idea-head', {}, h('b', {}, '💡 Sugerencia'), h('button.icon.idea-close', { 'aria-label': 'Cerrar', onclick: closeIdea }, '✕')),
       h('div.steal-line', {}, h('b', {}, '🙋 Primero responda usted. '),
-        h('span.muted', {}, 'Como le salga: con palabras sueltas, o escriba en español (⌨️) y toque 🔁 para ver cómo se dice. Después de responder le muestro otras formas de decirlo.')),
-      steal,
-      done ? h('button.tiny.another-idea', { onclick: () => otherWays(done) }, '💬 Otras formas de responder la pregunta anterior') : null].filter(Boolean));
+        h('span.muted', {}, 'Como le salga: con palabras sueltas, o escriba en español (⌨️) y toque 🔁 para ver cómo se dice. Después de responder, este botón le muestra otra forma de decirlo.')),
+      stealLine()].filter(Boolean));
   }
 
   // Ideas de la IA para una pregunta que usted ya respondió (no se envían: son para aprender y repetir).
