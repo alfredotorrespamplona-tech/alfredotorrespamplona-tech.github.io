@@ -1,8 +1,9 @@
-// Aviso de cada sección (v72). La primera vez que abre una sección sale un aviso (se cierra con ✕) que dice en
+// Aviso de cada sección (v72) y de cada técnica (v73). La primera vez que abre una sección sale un aviso (se cierra con ✕) que dice en
 // pocas palabras de qué trata y para qué niveles es, con el botón «📋 Paso a paso» que explica cómo se usa.
 // Después, el botón «?» del título vuelve a abrirlo. Lo visto se guarda en s.help.seen; en Ajustes se reinicia.
 import * as store from './store.js';
 import { h, sheet, closeSheet, setText } from './ui.js';
+import { TECHNIQUES } from './tecnicas.js';
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
@@ -67,7 +68,7 @@ export const SECTION_HELP = [
       'Pruebe una técnica nueva cada semana.']),
   S('grabarse', 'Grabarse y compararse', '🎙',
     'Se graba hablando de un tema (o leyendo un texto) y se escucha, para notar lo que no oye mientras habla: los finales de las palabras, las pausas y las muletillas.',
-    ['A2', 'C2'], 'Desde A2. Sirve más con el tiempo: oiga su primera grabación del mismo tema.',
+    ['A1', 'C2'], 'En A1, grábese leyendo un texto en voz alta; desde A2, hablando de un tema. Sirve más con el tiempo: oiga su primera grabación del mismo tema.',
     ['Elija un tema o un texto para leer.',
       'Toque grabar y hable hasta 2 minutos y medio (se detiene sola tras 6 segundos de silencio).',
       'Óigase y marque lo que notó.',
@@ -164,21 +165,59 @@ export const SECTION_HELP = [
       'Si la app no le oye bien, revise «Micrófono y voz».',
       'Ponga su clave de IA (la de Groq es gratis) para las correcciones.',
       'De vez en cuando haga una copia (Exportar); con Importar la pasa a otro aparato.',
-      'Aquí también puede ver otra vez los avisos de cada sección.']),
+      'Aquí también puede ver otra vez los avisos de cada sección y técnica.']),
 ];
-export const helpByKey = key => SECTION_HELP.find(x => x.key === key) || null;
+// ---------------- Técnicas (v73) ----------------
+// Cada técnica también trae su aviso la primera vez que se abre. De qué trata y el paso a paso salen de su ficha
+// (tecnicas.js: what y how); aquí solo van sus niveles: [desde, hasta, nota].
+const ALL = 'Sirve en todos los niveles.';
+export const TECH_LEVELS = {
+  dictado: ['A1', 'C2', 'En A1 y A2, con frases cortas y a velocidad lenta; más arriba, con frases largas y rápidas.'],
+  prediccion: ['A2', 'C2', 'Desde A2: necesita entender el comienzo de la frase para adivinar el final.'],
+  sombra: ['A1', 'C2', ALL + ' Empiece despacio y suba la velocidad.'],
+  jam: ['B1', 'C2', 'Desde B1: hablar un minuto seguido pide algo de soltura. En A2 pruebe antes «Frase que crece».'],
+  crece: ['A1', 'B2', 'De A1 a B2: ayuda a pasar de frases cortas a frases largas sin trabarse.'],
+  capas: ['B1', 'C2', 'Desde B1: trabaja el ritmo, la emoción y la velocidad de frases que ya entiende.'],
+  cuento: ['A2', 'B2', 'De A2 a B2: practica cambiar «I» por «he» o «she» y todo lo que cambia con eso.'],
+  ida: ['B1', 'C2', 'Desde B1: pide traducir textos de 5 frases en las dos direcciones.'],
+  islas: ['A2', 'C2', 'Desde A2: sus frases pueden ser sencillas; con su clave de IA las pasa a inglés natural.'],
+  imprevisto: ['B1', 'C2', 'Desde B1: hay que resolver en inglés algo que no esperaba.'],
+  responder: ['B1', 'C2', 'Desde B1. En A2 sirve con respuestas cortas, empezando con las palabras de la pregunta.'],
+  grabarse: ['A1', 'C2', 'En A1, grábese leyendo en voz alta; desde A2, hablando de un tema.'],
+  diario: ['A2', 'C2', 'Desde A2: con frases simples basta. La corrección necesita su clave de IA.'],
+  sonidos: ['A1', 'C2', 'Para todos: estos sonidos le cuestan a cualquier hispanohablante.'],
+  ensenar: ['B1', 'C2', 'Desde B1: explicar algo en inglés pide armar varias frases seguidas.'],
+  telarana: ['A1', 'C2', ALL + ' Si una conexión no le sale en inglés, dígala en español.'],
+  consigo: ['A2', 'C2', 'Desde A2: las situaciones de A2 vienen primero; las de B1 y B2, después.'],
+  pensar: ['A1', 'C2', ALL + ' En A1, nombre cosas sueltas; más arriba, cuente y narre.'],
+  pausas: ['A1', 'C2', ALL + ' Salen solas en el dictado, la sombra y «De memoria».'],
+  sencillo: ['A2', 'C2', 'Desde A2: justo cuando todavía no sabe decirlo todo, partir la idea y describir lo que falta le deja seguir hablando.'],
+};
+export function techHelp(id) {
+  const t = TECHNIQUES.find(x => x.id === id);
+  if (!t) return null;
+  const [from, to, note] = TECH_LEVELS[id] || ['A1', 'C2', ALL];
+  return { key: `tec:${id}`, title: t.name, icon: t.icon, about: t.what, from, to, note, steps: t.how };
+}
+
+export const helpByKey = key => (String(key).startsWith('tec:') ? techHelp(String(key).slice(4)) : SECTION_HELP.find(x => x.key === key) || null);
 
 // Los niveles de la sección: de from a to (para marcarlos en el aviso).
 export const levelSpan = (from, to) => LEVELS.slice(LEVELS.indexOf(from), LEVELS.indexOf(to) + 1);
 export const levelText = x => (x.from === 'A1' && x.to === 'C2' ? 'Todos los niveles (A1 a C2)' : `De ${x.from} a ${x.to}`);
 
 // ¿Qué sección es esta pantalla? Por su clase (portada, mapa) o por su título.
-const norm = t => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase();
+// El título puede empezar con su ícono (emoji): se compara desde la primera letra.
+const norm = t => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/^[^a-z0-9áéíóúüñ¿¡«(]+/i, '');
 export function sectionOf({ classes = [], title = '' } = {}) {
   const byClass = SECTION_HELP.find(x => x.cls && classes.includes(x.cls));
   if (byClass) return byClass.key;
   const t = norm(title);
-  return t ? SECTION_HELP.find(x => norm(x.title) === t)?.key || null : null;
+  if (!t) return null;
+  // La ficha de una técnica (pantalla .tecnicas con el nombre de la técnica). Va antes que las secciones porque
+  // «Grabarse y compararse», el diario y los sonidos son técnica y sección a la vez.
+  if (classes.includes('tecnicas')) { const tec = TECHNIQUES.find(x => norm(x.name) === t); if (tec) return `tec:${tec.id}`; }
+  return SECTION_HELP.find(x => norm(x.title) === t)?.key || null;
 }
 
 export const seen = (key, s = store.get()) => !!s.help?.seen?.[key];

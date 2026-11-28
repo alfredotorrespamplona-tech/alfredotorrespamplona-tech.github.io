@@ -975,7 +975,7 @@ function settings({ back = home } = {}) {
     h('label.check', {}, comedy, ' Modo comedia: los personajes bromean más'),
     h('label.check', {}, haptics, ' Vibrar al acertar, fallar o cumplir un objetivo'),
     h('button.small', { onclick: () => { tutorial.reset(); toast('El tutorial se mostrará en su próxima charla', 'good'); } }, '🧭 Ver otra vez el tutorial'),
-    h('button.small', { onclick: () => { ayuda.resetHelp(); toast('Los avisos de cada sección saldrán otra vez al abrirlas', 'good'); } }, '❓ Ver otra vez los avisos de las secciones'),
+    h('button.small', { onclick: () => { ayuda.resetHelp(); toast('Los avisos de cada sección y técnica saldrán otra vez al abrirlas', 'good'); } }, '❓ Ver otra vez los avisos de secciones y técnicas'),
     h('button.primary.wide', {
       onclick: () => {
         store.update(st => {
