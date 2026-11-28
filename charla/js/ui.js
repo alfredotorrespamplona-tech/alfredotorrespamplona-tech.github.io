@@ -41,8 +41,12 @@ export function mount(el) {
   app.innerHTML = '';
   app.appendChild(el);
   autoDecorate(el);   // v54: ficha propia en el título de secciones y técnicas
+  for (const f of mountHooks) { try { f(el); } catch {} }   // v72: el aviso de cada sección (ayuda.js)
   window.scrollTo(0, 0);
 }
+// Lo que se hace al montar cada pantalla (lo registra app.js; así ui.js no depende de ayuda.js).
+const mountHooks = [];
+export const onMount = fn => { mountHooks.push(fn); };
 
 let sheetEl = null;
 export function sheet(content, { onClose } = {}) {

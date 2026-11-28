@@ -1,7 +1,7 @@
 // Pantallas: bienvenida, inicio, lugar, misiones, resumen, vocabulario, repaso y ajustes.
 import * as store from './store.js';
 import { PLACES, CHARACTERS, FREE_TALK, CITY_MAP, RANKS, SELF_ASSESSMENT, SETTING_OPTIONS, rankById, levelSettings, relationshipStatus, STARS_TO_UNLOCK_NEXT_LEVEL, MIN_STARS_TO_COUNT } from './data.js';
-import { h, mount, sheet, closeSheet, toast, spinner, stars, progressBar, richText, placeBackground, setText, placeIcon } from './ui.js';
+import { h, mount, sheet, closeSheet, toast, spinner, stars, progressBar, richText, placeBackground, setText, placeIcon, onMount } from './ui.js';
 import { miniAvatar } from './avatar.js';
 import { applyCast, castNames, roleLine } from './cast.js';
 import { checkForUpdate } from './update.js';
@@ -29,6 +29,10 @@ import { DAILY_GOALS, AGE_GROUPS, GENDERS, INTERESTS, missionLevel, totalMission
 import { TOPICS, TOPIC_GROUPS, drawMissions } from './topics.js';
 import { activeSeasonal } from './seasons.js';
 import * as tutorial from './tutorial.js';
+import * as ayuda from './ayuda.js';
+
+// v72: cada sección trae su botón «?» y, la primera vez que se abre, el aviso de qué trata y para qué niveles.
+onMount(el => ayuda.decorate(el));
 import { workshop } from './workshop.js';
 import { tecnicasScreen } from './tecnicasscreen.js';
 import { TECHNIQUES } from './tecnicas.js';
@@ -971,6 +975,7 @@ function settings({ back = home } = {}) {
     h('label.check', {}, comedy, ' Modo comedia: los personajes bromean más'),
     h('label.check', {}, haptics, ' Vibrar al acertar, fallar o cumplir un objetivo'),
     h('button.small', { onclick: () => { tutorial.reset(); toast('El tutorial se mostrará en su próxima charla', 'good'); } }, '🧭 Ver otra vez el tutorial'),
+    h('button.small', { onclick: () => { ayuda.resetHelp(); toast('Los avisos de cada sección saldrán otra vez al abrirlas', 'good'); } }, '❓ Ver otra vez los avisos de las secciones'),
     h('button.primary.wide', {
       onclick: () => {
         store.update(st => {
