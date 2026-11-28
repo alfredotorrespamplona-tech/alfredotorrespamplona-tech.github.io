@@ -16,16 +16,18 @@ export const AGAIN_GAP = 3;            // una que falla vuelve después de 3 tar
 export const STREAK_ANSWERS = 10;      // respuestas en el día para que cuente en la racha
 
 export const MIL_TOTAL = 1000;
+// v70: mazo aparte de conjunciones (js/conjwords.js), con su propio avance en store.conj.
+export const CONJ_TOTAL = 60;
 
-export function emptyMil() {
-  return { total: MIL_TOTAL, newPerDay: DEFAULT_NEW, autoplay: true, cards: {}, day: { date: '', newSeen: 0, answers: 0, bonus: 0 } };
+export function emptyMil(total = MIL_TOTAL) {
+  return { total, newPerDay: DEFAULT_NEW, autoplay: true, cards: {}, day: { date: '', newSeen: 0, answers: 0, bonus: 0 } };
 }
 
 // Las tarjetas vienen en la app (js/milwords.js, generado del cerebro de inglés). Se cargan solo al usarlas.
-// Fila: [rank, palabra, significado, formas irregulares, frase, traducción].
-export function rowToCard([id, word, meaning, forms, sentence, translation]) {
+// Fila: [rank, palabra, significado, formas irregulares, frase, traducción, (nota de uso: solo las conjunciones)].
+export function rowToCard([id, word, meaning, forms, sentence, translation, note]) {
   return {
-    id, word, front: word,
+    id, word, front: word, note: note || '',
     defs: String(meaning || '').split(/;\s*/).map(d => d.trim()).filter(Boolean),
     forms: forms ? String(forms).split(/,\s*/).map(f => f.trim()).filter(Boolean) : [],
     sentence: sentence || '', translation: translation || '',
@@ -36,15 +38,20 @@ export function loadMilCards() {
   if (!cardsP) cardsP = import('./milwords.js').then(m => m.MIL_WORDS.map(rowToCard)).catch(e => { cardsP = null; throw e; });
   return cardsP;
 }
+let conjP = null;
+export function loadConjCards() {
+  if (!conjP) conjP = import('./conjwords.js').then(m => m.CONJ_WORDS.map(rowToCard)).catch(e => { conjP = null; throw e; });
+  return conjP;
+}
 
 // Completa lo que falte (datos viejos o de un respaldo).
-export function normalize(m) {
-  const d = emptyMil();
+export function normalize(m, total = MIL_TOTAL) {
+  const d = emptyMil(total);
   const out = { ...d, ...(m && typeof m === 'object' ? m : {}) };
   if (!out.cards || typeof out.cards !== 'object') out.cards = {};
   if (!out.day || typeof out.day !== 'object') out.day = d.day;
   if (!NEW_PER_DAY.includes(out.newPerDay)) out.newPerDay = DEFAULT_NEW;
-  out.total = MIL_TOTAL;
+  out.total = total;
   delete out.imported; delete out.name; delete out.importedAt; delete out.images;   // de cuando se importaba un .apkg
   return out;
 }

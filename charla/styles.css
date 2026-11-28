@@ -772,6 +772,8 @@ table.verb-forms th, table.verb-forms td { text-align: left; padding: 6px 4px; b
 .mil-defs { margin: 0 0 8px; padding-left: 20px; font-size: 1.05rem; }
 .mil-defs li { margin: 2px 0; }
 .mil-forms { margin: 4px 0 10px; }
+.mil-note { margin: 2px 0 10px; padding: 8px 12px; border-radius: 12px; background: var(--brand-soft, rgba(240, 100, 20, .08)); font-size: .92rem; }
+.conj-open { margin-top: 8px; }
 .mil-example { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
 .mil-sentence { font-size: 1.12rem; margin: 0 0 4px; }
 .mil-sentence b { color: var(--brand-ink); }

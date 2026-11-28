@@ -33,5 +33,6 @@ export function wordImg(src, cls = '') {
   img.className = 'word-img' + (cls ? ' ' + cls : '');
   // loading 'lazy': en la lista de las mil solo se bajan las miniaturas que se ven al ir bajando (v68).
   Object.assign(img, { src, alt: '', draggable: false, decoding: 'async', loading: 'lazy' });
+  img.onerror = () => img.remove();   // si falta la imagen, no queda un cuadro roto
   return img;
 }

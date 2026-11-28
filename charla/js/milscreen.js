@@ -13,9 +13,19 @@ import { addVocab, findVocab } from './words.js';
 import * as scoring from './scoring.js';
 import { whenLabel } from './srs.js';
 import { wordImageSrc, wordImg, imageSide } from './wordimage.js';
+import { CONJ_GROUPS } from './conjwords.js';
 
-export const milOf = (s = store.get()) => M.normalize(s.mil);
-function updateMil(fn) { store.update(s => { s.mil = M.normalize(s.mil); fn(s.mil, s); }); }
+// v70: dos mazos con la misma tarjeta (como en Anki): las mil palabras y las conjunciones (avance aparte en s.conj).
+export const DECKS = {
+  mil: { key: 'mil', icon: '📇', title: 'Mil palabras', load: M.loadMilCards, img: wordImageSrc, words: 'palabras',
+    heroTitle: 'Las 1000 palabras más usadas', heroSub: 'De la más usada a la menos usada, cada una con su frase', listTitle: '📋 Las mil palabras' },
+  conj: { key: 'conj', icon: '🔗', title: 'Conjunciones', load: M.loadConjCards, img: id => `scenes/conj/${+id}.webp`, words: 'conjunciones',
+    heroTitle: 'Las conjunciones del inglés', heroSub: 'Coordinantes, correlativas y subordinantes, cada una con su frase', listTitle: '📋 Las conjunciones' },
+};
+const TOTALS = { mil: M.MIL_TOTAL, conj: M.CONJ_TOTAL };
+export const deckOf = (key, s = store.get()) => M.normalize(s[key], TOTALS[key]);
+export const milOf = (s = store.get()) => deckOf('mil', s);
+function updateDeck(key, fn) { store.update(s => { s[key] = deckOf(key, s); fn(s[key], s); }); }
 
 // ---------------- Voz ----------------
 // La lee la voz del teléfono (la misma voz de mujer de las charlas).
@@ -29,38 +39,42 @@ function play(text, rate = 0.9) {
 }
 
 // ---------------- Pantalla principal del mazo ----------------
-export async function milScreen({ home }) {
+export function milScreen({ home }) { return deckScreen({ home, deck: DECKS.mil }); }
+// Las conjunciones se abren desde la pantalla de Mil palabras; «←» vuelve a ella.
+export function conjScreen({ home }) { return deckScreen({ home, deck: DECKS.conj }); }
+
+async function deckScreen({ home, deck }) {
   stopAudio();
   const screen = h('div.screen.mil', {},
-    h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: () => { stopAudio(); home(); } }, '←'), h('h2', {}, '📇 Mil palabras')),
+    h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: () => { stopAudio(); home(); } }, '←'), h('h2', {}, `${deck.icon} ${deck.title}`)),
     spinner('Abriendo el mazo…'));
   mount(screen);
   let cards = null;
-  try { cards = await M.loadMilCards(); } catch (e) { console.error(e); }
+  try { cards = await deck.load(); } catch (e) { console.error(e); }
   if (!screen.isConnected) return;
   screen.lastChild.remove();
   if (!cards?.length) { screen.append(h('p.bad', {}, '⚠️ No se pudo abrir la lista de palabras. Revise la conexión y vuelva a intentarlo.')); return; }
-  screen.append(...deckView({ home, cards }));
+  screen.append(...deckView({ home, deck, cards }));
 }
 
 function deckView(ctx) {
-  const { cards } = ctx;
-  const m = milOf();
+  const { cards, deck } = ctx;
+  const m = deckOf(ctx.deck.key);
   const iso = store.todayIso();
   const c = M.counts(cards, m, Date.now(), iso);
   const day = m.day?.date === iso ? m.day : { answers: 0, newSeen: 0 };
   const start = () => study(ctx);
-  const moreNew = () => { updateMil(x => { M.moreNew(x, iso); }); milScreen(ctx); };
+  const moreNew = () => { updateDeck(ctx.deck.key, x => { M.moreNew(x, iso); }); deckScreen(ctx); };
   const nextAt = Object.values(m.cards).map(x => x.due).filter(d => d > Date.now()).sort((a, b) => a - b)[0];
 
-  const newSel = h('select', { 'aria-label': 'Palabras nuevas por día', onchange: e => { updateMil(x => { x.newPerDay = +e.target.value; }); milScreen(ctx); } },
+  const newSel = h('select', { 'aria-label': 'Palabras nuevas por día', onchange: e => { updateDeck(ctx.deck.key, x => { x.newPerDay = +e.target.value; }); deckScreen(ctx); } },
     M.NEW_PER_DAY.map(n => h('option', { value: n, selected: n === m.newPerDay }, `${n} por día${n === M.DEFAULT_NEW ? ' (recomendado)' : ''}`)));
-  const auto = h('input', { type: 'checkbox', checked: m.autoplay !== false, onchange: e => updateMil(x => { x.autoplay = e.target.checked; }) });
+  const auto = h('input', { type: 'checkbox', checked: m.autoplay !== false, onchange: e => updateDeck(ctx.deck.key, x => { x.autoplay = e.target.checked; }) });
 
   return [
     h('div.card.mil-hero', {},
       h('div.mil-hero-top', {},
-        h('div', {}, h('b', {}, 'Las 1000 palabras más usadas'), h('small.muted', {}, 'De la más usada a la menos usada, cada una con su frase')),
+        h('div', {}, h('b', {}, deck.heroTitle), h('small.muted', {}, deck.heroSub)),
         h('div.mil-big', {}, h('b', {}, String(c.learned)), h('small', {}, `de ${c.total}`))),
       progressBar(c.learned / Math.max(1, c.total), 'var(--good)'),
       h('div.mil-chips', {},
@@ -71,9 +85,10 @@ function deckView(ctx) {
         ? h('button.primary.wide', { onclick: start }, `▶️ Estudiar (${c.toStudy})`)
         : h('div', {}, h('p.good.center', {}, `✅ Al día por hoy${day.answers ? ` · ${day.answers} respuestas` : ''}`),
           nextAt ? h('p.muted.center', {}, `Próximo repaso ${whenLabel(nextAt)}.`) : null,
-          c.seen < c.total ? h('button.wide', { onclick: moreNew }, '➕ 5 palabras nuevas más hoy') : null),
+          c.seen < c.total ? h('button.wide', { onclick: moreNew }, `➕ 5 ${deck.words} nuevas más hoy`) : null),
       day.answers ? h('p.muted.center', {}, `Hoy: ${day.answers} respuestas · ${day.newSeen} ${day.newSeen === 1 ? 'nueva' : 'nuevas'}`) : null),
-    h('button.secondary.wide', { onclick: () => listScreen(ctx) }, `📋 Ver las ${c.total} palabras`),
+    h('button.secondary.wide', { onclick: () => listScreen(ctx) }, `📋 Ver las ${c.total} ${deck.words}`),
+    deck.key === 'mil' ? conjButton(ctx) : groupsCard(),
     h('details.card.mil-how', {},
       h('summary', {}, '¿Cómo se estudia?'),
       h('ol.steps', {},
@@ -90,16 +105,31 @@ function deckView(ctx) {
   ];
 }
 
+// En Mil palabras: el acceso al mazo de conjunciones (v70).
+function conjButton(ctx) {
+  const c = M.quickCounts(deckOf('conj'), Date.now(), store.todayIso());
+  return h('button.secondary.wide.conj-open', { onclick: () => { stopAudio(); conjScreen({ home: () => deckScreen(ctx) }); } },
+    `🔗 Conjunciones del inglés · ${c.toStudy ? `${c.toStudy} para hoy` : `${c.learned}/${c.total}`}`);
+}
+// En Conjunciones: los tres grupos y para qué sirve cada uno.
+function groupsCard() {
+  return h('details.card.mil-how', {},
+    h('summary', {}, '🧩 Los tres tipos de conjunciones'),
+    h('ul.steps', {}, CONJ_GROUPS.map(g => h('li', {}, h('b', {}, `${g.name} (${g.from}–${g.to}): `), g.hint))),
+    h('p.muted', {}, 'Cada tarjeta dice a qué grupo pertenece y cómo se usa, debajo del significado.'));
+}
+
 // ---------------- Reverso de la tarjeta ----------------
 function sentenceLine(card) {
   return h('p.mil-sentence', {}, M.highlightParts(card.sentence, card).map(p => p.hit ? h('b', {}, p.text) : p.text));
 }
 
-function cardBack(card, { picture = false } = {}) {
+function cardBack(card, { picture = false, img = wordImageSrc } = {}) {
   const saved = !!findVocab(card.word);
   return h('div.mil-back', {},
-    picture ? wordImg(wordImageSrc(card.id), 'mil-pic') : null,
+    picture ? wordImg(img(card.id), 'mil-pic') : null,
     h('ul.mil-defs', {}, card.defs.map(d => h('li', {}, d))),
+    card.note ? h('p.mil-note', {}, '🧩 ', card.note) : null,
     card.forms.length ? h('p.muted.mil-forms', {}, 'Formas: ', h('b', {}, card.forms.join(' · '))) : null,
     card.sentence ? h('div.mil-example', {},
       sentenceLine(card),
@@ -120,6 +150,7 @@ export function typeFromDef(def = '') {
   if (/^sus|^n/i.test(t)) return 'Noun';
   if (/^adj/i.test(t)) return 'Adjective';
   if (/^adv/i.test(t)) return 'Adverb';
+  if (/^conj/i.test(t)) return 'Conjunction';
   return '';
 }
 
@@ -133,16 +164,16 @@ const ANSWERS = [
 
 function study(ctx) {
   const iso = store.todayIso();
-  const q = M.buildQueue(ctx.cards, milOf(), Date.now(), iso);
+  const q = M.buildQueue(ctx.cards, deckOf(ctx.deck.key), Date.now(), iso);
   const queue = [...q.learning, ...q.reviews, ...q.fresh];
-  if (!queue.length) { toast('Nada que estudiar por ahora ✅'); return milScreen(ctx); }
+  if (!queue.length) { toast('Nada que estudiar por ahora ✅'); return deckScreen(ctx); }
   const stats = { answered: 0, right: 0, fresh: 0, again: 0 };
   let undo = null;
   let revealed = false;
   const screen = h('div.screen.mil.mil-study', {});
   mount(screen);
 
-  const leave = () => { cleanup(); milScreen(ctx); };
+  const leave = () => { cleanup(); deckScreen(ctx); };
   const onKey = e => {
     if (e.target.closest?.('input, textarea, select') || document.querySelector('.sheet-backdrop')) return;
     if (!revealed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal(); }
@@ -154,7 +185,7 @@ function study(ctx) {
   const cleanup = () => { document.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onHide); stopAudio(); };
 
   const remaining = () => {
-    const m = milOf();
+    const m = deckOf(ctx.deck.key);
     let n = 0, r = 0, l = 0;
     for (const c of queue) { const x = m.cards[c.id]; if (!x) n++; else if (x.ivl < 1) l++; else r++; }
     return { n, r, l };
@@ -164,7 +195,7 @@ function study(ctx) {
   function show() {
     card = queue[0];
     revealed = false;
-    const m = milOf();
+    const m = deckOf(ctx.deck.key);
     const st = m.cards[card.id];
     const stage = M.stageOf(st);
     const left = remaining();
@@ -180,37 +211,37 @@ function study(ctx) {
         undo ? h('button.icon', { 'aria-label': 'Deshacer la última respuesta', title: 'Deshacer', onclick: doUndo }, '↩️') : null),
       h('div.card.mil-card', {},
         h('div.mil-meta', {}, h('small.muted', {}, `#${card.id}`), h('span.mil-stage', { class: stage.key }, stage.label)),
-        imageSide(stage.key) === 'front' ? wordImg(wordImageSrc(card.id), 'mil-pic') : null,
+        imageSide(stage.key) === 'front' ? wordImg(ctx.deck.img(card.id), 'mil-pic') : null,
         h('div.mil-word', {}, card.front),
         h('button.mil-play', { 'aria-label': 'Escuchar la palabra', onclick: () => play(card.word, 0.8) }, '🔊'),
         back),
       showBtn,
       answersRow);
-    if (milOf().autoplay !== false) play(card.word, 0.8);
+    if (deckOf(ctx.deck.key).autoplay !== false) play(card.word, 0.8);
   }
 
   function reveal() {
     if (revealed) return;
     revealed = true;
-    back.replaceChildren(cardBack(card, { picture: imageSide(M.stageOf(milOf().cards[card.id]).key) === 'back' }));
+    back.replaceChildren(cardBack(card, { picture: imageSide(M.stageOf(deckOf(ctx.deck.key).cards[card.id]).key) === 'back', img: ctx.deck.img }));
     back.classList.remove('hidden');
     showBtn.remove();
     answersRow.classList.remove('hidden');
-    if (milOf().autoplay !== false && card.sentence) play(card.sentence);
+    if (deckOf(ctx.deck.key).autoplay !== false && card.sentence) play(card.sentence);
     back.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
   }
 
   function answer(key) {
     if (!revealed) return;
     stopAudio();
-    const m = milOf();
+    const m = deckOf(ctx.deck.key);
     const prev = m.cards[card.id] ? { ...m.cards[card.id] } : null;
     const dayBefore = m.day?.date === iso ? { ...m.day } : { date: iso, newSeen: 0, answers: 0, bonus: 0 };
     const next = M.grade(prev, key);
     undo = { card, prev, dayBefore, queue: queue.slice(), stats: { ...stats } };
     let reachedStreak = false;
     store.logActivity('words');
-    updateMil(x => {
+    updateDeck(ctx.deck.key, x => {
       x.cards[card.id] = next;
       const d = M.today(x, iso);
       d.answers++;
@@ -230,7 +261,7 @@ function study(ctx) {
     if (!undo) return;
     const u = undo;
     undo = null;
-    updateMil(x => {
+    updateDeck(ctx.deck.key, x => {
       if (u.prev) x.cards[u.card.id] = u.prev; else delete x.cards[u.card.id];
       x.day = u.dayBefore;
     });
@@ -241,12 +272,12 @@ function study(ctx) {
 
   function done() {
     cleanup();
-    const m = milOf();
+    const m = deckOf(ctx.deck.key);
     const c = M.counts(ctx.cards, m, Date.now(), iso);
     const nextAt = Object.values(m.cards).map(x => x.due).filter(d => d > Date.now()).sort((a, b) => a - b)[0];
     buzz('star');
     mount(h('div.screen.mil', {},
-      h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: () => milScreen(ctx) }, '←'), h('h2', {}, '📇 Mil palabras')),
+      h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: () => deckScreen(ctx) }, '←'), h('h2', {}, `${ctx.deck.icon} ${ctx.deck.title}`)),
       h('div.card.mil-done', {},
         h('h2', {}, '✅ ¡Listo por ahora!'),
         h('div.stats', {},
@@ -255,7 +286,7 @@ function study(ctx) {
           h('div.stat', {}, h('b', {}, stats.answered ? Math.round((stats.right / stats.answered) * 100) + '%' : '—'), h('small', {}, 'acertadas'))),
         h('p', {}, `Sabe ${c.learned} de ${c.total} palabras.`),
         nextAt ? h('p.muted', {}, `Próximo repaso ${whenLabel(nextAt)}.`) : null),
-      c.seen < c.total ? h('button.wide', { onclick: () => { updateMil(x => { M.moreNew(x, iso); }); study(ctx); } }, '➕ 5 palabras nuevas más') : null,
+      c.seen < c.total ? h('button.wide', { onclick: () => { updateDeck(ctx.deck.key, x => { M.moreNew(x, iso); }); study(ctx); } }, '➕ 5 palabras nuevas más') : null,
       h('button.primary.wide', { onclick: () => ctx.home() }, 'Volver al inicio')));
   }
 
@@ -272,7 +303,7 @@ export function filterCards(cards, m, q = '', stage = '') {
 
 function listScreen(ctx) {
   let stage = '', q = '';
-  const m = milOf();
+  const m = deckOf(ctx.deck.key);
   const list = h('div.mil-list');
   const count = h('small.muted');
   const paint = () => {
@@ -284,7 +315,7 @@ function listScreen(ctx) {
       const st = M.stageOf(m.cards[c.id]);
       frag.append(h('button.mil-row', { onclick: () => detail(c) },
         h('small.muted.mil-n', {}, String(c.id)),
-        wordImg(wordImageSrc(c.id), 'mil-thumb'),
+        wordImg(ctx.deck.img(c.id), 'mil-thumb'),
         h('span.mil-row-word', {}, h('b', {}, c.front), h('small', {}, c.defs[0] || '')),
         h('span.mil-dot', { class: st.key, title: st.label })));
     }
@@ -301,11 +332,11 @@ function listScreen(ctx) {
     sheet(h('div.mil-detail', {},
       h('div.mil-meta', {}, h('small.muted', {}, `#${c.id}`), h('span.mil-stage', { class: st.key }, st.label)),
       h('div.mil-word', {}, c.front, ' ', h('button.tiny', { onclick: () => play(c.word, 0.8) }, '🔊')),
-      cardBack(c, { picture: true }),
+      cardBack(c, { picture: true, img: ctx.deck.img }),
       x && x.ivl >= 1 ? h('p.muted', {}, `Vuelve ${whenLabel(x.due)} · la ha visto ${x.reps} ${x.reps === 1 ? 'vez' : 'veces'}`) : null), { onClose: stopAudio });
   };
   mount(h('div.screen.mil', {},
-    h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: () => { stopAudio(); milScreen(ctx); } }, '←'), h('h2', {}, '📋 Las mil palabras')),
+    h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: () => { stopAudio(); deckScreen(ctx); } }, '←'), h('h2', {}, ctx.deck.listTitle)),
     search, seg, count, list));
   paint();
 }

@@ -1,5 +1,5 @@
 // Estado del usuario guardado en el teléfono (localStorage). Una sola persona, sin servidor.
-import { normalize as normalizeMil, emptyMil } from './mil.js';
+import { normalize as normalizeMil, emptyMil, CONJ_TOTAL } from './mil.js';
 const KEY = 'charla.v1';
 
 // Técnicas avanzadas (tecnicas.js): veces hecha y mejor nota de cada una, rondas del minuto (JAM), textos de
@@ -127,6 +127,7 @@ const DEFAULT = {
   coach: { date: '', tasks: [] }, // v46: las tareas del plan de hoy (se eligen una vez al día)
   ruta: { started: {}, done: {}, seeded: {} }, // v52: la ruta por niveles (ver normalizeExtras)
   ofertas: [],             // v46: ofertas de trabajo preparadas (preguntas, palabras, respuestas)
+  conj: emptyMil(CONJ_TOTAL),   // mazo de conjunciones (v70): mismo repaso que las mil, avance aparte
   mil: emptyMil(),         // mazo de mil palabras: avance de cada tarjeta (el mazo vive en IndexedDB)
 };
 
@@ -170,6 +171,7 @@ function merge(s) {
   if (!out.backup || typeof out.backup !== 'object') out.backup = { last: 0, snoozeUntil: 0 };
   out.tecnicas = normalizeTecnicas(out.tecnicas);
   out.mil = normalizeMil(out.mil);
+  out.conj = normalizeMil(out.conj, CONJ_TOTAL);
   normalizeExtras(out);
   return out;
 }
