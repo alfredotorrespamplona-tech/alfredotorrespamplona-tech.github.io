@@ -496,6 +496,10 @@ async function demo(task, messages) {
     case 'selftalk': return { good: '(demo) Hizo los dos papeles y la conversación avanzó.', harder: 1, harder_why: '(demo) Le costó más responder: practique explicar el camino paso a paso.',
       fixes: [{ said: 'Go straight and turn to left', better: 'Go straight and turn left', why: 'Con «turn» no va «to»: turn left.' }],
       dialogue: [{ role: 0, en: 'Excuse me, how do I get to the train station?', es: 'Disculpe, ¿cómo llego a la estación de tren?' }, { role: 1, en: 'Go straight for two blocks and turn left.', es: 'Siga derecho dos cuadras y doble a la izquierda.' }] };
+    case 'simple': return { good: '(demo) Partió las ideas en frases cortas y siguió hablando.',
+      tip: '(demo) Cuando una frase pase de 8 palabras, córtela con «and» o «so».',
+      fixes: [{ said: 'I am agree', better: 'I agree', why: '«Estar de acuerdo» es un solo verbo: agree.' }],
+      versions: [{ en: 'I like my job. But I want a change.', es: 'Me gusta mi trabajo. Pero quiero un cambio.' }] };
     case 'think': return { good: '(demo) Habló rápido y sin parar: así se entrena.',
       fixes: [{ said: 'I see a chairs', better: 'I see some chairs', why: 'Si son varias, sin «a».' }],
       words: [{ en: 'shelf', es: 'repisa' }, { en: 'plug', es: 'enchufe' }], tip: 'Mañana intente pasar de su marca con cosas pequeñas: botones, cables, colores.' };

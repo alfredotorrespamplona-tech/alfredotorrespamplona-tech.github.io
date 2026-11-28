@@ -9,7 +9,8 @@ export const SECTION_BADGES = ['cover', 'ruta', 'map', 'listen', 'mock', 'oferta
   'mil', 'review', 'essentials', 'vocab', 'grammar', 'levels', 'nivel', 'errors', 'stats', 'settings'];
 // Hoja 2 (iconos_tecnicas.png): una por técnica (mismo id que en tecnicas.js) y cuatro de logros.
 export const TECH_BADGES = ['dictado', 'prediccion', 'sombra', 'jam', 'crece', 'capas', 'cuento', 'ida', 'islas', 'imprevisto',
-  'responder', 'ensenar', 'telarana', 'consigo', 'pensar', 'pausas', 'racha', 'puntos', 'record', 'ideas'];
+  'responder', 'ensenar', 'telarana', 'consigo', 'pensar', 'pausas', 'racha', 'puntos', 'record', 'ideas',
+  'sencillo'];   // v71: ficha suelta (herramientas/fuentes/icono_sencillo.png, cortada 1x1)
 export const BADGES = new Set([...SECTION_BADGES, ...TECH_BADGES]);
 
 export const badgeSrc = id => (BADGES.has(id) ? `scenes/badges/app/${id}.webp` : null);

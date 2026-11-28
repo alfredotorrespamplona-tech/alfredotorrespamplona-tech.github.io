@@ -6,6 +6,7 @@ import { normalize, localCheck } from './drills.js';
 import { tokens } from './pronounce.js';
 import * as T from './temario.js';
 import { MORE_TECHNIQUES } from './tecnicasmas.js';
+import { SIMPLE_TECHNIQUE } from './sencillo.js';
 
 export const DICTADO_SIZE = 6;      // frases por ronda de dictado
 export const SOMBRA_SIZE = 5;       // frases por ronda de sombra
@@ -84,6 +85,7 @@ export const TECHNIQUES = [
     why: 'El español tiene 5 vocales y el inglés unas 12, así que hay sonidos que a usted le parecen iguales. Si no los separa al oír, no entiende; si los dice igual, le entienden otra palabra. Entrenar el oído primero hace que la boca lo siga.',
     how: ['Elija un par de sonidos y lea cómo se hace cada uno.', 'Oiga la palabra y elija cuál de las dos fue.', 'Dígala usted: la app le dice cuál se entendió.', 'Repita unos días los que más le cuestan.'] },
   ...MORE_TECHNIQUES,   // v52: Enséñelo, Telaraña, Conversación consigo mismo, Pensar en inglés, Microdescansos
+  SIMPLE_TECHNIQUE,     // v71: Dígalo sencillo (frases cortas y decirlo con otras palabras)
 ];
 export const techniqueById = id => TECHNIQUES.find(t => t.id === id);
 

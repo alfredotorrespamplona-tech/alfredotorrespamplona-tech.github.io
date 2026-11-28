@@ -434,3 +434,6 @@ export function gapThen(screen, i, total, cont) {
       clock,
       h('button.link', { onclick: go }, 'Seguir ya')));
 }
+
+// Piezas que también usa «Dígalo sencillo» (v71, sencilloscreen.js).
+export { fill, listen, topbar, record, composer, fixesCard, cleanLines, linesCard, said, noAI };

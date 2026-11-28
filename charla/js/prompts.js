@@ -540,6 +540,30 @@ ${coachRules()}${knownErrorsText()}Return ONLY JSON: {"good": "...", "harder": 0
   ];
 }
 
+// Dígalo sencillo (v71): una ronda de 5. mode 'cortas' = partió una idea larga en frases cortas;
+// mode 'rodeo' = describió una palabra que le falta sin decirla.
+export function simpleMessages({ mode, items, rankId }) {
+  const rank = rankById(rankId);
+  const task = mode === 'rodeo'
+    ? `For each item the app showed a ${LEARNER_LANG} word they "don't know" in English (the English word is given; they were NOT allowed to say it). They had to describe it in simple English so a listener could guess it (circumlocution: "It's a thing you use to…", "It's the person who…", "It's a place where…").`
+    : `For each item the app showed a long, complex thought in ${LEARNER_LANG}. Instead of translating word by word, they had to say the same idea in English as several SHORT simple sentences (3 to 8 words, who + does + what), joined with and / but / so / because / then, simplifying hard parts (e.g. a "would have" becomes two simple past sentences).`;
+  const versionSpec = mode === 'rodeo'
+    ? `their description made clear and natural, 1 or 2 short simple sentences that still do NOT contain the English word`
+    : `their idea said in 2 to 4 short simple sentences (at most 8 words each), keeping what they meant`;
+  return [
+    { role: 'system', content: `The learner (native ${LEARNER_LANG}, level ${rank.code}) is practising how to keep talking without getting stuck. ${task} ${heardNote()}
+Judge mainly whether the message got through simply, not whether it is perfect. In plain ${LEARNER_LANG}, never using grammar labels:
+- "good": one sentence about what they did well;
+- "tip": one short ${LEARNER_LANG} sentence with the one thing to do better next time (e.g. cut long sentences, describe what it is for, do not stop when a word is missing);
+- ${fixesSpec} (only mistakes that change or block the meaning);
+- "versions": one item per answer, in the same order: ${versionSpec}; each {"en": "...", "es": "natural ${LEARNER_LANG} version"}.
+${coachRules()}${knownErrorsText()}Return ONLY JSON: {"good": "...", "tip": "...", "fixes": [{"said": "...", "better": "...", "why": "..."}], "versions": [{"en": "...", "es": "..."}]}` },
+    { role: 'user', content: items.map((it, k) => mode === 'rodeo'
+      ? `${k + 1}. Word: ${it.es} (English: ${it.word}). They said: ${it.said || '(nothing)'}`
+      : `${k + 1}. Thought: ${it.es}. They said: ${it.said || '(nothing)'}`).join('\n') },
+  ];
+}
+
 // Pensar en inglés: 30 segundos nombrando, planeando o narrando. Lo que importa es la velocidad: pocas correcciones.
 export function thinkMessages({ mode, text, rankId }) {
   const rank = rankById(rankId);

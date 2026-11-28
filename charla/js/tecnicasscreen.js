@@ -15,6 +15,7 @@ import * as X from './tecnicas.js';
 import { sendToWorkshop } from './workshop.js';
 import { diarioScreen, grabarseScreen, paresScreen } from './practicascreen.js';
 import { ensenarStart, telaranaStart, consigoStart, pensarStart, gapToggle, gapThen } from './tecnicasmasscreen.js';
+import { sencilloStart } from './sencilloscreen.js';
 
 const fill = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter(k => k != null && k !== false));
 const hasAI = () => aiReady();
@@ -200,6 +201,7 @@ export function openTechnique(id, go, back) {
     consigo: () => consigoStart(again),
     pensar: () => pensarStart(again),
     pausas: () => gapToggle(),
+    sencillo: () => sencilloStart(again),
     responder: () => [framesGuide(),
       h('div.packs', {}, X.ANSWER_GROUPS.map(g => h('button.pack', { onclick: () => runResponder(answerSet(g.id), again) },
         h('span.pack-icon', {}, g.icon),
