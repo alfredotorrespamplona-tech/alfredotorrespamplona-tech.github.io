@@ -1,4 +1,4 @@
-// Aviso de cada sección (v72) y de cada técnica (v73). La primera vez que abre una sección sale un aviso (se cierra con ✕) que dice en
+// Aviso de cada sección (v72), de cada técnica (v73) y de las conjunciones (v74). La primera vez que abre una sección sale un aviso (se cierra con ✕) que dice en
 // pocas palabras de qué trata y para qué niveles es, con el botón «📋 Paso a paso» que explica cómo se usa.
 // Después, el botón «?» del título vuelve a abrirlo. Lo visto se guarda en s.help.seen; en Ajustes se reinicia.
 import * as store from './store.js';
@@ -167,6 +167,18 @@ export const SECTION_HELP = [
       'De vez en cuando haga una copia (Exportar); con Importar la pasa a otro aparato.',
       'Aquí también puede ver otra vez los avisos de cada sección y técnica.']),
 ];
+// Pantallas de adentro que también traen su aviso (v74): el mazo de las conjunciones, dentro de Mil palabras.
+export const SUB_HELP = [
+  S('conj', 'Conjunciones', '🔗',
+    'Las 60 conjunciones del inglés, las palabras que unen ideas (and, but, although, unless, as soon as…), en tarjetas como las de Anki con su imagen, su frase y de qué tipo es.',
+    ['A1', 'C1'], 'Las que unen ideas iguales (and, but, so) son de A1 y A2; las de dos partes y muchas de las que unen una idea con otra (although, unless, whereas) son de B1 y B2; unas pocas, como «lest», de C1.',
+    ['Abra «Los tres tipos de conjunciones» para ver para qué sirve cada grupo.',
+      'Toque «Estudiar»: salen las nuevas de hoy y las que toca repasar.',
+      'Mire la conjunción e intente recordar qué significa.',
+      'Toque «Mostrar respuesta»: lea la nota 🧩 con su tipo y oiga la frase con la conjunción resaltada.',
+      'Califíquese con Otra vez, Difícil, Bien o Fácil, y vuelva cada día. Su avance va aparte del de las mil palabras.']),
+];
+
 // ---------------- Técnicas (v73) ----------------
 // Cada técnica también trae su aviso la primera vez que se abre. De qué trata y el paso a paso salen de su ficha
 // (tecnicas.js: what y how); aquí solo van sus niveles: [desde, hasta, nota].
@@ -200,7 +212,7 @@ export function techHelp(id) {
   return { key: `tec:${id}`, title: t.name, icon: t.icon, about: t.what, from, to, note, steps: t.how };
 }
 
-export const helpByKey = key => (String(key).startsWith('tec:') ? techHelp(String(key).slice(4)) : SECTION_HELP.find(x => x.key === key) || null);
+export const helpByKey = key => (String(key).startsWith('tec:') ? techHelp(String(key).slice(4)) : [...SECTION_HELP, ...SUB_HELP].find(x => x.key === key) || null);
 
 // Los niveles de la sección: de from a to (para marcarlos en el aviso).
 export const levelSpan = (from, to) => LEVELS.slice(LEVELS.indexOf(from), LEVELS.indexOf(to) + 1);
@@ -217,7 +229,7 @@ export function sectionOf({ classes = [], title = '' } = {}) {
   // La ficha de una técnica (pantalla .tecnicas con el nombre de la técnica). Va antes que las secciones porque
   // «Grabarse y compararse», el diario y los sonidos son técnica y sección a la vez.
   if (classes.includes('tecnicas')) { const tec = TECHNIQUES.find(x => norm(x.name) === t); if (tec) return `tec:${tec.id}`; }
-  return SECTION_HELP.find(x => norm(x.title) === t)?.key || null;
+  return [...SECTION_HELP, ...SUB_HELP].find(x => norm(x.title) === t)?.key || null;
 }
 
 export const seen = (key, s = store.get()) => !!s.help?.seen?.[key];
