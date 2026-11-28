@@ -24,7 +24,9 @@ export const COMMIT_MS = 2500;   // manos libres: pausa antes de enviar lo dicho
 const WAIT_MS = 90000;           // «necesito un momento»: el personaje espera sin apurar
 const WAIT_LINES = ['Sure, take your time.', "No problem, I'll wait.", 'Of course. Take a moment.'];
 // Grabación: máximo 45 s; en los últimos 10 avisa, y al final envía lo que alcanzó a decir.
-export const MAX_RECORD_MS = 45000;
+export const MAX_RECORD_MS = 90000;
+export const TAP_MS = 350;                  // v76: menos que esto es un toque (no mantener presionado)
+export const NO_AUTO_SEND_MS = 10 * 60000;  // v76: sin manos libres, una pausa no envía (se envía al soltar)
 export const RECORD_WARN_MS = 10000;
 
 const NOT_HEARD = ["Sorry, I didn't catch that. Could you say it again?", 'Hmm, what was that?', 'Sorry, can you repeat that?', "I didn't quite hear you. One more time?"];
@@ -97,9 +99,17 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   const chat = h('div.chat', { 'aria-live': 'polite' });
   const interim = h('div.interim.hidden');
   const suggestBox = h('div.suggestions.hidden');
+  // v76: ventanita aparte (encima del micrófono) con otra forma de decir lo que usted acaba de responder.
+  const ideaPop = h('div.idea-pop.hidden', { role: 'dialog', 'aria-label': 'Otra forma de decirlo' });
+  const closeIdea = () => { ideaPop.classList.add('hidden'); ideaPop.replaceChildren(); };
   const status = h('div.status');
 
-  const micBtn = h('button.mic', { 'aria-label': 'Hablar', onclick: () => toggleMic() }, '🎤');
+  // v76: mantener presionado para hablar y soltar para enviar (no se envía solo por una pausa).
+  // Un toque corto deja el micrófono abierto: se envía al tocarlo otra vez. Con teclado (Enter/espacio), igual.
+  const micBtn = h('button.mic.hold', { 'aria-label': 'Hablar: mantenga presionado y suelte para enviar',
+    onclick: e => { if (e.detail === 0) toggleMic(); },
+    oncontextmenu: e => e.preventDefault(),
+    onpointerdown: e => micDown(e), onpointerup: e => micUp(e), onpointercancel: e => micUp(e) }, '🎤');
   const keyBtn = h('button.round', { 'aria-label': 'Escribir', onclick: () => toggleKeyboard() }, '⌨️');
   const hintBtn = h('button.round', { 'aria-label': 'Sugerencias', onclick: () => showSuggestions() }, '💡');
   const endBtn = h('button.round', { 'aria-label': 'Terminar', onclick: () => finish() }, '🏁');
@@ -125,6 +135,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     stage,
     chat,
     h('div.bottom', {}, interim, suggestBox, status, keyboardRow, controls));
+  stage.append(ideaPop);   // encima de la imagen: no tapa el chat ni la respuesta nueva
   objList.classList.add('hidden');
   mount(screen);
 
@@ -398,7 +409,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
         h('button.tiny', { onclick: () => { session.finished = false; endBtn.classList.remove('pulse'); setStatus('Siga cuando quiera 🎤'); armNudge(); } }, '↩️ Seguir hablando'));
       return;
     }
-    if (Date.now() < waitUntil) { setStatus('⏳ Tómese su tiempo. Toque 🎤 cuando esté listo.'); armNudge(); return; }
+    if (Date.now() < waitUntil) { setStatus('⏳ Tómese su tiempo. Mantenga presionado 🎤 cuando esté listo.'); armNudge(); return; }
     if (!session.turns.length && tutorial.needed('conv')) { await tutorial.tour('conv', tourSteps(bubble)); if (!alive) return; }
     armNudge();
     if (handsFree() && canListen && !document.hidden) toggleMic();
@@ -407,7 +418,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   // Tutorial de la primera charla: qué hace cada botón.
   const tourSteps = bubble => [
     { el: bubble.querySelector('.text'), text: `Esto es lo que dice ${character.name}. Toque cualquier palabra para ver qué significa, cómo se pronuncia y guardarla en su vocabulario.` },
-    { el: micBtn, text: '🎤 Toque el micrófono y conteste en inglés. Si una palabra no le sale, dígala en español: el coach le enseña cómo se dice.' },
+    { el: micBtn, text: '🎤 Mantenga presionado el micrófono mientras habla en inglés y suéltelo para enviar. Si una palabra no le sale, dígala en español: el coach le enseña cómo se dice.' },
     { el: hintBtn, text: '💡 Ayuda para empezar (sin darle la respuesta). Primero responda usted: después de responder, aquí ve otras formas de decirlo.' },
     { el: keyBtn, text: '⌨️ Si prefiere, puede escribir en vez de hablar.' },
     { el: liveBtn, text: '🎙 Manos libres: el micrófono se abre solo cuando el personaje termina, y envía después de una pausa.' },
@@ -420,7 +431,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     store.update(st => { st.settings.autoListen = on; });
     liveBtn.classList.toggle('on', on);
     liveBtn.setAttribute('aria-pressed', String(on));
-    toast(on ? '🎙 Manos libres: escucha solo y envía tras una pausa' : 'Manos libres apagado: toque 🎤 para hablar');
+    toast(on ? '🎙 Manos libres: escucha solo y envía tras una pausa' : 'Manos libres apagado: mantenga presionado 🎤 para hablar');
     if (on && !busy && !listener.active && !session.finished && canListen) toggleMic();
   }
 
@@ -527,6 +538,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     clearTimeout(suggestionTimer);
     clearTimeout(nudgeTimer); nudged = false; waitUntil = 0; micBtn.classList.remove('pulse');
     suggestBox.classList.add('hidden');
+    closeIdea();
     text = text.trim();
     if (!text) {
       // SpeechNotRecognized: respuesta local, sin gastar tokens.
@@ -581,6 +593,9 @@ export function startConversation({ place, character, mission, onFinish, onExit,
       historyIndex, newly, affectionDelta, els: [learnerEl], freshWords: [], removed: false };
     session.turns.push(turn);
     busy = false;
+    // v76: ya que usted respondió, salen otras formas de decirlo (la recomendación nunca va antes de su respuesta).
+    const exchange = answeredExchange();
+    if (exchange && !session.finished && store.get().settings.ideasAfter !== false) { lastIdea = ''; otherWays(exchange, false, { pop: true }); }
     const speakingDone = characterSays(reply.reply || '…', reply.mood, { early });
     turn.els.push(lastCharacterBubble);
     saveDraft();
@@ -622,7 +637,28 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   }
 
   // ---------- Micrófono ----------
-  async function toggleMic() {
+  let holdAt = 0;
+  function micDown(e) {
+    if (e.button > 0) return;
+    e.preventDefault();
+    if (handsFree()) { toggleMic(); return; }
+    try { micBtn.setPointerCapture(e.pointerId); } catch {}
+    if (listener.active) { holdAt = 0; listener.stop(); return; }   // estaba abierto por un toque: enviar
+    holdAt = Date.now();
+    toggleMic({ hold: true });
+  }
+  function micUp(e) {
+    if (!holdAt) return;
+    const held = Date.now() - holdAt;
+    holdAt = 0;
+    if (!listener.active) return;
+    // Toque corto: queda escuchando hasta que lo toque otra vez.
+    if (held < TAP_MS && e.type !== 'pointercancel') { setInterimHint('Escuchando… toque 🎤 otra vez para enviar'); return; }
+    listener.stop();
+  }
+  let setInterimHint = () => {};
+
+  async function toggleMic({ hold = false } = {}) {
     if (listener.active) { listener.stop(); return; }
     if (busy || session.finished) return;
     if (!canListen) { toast('Su navegador no reconoce voz: use el teclado ⌨️'); toggleKeyboard(true); return; }
@@ -638,7 +674,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
       // Manos libres: después de hablar hay una pausa corta para cancelar, seguir hablando o enviar ya.
       let text = '', durationMs = 0, cancelled = false;
       for (;;) {
-        const r = await listenOnce(text);
+        const r = await listenOnce(text, { hold });
         text = [text, r.text].filter(Boolean).join(' ').trim();
         durationMs += r.durationMs;
         if (!alive || !handsFree() || !text) break;
@@ -651,23 +687,24 @@ export function startConversation({ place, character, mission, onFinish, onExit,
       // No dijo nada: el personaje no lo apura con «no le entendí»; el micrófono queda listo para cuando quiera.
       if (!text && leftCount === leftBefore) {
         micBtn.classList.add('pulse');
-        turnStatus('🎤 Tómese su tiempo. Toque el micrófono cuando esté listo.');
+        turnStatus('🎤 Tómese su tiempo. Mantenga presionado el micrófono cuando esté listo.');
         armNudge();
         return;
       }
       // Salió de la app mientras grababa: no se envía un pedazo; se sigue cuando vuelva.
       if (leftCount !== leftBefore) { setStatus('🎤 Se pausó el micrófono al salir. Tóquelo para seguir.'); return; }
-      if (cancelled) { setStatus('Cancelado. Toque 🎤 cuando quiera hablar.'); return; }
+      if (cancelled) { setStatus('Cancelado. Mantenga presionado 🎤 cuando quiera hablar.'); return; }
       const usedSuggestion = !!pendingSuggestion && similarity(text, pendingSuggestion) > 0.6;
       pendingSuggestion = null;
       await learnerTurn(text, { durationMs, usedSuggestion });
     } catch (e) {
+      holdAt = 0;
       toast(e.message, 'bad');
     }
   }
 
   // Una grabación (hasta que se calla o llega al máximo), con el texto que se va reconociendo.
-  async function listenOnce(before = '') {
+  async function listenOnce(before = '', { hold = false } = {}) {
     const startedAt = Date.now();
     // Aviso de que la grabación está por terminar; al final se envía lo que alcanzó a decir.
     const recWatch = setInterval(() => {
@@ -678,12 +715,17 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     micBtn.classList.add('recording');
     avatar.setListening(true);
     interim.classList.remove('hidden');
-    const LISTENING = 'Escuchando… tómese su tiempo (toque el micrófono para enviar)';
+    let LISTENING = hold ? 'Escuchando… hable y suelte el botón para enviar' : 'Escuchando… tómese su tiempo (toque el micrófono para enviar)';
+    let heard = '';
+    setInterimHint = t => { LISTENING = t; if (!heard) interim.textContent = before || LISTENING; };
     interim.textContent = before || LISTENING;
+    // Sin manos libres no se corta por una pausa: usted decide cuándo enviar (soltando o tocando el micrófono).
+    const manual = handsFree() ? {} : { pauseMs: NO_AUTO_SEND_MS, firstWordMs: NO_AUTO_SEND_MS };
     try {
-      return await listener.start({ lang: store.get().settings.targetLang, onInterim: t => { interim.textContent = [before, t].filter(Boolean).join(' ') || LISTENING; } });
+      return await listener.start({ lang: store.get().settings.targetLang, ...manual, onInterim: t => { heard = t; interim.textContent = [before, t].filter(Boolean).join(' ') || LISTENING; } });
     } finally {
       clearInterval(recWatch);
+      setInterimHint = () => {};
       if (/^⏳/.test(status.dataset.raw || '')) setStatus('');
       micBtn.classList.remove('recording');
       avatar.setListening(false);
@@ -776,24 +818,32 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   }
 
   // Ideas de la IA para una pregunta que usted ya respondió (no se envían: son para aprender y repetir).
-  async function otherWays(done, another = false) {
-    suggestBox.innerHTML = '';
-    suggestBox.append(h('small.muted', {}, `Le preguntaron: «${done.question}» · Usted dijo: «${done.said}»`), spinner('Pensando otras formas…'));
+  async function otherWays(done, another = false, { pop = false } = {}) {
+    const box = pop ? ideaPop : suggestBox;
+    const head = () => pop
+      ? h('div.idea-head', {}, h('b', {}, '💬 Otra forma de decirlo'), h('button.icon.idea-close', { 'aria-label': 'Cerrar', onclick: closeIdea }, '✕'))
+      : null;
+    const asked = () => h('small.muted', {}, `Le preguntaron: «${done.question}» · Usted dijo: «${done.said}»`);
+    if (pop) box.classList.remove('hidden');
+    box.replaceChildren(...[head(), pop ? null : asked(), spinner('Pensando otras formas…')].filter(Boolean));
     try {
       const r = await chatJson('suggestions', P.suggestionMessages({ history: done.cut, rankId: store.get().rank, mission: { ...mission, objectives: mission.objectives.filter(o => !session.completed.has(o.id)) }, avoid: lastIdea, said: done.said }), { temperature: another ? 0.9 : 0.7, maxTokens: 140 });
+      if (pop && box.classList.contains('hidden')) return;   // la cerró mientras pensaba
       const list = (r.suggestions || []).filter(x => x?.text);
       const sug = list.find(x => x.text !== lastIdea) || list[0];
-      suggestBox.innerHTML = '';
-      suggestBox.append(h('small.muted', {}, `Le preguntaron: «${done.question}» · Usted dijo: «${done.said}»`));
-      if (!sug) return;
+      box.replaceChildren(...[head(), pop ? null : asked()].filter(Boolean));
+      if (!sug) { if (pop) closeIdea(); return; }
       lastIdea = sug.text;
       const { el: line, spans } = wordLine(sug.text, 'span.hint-line');
       if (level().pronunciation === 'auto') attachHints(line, spans, sug.text, 'auto');
-      suggestBox.append(
-        h('div.suggestion', {}, h('small.muted', {}, 'Otra forma de responder'), line, h('small', {}, sug.translation || ''),
-          h('div.row', {}, h('button.tiny', { onclick: () => say(sug.text) }, '🔊'), h('button.tiny', { onclick: () => speak(sug.text, { character, rate: 0.7 }) }, '🐢'))),
-        h('button.tiny.another-idea', { onclick: () => otherWays(done, true) }, '🔄 Otra forma'));
-    } catch (e) { suggestBox.innerHTML = ''; suggestBox.appendChild(h('div.muted', {}, e.message)); }
+      box.append(
+        h('div.suggestion', {}, pop ? null : h('small.muted', {}, 'Otra forma de responder'), line, h('small', {}, sug.translation || ''),
+          h('div.row', {}, h('button.tiny', { onclick: () => say(sug.text) }, '🔊'), h('button.tiny', { onclick: () => speak(sug.text, { character, rate: 0.7 }) }, '🐢'),
+            h('button.tiny.another-idea', { onclick: () => otherWays(done, true, { pop }) }, '🔄 Otra forma'))));
+    } catch (e) {
+      if (pop) { closeIdea(); return; }
+      box.replaceChildren(h('div.muted', {}, e.message));
+    }
   }
 
   function offerSuggestion(text, translation) {

@@ -73,6 +73,7 @@ const DEFAULT = {
     voiceEngine: 'phone',    // 'phone' (voz del sistema, inmediata) o 'natural' (Kokoro, más bonita pero lenta)
     naturalVoice: '',        // '' = la de cada personaje
     autoListen: false,       // manos libres (LiveMode): escucha sola y envía tras una pausa
+    ideasAfter: true,        // v76: después de responder, otra forma de decirlo (nunca antes)
     haptics: true,           // vibrar al acertar, fallar, cumplir objetivos (HapticsManager)
     comedy: false,           // modo comedia: personajes más graciosos (SettingsUseComedyMode)
     oneCharacter: true,      // una sola compañera (Amy, dibujada, con labios sincronizados) en todas las charlas
