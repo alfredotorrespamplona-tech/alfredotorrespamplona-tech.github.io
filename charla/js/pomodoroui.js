@@ -95,14 +95,14 @@ function stopTimer() { clearInterval(timer); timer = 0; }
 function announce(ended, finished) {
   if (!ended) return;
   if (finished) {
-    note = `🎉 Bloque terminado: ${cfg.sessions} sesiones. ¡Muy bien! Descanse de verdad.`;
+    note = `🎉 ¡Terminó sus ${cfg.sessions} ${cfg.sessions === 1 ? 'pomodoro' : 'pomodoros'}! Muy bien. Descanse de verdad.`;
     ring('done');
   } else if (isBreak()) {
     tipIdx = (tipIdx + 1) % P.BREAK_TIPS.length;
-    note = `✓ Sesión terminada. ${st.phase === 'long' ? 'Ahora el descanso largo' : 'Ahora un descanso'} de ${st.phase === 'long' ? cfg.long : cfg.short} min.`;
+    note = `✓ Pomodoro terminado. ${st.phase === 'long' ? 'Ahora el descanso largo' : 'Ahora un descanso'} de ${st.phase === 'long' ? cfg.long : cfg.short} min.`;
     ring('rest');
   } else {
-    note = st.phase === 'focus' ? `▶ A estudiar: ${P.sessionLabel(st, cfg).toLowerCase()}.` : `☕ Terminó el descanso. ¿Empezamos la ${P.sessionLabel(st, cfg).toLowerCase()}?`;
+    note = st.phase === 'focus' ? `▶ A estudiar: ${P.sessionLabel(st, cfg).toLowerCase()}.` : `☕ Terminó el descanso. ¿Empezamos el ${P.sessionLabel(st, cfg).toLowerCase()}?`;
     ring('back');
   }
   if (box) draw();
@@ -172,13 +172,26 @@ function ringEl() {
 }
 function dots() {
   const done = st.phase === 'idle' ? 0 : st.phase === 'focus' || st.phase === 'ready' ? st.session - 1 : st.session;
-  return h('div.pomo-dots', { 'aria-label': `${done} de ${cfg.sessions} sesiones hechas` },
+  return h('div.pomo-dots', { 'aria-label': `${done} de ${cfg.sessions} pomodoros hechos` },
     Array.from({ length: cfg.sessions }, (_, i) => h('span', { class: i < done ? 'done' : i === done && P.active(st) ? 'now' : '' })));
+}
+// v79: cuántos pomodoros quiere hacer, a la vista (− / +), con el tiempo total.
+function counter() {
+  const set = d => { cfg = P.cleanCfg(P.stepSessions(cfg, d)); save(); draw(); paint(); buzz('tap'); };
+  const L = P.OPTIONS.sessions;
+  return h('div.pomo-count', {},
+    h('span.pomo-count-label', {}, '¿Cuántos pomodoros quiere hacer?'),
+    h('div.pomo-stepper', {},
+      h('button', { 'aria-label': 'Uno menos', disabled: cfg.sessions <= L[0] ? true : null, onclick: () => set(-1) }, '−'),
+      h('b.pomo-count-n', { 'aria-live': 'polite' }, String(cfg.sessions)),
+      h('button', { 'aria-label': 'Uno más', disabled: cfg.sessions >= L[L.length - 1] ? true : null, onclick: () => set(1) }, '+')),
+    dots(),
+    h('small.muted', {}, `En total ≈ ${P.fmtMinutes(P.totalMinutes(cfg))} con los descansos`));
 }
 function buttons() {
   if (st.phase === 'idle') return [h('button.primary.wide', { onclick: startNow }, `▶ Empezar a estudiar (${cfg.focus} min)`)];
   if (st.phase === 'ready') return [
-    h('button.primary.wide', { onclick: startNow }, `▶ Empezar la ${P.sessionLabel(st, cfg).toLowerCase()}`),
+    h('button.primary.wide', { onclick: startNow }, `▶ Empezar el ${P.sessionLabel(st, cfg).toLowerCase()}`),
     h('button.wide', { onclick: stopNow }, '⏹ Terminar por hoy')];
   return [
     h('div.pomo-row', {},
@@ -200,17 +213,17 @@ function draw() {
   const t = P.todayOf(today, store.todayIso());
   box.replaceChildren(...[
     h('h3', {}, '⏱ Pomodoro'),
-    st.phase === 'idle' && !note ? h('p.muted', {}, `Estudie concentrado ${cfg.focus} minutos y descanse ${cfg.short}. Cada ${cfg.sessions} sesiones, un descanso largo de ${cfg.long}. Así aprende más y no se quema.`) : null,
+    st.phase === 'idle' && !note ? h('p.muted', {}, `Cada pomodoro: ${cfg.focus} minutos de estudio concentrado y ${cfg.short} de descanso. Al terminar todos, un descanso largo de ${cfg.long}. Así aprende más y no se quema.`) : null,
     note ? h('p.pomo-note', {}, note) : null,
     ringEl(),
-    h('div.pomo-meta', {}, h('b', {}, P.active(st) ? P.sessionLabel(st, cfg) : `${cfg.sessions} sesiones por bloque`), dots()),
+    st.phase === 'idle' ? counter() : h('div.pomo-meta', {}, h('b', {}, P.sessionLabel(st, cfg)), dots()),
     isBreak() ? h('p.pomo-tip', {}, '☕ ', P.BREAK_TIPS[tipIdx % P.BREAK_TIPS.length]) : null,
     buttons(),
-    h('small.muted.pomo-today', {}, t.count ? `Hoy: ${t.count} ${t.count === 1 ? 'sesión' : 'sesiones'} · ${t.minutes} min de estudio` : 'Hoy aún no hace sesiones'),
+    h('small.muted.pomo-today', {}, t.count ? `Hoy: ${t.count} ${t.count === 1 ? 'pomodoro' : 'pomodoros'} · ${t.minutes} min de estudio` : 'Hoy aún no hace pomodoros'),
     h('details.pomo-set', {}, h('summary', {}, '⚙️ Ajustes del Pomodoro'),
       h('div.pomo-grid', {},
         select('focus', 'Estudio', 'min'), select('short', 'Descanso corto', 'min'),
-        select('long', 'Descanso largo', 'min'), select('sessions', 'Sesiones por bloque', '')),
+        select('long', 'Descanso largo', 'min'), select('sessions', 'Pomodoros', '')),
       check('sound', 'Sonar al terminar cada parte'),
       check('auto', 'Empezar sola la siguiente sesión al acabar el descanso'),
       h('button.small', { onclick: () => { audio(); chime(SOUNDS.rest); } }, '🔊 Probar el sonido'),

@@ -1188,6 +1188,11 @@ html { background: var(--bg); }
 .pomo-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .pomo-row > button { flex: 1 1 0; min-width: 0; white-space: nowrap; padding-inline: 8px; font-size: .92rem; }
 .pomo-today { text-align: center; }
+.pomo-count { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.pomo-count-label { font-weight: 700; }
+.pomo-stepper { display: flex; align-items: center; gap: 14px; }
+.pomo-stepper button { width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 50%; font-size: 1.4rem; font-weight: 800; line-height: 1; }
+.pomo-count-n { font-size: 2rem; min-width: 2ch; font-variant-numeric: tabular-nums; }
 .pomo-set { border-top: 1px solid var(--line); padding-top: 8px; display: grid; gap: 10px; }
 .pomo-set summary { cursor: pointer; font-weight: 700; }
 .pomo-set[open] { gap: 10px; }

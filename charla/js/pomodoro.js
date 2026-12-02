@@ -9,13 +9,13 @@
 
 export const KEY = 'charla.pomodoro';
 export const DEFAULTS = { focus: 25, short: 5, long: 15, sessions: 4, sound: true, auto: false };
-export const OPTIONS = { focus: [15, 20, 25, 30, 45, 50], short: [3, 5, 10], long: [10, 15, 20, 30], sessions: [2, 3, 4, 5, 6, 8] };
+export const OPTIONS = { focus: [15, 20, 25, 30, 45, 50], short: [3, 5, 10], long: [10, 15, 20, 30], sessions: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] };
 export const PHASES = {
   idle: { name: 'Listo para empezar', short: '' },
-  focus: { name: 'Sesión de foco', short: 'Foco' },
+  focus: { name: 'Estudiando', short: 'Foco' },
   short: { name: 'Descanso corto', short: 'Descanso' },
   long: { name: 'Descanso largo', short: 'Descanso largo' },
-  ready: { name: 'Lista la siguiente sesión', short: 'Siguiente' },
+  ready: { name: 'Listo el siguiente pomodoro', short: 'Siguiente' },
 };
 // Ideas para el descanso (alejarse de la pantalla de verdad).
 export const BREAK_TIPS = [
@@ -78,8 +78,19 @@ export function fmt(ms) {
   const s = Math.max(0, Math.ceil(ms / 1000));
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
-// «Sesión 2 de 4» (también en los descansos: el descanso es de esa sesión).
-export const sessionLabel = (st, cfg) => `Sesión ${Math.min(st.session, cfg.sessions)} de ${cfg.sessions}`;
+// «Pomodoro 2 de 4» (también en los descansos: el descanso es de ese pomodoro).
+export const sessionLabel = (st, cfg) => `Pomodoro ${Math.min(st.session, cfg.sessions)} de ${cfg.sessions}`;
+// v79: cuánto dura todo (N pomodoros + los descansos cortos entre ellos + el largo al final), en minutos.
+export const totalMinutes = cfg => cfg.sessions * cfg.focus + (cfg.sessions - 1) * cfg.short + cfg.long;
+export function fmtMinutes(min) {
+  const hrs = Math.floor(min / 60), m = min % 60;
+  return hrs ? `${hrs} h${m ? ` ${m} min` : ''}` : `${m} min`;
+}
+// Uno más o uno menos (− / +), sin salirse de las opciones.
+export function stepSessions(cfg, d) {
+  const L = OPTIONS.sessions, i = L.indexOf(cfg.sessions);
+  return { ...cfg, sessions: L[Math.max(0, Math.min(L.length - 1, (i < 0 ? L.indexOf(DEFAULTS.sessions) : i) + d))] };
+}
 
 // Lo hecho hoy: sesiones de foco terminadas y sus minutos.
 export function addToday(today = {}, iso, minutes) {
