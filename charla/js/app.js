@@ -932,7 +932,6 @@ function settings({ back = home } = {}) {
     voiceSel.value = keep;
     refreshCheck();
   });
-  const auto = h('input', { type: 'checkbox', checked: s.settings.autoListen });
   const pauseSel = h('select', { 'aria-label': 'Pausa para enviar' }, SEND_PAUSES.map(ms => h('option', { value: ms, selected: ms === sendPauseMs() },
     `${(ms / 1000).toLocaleString('es')} s${ms === 2000 ? ' (rápido)' : ms === 3000 ? ' (normal)' : ms === 6000 ? ' (para pensar con calma)' : ''}`)));
   const haptics = h('input', { type: 'checkbox', checked: s.settings.haptics !== false });
@@ -969,9 +968,8 @@ function settings({ back = home } = {}) {
       h('button.small', { onclick: () => practicePronunciation('Hello, how are you today?', { onResult: refreshCheck }) }, '🎤 Probar micrófono')),
     h('label.check', {}, whisper, ' 🎯 Pasar su voz a texto con Whisper de Groq (gratis): escribe lo que dijo de verdad, con errores incluidos'),
     h('p.muted', {}, whisperStatus(s) + ' El reconocedor del teléfono a veces arregla solo lo que dijo mal, y entonces la corrección no ve el error. Con Whisper el texto aparece al terminar de hablar (un segundo después).'),
-    h('label.check', {}, auto, ' 🎙 Manos libres: escuchar solo cuando termina el personaje y enviar tras una pausa'),
-    h('small.muted', {}, 'Sin manos libres: mantenga presionado 🎤 mientras habla y suéltelo para enviar (una pausa no envía nada).'),
-    h('label', {}, 'En manos libres, enviar tras un silencio de'), pauseSel,
+    h('small.muted', {}, 'En las charlas: mantenga presionado 🎤 mientras habla, el tiempo que quiera, y suéltelo para enviar. Una pausa no envía nada.'),
+    h('label', {}, 'En los ejercicios, enviar tras un silencio de'), pauseSel,
     h('p.muted', {}, 'Antes de su primera palabra tiene 20 segundos para pensar. Si le corta las frases mientras piensa, súbalo. Para enviar sin esperar, toque el micrófono.'),
     h('h3', {}, 'Charlas'),
     h('label.check', {}, solo, ' 👩 Una sola compañera en todas las charlas: Amy, con voz de mujer y los labios al ritmo de la voz'),
@@ -990,7 +988,7 @@ function settings({ back = home } = {}) {
           st.settings.model = model.value.trim() || 'deepseek-flash';
           st.settings.baseUrl = baseUrl.value.trim() || 'https://api.deepseek.com';
           saveVoice(st);
-          st.settings.autoListen = auto.checked;
+          st.settings.autoListen = false;
           st.settings.sendPauseMs = +pauseSel.value;
           st.settings.haptics = haptics.checked;
           st.settings.whisper = whisper.checked;

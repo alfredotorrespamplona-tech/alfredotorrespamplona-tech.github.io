@@ -47,11 +47,26 @@ export function pickMime(isOk) {
 }
 
 // Whisper a veces «oye» frases de relleno en un audio casi vacío. Si fue muy corto y salió solo eso, no cuenta.
-const GHOSTS = /^(thank you|thanks|thanks for watching|bye|you|okay|so)[.!]*$/i;
+const GHOSTS = /^(thank you|thanks|thanks for watching|bye|you|okay|so|i'?m sorry|sorry)[.!]*$/i;
+// v78: con poco audio Whisper repite la guía de estilo («…go to the store… two apple…») o da vueltas a una frase.
+const PROMPT_ECHO = /\b(go(es|ing)? to the store|buy two apple|she don'?t like it)\b/i;
+export function looping(t) {
+  const w = t.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+  for (let n = 3; n <= 8; n++) {
+    const seen = new Map();
+    for (let i = 0; i + n <= w.length; i++) {
+      const k = w.slice(i, i + n).join(' ');
+      seen.set(k, (seen.get(k) || 0) + 1);
+      if (seen.get(k) >= 3) return true;
+    }
+  }
+  return false;
+}
 export function cleanTranscript(text, speechMs = 9999) {
   const t = String(text || '').replace(/\s+/g, ' ').trim();
   if (!t) return '';
   if (speechMs < 1500 && GHOSTS.test(t)) return '';
+  if (speechMs < 4000 && (PROMPT_ECHO.test(t) || looping(t))) return '';
   return t;
 }
 
@@ -143,7 +158,7 @@ export class WhisperListener {
     this.active = false; this.end = null; this.cancel = null;
   }
 
-  start({ lang = 'en-US', onInterim, firstWordMs = 20000, pauseMs = 3000, keepAudio = false, transcribeAudio = true, maxMs = MAX_MS } = {}) {
+  start({ lang = 'en-US', onInterim, firstWordMs = 20000, pauseMs = 3000, keepAudio = false, transcribeAudio = true, maxMs = MAX_MS, hold = false } = {}) {
     const d = this.deps;
     const getUserMedia = d.getUserMedia || (c => nav.mediaDevices.getUserMedia(c));
     const Recorder = d.MediaRecorder || globalThis.MediaRecorder;
@@ -219,7 +234,7 @@ export class WhisperListener {
           // Medidor en cero todo el rato: no oye (pasa en algunos Android). Se graba hasta que toque «Listo».
           if (an && !deaf && !firstSpeechAt && el > DEAF_MS && maxLevel < DEAF_LEVEL) deaf = true;
           if (deaf) {
-            onInterim?.(`🎤 Grabando ${clock(el)}  ·  hable y toque ⏹ (o el micrófono) cuando termine`);
+            onInterim?.(`🎤 Grabando ${clock(el)}  ·  ${hold ? 'suelte el botón cuando termine' : 'hable y toque ⏹ (o el micrófono) cuando termine'}`);
             if (el > maxMs) close();
             return;
           }
@@ -229,7 +244,7 @@ export class WhisperListener {
             if (++run >= SPEECH_FRAMES && !firstSpeechAt) firstSpeechAt = now - SPEECH_FRAMES * tick;
             if (run >= SPEECH_FRAMES || firstSpeechAt) lastSpeechAt = now;
           } else run = 0;
-          onInterim?.(`🎤 Grabando ${clock(el)} ${meter(level)}  ·  ${firstSpeechAt ? 'al callarse se pasa a texto (o toque ⏹)' : 'hable cuando quiera y toque ⏹ al terminar'}`);
+          onInterim?.(`🎤 Grabando ${clock(el)} ${meter(level)}  ·  ${hold ? 'suelte el botón cuando termine' : firstSpeechAt ? 'al callarse se pasa a texto (o toque ⏹)' : 'hable cuando quiera y toque ⏹ al terminar'}`);
           if (el > maxMs) close();
           else if (firstSpeechAt && now - lastSpeechAt > pauseMs) close();
           else if (!firstSpeechAt && el > firstWordMs) { if (maxLevel < DEAF_LEVEL) deaf = true; else close(); }

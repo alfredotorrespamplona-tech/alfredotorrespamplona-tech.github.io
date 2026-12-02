@@ -24,10 +24,10 @@ export const COMMIT_MS = 2500;   // manos libres: pausa antes de enviar lo dicho
 const WAIT_MS = 90000;           // «necesito un momento»: el personaje espera sin apurar
 const WAIT_LINES = ['Sure, take your time.', "No problem, I'll wait.", 'Of course. Take a moment.'];
 // Grabación: máximo 45 s; en los últimos 10 avisa, y al final envía lo que alcanzó a decir.
-export const MAX_RECORD_MS = 90000;
+export const MAX_RECORD_MS = 10 * 60000;   // v78: libre (10 min es solo un tope por si se queda pegado)
 export const TAP_MS = 350;                  // v76: menos que esto es un toque (no mantener presionado)
 export const NO_AUTO_SEND_MS = 10 * 60000;  // v76: sin manos libres, una pausa no envía (se envía al soltar)
-export const RECORD_WARN_MS = 10000;
+export const RECORD_WARN_MS = 30000;
 
 const NOT_HEARD = ["Sorry, I didn't catch that. Could you say it again?", 'Hmm, what was that?', 'Sorry, can you repeat that?', "I didn't quite hear you. One more time?"];
 const GRADE = {
@@ -67,7 +67,8 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   }
   const system = P.characterSystem({ character, place, mission, rankId: s.rank, rel, learnerName: s.name,
     learner: { interests: s.interests, ageGroup: s.ageGroup, motivation: s.motivation, gender: s.gender }, comedy: !!s.settings.comedy });
-  const handsFree = () => !!store.get().settings.autoListen;
+  // v78: sin manos libres (el usuario lo pidió): el micrófono nunca se abre ni envía solo. Mantener presionado y soltar.
+  const handsFree = () => false;
   const listener = new Listener();
   let busy = false;
   let suggestionTimer = null;
@@ -119,8 +120,6 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     h('button.small', { title: '¿Cómo se dice en inglés?', onclick: () => howToSay() }, '🔁'),
     h('button.small.primary', { onclick: () => sendTyped() }, 'Enviar'));
   const controls = h('div.controls', {}, hintBtn, keyBtn, micBtn, endBtn);
-  // LiveMode: manos libres. Escucha sola cuando el personaje termina y envía después de una pausa corta.
-  const liveBtn = h('button.icon.live-toggle', { 'aria-label': 'Manos libres', 'aria-pressed': String(handsFree()), class: handsFree() ? 'on' : '', title: 'Manos libres', onclick: () => toggleLive() }, '🎙');
 
   const transcriptBtn = h('button.icon', { 'aria-label': 'Ver la transcripción', title: 'Transcripción', onclick: () => openTranscript(scoring.buildTranscript(session), { character, learnerName: s.name, title: `${character.name} · ${mission.name}` }) }, '📜');
 
@@ -129,7 +128,6 @@ export function startConversation({ place, character, mission, onFinish, onExit,
       h('button.icon', { 'aria-label': 'Salir', onclick: () => exit() }, '✕'),
       missionChip,
       transcriptBtn,
-      liveBtn,
       h('span.timer', {}, '')),
     objList,
     stage,
@@ -421,19 +419,9 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     { el: micBtn, text: '🎤 Mantenga presionado el micrófono mientras habla en inglés y suéltelo para enviar. Si una palabra no le sale, dígala en español: el coach le enseña cómo se dice.' },
     { el: hintBtn, text: '💡 Ayuda para empezar (sin darle la respuesta). Primero responda usted: después de responder, aquí ve otras formas de decirlo.' },
     { el: keyBtn, text: '⌨️ Si prefiere, puede escribir en vez de hablar.' },
-    { el: liveBtn, text: '🎙 Manos libres: el micrófono se abre solo cuando el personaje termina, y envía después de una pausa.' },
     { el: transcriptBtn, text: '📜 Aquí ve toda la charla escrita, con las correcciones.' },
     { el: endBtn, text: '🏁 Cuando quiera terminar, toque aquí: puede despedirse del personaje y luego verá su puntaje y qué mejorar.' },
   ];
-
-  function toggleLive() {
-    const on = !handsFree();
-    store.update(st => { st.settings.autoListen = on; });
-    liveBtn.classList.toggle('on', on);
-    liveBtn.setAttribute('aria-pressed', String(on));
-    toast(on ? '🎙 Manos libres: escucha solo y envía tras una pausa' : 'Manos libres apagado: mantenga presionado 🎤 para hablar');
-    if (on && !busy && !listener.active && !session.finished && canListen) toggleMic();
-  }
 
   // WaitInConversation: pide un momento para pensar; el personaje espera sin gastar tokens.
   async function waitMoment() {
@@ -721,7 +709,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     // Sin manos libres no se corta por una pausa: usted decide cuándo enviar (soltando o tocando el micrófono).
     const manual = handsFree() ? {} : { pauseMs: NO_AUTO_SEND_MS, firstWordMs: NO_AUTO_SEND_MS };
     try {
-      return await listener.start({ lang: store.get().settings.targetLang, ...manual, onInterim: t => { heard = t; interim.textContent = [before, t].filter(Boolean).join(' ') || LISTENING; } });
+      return await listener.start({ lang: store.get().settings.targetLang, ...manual, maxMs: MAX_RECORD_MS, hold, onInterim: t => { heard = t; interim.textContent = [before, t].filter(Boolean).join(' ') || LISTENING; } });
     } finally {
       clearInterval(recWatch);
       setInterimHint = () => {};
