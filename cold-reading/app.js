@@ -1,0 +1,2498 @@
+const state = {
+  curriculum: null,
+  forensicCards: [],
+  cases: [],
+  verbalLab: { markers: [], items: [] },
+  reference: null,
+  progress: { completed_modules: [], drill_results: {}, calibration_notes: [] },
+  activeView: "home",
+  activeModuleId: null,
+  activePillar: "sherlock",
+  moduleStage: {},
+  combo: 0,
+  lastXp: null,
+  forensicIndex: 0,
+  forensicReveal: false,
+  forensicFilter: "",
+  caseIndex: 0,
+  verbalIndex: 0,
+  sidebarFilter: "",
+  expandedPillar: "sherlock",
+  drillIndices: {}
+};
+
+const STORAGE_KEY = "cold_reading_progress_v1";
+const MASTERY_KEYS = ["named", "unnamed", "applied", "taught"];
+const MASTERY_LABELS = {
+  named: "Estrella 1: acertar el reto de la técnica",
+  unnamed: "Estrella 2: reconocerla sin ver su nombre (Arena o Sorpresa)",
+  applied: "Estrella 3: usarla en la vida real (Bitácora)",
+  taught: "Estrella 4: explicarla con tus palabras"
+};
+
+/* ---------- Utilidades ---------- */
+
+function ico(name, cls = "") {
+  const n = String(name || "sparkles").replace(/[^a-z0-9_]/gi, "") || "sparkles";
+  return `<img class="ico${cls ? " " + cls : ""}" src="icons/ui/${n}.webp" alt="" aria-hidden="true" draggable="false">`;
+}
+
+function esc(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function shuffle(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function allModules() {
+  return state.curriculum.pillars.flatMap(p => p.modules.map(m => ({ ...m, pillarId: p.id, pillarName: p.name, pillarColor: p.color, pillarIcon: p.icon })));
+}
+
+function shortName(pillar) {
+  const parts = pillar.name.split(": ");
+  return parts[1] || pillar.name;
+}
+
+function roman(pillar) {
+  return pillar.name.split(":")[0];
+}
+
+function pc(color) {
+  return `--pc:${esc(color || "#9b6bff")};`;
+}
+
+function levelNum(mod) {
+  return (mod.level || "").match(/Nivel (\d)/)?.[1] || "?";
+}
+
+function findModule(id) {
+  for (const p of state.curriculum.pillars) {
+    for (const m of p.modules) {
+      if (m.id === id) return { pillar: p, mod: m };
+    }
+  }
+  return null;
+}
+
+function drillsOf(mod) {
+  return mod.drills && mod.drills.length ? mod.drills : [mod.drill];
+}
+
+function ensureProgressShape() {
+  const p = state.progress;
+  p.completed_modules = p.completed_modules || [];
+  p.drill_results = p.drill_results || {};
+  p.calibration_notes = p.calibration_notes || [];
+  p.mastery = p.mastery || {};
+  p.teachbacks = p.teachbacks || {};
+  p.case_results = p.case_results || {};
+  p.verbal_stats = p.verbal_stats || { total: 0, perfect: 0, hits: 0, misses: 0 };
+  p.game = Object.assign({
+    bonus_xp: 0,
+    best_combo: 0,
+    streak: { count: 0, last: null, best: 0 },
+    achievements: [],
+    daily: { day: null, counters: {}, claimed: [] },
+    sound: true,
+    visited: [],
+    cards_seen: {},
+    missions: {},
+    surprise_wins: 0
+  }, p.game || {});
+}
+
+/* ---------- Dominio (4 niveles) ---------- */
+
+function getMastery(modId) {
+  return state.progress.mastery[modId] || {};
+}
+
+function masteryCount(modId) {
+  const m = getMastery(modId);
+  return MASTERY_KEYS.filter(k => m[k]).length;
+}
+
+function setMastery(modId, key) {
+  if (!state.progress.mastery[modId]) state.progress.mastery[modId] = {};
+  const already = state.progress.mastery[modId][key];
+  state.progress.mastery[modId][key] = true;
+  if (masteryCount(modId) === 4 && !state.progress.completed_modules.includes(modId)) {
+    state.progress.completed_modules.push(modId);
+  }
+  return !already;
+}
+
+function masteryDots(modId) {
+  const m = getMastery(modId);
+  return `<span class="mini-dots" title="${MASTERY_KEYS.map(k => `${MASTERY_LABELS[k]}: ${m[k] ? "sí" : "no"}`).join(" · ")}">${MASTERY_KEYS.map(k => `<i class="${m[k] ? "on" : ""}">${ico("star")}</i>`).join("")}</span>`;
+}
+
+function masteryStars(modId) {
+  const m = getMastery(modId);
+  return `<span class="stars">${MASTERY_KEYS.map(k => `<span class="star ${m[k] ? "on" : ""}" title="${esc(MASTERY_LABELS[k])}${m[k] ? " (conseguida)" : ""}">${ico("star")}</span>`).join("")}</span>`;
+}
+
+/* ---------- Carga ---------- */
+
+async function fetchJson(url) {
+  try {
+    const res = await fetch(url, { cache: "no-cache" });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+async function init() {
+  const [curriculum, progress, cards, cases, verbal, reference] = await Promise.all([
+    fetchJson("data/curriculum.json"),
+    fetchJson("api/progress"),
+    fetchJson("data/forensic_cards.json"),
+    fetchJson("data/cases.json"),
+    fetchJson("data/verbal_lab.json"),
+    fetchJson("data/reference.json")
+  ]);
+
+  state.curriculum = curriculum;
+  if (progress) {
+    state.progress = progress;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+  } else {
+    const cached = localStorage.getItem(STORAGE_KEY);
+    if (cached) state.progress = JSON.parse(cached);
+  }
+  ensureProgressShape();
+  state.forensicCards = cards || [];
+  state.cases = cases || [];
+  state.verbalLab = verbal || { markers: [], items: [] };
+  state.reference = reference;
+
+  const firstModule = state.curriculum.pillars[0]?.modules[0];
+  if (firstModule) state.activeModuleId = firstModule.id;
+  state.lastXp = computeXp();
+
+  bindShellActions();
+  go(state.activeView);
+}
+
+function go(view, extra = {}) {
+  if (state.arenaTimer) {
+    clearInterval(state.arenaTimer);
+    state.arenaTimer = null;
+  }
+  memClear();
+  document.onkeydown = null;
+  state.activeView = view;
+  Object.assign(state, extra);
+  if (view === "module") {
+    const found = findModule(state.activeModuleId);
+    const visited = state.progress.game.visited;
+    if (found && !visited.includes(found.pillar.id)) visited.push(found.pillar.id);
+  }
+  document.getElementById("app-shell").classList.remove("menu-open");
+  renderSidebar();
+  renderWorkspace();
+  window.scrollTo({ top: 0 });
+}
+
+function bindShellActions() {
+  document.querySelectorAll("#topbar-nav .nav-pill[data-view]").forEach(btn => {
+    btn.onclick = () => go(btn.dataset.view);
+  });
+  document.getElementById("btn-menu").onclick = (e) => {
+    e.stopPropagation();
+    document.getElementById("app-shell").classList.toggle("menu-open");
+  };
+  document.querySelector(".main-area").addEventListener("click", () => {
+    document.getElementById("app-shell").classList.remove("menu-open");
+  });
+  const soundBtn = document.getElementById("btn-sound");
+  const paintSound = () => { soundBtn.innerHTML = ico(state.progress.game.sound ? "sound" : "mute"); };
+  paintSound();
+  soundBtn.onclick = () => {
+    state.progress.game.sound = !state.progress.game.sound;
+    paintSound();
+    sfx("click");
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+  };
+  document.getElementById("sidebar-filter").oninput = (e) => {
+    state.sidebarFilter = e.target.value.toLowerCase().trim();
+    renderSidebar();
+  };
+
+  document.getElementById("btn-export-anki").onclick = async () => {
+    const statusEl = document.getElementById("export-status");
+    statusEl.textContent = "Generando Cold_Reading_Mastery.apkg...";
+    try {
+      const res = await fetch("api/export-anki", { method: "POST", body: "{}" });
+      const data = await res.json();
+      statusEl.textContent = data.exported ? `Exportado: ${data.exported}` : "Error al exportar";
+    } catch {
+      statusEl.textContent = "Exportación Anki solo disponible con el servidor local.";
+    }
+  };
+
+  document.getElementById("btn-backup-export").onclick = () => {
+    const blob = new Blob([JSON.stringify(state.progress, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `cold-reading-progreso-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    document.getElementById("export-status").textContent = "Respaldo descargado.";
+  };
+
+  document.getElementById("btn-backup-import").onchange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const statusEl = document.getElementById("export-status");
+    try {
+      const data = JSON.parse(await file.text());
+      if (typeof data !== "object" || !Array.isArray(data.completed_modules)) throw new Error("formato");
+      state.progress = data;
+      ensureProgressShape();
+      await persistProgress();
+      statusEl.textContent = "Progreso restaurado.";
+      go(state.activeView);
+    } catch {
+      statusEl.textContent = "Archivo no válido: no se restauró nada.";
+    }
+    e.target.value = "";
+  };
+}
+
+async function persistProgress() {
+  checkQuests();
+  checkAchievements();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+  updateStats();
+  const xp = computeXp();
+  if (state.lastXp !== null) {
+    const delta = xp - state.lastXp;
+    if (delta > 0) floatXp(delta);
+    const before = levelInfo(state.lastXp).level;
+    const after = levelInfo(xp).level;
+    if (after > before) setTimeout(() => levelUp(after), 650);
+  }
+  state.lastXp = xp;
+  try {
+    await fetch("api/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state.progress)
+    });
+  } catch {
+    // Offline / Capacitor APK: localStorage es la fuente de verdad
+  }
+}
+
+/* ---------- XP y niveles ---------- */
+
+const TIERS = [
+  { from: 1, name: "Observador", icon: "eye" },
+  { from: 5, name: "Lector", icon: "target" },
+  { from: 10, name: "Analista", icon: "brain" },
+  { from: 15, name: "Perfilador", icon: "detective" },
+  { from: 20, name: "Maestro", icon: "crown" }
+];
+
+function xpToNext(level) {
+  return 100 + (level - 1) * 40;
+}
+
+function levelInfo(xp) {
+  let level = 1;
+  let floor = 0;
+  while (xp >= floor + xpToNext(level)) {
+    floor += xpToNext(level);
+    level += 1;
+  }
+  const need = xpToNext(level);
+  const tier = [...TIERS].reverse().find(t => level >= t.from);
+  return { level, into: xp - floor, need, pct: Math.round(((xp - floor) / need) * 100), tier };
+}
+
+function computeXp() {
+  const p = state.progress;
+  const modXp = p.completed_modules.length * 100;
+  const drillXp = Object.values(p.drill_results).filter(Boolean).length * 40;
+  const flashXp = ((p.flash_stats || {}).correct || 0) * 20;
+  const srsXp = Object.keys(p.srs || {}).length * 10;
+  const logXp = p.calibration_notes.length * 30;
+  const challengeXp = (p.challenge_wins || 0) * 50;
+  const masteryXp = Object.keys(p.mastery).reduce((acc, id) => acc + masteryCount(id) * 25, 0);
+  const caseXp = Object.values(p.case_results).filter(r => r && r.best === 3).length * 60;
+  const verbalXp = (p.verbal_stats.perfect || 0) * 30;
+  const bonus = p.game?.bonus_xp || 0;
+  return modXp + drillXp + flashXp + srsXp + logXp + challengeXp + masteryXp + caseXp + verbalXp + bonus;
+}
+
+function updateStats() {
+  const total = allModules().length;
+  const xp = computeXp();
+  const info = levelInfo(xp);
+  const g = state.progress.game;
+  const stars = Object.keys(state.progress.mastery).reduce((a, id) => a + masteryCount(id), 0);
+  document.getElementById("hud-level").textContent = info.level;
+  document.getElementById("hud-ring").style.setProperty("--p", info.pct);
+  document.getElementById("rank-label").innerHTML = `${ico(info.tier.icon)} ${esc(info.tier.name)}`;
+  document.getElementById("stat-xp").textContent = `${info.into} / ${info.need} XP · total ${xp}`;
+  document.getElementById("xp-bar").style.width = `${info.pct}%`;
+  document.getElementById("stat-streak").innerHTML = `${ico("flame")} ${liveStreak()} días`;
+  document.getElementById("stat-modules").innerHTML = `${ico("star")} ${stars}/${total * 4}`;
+  document.getElementById("top-streak").innerHTML = `${ico("flame")} ${liveStreak()}`;
+  document.getElementById("top-level").textContent = `Nv ${info.level}`;
+}
+
+/* ---------- Motor de juego: racha, combo, misiones, logros ---------- */
+
+function today(offsetDays = 0) {
+  return new Date(Date.now() - offsetDays * 86400000).toLocaleDateString("en-CA");
+}
+
+function liveStreak() {
+  const s = state.progress.game.streak;
+  return s.last === today() || s.last === today(1) ? s.count : 0;
+}
+
+function dailyState() {
+  const g = state.progress.game;
+  if (g.daily.day !== today()) g.daily = { day: today(), counters: {}, claimed: [] };
+  return g.daily;
+}
+
+function touchStreak() {
+  const s = state.progress.game.streak;
+  if (s.last === today()) return;
+  s.count = s.last === today(1) ? s.count + 1 : 1;
+  s.last = today();
+  s.best = Math.max(s.best || 0, s.count);
+}
+
+function track(kind, n = 1, asMax = false) {
+  const d = dailyState();
+  touchStreak();
+  d.counters[kind] = asMax ? Math.max(d.counters[kind] || 0, n) : (d.counters[kind] || 0) + n;
+}
+
+function reward(ok, anchorEl, opts = {}) {
+  const g = state.progress.game;
+  if (anchorEl) state.fxAnchor = anchorEl.getBoundingClientRect();
+  if (ok) {
+    state.combo += 1;
+    g.best_combo = Math.max(g.best_combo, state.combo);
+    track("correct");
+    track("combo", state.combo, true);
+    let bonus = opts.base ?? 10;
+    if (opts.hint) bonus = Math.round(bonus / 2);
+    if (state.combo >= 3) bonus += state.combo * 5;
+    g.bonus_xp += bonus;
+    sfx(state.combo >= 3 ? "combo" : "ok");
+    if (anchorEl) {
+      anchorEl.classList.add("pop");
+      burst(anchorEl, state.combo >= 3 ? 70 : 34);
+    }
+  } else {
+    state.combo = 0;
+    track("attempt");
+    sfx("bad");
+    if (anchorEl) anchorEl.classList.add("shake");
+  }
+  showCombo();
+}
+
+const QUEST_POOL = [
+  { id: "correct", icon: "target", text: "Acierta 5 retos (cualquier modo)", target: 5, xp: 40 },
+  { id: "combo", icon: "flame", text: "Encadena un combo x4", target: 4, xp: 40 },
+  { id: "case", icon: "detective", text: "Completa 1 caso", target: 1, xp: 50 },
+  { id: "cards", icon: "cards", text: "Repasa 8 tarjetas", target: 8, xp: 30 },
+  { id: "verbal", icon: "speech", text: "Analiza 2 declaraciones", target: 2, xp: 30 },
+  { id: "arena", icon: "swords", text: "Juega una Arena 60s", target: 1, xp: 40 },
+  { id: "theory", icon: "scroll", text: "Desbloquea 6 cartas de teoría", target: 6, xp: 20 },
+  { id: "surprise", icon: "dice", text: "Supera 3 retos sorpresa", target: 3, xp: 40 },
+  { id: "log", icon: "notebook", text: "Registra una observación real", target: 1, xp: 60 },
+  { id: "flash", icon: "bolt", text: "Acierta 3 flash de microseñales", target: 3, xp: 30 },
+  { id: "mission", icon: "map", text: "Completa la misión de campo de una técnica", target: 1, xp: 40 },
+  { id: "memory", icon: "sh_mind_palace", text: "Supera 2 juegos del Gimnasio de memoria", target: 2, xp: 40 }
+];
+const CHEST_XP = 100;
+
+function todaysQuests() {
+  let seed = [...today()].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const pool = [...QUEST_POOL];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, 3);
+}
+
+function checkQuests() {
+  const d = dailyState();
+  const g = state.progress.game;
+  const quests = todaysQuests();
+  for (const q of quests) {
+    if (!d.claimed.includes(q.id) && (d.counters[q.id] || 0) >= q.target) {
+      d.claimed.push(q.id);
+      g.bonus_xp += q.xp;
+      toast("Misión cumplida", `${q.text} · +${q.xp} XP`, "quest", q.icon);
+      sfx("quest");
+    }
+  }
+  if (!d.claimed.includes("chest") && quests.every(q => d.claimed.includes(q.id))) {
+    d.claimed.push("chest");
+    g.bonus_xp += CHEST_XP;
+    toast("Cofre diario abierto", `Las 3 misiones de hoy · +${CHEST_XP} XP`, "quest", "gift");
+    setTimeout(() => confetti(), 300);
+  }
+}
+
+const ACHIEVEMENTS = [
+  { id: "first_hit", icon: "target", name: "Primer acierto", desc: "Acierta tu primer reto", test: p => Object.values(p.drill_results).some(Boolean) || (p.game.daily.counters.correct || 0) > 0 },
+  { id: "combo5", icon: "flame", name: "En llamas", desc: "Combo x5", test: p => p.game.best_combo >= 5 },
+  { id: "combo10", icon: "comet", name: "Imparable", desc: "Combo x10", test: p => p.game.best_combo >= 10 },
+  { id: "streak3", icon: "calendar", name: "Constancia", desc: "3 días seguidos", test: p => (p.game.streak.best || 0) >= 3 },
+  { id: "streak7", icon: "calendar", name: "Semana perfecta", desc: "7 días seguidos", test: p => (p.game.streak.best || 0) >= 7 },
+  { id: "explorer", icon: "compass", name: "Explorador", desc: "Visita los 6 mundos", test: p => p.game.visited.length >= 6 },
+  { id: "star10", icon: "star", name: "Coleccionista", desc: "Gana 10 estrellas", test: p => Object.keys(p.mastery).reduce((a, id) => a + masteryCount(id), 0) >= 10 },
+  { id: "master1", icon: "medal", name: "Primera maestría", desc: "Una técnica con las 4 estrellas", test: p => p.completed_modules.length >= 1 },
+  { id: "master10", icon: "trophy", name: "Maestro de 10", desc: "10 técnicas con las 4 estrellas", test: p => p.completed_modules.length >= 10 },
+  { id: "teacher", icon: "cap", name: "Profesor", desc: "Enseña una técnica", test: p => Object.values(p.mastery).some(m => m.taught) },
+  { id: "field", icon: "notebook", name: "Trabajo de campo", desc: "Primera observación real", test: p => p.calibration_notes.length >= 1 },
+  { id: "field10", icon: "telescope", name: "Ojo entrenado", desc: "10 observaciones reales", test: p => p.calibration_notes.length >= 10 },
+  { id: "case1", icon: "detective", name: "Caso cerrado", desc: "Un caso 3/3", test: p => Object.values(p.case_results).some(r => r && r.best === 3) },
+  { id: "case5", icon: "folder", name: "Detective", desc: "5 casos 3/3", test: p => Object.values(p.case_results).filter(r => r && r.best === 3).length >= 5 },
+  { id: "verbal1", icon: "speech", name: "Oído fino", desc: "Lectura verbal perfecta", test: p => (p.verbal_stats.perfect || 0) >= 1 },
+  { id: "arena1", icon: "swords", name: "Gladiador", desc: "Supera la Arena", test: p => (p.challenge_wins || 0) >= 1 },
+  { id: "cards50", icon: "elephant", name: "Memoria de elefante", desc: "50 tarjetas estudiadas", test: p => Object.keys(p.srs || {}).length >= 50 },
+  { id: "flash5", icon: "eye", name: "Ojo de halcón", desc: "5 flash acertados", test: p => ((p.flash_stats || {}).correct || 0) >= 5 },
+  { id: "surprise10", icon: "dice", name: "Sin red", desc: "10 retos sorpresa", test: p => (p.game.surprise_wins || 0) >= 10 },
+  { id: "mem_palace", icon: "sh_mind_palace", name: "Palacio mental", desc: "Nivel 5 en el Palacio de la memoria", test: p => ((p.memory?.games?.palace?.level) || 1) >= 5 },
+  { id: "mem_all", icon: "brain", name: "Memoria entrenada", desc: "Supera los 9 juegos de memoria", test: p => MEM_GAMES.every(g => ((p.memory?.games?.[g.id]?.wins) || 0) >= 1) }
+];
+const ACHIEVEMENT_XP = 50;
+
+function checkAchievements() {
+  const g = state.progress.game;
+  for (const a of ACHIEVEMENTS) {
+    if (g.achievements.includes(a.id)) continue;
+    let ok = false;
+    try { ok = a.test(state.progress); } catch { ok = false; }
+    if (!ok) continue;
+    g.achievements.push(a.id);
+    g.bonus_xp += ACHIEVEMENT_XP;
+    toast("Logro desbloqueado", `${a.name} · +${ACHIEVEMENT_XP} XP`, "achv", a.icon);
+    sfx("achv");
+  }
+}
+
+/* ---------- Efectos: XP flotante, combo, toasts, confeti, sonido ---------- */
+
+function floatXp(delta) {
+  const layer = document.getElementById("fx-layer");
+  const el = document.createElement("div");
+  el.className = "xp-float";
+  el.textContent = `+${delta} XP`;
+  const r = state.fxAnchor;
+  const x = r ? r.left + r.width / 2 : window.innerWidth / 2;
+  const y = r ? Math.max(40, r.top - 10) : 90;
+  el.style.left = `${x}px`;
+  el.style.top = `${y}px`;
+  layer.appendChild(el);
+  state.fxAnchor = null;
+  setTimeout(() => el.remove(), 1400);
+  const bar = document.getElementById("xp-bar");
+  bar.classList.remove("pop");
+  void bar.offsetWidth;
+  bar.classList.add("pop");
+}
+
+function showCombo() {
+  const el = document.getElementById("combo-badge");
+  if (state.combo >= 2) {
+    el.innerHTML = `${ico("flame")} Combo x${state.combo}`;
+    el.className = `combo-badge show ${state.combo >= 5 ? "hot" : ""}`;
+    void el.offsetWidth;
+  } else {
+    el.className = "combo-badge";
+  }
+}
+
+function toast(title, body, kind = "", icon = "") {
+  const stack = document.getElementById("toast-stack");
+  while (stack.children.length >= 3) stack.firstChild.remove();
+  const el = document.createElement("div");
+  el.className = `toast ${kind}`;
+  el.innerHTML = `${icon ? ico(icon, "toast-ico") : ""}<div><div class="toast-title">${esc(title)}</div><div class="toast-body">${esc(body)}</div></div>`;
+  stack.appendChild(el);
+  setTimeout(() => el.classList.add("out"), 3200);
+  setTimeout(() => el.remove(), 3600);
+}
+
+function levelUp(level) {
+  const info = levelInfo(computeXp());
+  const tierChange = TIERS.find(t => t.from === level);
+  const root = document.getElementById("modal-root");
+  root.innerHTML = `
+    <div class="modal-backdrop" id="lu-backdrop">
+      <div class="levelup" role="dialog" aria-label="Subiste de nivel">
+        <div class="lu-kicker">${ico("levelup")} ¡Subiste de nivel!</div>
+        <div class="ring"><div><span class="ring-num">${level}</span><span class="ring-cap">Nivel</span></div></div>
+        <h3>${ico(info.tier.icon)} ${esc(info.tier.name)}</h3>
+        <p>${tierChange ? `Nuevo rango desbloqueado: <strong>${esc(tierChange.name)}</strong>.` : `Siguiente nivel en ${info.need - info.into} XP.`}</p>
+        <button class="btn-primary" id="lu-ok">¡A por más!</button>
+      </div>
+    </div>
+  `;
+  sfx("level");
+  confetti();
+  const close = () => { root.innerHTML = ""; };
+  document.getElementById("lu-ok").onclick = close;
+  document.getElementById("lu-backdrop").onclick = (e) => { if (e.target.id === "lu-backdrop") close(); };
+  document.getElementById("lu-ok").focus();
+}
+
+const CONFETTI_COLORS = ["#ffd23f", "#ff4fa3", "#9b6bff", "#38c6ff", "#3ef08a", "#ff9f1c"];
+let confettiParts = [];
+let confettiRunning = false;
+
+function reducedMotion() {
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function spawnConfetti(x, y, count, spread) {
+  for (let i = 0; i < count; i++) {
+    const angle = spread ? (Math.random() * Math.PI * 2) : (-Math.PI / 2 + (Math.random() - 0.5) * 1.6);
+    const speed = spread ? 2 + Math.random() * 5 : 7 + Math.random() * 9;
+    confettiParts.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      size: 4 + Math.random() * 6,
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.3,
+      color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+      life: spread ? 45 + Math.random() * 20 : 110 + Math.random() * 40
+    });
+  }
+  if (!confettiRunning) runConfetti();
+}
+
+function runConfetti() {
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  confettiRunning = true;
+  const step = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confettiParts = confettiParts.filter(p => p.life > 0 && p.y < canvas.height + 20);
+    for (const p of confettiParts) {
+      p.vy += 0.22;
+      p.vx *= 0.99;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.life -= 1;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.min(1, p.life / 20);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+      ctx.restore();
+    }
+    if (confettiParts.length) requestAnimationFrame(step);
+    else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiRunning = false;
+    }
+  };
+  requestAnimationFrame(step);
+}
+
+function confetti() {
+  if (reducedMotion()) return;
+  const w = window.innerWidth;
+  spawnConfetti(w * 0.25, window.innerHeight * 0.9, 90, false);
+  spawnConfetti(w * 0.75, window.innerHeight * 0.9, 90, false);
+}
+
+function burst(el, count = 34) {
+  if (reducedMotion() || !el) return;
+  const r = el.getBoundingClientRect();
+  spawnConfetti(r.left + r.width / 2, r.top + r.height / 2, count, true);
+}
+
+let audioCtx = null;
+const SFX = {
+  ok: [[660, 0.07], [990, 0.1]],
+  combo: [[660, 0.05], [880, 0.05], [1320, 0.12]],
+  bad: [[200, 0.12], [150, 0.16]],
+  level: [[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.3]],
+  achv: [[784, 0.08], [988, 0.08], [1175, 0.18]],
+  quest: [[587, 0.08], [880, 0.16]],
+  click: [[520, 0.03]],
+  flip: [[420, 0.04], [620, 0.05]]
+};
+
+function sfx(kind) {
+  if (!state.progress.game?.sound) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    let t = audioCtx.currentTime;
+    for (const [freq, dur] of SFX[kind] || []) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = kind === "bad" ? "sawtooth" : "triangle";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(kind === "bad" ? 0.05 : 0.11, t + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
+      t += dur * 0.85;
+    }
+  } catch {
+    // Sin audio disponible: el juego sigue en silencio
+  }
+}
+
+/* ---------- Sidebar ---------- */
+
+function moduleMatches(mod, q) {
+  if (!q) return true;
+  const hay = [mod.title, mod.level, mod.essence, ...(mod.theory || []), ...(mod.protocol || []), ...(mod.sources || [])].join(" ").toLowerCase();
+  return hay.includes(q);
+}
+
+function renderSidebar() {
+  updateStats();
+  document.querySelectorAll("#topbar-nav .nav-pill[data-view]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.view === state.activeView);
+  });
+
+  const nav = document.getElementById("sidebar-nav");
+  nav.innerHTML = "";
+  const q = state.sidebarFilter;
+
+  for (const pillar of state.curriculum.pillars) {
+    const mods = pillar.modules.filter(m => moduleMatches(m, q));
+    if (q && !mods.length) continue;
+
+    const group = document.createElement("div");
+    group.className = "pillar-group";
+    group.style.cssText = pc(pillar.color);
+    const isExpanded = Boolean(q) || state.expandedPillar === pillar.id;
+    const starsInPillar = pillar.modules.reduce((a, m) => a + masteryCount(m.id), 0);
+
+    const header = document.createElement("button");
+    header.className = "pillar-header";
+    header.innerHTML = `
+      <span class="pillar-emoji">${ico(pillar.icon)}</span>
+      <span class="pillar-name">${esc(shortName(pillar))}</span>
+      <span class="pillar-count">${ico("star")}${starsInPillar}/${pillar.modules.length * 4} ${isExpanded ? "▾" : "▸"}</span>
+    `;
+    header.onclick = () => {
+      const onWorld = state.activeView === "world" && state.activePillar === pillar.id;
+      if (onWorld && state.expandedPillar === pillar.id) {
+        state.expandedPillar = null;
+        renderSidebar();
+        return;
+      }
+      go("world", { activePillar: pillar.id, expandedPillar: pillar.id });
+    };
+    group.appendChild(header);
+
+    if (isExpanded) {
+      const list = document.createElement("div");
+      list.className = "pillar-modules";
+      for (const mod of mods) {
+        const btn = document.createElement("button");
+        const isActive = state.activeView === "module" && state.activeModuleId === mod.id;
+        btn.className = `module-btn ${isActive ? "active" : ""}`;
+        btn.innerHTML = `<span><span class="mod-ico">${ico(mod.icon)}</span>${esc(mod.title)}</span>${masteryDots(mod.id)}`;
+        btn.onclick = () => go("module", { activeModuleId: mod.id, expandedPillar: pillar.id });
+        list.appendChild(btn);
+      }
+      group.appendChild(list);
+    }
+    nav.appendChild(group);
+  }
+  if (!nav.children.length) {
+    nav.innerHTML = `<p class="muted small">Sin resultados para «${esc(q)}».</p>`;
+  }
+}
+
+/* ---------- Router ---------- */
+
+const VIEWS = {
+  home: renderHomeView,
+  world: renderWorldView,
+  surprise: renderSurpriseView,
+  levels: renderLevelsView,
+  guide: renderGuideView,
+  challenges: renderChallengesView,
+  routine: renderRoutineView,
+  flash: renderFlashTestView,
+  memory: renderMemoryView,
+  silent: renderSilentLabView,
+  simulator: renderSimulatorView,
+  verbal: renderVerbalLabView,
+  forensic: renderForensicView,
+  stats: renderStatsView,
+  log: renderLogView
+};
+
+function renderWorkspace() {
+  const ws = document.getElementById("workspace");
+  const view = VIEWS[state.activeView];
+  if (view) {
+    view(ws);
+    return;
+  }
+  renderModuleView(ws);
+}
+
+/* ---------- Atajos de teclado ---------- */
+
+function bindOptionKeys(container) {
+  document.onkeydown = (e) => {
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+    const n = Number(e.key);
+    if (n >= 1 && n <= 9) {
+      const btn = container.querySelectorAll(".option-btn")[n - 1];
+      if (btn && !btn.disabled) btn.click();
+    }
+  };
+}
+
+/* ---------- Base de operaciones (inicio) ---------- */
+
+function suggestModule() {
+  const mods = allModules();
+  const open = mods.filter(m => masteryCount(m.id) < 4);
+  if (!open.length) return mods[0];
+  return [...open].sort((a, b) => (masteryCount(b.id) - masteryCount(a.id)) || (levelNum(a) - levelNum(b)))[0];
+}
+
+function renderHomeView(ws) {
+  const xp = computeXp();
+  const info = levelInfo(xp);
+  const g = state.progress.game;
+  const d = dailyState();
+  const quests = todaysQuests();
+  const srs = state.progress.srs || {};
+  const now = Date.now();
+  const due = state.forensicCards.filter(c => srs[c.id] && srs[c.id].due <= now).length;
+  const fresh = state.forensicCards.filter(c => !srs[c.id]).length;
+  const unsolved = state.cases.filter(c => !(state.progress.case_results[c.id]?.best === 3)).length;
+  const next = suggestModule();
+  const chestOpen = d.claimed.includes("chest");
+  const streak = liveStreak();
+
+  ws.innerHTML = `
+    <section class="hero">
+      <div class="ring" style="--p:${info.pct}"><div><span class="ring-num">${info.level}</span><span class="ring-cap">Nivel</span></div></div>
+      <div>
+        <div class="hero-tier">${ico(info.tier.icon)} ${esc(info.tier.name)}</div>
+        <h2>Base de operaciones</h2>
+        <div class="xp-track"><div class="xp-fill" style="width:${info.pct}%"></div></div>
+        <div class="muted small">${info.into} / ${info.need} XP para el nivel ${info.level + 1} · ${xp} XP en total</div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-bubble"><small>Racha</small>${ico("flame")} ${streak} ${streak === 1 ? "día" : "días"}</div>
+        <div class="stat-bubble"><small>Mejor combo</small>${ico("bolt")} x${g.best_combo}</div>
+        <div class="stat-bubble"><small>Logros</small>${ico("medal")} ${g.achievements.length}/${ACHIEVEMENTS.length}</div>
+      </div>
+    </section>
+
+    <div class="play-grid">
+      <button class="play-tile big" style="--tc:#ff4fa3" data-go="surprise">
+        <span class="t-badge">combo = +XP</span>
+        <span class="t-ico">${ico("dice")}</span>
+        <span><span class="t-name">Reto sorpresa</span><br><span class="t-sub">Una escena al azar de cualquier mundo. Adivina la técnica.</span></span>
+      </button>
+      <button class="play-tile" style="--tc:${esc(next.pillarColor)}" data-mod="${esc(next.id)}">
+        <span class="t-badge">${masteryCount(next.id)}/4 ${ico("star")}</span>
+        <span class="t-ico">${ico(next.icon)}</span>
+        <span><span class="t-name">Continuar</span><br><span class="t-sub">${esc(next.title)}</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#ff9f1c" data-go="challenges">
+        <span class="t-ico">${ico("swords")}</span>
+        <span><span class="t-name">Arena 60s</span><br><span class="t-sub">5 preguntas · 3 vidas</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#14b8a6" data-go="simulator">
+        <span class="t-badge">${unsolved} abiertos</span>
+        <span class="t-ico">${ico("detective")}</span>
+        <span><span class="t-name">Casos</span><br><span class="t-sub">Pistas → explicación → qué hacer</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#1e9bd7" data-go="verbal">
+        <span class="t-ico">${ico("speech")}</span>
+        <span><span class="t-name">Lab verbal</span><br><span class="t-sub">Caza frases-trampa</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#14b8a6" data-go="memory">
+        <span class="t-badge">9 juegos</span>
+        <span class="t-ico">${ico("sh_mind_palace")}</span>
+        <span><span class="t-name">Memoria</span><br><span class="t-sub">Palacio mental, Kim, caras y números</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#d18a00" data-go="flash">
+        <span class="t-ico">${ico("bolt")}</span>
+        <span><span class="t-name">Flash</span><br><span class="t-sub">Microseñales en 200 ms</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#7c4dff" data-go="forensic">
+        <span class="t-badge">${due} vencidas</span>
+        <span class="t-ico">${ico("cards")}</span>
+        <span><span class="t-name">Tarjetas</span><br><span class="t-sub">${fresh} nuevas por descubrir</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#e0446a" data-go="silent">
+        <span class="t-ico">${ico("mute")}</span>
+        <span><span class="t-name">Sin audio</span><br><span class="t-sub">60 s de observación pura</span></span>
+      </button>
+    </div>
+
+    <div class="grid-2 grid-even">
+      <div class="card">
+        <h3>${ico("clipboard")} Misiones de hoy</h3>
+        ${quests.map(q => {
+          const have = Math.min(d.counters[q.id] || 0, q.target);
+          const done = d.claimed.includes(q.id);
+          return `
+            <div class="quest ${done ? "done" : ""}">
+              <span class="quest-ico">${ico(done ? "check" : q.icon)}</span>
+              <div>
+                <div class="quest-text">${esc(q.text)}</div>
+                <div class="bar ${done ? "ok" : "gold"}"><div style="width:${Math.round((have / q.target) * 100)}%"></div></div>
+              </div>
+              <span class="quest-xp">${have}/${q.target} · +${q.xp}</span>
+            </div>
+          `;
+        }).join("")}
+        <div class="chest ${chestOpen ? "open" : ""}">
+          <span class="chest-ico">${ico(chestOpen ? "party" : "gift")}</span>
+          <span>${chestOpen ? `Cofre diario abierto (+${CHEST_XP} XP). Vuelve mañana para mantener la racha.` : `Completa las 3 misiones para abrir el cofre: +${CHEST_XP} XP.`}</span>
+        </div>
+      </div>
+      <div class="card" style="${pc(next.pillarColor)}">
+        <h3>${ico(next.icon)} Tu siguiente técnica</h3>
+        <div class="essence"><span class="essence-label">${esc(next.title.toUpperCase())}</span>${esc(next.essence || next.theory[0])}</div>
+        <div class="row-actions" style="margin-top:14px;">
+          <button class="btn-primary" data-mod="${esc(next.id)}" data-stage="drill">${ico("target")} Ir al reto</button>
+          <button class="btn-secondary" data-mod="${esc(next.id)}">Abrir técnica</button>
+        </div>
+        <div class="quick-links">
+          <button class="btn-secondary btn-sm" data-go="routine">${ico("stopwatch")} Rutina de 12 min</button>
+          <button class="btn-secondary btn-sm" data-go="levels">${ico("ladder")} Ruta por niveles</button>
+          <button class="btn-secondary btn-sm" data-go="guide">${ico("compass")} Mitos y ética</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-title">${ico("globe")} Mundos <span class="muted small">— entra por donde quieras, no hay orden obligatorio</span></h3>
+    <div class="world-grid">
+      ${state.curriculum.pillars.map(p => {
+        const stars = p.modules.reduce((a, m) => a + masteryCount(m.id), 0);
+        const max = p.modules.length * 4;
+        const pct = Math.round((stars / max) * 100);
+        return `
+          <button class="world-card" style="${pc(p.color)}" data-world="${esc(p.id)}">
+            <div>
+              <div class="w-roman">${esc(roman(p))}</div>
+              <div class="w-name"><span class="w-ico">${ico(p.icon)}</span> ${esc(shortName(p))}</div>
+              <div class="w-meta">${p.modules.length} técnicas · ${ico("star")} ${stars}/${max}</div>
+            </div>
+            <div class="ring" style="--p:${pct}"><span class="ring-num">${pct}%</span></div>
+          </button>
+        `;
+      }).join("")}
+    </div>
+
+    <h3 class="section-title">${ico("medal")} Logros <span class="muted small">— ${g.achievements.length} de ${ACHIEVEMENTS.length} · +${ACHIEVEMENT_XP} XP cada uno</span></h3>
+    <div class="badge-grid">
+      ${ACHIEVEMENTS.map(a => {
+        const got = g.achievements.includes(a.id);
+        return `<div class="badge ${got ? "unlocked" : "locked"}"><span class="b-ico">${ico(got ? a.icon : "lock")}</span><span class="b-name">${esc(a.name)}</span><span class="b-desc">${esc(a.desc)}</span></div>`;
+      }).join("")}
+    </div>
+  `;
+
+  ws.querySelectorAll("[data-go]").forEach(el => { el.onclick = () => { sfx("click"); go(el.dataset.go); }; });
+  ws.querySelectorAll("[data-mod]").forEach(el => {
+    el.onclick = () => {
+      sfx("click");
+      if (el.dataset.stage) state.moduleStage[el.dataset.mod] = el.dataset.stage;
+      go("module", { activeModuleId: el.dataset.mod, expandedPillar: findModule(el.dataset.mod).pillar.id });
+    };
+  });
+  ws.querySelectorAll("[data-world]").forEach(el => {
+    el.onclick = () => { sfx("click"); go("world", { activePillar: el.dataset.world, expandedPillar: el.dataset.world }); };
+  });
+}
+
+/* ---------- Mundo: mapa de técnicas de un pilar ---------- */
+
+function renderWorldView(ws) {
+  const pillar = state.curriculum.pillars.find(p => p.id === state.activePillar) || state.curriculum.pillars[0];
+  const stars = pillar.modules.reduce((a, m) => a + masteryCount(m.id), 0);
+  const max = pillar.modules.length * 4;
+  const mods = [...pillar.modules].sort((a, b) => levelNum(a) - levelNum(b));
+
+  ws.innerHTML = `
+    <div class="world-banner" style="${pc(pillar.color)}">${ico(pillar.icon, "wm")}
+      <span class="level-pill">${esc(roman(pillar))} · ${ico("star")} ${stars}/${max}</span>
+      <h2 style="margin-top:8px;">${ico(pillar.icon)} ${esc(shortName(pillar))}</h2>
+      <p>${esc(pillar.description || "")}</p>
+      <div class="row-actions" style="margin-top:14px;">
+        <button class="btn-primary" id="world-rand">${ico("dice")} Técnica al azar</button>
+        <button class="btn-secondary" id="world-arena">${ico("swords")} Arena de este mundo</button>
+      </div>
+    </div>
+    <div class="node-grid" style="${pc(pillar.color)}">
+      ${mods.map(m => `
+        <button class="node ${masteryCount(m.id) === 4 ? "mastered" : ""}" data-id="${esc(m.id)}">
+          <div class="node-top"><span class="node-ico">${ico(m.icon)}</span><span class="node-lvl">Nivel ${levelNum(m)}</span></div>
+          <div class="node-title">${esc(m.title)}</div>
+          <div class="node-essence">${esc(m.essence || "")}</div>
+          ${masteryStars(m.id)}
+        </button>
+      `).join("")}
+    </div>
+  `;
+
+  ws.querySelectorAll(".node").forEach(n => {
+    n.onclick = () => { sfx("click"); go("module", { activeModuleId: n.dataset.id, expandedPillar: pillar.id }); };
+  });
+  document.getElementById("world-rand").onclick = () => {
+    const open = pillar.modules.filter(m => masteryCount(m.id) < 4);
+    const pool = open.length ? open : pillar.modules;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    sfx("flip");
+    state.moduleStage[pick.id] = "drill";
+    go("module", { activeModuleId: pick.id, expandedPillar: pillar.id });
+  };
+  document.getElementById("world-arena").onclick = () => go("challenges", { challengePillar: pillar.id, challengeLevel: "Todos" });
+}
+
+/* ---------- Técnica por etapas (no lineal) ---------- */
+
+const STAGES = [
+  { id: "hook", label: "Esencia", icon: "bolt" },
+  { id: "drill", label: "Reto", icon: "target" },
+  { id: "cards", label: "Cartas", icon: "cards" },
+  { id: "mission", label: "Misión", icon: "map" },
+  { id: "teach", label: "Enséñalo", icon: "cap" }
+];
+
+function stageDone(mod, stage) {
+  const g = state.progress.game;
+  const m = getMastery(mod.id);
+  if (stage === "drill") return Boolean(m.named);
+  if (stage === "cards") return (g.cards_seen[mod.id] || 0) >= mod.theory.length;
+  if (stage === "mission") return g.missions[mod.id] === true;
+  if (stage === "teach") return Boolean(m.taught);
+  return false;
+}
+
+function stageLabel(mod, s) {
+  const seen = Math.min(state.progress.game.cards_seen[mod.id] || 0, mod.theory.length);
+  const extra = s.id === "cards" ? ` ${seen}/${mod.theory.length}` : "";
+  const done = s.id !== "hook" && stageDone(mod, s.id);
+  return `${ico(s.icon)} ${s.label}${extra}${done ? ` <span class="tick">${ico("check")}</span>` : ""}`;
+}
+
+function refreshModuleChrome(mod) {
+  const stars = document.querySelector(".mod-hero .stars");
+  if (stars) stars.outerHTML = masteryStars(mod.id);
+  const count = document.getElementById("hero-star-count");
+  if (count) count.textContent = `${masteryCount(mod.id)}/4 estrellas`;
+  document.querySelectorAll(".stage-tab[data-stage]").forEach(tab => {
+    const s = STAGES.find(x => x.id === tab.dataset.stage);
+    tab.innerHTML = stageLabel(mod, s);
+    tab.classList.toggle("done", s.id !== "hook" && stageDone(mod, s.id));
+  });
+}
+
+function renderModuleView(ws) {
+  document.onkeydown = null;
+  const found = findModule(state.activeModuleId);
+  if (!found) {
+    go("home");
+    return;
+  }
+  const { pillar, mod } = found;
+  const stage = state.moduleStage[mod.id] || "hook";
+
+  ws.innerHTML = `
+    <div class="mod-hero" style="${pc(pillar.color)}">${ico(mod.icon, "wm")}
+      <div class="crumb">${ico(pillar.icon)} ${esc(shortName(pillar))} · Nivel ${levelNum(mod)}</div>
+      <h2>${esc(mod.title)}</h2>
+      <div class="mod-hero-row">${masteryStars(mod.id)}<span class="muted small" id="hero-star-count">${masteryCount(mod.id)}/4 estrellas</span></div>
+    </div>
+    <div class="stage-tabs" style="${pc(pillar.color)}">
+      ${STAGES.map(s => `<button class="stage-tab ${s.id === stage ? "active" : ""} ${s.id !== "hook" && stageDone(mod, s.id) ? "done" : ""}" data-stage="${s.id}">${stageLabel(mod, s)}</button>`).join("")}
+      <button class="stage-tab surprise" id="btn-mod-surprise">${ico("dice")} Sorpresa</button>
+    </div>
+    <div id="stage-body" style="${pc(pillar.color)}"></div>
+  `;
+
+  ws.querySelectorAll(".stage-tab[data-stage]").forEach(tab => {
+    tab.onclick = () => {
+      sfx("click");
+      state.moduleStage[mod.id] = tab.dataset.stage;
+      renderModuleView(ws);
+    };
+  });
+  document.getElementById("btn-mod-surprise").onclick = () => go("surprise", { surprise: null });
+
+  const body = document.getElementById("stage-body");
+  const renderers = { hook: stageHook, drill: stageDrill, cards: stageCards, mission: stageMission, teach: stageTeach };
+  (renderers[stage] || stageHook)(body, mod, pillar, ws);
+}
+
+function setStage(mod, stage, ws) {
+  state.moduleStage[mod.id] = stage;
+  renderModuleView(ws);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function stageHook(body, mod, pillar, ws) {
+  body.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <div class="essence"><span class="essence-label">La idea en una frase</span>${esc(mod.essence || mod.theory[0])}</div>
+        <div class="stage-cta">
+          <button class="btn-primary" id="cta-drill">${ico("target")} Ponme a prueba ya</button>
+          <span class="cta-note">Primero intenta, después aprende. Si dudas, el reto tiene pistas (a mitad de XP) y las cartas te esperan.</span>
+          <div class="row-actions">
+            <button class="btn-secondary" id="cta-cards">${ico("cards")} Ver las ${mod.theory.length} cartas</button>
+            <button class="btn-secondary" id="cta-mission">${ico("map")} Misión de campo</button>
+            ${memGameForModule(mod.id) ? `<button class="btn-secondary" id="cta-memory">${ico(memGameForModule(mod.id).icon)} Entrénalo: ${esc(memGameForModule(mod.id).name)}</button>` : ""}
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="gif-frame">
+          <img src="${esc(mod.gif)}" alt="${esc(mod.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <div class="gif-placeholder" style="display:none;">${ico(mod.icon)} Sin animación para esta técnica todavía.</div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById("cta-drill").onclick = () => setStage(mod, "drill", ws);
+  document.getElementById("cta-cards").onclick = () => setStage(mod, "cards", ws);
+  document.getElementById("cta-mission").onclick = () => setStage(mod, "mission", ws);
+  const memBtn = document.getElementById("cta-memory");
+  if (memBtn) memBtn.onclick = () => { sfx("click"); go("memory", { memGameId: memGameForModule(mod.id).id, memCircuit: null }); };
+}
+
+function stageDrill(body, mod, pillar, ws) {
+  const drillList = drillsOf(mod);
+  const dIdx = (state.drillIndices[mod.id] || 0) % drillList.length;
+  const d = drillList[dIdx];
+  const opts = shuffle(d.options.map((text, i) => ({ text, ok: i === d.correct_index })));
+  let hintsUsed = 0;
+  let answered = false;
+
+  body.innerHTML = `
+    <div class="card drill-box">
+      <div class="timer-bar">
+        <span class="timer-pill">Reto ${dIdx + 1} / ${drillList.length}</span>
+        <button class="btn-secondary btn-sm" id="btn-hint">${ico("bulb")} Pista (−50% XP)</button>
+        <button class="btn-secondary btn-sm" id="btn-5s-mode">${ico("stopwatch")} Modo 5 s</button>
+        <span class="timer-pill" id="timer-pill" style="display:none;">5s</span>
+      </div>
+      <div class="scenario" id="drill-scenario"><strong>Escenario:</strong> ${esc(d.scenario)}</div>
+      <div id="hint-slot"></div>
+      <p><strong>${esc(d.question)}</strong></p>
+      <div class="drill-options" id="drill-options"></div>
+      <p class="muted small">Atajo: teclas 1–${opts.length}.</p>
+      <div id="drill-after"></div>
+    </div>
+  `;
+
+  const hintBtn = document.getElementById("btn-hint");
+  hintBtn.onclick = () => {
+    if (answered || hintsUsed >= mod.theory.length) return;
+    document.getElementById("hint-slot").insertAdjacentHTML("beforeend", `<div class="hint-box">${ico("bulb")} ${esc(mod.theory[hintsUsed])}</div>`);
+    hintsUsed += 1;
+    sfx("flip");
+    if (hintsUsed >= mod.theory.length) hintBtn.disabled = true;
+  };
+
+  const scenarioEl = document.getElementById("drill-scenario");
+  const timerPill = document.getElementById("timer-pill");
+  const btn5s = document.getElementById("btn-5s-mode");
+  let timerId = null;
+  btn5s.onclick = () => {
+    clearInterval(timerId);
+    let left = 5;
+    scenarioEl.style.display = "block";
+    timerPill.style.display = "inline-block";
+    timerPill.textContent = `${left}s`;
+    btn5s.disabled = true;
+    timerId = setInterval(() => {
+      left -= 1;
+      if (left <= 0) {
+        clearInterval(timerId);
+        scenarioEl.style.display = "none";
+        timerPill.textContent = "Oculto — deduce de memoria";
+      } else {
+        timerPill.textContent = `${left}s`;
+      }
+    }, 1000);
+  };
+
+  const optsEl = document.getElementById("drill-options");
+  opts.forEach((o, idx) => {
+    const b = document.createElement("button");
+    b.className = "option-btn";
+    b.textContent = `${idx + 1}. ${o.text}`;
+    b.onclick = async () => {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerId);
+      scenarioEl.style.display = "block";
+      hintBtn.disabled = true;
+      [...optsEl.children].forEach((child, cIdx) => {
+        child.disabled = true;
+        if (opts[cIdx].ok) child.classList.add("correct");
+        else if (cIdx === idx && !o.ok) child.classList.add("wrong");
+      });
+      reward(o.ok, b, { base: 20, hint: hintsUsed > 0 });
+      const gained = o.ok ? setMastery(mod.id, "named") : false;
+      state.progress.drill_results[mod.id] = Boolean(state.progress.drill_results[mod.id]) || o.ok;
+      document.getElementById("drill-after").innerHTML = `
+        <div class="explanation ${o.ok ? "good" : "bad"}">
+          <strong>${o.ok ? `${ico("check")} ¡Correcto!` : `${ico("cross")} Casi...`}</strong> ${esc(d.explanation)}
+          ${gained ? `<div class="gain">${ico("star")} Estrella 1 desbloqueada</div>` : ""}
+          ${o.ok && hintsUsed ? `<div class="gain">${ico("bulb")} Usaste ${hintsUsed} pista${hintsUsed > 1 ? "s" : ""}: XP del acierto a la mitad</div>` : ""}
+        </div>
+        <div class="row-actions" style="margin-top:12px;">
+          <button class="btn-primary" id="btn-next-drill">${ico("repeat")} ${drillList.length > 1 ? "Otro reto" : "Reintentar"}</button>
+          ${o.ok
+            ? `<button class="btn-secondary" id="go-mission">${ico("map")} Misión de campo</button><button class="btn-secondary" id="go-surprise">${ico("dice")} Sorpresa</button>`
+            : `<button class="btn-secondary" id="go-cards">${ico("cards")} Repasar las cartas</button>`}
+        </div>
+      `;
+      document.getElementById("btn-next-drill").onclick = () => {
+        state.drillIndices[mod.id] = (dIdx + 1) % drillList.length;
+        renderModuleView(ws);
+      };
+      const goCards = document.getElementById("go-cards");
+      if (goCards) goCards.onclick = () => setStage(mod, "cards", ws);
+      const goMission = document.getElementById("go-mission");
+      if (goMission) goMission.onclick = () => setStage(mod, "mission", ws);
+      const goSurprise = document.getElementById("go-surprise");
+      if (goSurprise) goSurprise.onclick = () => go("surprise", { surprise: null });
+      await persistProgress();
+      renderSidebar();
+      refreshModuleChrome(mod);
+    };
+    optsEl.appendChild(b);
+  });
+  bindOptionKeys(optsEl);
+}
+
+function stageCards(body, mod, pillar, ws) {
+  const g = state.progress.game;
+  const items = mod.theory;
+  if (!state.cardIndex) state.cardIndex = {};
+  let i = Math.min(state.cardIndex[mod.id] || 0, items.length - 1);
+
+  const markSeen = (k) => {
+    const seen = g.cards_seen[mod.id] || 0;
+    if (k + 1 <= seen) return false;
+    const gainedCards = k + 1 - seen;
+    g.cards_seen[mod.id] = k + 1;
+    track("theory", gainedCards);
+    g.bonus_xp += 3 * gainedCards;
+    return true;
+  };
+
+  const paint = () => {
+    state.cardIndex[mod.id] = i;
+    const isNew = markSeen(i);
+    const seen = g.cards_seen[mod.id] || 0;
+    body.innerHTML = `
+      <div class="carousel">
+        <div class="lore-card" id="lore">
+          <span class="lore-n">Carta ${i + 1} de ${items.length}${isNew ? " · nueva" : ""}</span>
+          <div>${esc(items[i])}</div>
+        </div>
+        <div class="dots">${items.map((_, k) => `<button class="${k === i ? "cur" : ""} ${k < seen ? "seen" : ""}" data-k="${k}" aria-label="Carta ${k + 1}"></button>`).join("")}</div>
+        <div class="row-actions">
+          <button class="btn-secondary" id="lore-prev" ${i === 0 ? "disabled" : ""}>◀</button>
+          ${i < items.length - 1
+            ? `<button class="btn-primary" id="lore-next">Siguiente carta ▶</button>`
+            : `<button class="btn-primary" id="lore-done">${ico("target")} ¡Al reto!</button>`}
+        </div>
+        <p class="muted small">Flechas ← → del teclado o toca los puntos.</p>
+      </div>
+      ${mod.sources && mod.sources.length ? `
+        <details class="sources">
+          <summary>${ico("books")} Fuentes (cerebro de persuasión)</summary>
+          <ul class="source-list">${mod.sources.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+        </details>` : ""}
+    `;
+    if (isNew) {
+      state.fxAnchor = document.getElementById("lore").getBoundingClientRect();
+      sfx("flip");
+      persistProgress();
+      refreshModuleChrome(mod);
+    }
+    document.getElementById("lore-prev").onclick = () => { if (i > 0) { i -= 1; paint(); } };
+    const nextBtn = document.getElementById("lore-next");
+    if (nextBtn) nextBtn.onclick = () => { i += 1; paint(); };
+    const doneBtn = document.getElementById("lore-done");
+    if (doneBtn) doneBtn.onclick = () => setStage(mod, "drill", ws);
+    body.querySelectorAll(".dots button").forEach(dot => {
+      dot.onclick = () => { i = Number(dot.dataset.k); paint(); };
+    });
+  };
+
+  document.onkeydown = (e) => {
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+    if (e.key === "ArrowRight" && i < items.length - 1) { i += 1; paint(); }
+    if (e.key === "ArrowLeft" && i > 0) { i -= 1; paint(); }
+  };
+  paint();
+}
+
+function stageMission(body, mod, pillar, ws) {
+  const g = state.progress.game;
+  const steps = mod.protocol;
+  if (!state.missionChecks) state.missionChecks = {};
+  const done = g.missions[mod.id] === true;
+  const checked = new Set(done ? steps.map((_, k) => k) : (state.missionChecks[mod.id] || []));
+
+  body.innerHTML = `
+    <div class="grid-2 grid-even">
+      <div class="card">
+        <h3>${ico("map")} Misión de campo</h3>
+        <p class="muted small" style="margin-bottom:12px;">Hazla hoy con una persona real o un vídeo. Marca cada paso al cumplirlo.</p>
+        <div class="mission-progress">
+          <div class="bar ok"><div id="mission-bar" style="width:${Math.round((checked.size / steps.length) * 100)}%"></div></div>
+          <span class="timer-pill" id="mission-count">${checked.size}/${steps.length}</span>
+        </div>
+        <div class="protocol-list">
+          ${steps.map((s, k) => `<label class="protocol-item ${checked.has(k) ? "checked" : ""}"><input type="checkbox" data-k="${k}" ${checked.has(k) ? "checked" : ""} /><span>${esc(s)}</span></label>`).join("")}
+        </div>
+        <div id="mission-after">${done ? `<div class="gain">${ico("check")} Misión completada</div>` : ""}</div>
+        <div class="row-actions" style="margin-top:14px;">
+          <button class="btn-primary" id="btn-log-mod">${ico("notebook")} Registrar en la vida real (estrella 3)</button>
+        </div>
+      </div>
+      ${mod.errors && mod.errors.length ? `
+        <div class="card card-warn">
+          <h3>${ico("warning")} Trampas: señales de que lo haces mal</h3>
+          <ul class="theory-list">${mod.errors.map(e => `<li>${esc(e)}</li>`).join("")}</ul>
+        </div>` : `
+        <div class="card">
+          <h3>${ico("warning")} Regla de oro</h3>
+          <p class="muted">Una señal sola no prueba nada: busca 3 o más que coincidan y compáralas con cómo es esa persona normalmente.</p>
+        </div>`}
+    </div>
+  `;
+
+  body.querySelectorAll(".protocol-item input").forEach(box => {
+    box.onchange = async () => {
+      const k = Number(box.dataset.k);
+      if (box.checked) checked.add(k); else checked.delete(k);
+      box.closest(".protocol-item").classList.toggle("checked", box.checked);
+      state.missionChecks[mod.id] = [...checked];
+      document.getElementById("mission-bar").style.width = `${Math.round((checked.size / steps.length) * 100)}%`;
+      document.getElementById("mission-count").textContent = `${checked.size}/${steps.length}`;
+      sfx("click");
+      if (checked.size === steps.length && !g.missions[mod.id]) {
+        g.missions[mod.id] = true;
+        g.bonus_xp += 30;
+        track("mission");
+        state.fxAnchor = box.getBoundingClientRect();
+        sfx("quest");
+        burst(document.getElementById("mission-bar"), 60);
+        document.getElementById("mission-after").innerHTML = `<div class="gain">${ico("party")} ¡Misión completada! Ahora anótala en la Bitácora para ganar la estrella 3.</div>`;
+        await persistProgress();
+        refreshModuleChrome(mod);
+      }
+    };
+  });
+  document.getElementById("btn-log-mod").onclick = () => go("log", { logPrefillModule: mod.id });
+}
+
+function stageTeach(body, mod, pillar, ws) {
+  const teach = state.progress.teachbacks[mod.id] || "";
+  const isDone = state.progress.completed_modules.includes(mod.id);
+  const meter = (len) => Math.min(100, Math.round((len / 120) * 100));
+
+  body.innerHTML = `
+    <div class="card teach-box">
+      <h3>${ico("cap")} Enséñalo (estrella 4)</h3>
+      <p class="muted small">Explícala como a un amigo, con un ejemplo tuyo y sin mirar las cartas. Si puedes enseñarla, ya es tuya.</p>
+      <textarea id="teach-text" rows="5" placeholder="Esta técnica consiste en... Un ejemplo de mi vida fue...">${esc(teach)}</textarea>
+      <div class="teach-meter">
+        <div class="bar gold"><div id="teach-bar" style="width:${meter(teach.length)}%"></div></div>
+        <span class="muted small" id="teach-status">${getMastery(mod.id).taught ? "Estrella 4 conseguida" : `${teach.length}/120 caracteres para la estrella 4`}</span>
+      </div>
+      <div class="row-actions"><button class="btn-primary" id="btn-save-teach">${ico("save")} Guardar explicación</button></div>
+    </div>
+    <div class="card" style="margin-top:18px;">
+      <h3>${ico("flag")} Maestría</h3>
+      <p class="muted small">Con las 4 estrellas la técnica queda dominada automáticamente. También puedes marcarla tú.</p>
+      <div class="row-actions" style="margin-top:10px;">
+        <button class="btn-secondary" id="btn-complete-mod">${isDone ? `${ico("check")} Dominada (desmarcar)` : "Marcar como dominada"}</button>
+      </div>
+    </div>
+  `;
+
+  const ta = document.getElementById("teach-text");
+  ta.oninput = () => {
+    const len = ta.value.trim().length;
+    document.getElementById("teach-bar").style.width = `${meter(len)}%`;
+    if (!getMastery(mod.id).taught) document.getElementById("teach-status").textContent = `${len}/120 caracteres para la estrella 4`;
+  };
+
+  document.getElementById("btn-save-teach").onclick = async (e) => {
+    const text = ta.value.trim();
+    state.progress.teachbacks[mod.id] = text;
+    const status = document.getElementById("teach-status");
+    state.fxAnchor = e.currentTarget.getBoundingClientRect();
+    if (text.length >= 120) {
+      const gained = setMastery(mod.id, "taught");
+      status.textContent = "Guardado · estrella 4 conseguida";
+      if (gained) {
+        touchStreak();
+        sfx("achv");
+        burst(e.currentTarget, 70);
+        if (masteryCount(mod.id) === 4) setTimeout(() => confetti(), 250);
+      }
+    } else {
+      status.textContent = `Guardado (${text.length}/120 caracteres para la estrella 4).`;
+    }
+    await persistProgress();
+    renderSidebar();
+    refreshModuleChrome(mod);
+  };
+
+  document.getElementById("btn-complete-mod").onclick = async () => {
+    if (!state.progress.completed_modules.includes(mod.id)) {
+      state.progress.completed_modules.push(mod.id);
+      sfx("achv");
+      confetti();
+    } else {
+      state.progress.completed_modules = state.progress.completed_modules.filter(x => x !== mod.id);
+    }
+    await persistProgress();
+    renderSidebar();
+    renderModuleView(ws);
+  };
+}
+
+/* ---------- Reto sorpresa (aprendizaje intercalado) ---------- */
+
+function pickSurprise() {
+  const mods = allModules();
+  const weighted = mods.flatMap(m => Array(5 - masteryCount(m.id)).fill(m));
+  const mod = weighted[Math.floor(Math.random() * weighted.length)];
+  const drills = drillsOf(mod);
+  return { mod, drill: drills[Math.floor(Math.random() * drills.length)], answered: false };
+}
+
+function renderSurpriseView(ws) {
+  if (!state.surprise || state.surprise.answered) state.surprise = pickSurprise();
+  const { mod, drill } = state.surprise;
+  const g = state.progress.game;
+  const opts = shuffle(drill.options.map((text, i) => ({ text, ok: i === drill.correct_index })));
+
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">${ico("dice")} Reto sorpresa · ganados: ${g.surprise_wins || 0} · combo actual x${state.combo}</span>
+      <h2>¿Qué técnica es esta?</h2>
+      <p class="muted small" style="margin-top:6px;">Una escena al azar de cualquier mundo. El nombre se revela al responder; cada acierto te da la estrella 2 de esa técnica. Encadena aciertos para multiplicar XP.</p>
+    </div>
+    <div class="card" style="${pc(mod.pillarColor)}">
+      <div class="surprise-head"><span class="mystery" id="mystery">${ico("question")} Técnica oculta</span></div>
+      <div class="scenario">${esc(drill.scenario)}</div>
+      <p><strong>${esc(drill.question)}</strong></p>
+      <div class="drill-options" id="sp-opts"></div>
+      <p class="muted small">Atajo: teclas 1–${opts.length} · Enter para la siguiente.</p>
+      <div id="sp-after"></div>
+    </div>
+  `;
+
+  const optsEl = document.getElementById("sp-opts");
+  const next = () => { state.surprise = null; sfx("flip"); renderSurpriseView(ws); };
+  opts.forEach((o, idx) => {
+    const b = document.createElement("button");
+    b.className = "option-btn";
+    b.textContent = `${idx + 1}. ${o.text}`;
+    b.onclick = async () => {
+      if (state.surprise.answered) return;
+      state.surprise.answered = true;
+      [...optsEl.children].forEach((ch, ci) => {
+        ch.disabled = true;
+        if (opts[ci].ok) ch.classList.add("correct");
+        else if (ci === idx && !o.ok) ch.classList.add("wrong");
+      });
+      reward(o.ok, b, { base: 25 });
+      let gained = false;
+      if (o.ok) {
+        g.surprise_wins = (g.surprise_wins || 0) + 1;
+        track("surprise");
+        gained = setMastery(mod.id, "unnamed");
+      }
+      const mystery = document.getElementById("mystery");
+      mystery.className = "mystery revealed";
+      mystery.innerHTML = `${ico(mod.pillarIcon)} ${ico(mod.icon)} ${esc(mod.title)}`;
+      document.getElementById("sp-after").innerHTML = `
+        <div class="explanation ${o.ok ? "good" : "bad"}">
+          <strong>${o.ok ? `${ico("check")} ¡La leíste!` : `${ico("cross")} Esta vez no.`}</strong> ${esc(drill.explanation)}
+          ${mod.essence ? `<div style="margin-top:8px;">${ico("gem")} <strong>Esencia:</strong> ${esc(mod.essence)}</div>` : ""}
+          ${gained ? `<div class="gain">${ico("star")} Estrella 2 desbloqueada: ${esc(mod.title)}</div>` : ""}
+        </div>
+        <div class="row-actions" style="margin-top:12px;">
+          <button class="btn-primary" id="sp-next">${ico("dice")} Siguiente sorpresa</button>
+          <button class="btn-secondary" id="sp-open">Abrir la técnica</button>
+        </div>
+      `;
+      document.getElementById("sp-next").onclick = next;
+      document.getElementById("sp-open").onclick = () => go("module", { activeModuleId: mod.id, expandedPillar: mod.pillarId });
+      document.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); next(); } };
+      await persistProgress();
+      renderSidebar();
+    };
+    optsEl.appendChild(b);
+  });
+  bindOptionKeys(optsEl);
+}
+
+/* ---------- Tarjetas SM-2 ---------- */
+
+function applySm2(cardId, quality) {
+  if (!state.progress.srs) state.progress.srs = {};
+  const prev = state.progress.srs[cardId] || { reps: 0, interval: 0, ease: 2.5, due: 0 };
+  let { reps, interval, ease } = prev;
+  if (quality < 3) {
+    reps = 0;
+    interval = quality === 1 ? 0.0007 : 1;
+  } else {
+    if (reps === 0) interval = 1;
+    else if (reps === 1) interval = 3;
+    else interval = Math.round(interval * ease);
+    reps += 1;
+  }
+  ease = Math.max(1.3, ease + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02)));
+  state.progress.srs[cardId] = { reps, interval, ease, due: Date.now() + interval * 86400000 };
+}
+
+function cardSource(card) {
+  const tags = card.tags || [];
+  if (!tags.includes("cerebro")) return "Base forense (Anki)";
+  if (tags.includes("poumpouras")) return "Cerebro · Poumpouras";
+  if (tags.includes("fbi")) return "Cerebro · FBI";
+  if (tags.includes("garcia")) return "Cerebro · J. M. García";
+  return "Cerebro de Persuasión";
+}
+
+function renderForensicView(ws) {
+  const srs = state.progress.srs || {};
+  const now = Date.now();
+  const source = state.cardSource || "todas";
+  const filtered = state.forensicCards
+    .filter(c => source === "todas" || (source === "cerebro" ? (c.tags || []).includes("cerebro") : !(c.tags || []).includes("cerebro")))
+    .filter(c => !state.forensicFilter || c.front.toLowerCase().includes(state.forensicFilter) || c.back.toLowerCase().includes(state.forensicFilter))
+    .sort((a, b) => ((srs[a.id]?.due || 0) - (srs[b.id]?.due || 0)));
+
+  const dueCount = filtered.filter(c => (srs[c.id]?.due || 0) <= now).length;
+  const idx = Math.min(state.forensicIndex, Math.max(0, filtered.length - 1));
+  const card = filtered[idx];
+  const cardSrs = card ? srs[card.id] : null;
+
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">Repaso inteligente · ${dueCount} pendientes hoy</span>
+      <h2>Tarjetas de Lectura en Frío y Deducción (${filtered.length})</h2>
+    </div>
+    <div class="forensic-controls">
+      <input class="search-input" id="forensic-search" placeholder="Filtrar (ej. mentira, Poumpouras, preguntas, Barnum...)" value="${esc(state.forensicFilter)}" />
+      <select class="search-input select-narrow" id="card-source">
+        <option value="todas" ${source === "todas" ? "selected" : ""}>Todas las fuentes</option>
+        <option value="cerebro" ${source === "cerebro" ? "selected" : ""}>Cerebro de Persuasión</option>
+        <option value="forense" ${source === "forense" ? "selected" : ""}>Base forense (Anki)</option>
+      </select>
+      <button class="btn-secondary" id="btn-prev-card">Anterior</button>
+      <button class="btn-primary" id="btn-next-card">Siguiente</button>
+    </div>
+    ${card ? `
+      <div class="flashcard">
+        <div class="metric-label">Tarjeta ${idx + 1} de ${filtered.length} · ${esc(cardSource(card))} ${cardSrs ? `· Intervalo: ${cardSrs.interval < 1 ? "1 min" : cardSrs.interval + "d"}` : "· Nueva"}</div>
+        <h3 class="flash-front">${esc(card.front)}</h3>
+        ${state.forensicReveal ? `<div class="flashcard-back">${esc(card.back)}</div>` : ""}
+        <div class="row-actions" style="margin-top:16px;">
+          <button class="btn-secondary" id="btn-toggle-reveal">${state.forensicReveal ? "Ocultar respuesta" : "Revelar análisis"}</button>
+          ${state.forensicReveal ? `
+            <button class="btn-secondary srs-btn" data-q="1">Otra vez (1m)</button>
+            <button class="btn-secondary srs-btn" data-q="2">Difícil (1d)</button>
+            <button class="btn-primary srs-btn" data-q="4">Bien</button>
+            <button class="btn-primary srs-btn" data-q="5">Fácil</button>
+          ` : ""}
+        </div>
+      </div>
+    ` : `<div class="card">No hay tarjetas que coincidan con el filtro.</div>`}
+  `;
+
+  document.getElementById("forensic-search").oninput = (e) => {
+    state.forensicFilter = e.target.value.toLowerCase();
+    state.forensicIndex = 0;
+    state.forensicReveal = false;
+    renderForensicView(ws);
+    const input = document.getElementById("forensic-search");
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  };
+  document.getElementById("card-source").onchange = (e) => {
+    state.cardSource = e.target.value;
+    state.forensicIndex = 0;
+    state.forensicReveal = false;
+    renderForensicView(ws);
+  };
+  document.getElementById("btn-prev-card").onclick = () => {
+    state.forensicIndex = Math.max(0, idx - 1);
+    state.forensicReveal = false;
+    renderForensicView(ws);
+  };
+  document.getElementById("btn-next-card").onclick = () => {
+    state.forensicIndex = Math.min(filtered.length - 1, idx + 1);
+    state.forensicReveal = false;
+    renderForensicView(ws);
+  };
+  const rev = document.getElementById("btn-toggle-reveal");
+  if (rev) {
+    rev.onclick = () => {
+      state.forensicReveal = !state.forensicReveal;
+      renderForensicView(ws);
+    };
+  }
+  ws.querySelectorAll(".srs-btn").forEach(btn => {
+    btn.onclick = async () => {
+      applySm2(card.id, Number(btn.dataset.q));
+      track("cards");
+      state.fxAnchor = btn.getBoundingClientRect();
+      sfx(Number(btn.dataset.q) >= 4 ? "ok" : "click");
+      await persistProgress();
+      state.forensicReveal = false;
+      state.forensicIndex = 0;
+      renderForensicView(ws);
+    };
+  });
+}
+
+/* ---------- Bitácora ---------- */
+
+function moduleOptions(selectedId) {
+  return state.curriculum.pillars.map(p => `
+    <optgroup label="${esc(p.name)}">
+      ${p.modules.map(m => `<option value="${esc(m.id)}" ${m.id === selectedId ? "selected" : ""}>${esc(m.title)}</option>`).join("")}
+    </optgroup>
+  `).join("");
+}
+
+function renderLogView(ws) {
+  const notes = state.progress.calibration_notes;
+  const prefill = state.logPrefillModule || "";
+  state.logPrefillModule = null;
+
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">${ico("notebook")} Bitácora · cada registro unido a una técnica da la estrella 3</span>
+      <h2>Tus observaciones en la vida real</h2>
+      <p class="muted small" style="margin-top:6px;">Un caso propio, aunque sea pequeño, afianza más que diez ajenos. Vincula cada registro a la técnica que usaste (o que debiste usar).</p>
+    </div>
+    <div class="card" style="margin-bottom:20px;">
+      <h3>Nueva Observación</h3>
+      <form class="log-form" id="log-form">
+        <select id="log-module">
+          <option value="">— Técnica aplicada (opcional) —</option>
+          ${moduleOptions(prefill)}
+        </select>
+        <input id="log-context" placeholder="Contexto (ej. Reunión de trabajo, cafetería)" required />
+        <textarea id="log-cue" rows="2" placeholder="Qué viste — solo hechos (ej. marca en la muñeca izquierda + parpadea más)" required></textarea>
+        <input id="log-hypothesis" placeholder="Qué crees que significa (algo que puedas comprobar)" required />
+        <input id="log-lesson" placeholder="Qué harías distinto la próxima vez (opcional)" />
+        <select id="log-outcome">
+          <option value="Confirmada">Confirmada</option>
+          <option value="Parcial">Parcial</option>
+          <option value="Refutada (aprendizaje)">Refutada (aprendizaje)</option>
+        </select>
+        <button class="btn-primary" type="submit">Guardar en bitácora</button>
+      </form>
+    </div>
+    <div id="log-list">
+      ${notes.map((n, i) => {
+        const mod = n.module ? findModule(n.module)?.mod : null;
+        return `
+          <div class="log-entry">
+            <div class="log-head">
+              <strong>${esc(n.context)}</strong>
+              <span class="outcome outcome-${n.outcome?.startsWith("Confirmada") ? "ok" : n.outcome?.startsWith("Parcial") ? "mid" : "bad"}">${esc(n.outcome)}</span>
+              <button class="link-btn log-del" data-idx="${i}" title="Eliminar registro">Eliminar</button>
+            </div>
+            ${mod ? `<div class="log-tech">Técnica: ${esc(mod.title)}</div>` : ""}
+            <div>Qué viste: ${esc(n.cue)}</div>
+            <div class="muted">Qué crees: ${esc(n.hypothesis)}</div>
+            ${n.lesson ? `<div class="muted">Lección: ${esc(n.lesson)}</div>` : ""}
+            ${n.date ? `<div class="log-date">${esc(new Date(n.date).toLocaleDateString("es-ES"))}</div>` : ""}
+          </div>
+        `;
+      }).join("") || "<p class='muted'>Aún no hay registros en la bitácora.</p>"}
+    </div>
+  `;
+
+  document.getElementById("log-form").onsubmit = async (e) => {
+    e.preventDefault();
+    const moduleId = document.getElementById("log-module").value;
+    state.progress.calibration_notes.unshift({
+      module: moduleId || null,
+      context: document.getElementById("log-context").value.trim(),
+      cue: document.getElementById("log-cue").value.trim(),
+      hypothesis: document.getElementById("log-hypothesis").value.trim(),
+      lesson: document.getElementById("log-lesson").value.trim(),
+      outcome: document.getElementById("log-outcome").value,
+      date: new Date().toISOString()
+    });
+    if (moduleId) setMastery(moduleId, "applied");
+    track("log");
+    sfx("quest");
+    state.fxAnchor = e.submitter ? e.submitter.getBoundingClientRect() : null;
+    if (e.submitter) burst(e.submitter, 50);
+    await persistProgress();
+    renderSidebar();
+    renderLogView(ws);
+  };
+
+  ws.querySelectorAll(".log-del").forEach(btn => {
+    btn.onclick = async () => {
+      if (!confirm("¿Eliminar este registro de la bitácora?")) return;
+      state.progress.calibration_notes.splice(Number(btn.dataset.idx), 1);
+      await persistProgress();
+      renderLogView(ws);
+    };
+  });
+}
+
+/* ---------- Casos ---------- */
+
+function renderSimulatorView(ws) {
+  const list = state.cases || [];
+  const filter = state.caseFilter || "todos";
+  const visible = list.map((c, i) => ({ c, i })).filter(({ c }) => filter === "todos" || (filter === "reales" ? c.real : !c.real));
+  if (!visible.length) {
+    ws.innerHTML = `<div class="card">No hay casos disponibles.</div>`;
+    return;
+  }
+  let pos = visible.findIndex(v => v.i === state.caseIndex);
+  if (pos < 0) pos = 0;
+  const { c } = visible[pos];
+  state.caseIndex = visible[pos].i;
+  const result = state.progress.case_results[c.id];
+
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">Caso con varias pistas · ${esc(c.difficulty)}</span>
+      ${c.real ? `<span class="level-pill pill-real">Caso real documentado</span>` : ""}
+      <h2>${esc(c.title)}</h2>
+    </div>
+    <div class="forensic-controls">
+      <select class="search-input select-narrow" id="case-filter">
+        <option value="todos" ${filter === "todos" ? "selected" : ""}>Todos los casos (${list.length})</option>
+        <option value="reales" ${filter === "reales" ? "selected" : ""}>Solo casos reales</option>
+        <option value="practica" ${filter === "practica" ? "selected" : ""}>Casos de práctica</option>
+      </select>
+      <button class="btn-secondary" id="btn-prev-case" ${pos === 0 ? "disabled" : ""}>Anterior</button>
+      <span class="timer-pill" style="align-self:center;">Caso ${pos + 1} de ${visible.length}${result ? ` · Mejor: ${result.best}/3` : ""}</span>
+      <button class="btn-primary" id="btn-next-case" ${pos >= visible.length - 1 ? "disabled" : ""}>Siguiente</button>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Escena Conductual</h3>
+        <div class="gif-frame"><img src="${esc(c.gif)}" alt="${esc(c.title)}" loading="lazy" /></div>
+      </div>
+      <div class="card">
+        <h3>Pistas Observables (Hechos)</h3>
+        <ul class="clue-list">${c.clues.map(clue => `<li class="clue-item">${esc(clue)}</li>`).join("")}</ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Entrenamiento en 3 Pasos (Holmes · Jane · L)</h3>
+      ${[1, 2, 3].map(n => `
+        <div class="${n > 1 ? "case-step" : ""}" id="sim-step-${n}" style="${n > 1 ? "display:none;" : ""}">
+          <p><strong>${esc(c[`step${n}_question`])}</strong></p>
+          <div class="drill-options" id="sim-opts-${n}"></div>
+        </div>
+      `).join("")}
+      <div class="explanation" id="sim-debrief" style="display:none;"></div>
+    </div>
+  `;
+
+  document.getElementById("case-filter").onchange = (e) => {
+    state.caseFilter = e.target.value;
+    state.caseIndex = -1;
+    renderSimulatorView(ws);
+  };
+  document.getElementById("btn-prev-case").onclick = () => {
+    state.caseIndex = visible[Math.max(0, pos - 1)].i;
+    renderSimulatorView(ws);
+  };
+  document.getElementById("btn-next-case").onclick = () => {
+    state.caseIndex = visible[Math.min(visible.length - 1, pos + 1)].i;
+    renderSimulatorView(ws);
+  };
+
+  let score = 0;
+  function wireStep(n) {
+    const el = document.getElementById(`sim-opts-${n}`);
+    const options = c[`step${n}_options`];
+    const correctIdx = c[`step${n}_correct`];
+    const order = shuffle(options.map((text, i) => ({ text, i })));
+    order.forEach(({ text, i: origIdx }) => {
+      const b = document.createElement("button");
+      b.className = "option-btn";
+      b.textContent = text;
+      b.onclick = async () => {
+        [...el.children].forEach((ch, cIdx) => {
+          ch.disabled = true;
+          if (order[cIdx].i === correctIdx) ch.classList.add("correct");
+          else if (ch === b) ch.classList.add("wrong");
+        });
+        if (origIdx === correctIdx) score += 1;
+        reward(origIdx === correctIdx, b, { base: 15 });
+        if (n < 3) {
+          document.getElementById(`sim-step-${n + 1}`).style.display = "block";
+          return;
+        }
+        const prev = state.progress.case_results[c.id];
+        state.progress.case_results[c.id] = { best: Math.max(prev?.best || 0, score), last: score, date: new Date().toISOString() };
+        track("case");
+        if (score === 3) setTimeout(() => confetti(), 200);
+        await persistProgress();
+        const deb = document.getElementById("sim-debrief");
+        deb.style.display = "block";
+        deb.innerHTML = `
+          <strong>${score === 3 ? `${ico("trophy")} ¡Caso cerrado!` : "Resultado:"} ${score}/3.</strong> ${esc(c.debrief)}
+          ${c.source ? `<div class="source-line">Fuente: ${esc(c.source)}</div>` : ""}
+          ${score === 3 && (!prev || prev.best < 3) ? `<div class="gain">${ico("trophy")} Caso resuelto sin errores</div>` : ""}
+        `;
+      };
+      el.appendChild(b);
+    });
+  }
+  [1, 2, 3].forEach(wireStep);
+}
+
+/* ---------- Laboratorio verbal ---------- */
+
+function renderVerbalLabView(ws) {
+  const { markers, items } = state.verbalLab;
+  if (!items.length) {
+    ws.innerHTML = `<div class="card">No se pudo cargar el banco del laboratorio verbal.</div>`;
+    return;
+  }
+  if (!state.verbalOrder || state.verbalOrder.length !== items.length) state.verbalOrder = shuffle(items.map((_, i) => i));
+  const item = items[state.verbalOrder[state.verbalIndex % items.length]];
+  const vs = state.progress.verbal_stats;
+  const precision = vs.hits + vs.misses ? Math.round((vs.hits / (vs.hits + vs.misses)) * 100) : null;
+  const selected = new Set();
+
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">Laboratorio verbal · Poumpouras · ${vs.total} analizadas · ${vs.perfect} perfectas${precision !== null ? ` · aciertos ${precision}%` : ""}</span>
+      <h2>Detector de frases que delatan</h2>
+      <p class="muted small" style="margin-top:6px;">Lee la declaración y marca TODAS las señales que aparecen. Las ámbar son alertas para seguir preguntando; las verdes son señales de verdad (solo funcionan en un sentido). Ninguno prueba nada por sí solo.</p>
+    </div>
+    <div class="card">
+      <h3>Contexto · ${(state.verbalIndex % items.length) + 1} de ${items.length}</h3>
+      <p class="muted" style="margin-bottom:10px;">${esc(item.context)}</p>
+      <blockquote class="statement">«${esc(item.statement)}»</blockquote>
+      <div class="chip-grid" id="chip-grid">
+        ${markers.map(m => `<button class="chip chip-${m.kind}" data-id="${esc(m.id)}">${esc(m.label)}</button>`).join("")}
+      </div>
+      <div class="row-actions">
+        <button class="btn-primary" id="btn-verbal-check">Evaluar</button>
+        <button class="btn-secondary" id="btn-verbal-next">Siguiente declaración</button>
+      </div>
+      <div class="explanation" id="verbal-exp" style="display:none;"></div>
+    </div>
+  `;
+
+  const grid = document.getElementById("chip-grid");
+  let checked = false;
+  grid.querySelectorAll(".chip").forEach(chip => {
+    chip.onclick = () => {
+      if (checked) return;
+      const id = chip.dataset.id;
+      if (selected.has(id)) selected.delete(id); else selected.add(id);
+      chip.classList.toggle("selected");
+    };
+  });
+
+  document.getElementById("btn-verbal-check").onclick = async () => {
+    if (checked) return;
+    checked = true;
+    const truth = new Set(item.markers);
+    let hits = 0;
+    let misses = 0;
+    grid.querySelectorAll(".chip").forEach(chip => {
+      const id = chip.dataset.id;
+      const isTrue = truth.has(id);
+      const isSel = selected.has(id);
+      chip.disabled = true;
+      if (isTrue && isSel) { chip.classList.add("hit"); hits += 1; }
+      else if (isTrue && !isSel) { chip.classList.add("missed"); misses += 1; }
+      else if (!isTrue && isSel) { chip.classList.add("false"); misses += 1; }
+    });
+    const perfect = misses === 0;
+    vs.total += 1;
+    vs.hits += hits;
+    vs.misses += misses;
+    if (perfect) vs.perfect += 1;
+    reward(perfect, document.getElementById("btn-verbal-check"), { base: 20 });
+    track("verbal");
+    await persistProgress();
+    const labels = item.markers.map(id => markers.find(m => m.id === id)?.label || id);
+    const exp = document.getElementById("verbal-exp");
+    exp.style.display = "block";
+    exp.innerHTML = `
+      <strong>${perfect ? `${ico("target")} ¡Lectura perfecta!` : `Aciertos: ${hits}/${truth.size} · errores: ${misses}.`}</strong>
+      <div style="margin-top:6px;">Señales presentes: ${labels.map(esc).join(" · ")}.</div>
+      <div style="margin-top:6px;">${esc(item.explanation)}</div>
+      <div class="legend"><span class="chip hit">acertado</span><span class="chip missed">no marcado</span><span class="chip false">falso positivo</span></div>
+    `;
+  };
+
+  document.getElementById("btn-verbal-next").onclick = () => {
+    state.verbalIndex += 1;
+    renderVerbalLabView(ws);
+  };
+}
+
+/* ---------- Guía de referencia ---------- */
+
+function renderGuideView(ws) {
+  const ref = state.reference;
+  const pillars = state.curriculum.pillars;
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">Guía rápida</span>
+      <h2>Mapa del Programa, Mitos y Reglas de Oro</h2>
+      <p class="muted small" style="margin-top:6px;">${esc(state.curriculum.program.philosophy)}</p>
+    </div>
+
+    <div class="pillar-map">
+      ${pillars.map(p => {
+        const done = p.modules.filter(m => state.progress.completed_modules.includes(m.id)).length;
+        return `
+          <button class="pillar-tile" data-pillar="${esc(p.id)}" style="${pc(p.color)}">
+            <span class="tile-ico">${ico(p.icon)}</span>
+            <div>
+              <div class="tile-title">${esc(p.name)}</div>
+              <div class="tile-desc">${esc(p.description)}</div>
+              <div class="tile-meta">${p.modules.length} módulos · ${done} dominados</div>
+            </div>
+          </button>
+        `;
+      }).join("")}
+    </div>
+
+    ${ref ? `
+      <div class="card" style="margin-top:18px;">
+        <h3>Mitos desmontados</h3>
+        <div class="myth-grid">
+          ${ref.myths.map(m => `
+            <div class="myth">
+              <div class="myth-false">${ico("cross")} ${esc(m.myth)}</div>
+              <div class="myth-true">${ico("check")} ${esc(m.truth)}</div>
+              <div class="source-line">${esc(m.source)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="grid-2 grid-even" style="margin-top:18px;">
+        <div class="card">
+          <h3>Los 4 niveles de dominio</h3>
+          <ol class="steps-list">
+            ${ref.mastery_levels.map(l => `<li><strong>${esc(l.name)}.</strong> ${esc(l.how)}</li>`).join("")}
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Prueba ética antes de aplicar</h3>
+          <ol class="steps-list">${ref.ethics.map(e => `<li>${esc(e)}</li>`).join("")}</ol>
+          <button class="btn-secondary" style="margin-top:12px;" id="btn-go-ethics">Abrir módulo de ética</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h3>Micro-hábitos diarios para entrenar el ojo</h3>
+        <ul class="theory-list">${ref.daily_habits.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
+      </div>
+    ` : ""}
+  `;
+
+  ws.querySelectorAll(".pillar-tile").forEach(tile => {
+    tile.onclick = () => {
+      go("world", { activePillar: tile.dataset.pillar, expandedPillar: tile.dataset.pillar });
+    };
+  });
+  const ethicsBtn = document.getElementById("btn-go-ethics");
+  if (ethicsBtn && findModule("cl_ethics")) {
+    ethicsBtn.onclick = () => go("module", { activeModuleId: "cl_ethics", expandedPillar: "defense" });
+  }
+}
+
+/* ---------- Rutina diaria ---------- */
+
+function weakestPillar() {
+  let worst = null;
+  for (const p of state.curriculum.pillars) {
+    const score = p.modules.reduce((acc, m) => acc + masteryCount(m.id), 0) / (p.modules.length * 4);
+    if (!worst || score < worst.score) worst = { p, score };
+  }
+  return worst?.p;
+}
+
+function renderRoutineView(ws) {
+  const daySeed = Math.floor(Date.now() / 86400000);
+  const weak = weakestPillar();
+  const pool = weak.modules.filter(m => !state.progress.completed_modules.includes(m.id));
+  const targetMod = (pool.length ? pool : weak.modules)[daySeed % (pool.length || weak.modules.length)];
+  const unsolved = state.cases.map((c, i) => ({ c, i })).filter(({ c }) => !(state.progress.case_results[c.id]?.best === 3));
+  const casePool = unsolved.length ? unsolved : state.cases.map((c, i) => ({ c, i }));
+  const target = casePool[daySeed % casePool.length];
+
+  const srs = state.progress.srs || {};
+  const now = Date.now();
+  const due = state.forensicCards.filter(c => srs[c.id] && srs[c.id].due <= now);
+  const fresh = state.forensicCards.filter(c => !srs[c.id]);
+  const off = (daySeed * 5) % Math.max(1, fresh.length);
+  const dailyCards = [...due, ...fresh.slice(off), ...fresh.slice(0, off)].slice(0, 5);
+
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">Práctica diaria · 12 minutos</span>
+      <h2>Rutina diaria de observación</h2>
+      <p class="muted small" style="margin-top:6px;">Enfocada en tu pilar más débil hoy: <strong>${esc(weak.name)}</strong>.</p>
+    </div>
+    <div class="grid-2 grid-even">
+      <div class="card">
+        <h3>1. Módulo del día (3 min)</h3>
+        <p><strong>${esc(targetMod.title)}</strong></p>
+        <p class="muted small" style="margin:6px 0 12px;">Lee la teoría, resuelve el drill y escribe tu explicación de nivel 4.</p>
+        <button class="btn-primary" id="routine-go-mod">Abrir módulo</button>
+      </div>
+      <div class="card">
+        <h3>2. Caso del día (4 min)</h3>
+        <p><strong>${esc(target.c.title)}</strong></p>
+        <p class="muted small" style="margin:6px 0 12px;">Separa los hechos, piensa una explicación y elige qué harías.</p>
+        <button class="btn-primary" id="routine-go-case">Abrir caso</button>
+      </div>
+    </div>
+    <div class="grid-2 grid-even">
+      <div class="card">
+        <h3>3. Laboratorio verbal (2 min)</h3>
+        <p class="muted small" style="margin-bottom:12px;">Analiza dos declaraciones y marca frases-trampa e indicadores de verdad.</p>
+        <button class="btn-secondary" id="routine-go-verbal">Ir al laboratorio</button>
+      </div>
+      <div class="card">
+        <h3>4. Hábito de campo (hoy)</h3>
+        <p class="muted small" style="margin-bottom:12px;">${esc(state.reference?.daily_habits?.[daySeed % (state.reference?.daily_habits?.length || 1)] || "Observa a una persona 60 s y anota cómo se comporta normalmente.")}</p>
+        <button class="btn-secondary" id="routine-go-log">Registrar en bitácora</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>5. Repaso activo: ${dailyCards.length} tarjetas (${due.length} vencidas)</h3>
+      <div class="stack">
+        ${dailyCards.map((c, idx) => `
+          <div class="log-entry">
+            <strong>${idx + 1}. ${esc(c.front)}</strong>
+            <div class="routine-ans" id="r-ans-${idx}" style="display:none;margin-top:8px;color:#cbd5e1;white-space:pre-wrap;">${esc(c.back)}</div>
+            <div style="margin-top:8px;"><button class="btn-secondary btn-sm routine-rev-btn" data-idx="${idx}">Revelar respuesta</button></div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+
+  document.getElementById("routine-go-mod").onclick = () => go("module", { activeModuleId: targetMod.id, expandedPillar: weak.id });
+  document.getElementById("routine-go-case").onclick = () => go("simulator", { caseIndex: target.i, caseFilter: "todos" });
+  document.getElementById("routine-go-verbal").onclick = () => go("verbal");
+  document.getElementById("routine-go-log").onclick = () => go("log");
+  ws.querySelectorAll(".routine-rev-btn").forEach(btn => {
+    btn.onclick = () => {
+      const el = document.getElementById(`r-ans-${btn.dataset.idx}`);
+      const open = el.style.display === "block";
+      el.style.display = open ? "none" : "block";
+      btn.textContent = open ? "Revelar respuesta" : "Ocultar respuesta";
+    };
+  });
+}
+
+/* ---------- Laboratorio sin audio ---------- */
+
+function renderSilentLabView(ws) {
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">Ejercicio real sin audio · Juan Manuel García / Ekman</span>
+      <h2>Laboratorio de Observación Sin Audio (60s)</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Escena o vídeo local (silenciado)</h3>
+        <div style="margin-bottom:10px;">
+          <input type="file" id="silent-video-input" accept="video/*" class="file-input" />
+        </div>
+        <div class="gif-frame" id="silent-stage">
+          <img id="silent-gif" src="assets/gifs/silent_observation_lab.gif" alt="Escena sin audio" />
+          <video id="silent-video" controls muted style="display:none;max-width:100%;max-height:300px;border-radius:6px;"></video>
+        </div>
+        <div class="row-actions" style="margin-top:10px;">
+          <button class="btn-secondary" id="btn-silent-60s">Iniciar cronómetro 60s</button>
+          <button class="btn-secondary" id="btn-toggle-audio" style="display:none;">Activar audio para comprobar</button>
+          <span class="timer-pill" id="silent-timer">60s</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>2. Anota solo hechos y qué señales coinciden</h3>
+        <form class="log-form" id="silent-form">
+          <input id="silent-context" placeholder="Escena observada (ej. entrevista de TV sin sonido)" required />
+          <textarea id="silent-facts" rows="3" placeholder="Hechos puros con tiempo (ej. 0:12 cruzó pies, 0:24 comprimió labios, 0:40 tocó cuello)" required></textarea>
+          <input id="silent-hypothesis" placeholder="Qué crees que sentía o quería" required />
+          <select id="silent-outcome">
+            <option value="Confirmada">Confirmada al revisar el audio</option>
+            <option value="Parcial">Parcial</option>
+            <option value="Refutada (aprendizaje)">Refutada (aprendizaje)</option>
+          </select>
+          <button class="btn-primary" type="submit">Guardar en bitácora</button>
+        </form>
+      </div>
+    </div>
+  `;
+
+  const videoInput = document.getElementById("silent-video-input");
+  const videoEl = document.getElementById("silent-video");
+  const gifEl = document.getElementById("silent-gif");
+  const audioBtn = document.getElementById("btn-toggle-audio");
+
+  videoInput.onchange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    videoEl.src = URL.createObjectURL(file);
+    videoEl.muted = true;
+    videoEl.style.display = "block";
+    gifEl.style.display = "none";
+    audioBtn.style.display = "inline-block";
+    videoEl.play();
+  };
+
+  audioBtn.onclick = () => {
+    videoEl.muted = !videoEl.muted;
+    audioBtn.textContent = videoEl.muted ? "Activar audio para comprobar" : "Silenciar audio";
+  };
+
+  let sTimer = null;
+  document.getElementById("btn-silent-60s").onclick = () => {
+    clearInterval(sTimer);
+    let left = 60;
+    const pill = document.getElementById("silent-timer");
+    pill.textContent = `${left}s`;
+    sTimer = setInterval(() => {
+      left -= 1;
+      pill.textContent = left <= 0 ? "Tiempo — ¿qué crees que pasa?" : `${left}s`;
+      if (left <= 0) clearInterval(sTimer);
+    }, 1000);
+  };
+
+  document.getElementById("silent-form").onsubmit = async (e) => {
+    e.preventDefault();
+    state.progress.calibration_notes.unshift({
+      module: null,
+      context: `[Sin Audio] ${document.getElementById("silent-context").value.trim()}`,
+      cue: document.getElementById("silent-facts").value.trim(),
+      hypothesis: document.getElementById("silent-hypothesis").value.trim(),
+      outcome: document.getElementById("silent-outcome").value,
+      date: new Date().toISOString()
+    });
+    track("log");
+    sfx("quest");
+    await persistProgress();
+    go("log");
+  };
+}
+
+/* ---------- Desempeño ---------- */
+
+function renderStatsView(ws) {
+  const p = state.progress;
+  const srs = p.srs || {};
+  const mods = allModules();
+  const levelCounts = [0, 0, 0, 0, 0];
+  mods.forEach(m => { levelCounts[masteryCount(m.id)] += 1; });
+  const vs = p.verbal_stats;
+  const verbalPrec = vs.hits + vs.misses ? `${Math.round((vs.hits / (vs.hits + vs.misses)) * 100)}%` : "—";
+  const casesSolved = Object.values(p.case_results).filter(r => r.best === 3).length;
+  const flash = p.flash_stats || { total: 0, correct: 0 };
+
+  const pillarRows = state.curriculum.pillars.map(pl => {
+    const total = pl.modules.length;
+    const masteryPts = pl.modules.reduce((acc, m) => acc + masteryCount(m.id), 0);
+    const pct = total ? Math.round((masteryPts / (total * 4)) * 100) : 0;
+    const drills = pl.modules.map(m => p.drill_results[m.id]).filter(v => v !== undefined);
+    const ok = drills.filter(Boolean).length;
+    const acc = drills.length ? `${Math.round((ok / drills.length) * 100)}%` : "sin drills";
+    return `
+      <div class="pillar-row">
+        <div class="pillar-row-head">
+          <strong>${esc(pl.name)}</strong>
+          <span class="timer-pill">Dominio ${pct}% · Precisión ${acc}</span>
+        </div>
+        <div class="bar"><div style="width:${pct}%;"></div></div>
+      </div>
+    `;
+  }).join("");
+
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">Tu progreso · ${computeXp()} XP</span>
+      <h2>Desempeño por Habilidad y Pilar</h2>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><span class="kpi-label">Tarjetas estudiadas</span><span class="kpi-value">${Object.keys(srs).length}<small>/${state.forensicCards.length}</small></span></div>
+      <div class="kpi"><span class="kpi-label">Registros en bitácora</span><span class="kpi-value">${p.calibration_notes.length}</span></div>
+      <div class="kpi"><span class="kpi-label">Casos perfectos</span><span class="kpi-value">${casesSolved}<small>/${state.cases.length}</small></span></div>
+      <div class="kpi"><span class="kpi-label">Precisión verbal</span><span class="kpi-value">${verbalPrec}</span></div>
+      <div class="kpi"><span class="kpi-label">Flash test</span><span class="kpi-value">${flash.total ? Math.round((flash.correct / flash.total) * 100) + "%" : "—"}</span></div>
+      <div class="kpi"><span class="kpi-label">Arena superada</span><span class="kpi-value">${p.challenge_wins || 0}</span></div>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <h3>Distribución de dominio (${mods.length} técnicas)</h3>
+      <div class="level-dist">
+        ${levelCounts.map((n, lvl) => `
+          <div class="level-col">
+            <div class="level-bar"><div style="height:${mods.length ? Math.round((n / mods.length) * 100) : 0}%;"></div></div>
+            <div class="level-num">${n}</div>
+            <div class="level-name">${lvl === 0 ? "Sin empezar" : `${lvl} de 4 niveles`}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+    <div class="card">
+      <h3>Dominio por pilar</h3>
+      ${pillarRows}
+    </div>
+  `;
+}
+
+/* ---------- Flash test ---------- */
+
+const FLASH_ITEMS = [
+  { gif: "assets/gifs/pj_microexpressions.gif", cue: "Una sola esquina del labio sube y luego aparece una sonrisa educada", answer: "Desprecio rápido tapado con una sonrisa social", options: ["Desprecio rápido tapado con una sonrisa social", "Alegría de verdad", "Miedo fuerte"] },
+  { gif: "assets/gifs/pj_fade_period_cluster.gif", cue: "Sonrisa amplia sin arrugas en los ojos que se apaga de golpe", answer: "Sonrisa social (fingida): lo real se apaga despacio", options: ["Sonrisa social (fingida): lo real se apaga despacio", "Emoción real que dura", "Sorpresa de verdad"] },
+  { gif: "assets/gifs/pj_jaw_lips_tension.gif", cue: "Mandíbula apretada, labios apretados y un hombro levantado", answer: "Se aguanta un desacuerdo y tiene dudas", options: ["Se aguanta un desacuerdo y tiene dudas", "Está totalmente relajado", "Está entusiasmado"] },
+  { gif: "assets/gifs/pj_pacifiers_blink.gif", cue: "Deja de parpadear, se toca el cuello y luego parpadea muchas veces seguidas", answer: "Momento de estrés y un gesto para calmarse", options: ["Momento de estrés y un gesto para calmarse", "Aburrimiento", "Está de acuerdo en todo"] },
+  { gif: "assets/gifs/pj_proxemics_barriers.gif", cue: "Echa el cuerpo hacia atrás, gira los hombros y pone la taza o la libreta en medio", answer: "Pone una barrera porque está incómodo o no está de acuerdo", options: ["Pone una barrera porque está incómodo o no está de acuerdo", "Tiene mucho interés", "Tiene frío"] },
+  { gif: "assets/gifs/l_falsification.gif", cue: "La parte de arriba del cuerpo quieta y rígida mientras los dedos aprietan la silla", answer: "Finge calma, pero los nervios se escapan por las manos", options: ["Finge calma, pero los nervios se escapan por las manos", "Calma natural y segura", "Sueño o cansancio"] },
+  { gif: "assets/gifs/sh_room_reading.gif", cue: "Un rectángulo limpio en el polvo y la silla mirando a la puerta", answer: "Alguien quitó algo hace poco y prefiere vigilar la entrada", options: ["Alguien quitó algo hace poco y prefiere vigilar la entrada", "La habitación lleva meses sin usarse", "Alguien lee los libros cada día"] },
+  { gif: "assets/gifs/pj_breathing_physiology.gif", cue: "Respira alto en el pecho, se le ve el pulso en el cuello y se humedece los labios", answer: "Su cuerpo se ha puesto en alerta con ese tema", options: ["Su cuerpo se ha puesto en alerta con ese tema", "Está muy relajado", "No le interesa el tema"] },
+  { gif: "assets/gifs/pj_truth_plane_angle.gif", cue: "Palmas abiertas a la altura del ombligo y cuerpo un poco de lado", answer: "Postura que da confianza y no enfrenta", options: ["Postura que da confianza y no enfrenta", "Quiere imponerse", "Esconde algo"] },
+  { gif: "assets/gifs/sh_body_marks.gif", cue: "Cara morena, muñeca con una franja clara y un agujero del cinturón gastado", answer: "Pasó tiempo al sol con ropa que cubre y cambió de talla hace poco", options: ["Pasó tiempo al sol con ropa que cubre y cambió de talla hace poco", "Es moreno de nacimiento", "Viene de la playa"] },
+  { gif: "assets/gifs/sh_personal_objects.gif", cue: "Arañazos alrededor del cargador del móvil y una tarjeta de gimnasio muy gastada", answer: "Carga el móvil a oscuras o con prisa y va mucho al gimnasio", options: ["Carga el móvil a oscuras o con prisa y va mucho al gimnasio", "El móvil es nuevo", "Nunca va al gimnasio"] },
+  { gif: "assets/gifs/pj_peripheral_vision.gif", cue: "Ella no gira la cabeza, pero nota a quien se levanta y a quien deja una bolsa", answer: "Usa el rabillo del ojo: lo capta todo sin reaccionar", options: ["Usa el rabillo del ojo: lo capta todo sin reaccionar", "No se ha dado cuenta de nada", "Está vigilando a una sola persona"] },
+  { gif: "assets/gifs/pj_muscle_reading.gif", cue: "El brazo se tensa al ir a la izquierda y se relaja hacia la estantería", answer: "El cuerpo «empuja» sin querer hacia el lugar escondido", options: ["El cuerpo «empuja» sin querer hacia el lugar escondido", "La persona está cansada", "El objeto está a la izquierda"] }
+];
+
+function renderFlashTestView(ws) {
+  const stats = state.progress.flash_stats || { total: 0, correct: 0 };
+  const idx = state.flashIndex || 0;
+  const item = FLASH_ITEMS[idx % FLASH_ITEMS.length];
+  const acc = stats.total ? `${Math.round((stats.correct / stats.total) * 100)}%` : "—";
+
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">Percepción rápida · aciertos: ${acc} (${stats.correct}/${stats.total})</span>
+      <h2>Flash Test de Microseñales (200 ms – 1000 ms)</h2>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <div class="forensic-controls" style="margin-bottom:12px;">
+        <select id="flash-speed" class="search-input select-narrow">
+          <option value="200">200 ms (microexpresión real)</option>
+          <option value="500" selected>500 ms (rápido)</option>
+          <option value="1000">1000 ms (base)</option>
+        </select>
+        <button class="btn-primary" id="btn-flash-start">Iniciar destello</button>
+        <button class="btn-secondary" id="btn-flash-next">Siguiente señal</button>
+      </div>
+      <div class="gif-frame" id="flash-stage">
+        <img id="flash-img" src="${esc(item.gif)}" alt="Flash cue" style="display:none;" />
+        <div id="flash-msg" class="gif-placeholder">Pulsa «Iniciar destello» para observar la señal durante unos milisegundos.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Identifica la señal observada</h3>
+      <div class="drill-options" id="flash-options"></div>
+      <div class="explanation" id="flash-exp" style="display:none;"></div>
+    </div>
+  `;
+
+  document.getElementById("btn-flash-start").onclick = () => {
+    const ms = Number(document.getElementById("flash-speed").value);
+    const img = document.getElementById("flash-img");
+    const msg = document.getElementById("flash-msg");
+    msg.style.display = "none";
+    img.style.display = "block";
+    setTimeout(() => {
+      img.style.display = "none";
+      msg.style.display = "block";
+      msg.textContent = `Destello completado (${ms} ms). Selecciona qué viste.`;
+    }, ms);
+  };
+
+  document.getElementById("btn-flash-next").onclick = () => {
+    state.flashIndex = ((state.flashIndex || 0) + 1) % FLASH_ITEMS.length;
+    renderFlashTestView(ws);
+  };
+
+  const opts = document.getElementById("flash-options");
+  shuffle(item.options).forEach(opt => {
+    const b = document.createElement("button");
+    b.className = "option-btn";
+    b.textContent = opt;
+    b.onclick = async () => {
+      const ok = opt === item.answer;
+      [...opts.children].forEach(ch => {
+        ch.disabled = true;
+        if (ch.textContent === item.answer) ch.classList.add("correct");
+        else if (ch === b && !ok) ch.classList.add("wrong");
+      });
+      const exp = document.getElementById("flash-exp");
+      exp.style.display = "block";
+      exp.innerHTML = `<strong>${ok ? "Acierto:" : "Revisa la señal:"}</strong> ${esc(item.cue)} → <em>${esc(item.answer)}</em>.`;
+      if (!state.progress.flash_stats) state.progress.flash_stats = { total: 0, correct: 0 };
+      state.progress.flash_stats.total += 1;
+      if (ok) state.progress.flash_stats.correct += 1;
+      reward(ok, b, { base: 15 });
+      if (ok) track("flash");
+      await persistProgress();
+    };
+    opts.appendChild(b);
+  });
+}
+
+/* ---------- Niveles ---------- */
+
+function renderLevelsView(ws) {
+  const levels = [
+    { key: "Nivel 1", title: "Nivel 1 — Lo básico", desc: "Entrenar la atención (juego de Kim, mirar sin que se note), leer manos y zapatos en orden lugar → cuerpo → gesto, saber qué es normal en cada persona y usar esto con ética." },
+    { key: "Nivel 2", title: "Nivel 2 — Practicando", desc: "Palacio mental, piel y objetos personales, gestos rápidos de la cara, mirada, distancias, conexión, empezar por lo más común, buenas preguntas y que no te lean." },
+    { key: "Nivel 3", title: "Nivel 3 — Avanzado", desc: "Leer lugares, leer los músculos, practicar con cartas, patrones en la rutina, palabras que delatan, tipos de mentira, empatía que calma (FBI), la voz y tus propios errores al leer." },
+    { key: "Nivel 4", title: "Nivel 4 — Experto", desc: "Ir del efecto a la causa, pensar varias jugadas adelante, leer en vivo, entrevistar a dos personas juntas, el método Scharff y reconocer un interrogatorio de presión." }
+  ];
+  const mods = allModules();
+
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">Tu avance por niveles · ${computeXp()} XP</span>
+      <h2>Ruta de Entrenamiento (Nivel 1 → Nivel 4)</h2>
+    </div>
+    ${levels.map(lv => {
+      const list = mods.filter(m => m.level.startsWith(lv.key));
+      const done = list.filter(m => state.progress.completed_modules.includes(m.id)).length;
+      return `
+        <div class="card" style="margin-bottom:16px;">
+          <div class="pillar-row-head">
+            <h3 style="margin:0;">${esc(lv.title)}</h3>
+            <span class="timer-pill">${done} / ${list.length} dominados</span>
+          </div>
+          <p class="muted small" style="margin:6px 0 12px;">${esc(lv.desc)}</p>
+          <div class="level-grid">
+            ${list.map(m => {
+              const isDone = state.progress.completed_modules.includes(m.id);
+              return `
+                <button class="option-btn level-mod-btn ${isDone ? "correct" : ""}" data-id="${esc(m.id)}">
+                  <div class="lvl-title">${esc(m.title)} ${isDone ? ico("check") : ""}</div>
+                  <div class="lvl-meta">${esc(m.pillarName)} ${masteryDots(m.id)}</div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }).join("")}
+  `;
+
+  ws.querySelectorAll(".level-mod-btn").forEach(btn => {
+    btn.onclick = () => go("module", { activeModuleId: btn.dataset.id });
+  });
+}
+
+/* ---------- Arena 60s (nivel 2: reconocer sin nombre) ---------- */
+
+function renderChallengesView(ws) {
+  const bestStreak = state.progress.best_streak || 0;
+  const wins = state.progress.challenge_wins || 0;
+  const levelFilter = state.challengeLevel || "Todos";
+  const pillarFilter = state.challengePillar || "todos";
+
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">Arena 60 s · mejor racha: ${bestStreak} · retos superados: ${wins}</span>
+      <h2>Desafíos Cronometrados — Reconocer sin Nombre</h2>
+      <p class="muted small" style="margin-top:6px;">El nombre de la técnica se oculta hasta que respondes: cada acierto desbloquea el nivel 2 de dominio de esa técnica.</p>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <div class="forensic-controls" style="margin-bottom:0;">
+        <select id="chal-level" class="search-input select-narrow">
+          ${["Todos", "Nivel 1", "Nivel 2", "Nivel 3", "Nivel 4"].map(l => `<option value="${l}" ${levelFilter === l ? "selected" : ""}>${l === "Todos" ? "Todos los niveles" : l}</option>`).join("")}
+        </select>
+        <select id="chal-pillar" class="search-input select-narrow">
+          <option value="todos">Todos los pilares</option>
+          ${state.curriculum.pillars.map(p => `<option value="${esc(p.id)}" ${pillarFilter === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}
+        </select>
+        <button class="btn-primary" id="btn-start-challenge">Iniciar desafío (5 preguntas · 3 vidas)</button>
+      </div>
+    </div>
+    <div id="challenge-arena"></div>
+  `;
+
+  document.getElementById("chal-level").onchange = (e) => { state.challengeLevel = e.target.value; };
+  document.getElementById("chal-pillar").onchange = (e) => { state.challengePillar = e.target.value; };
+
+  document.getElementById("btn-start-challenge").onclick = () => {
+    const lv = document.getElementById("chal-level").value;
+    const pil = document.getElementById("chal-pillar").value;
+    const filtered = allModules()
+      .filter(m => lv === "Todos" || m.level.startsWith(lv))
+      .filter(m => pil === "todos" || m.pillarId === pil);
+    const pool = filtered.flatMap(m => drillsOf(m).map(d => ({ ...d, modId: m.id, modTitle: m.title, gif: m.gif })));
+    const arena = document.getElementById("challenge-arena");
+    if (pool.length < 5) {
+      arena.innerHTML = `<div class="card">No hay suficientes ejercicios con ese filtro. Amplía nivel o pilar.</div>`;
+      return;
+    }
+    const deck = shuffle(pool).slice(0, 5);
+
+    let qIdx = 0;
+    let lives = 3;
+    let streak = 0;
+    let maxStreak = 0;
+    let score = 0;
+    let timeLeft = 60;
+    let finished = false;
+
+    const timer = setInterval(() => {
+      if (finished) return;
+      timeLeft -= 1;
+      const tEl = document.getElementById("arena-timer");
+      if (tEl) tEl.textContent = `${timeLeft}s`;
+      if (timeLeft <= 0) finishArena("Tiempo agotado");
+    }, 1000);
+    state.arenaTimer = timer;
+
+    async function finishArena(reason) {
+      if (finished) return;
+      finished = true;
+      clearInterval(timer);
+      const passed = score >= 4 && lives > 0;
+      if (passed) state.progress.challenge_wins = (state.progress.challenge_wins || 0) + 1;
+      if (maxStreak > (state.progress.best_streak || 0)) state.progress.best_streak = maxStreak;
+      track("arena");
+      if (passed) {
+        sfx("achv");
+        setTimeout(() => confetti(), 150);
+      }
+      await persistProgress();
+      renderSidebar();
+      arena.innerHTML = `
+        <div class="card">
+          <h3>${passed ? `${ico("trophy")} ¡Desafío superado!` : `${ico("swords")} Desafío finalizado`}</h3>
+          <p style="margin:10px 0;">Motivo: <strong>${esc(reason)}</strong> · Aciertos: <strong>${score}/5</strong> · Racha máxima: <strong>${maxStreak}</strong></p>
+          <button class="btn-primary" id="btn-retry-arena">Jugar otro desafío</button>
+        </div>
+      `;
+      document.getElementById("btn-retry-arena").onclick = () => renderChallengesView(ws);
+    }
+
+    function renderQ() {
+      if (finished) return;
+      if (lives <= 0) return finishArena("Sin vidas");
+      if (qIdx >= deck.length) return finishArena("Completado");
+      const q = deck[qIdx];
+      const opts = shuffle(q.options.map((t, i) => ({ t, ok: i === q.correct_index })));
+      arena.innerHTML = `
+        <div class="card">
+          <div class="pillar-row-head" style="margin-bottom:12px;">
+            <span class="timer-pill">Pregunta ${qIdx + 1}/5 · <span id="arena-tech">técnica oculta</span></span>
+            <span class="timer-pill">${ico("heart").repeat(lives)}${ico("heart", "ico-off").repeat(3 - lives)} · Racha ${streak} · ${ico("stopwatch")} <span id="arena-timer">${timeLeft}s</span></span>
+          </div>
+          <div class="scenario">${esc(q.scenario)}</div>
+          <p><strong>${esc(q.question)}</strong></p>
+          <div class="drill-options" id="arena-opts"></div>
+          <div class="explanation" id="arena-exp" style="display:none;"></div>
+        </div>
+      `;
+      const optsEl = document.getElementById("arena-opts");
+      opts.forEach((o, i) => {
+        const b = document.createElement("button");
+        b.className = "option-btn";
+        b.textContent = o.t;
+        b.onclick = () => {
+          [...optsEl.children].forEach((ch, ci) => {
+            ch.disabled = true;
+            if (opts[ci].ok) ch.classList.add("correct");
+            else if (ci === i && !o.ok) ch.classList.add("wrong");
+          });
+          let gained = false;
+          if (o.ok) {
+            score += 1;
+            streak += 1;
+            maxStreak = Math.max(maxStreak, streak);
+            gained = setMastery(q.modId, "unnamed");
+          } else {
+            lives -= 1;
+            streak = 0;
+          }
+          reward(o.ok, b, { base: 15 });
+          persistProgress();
+          document.getElementById("arena-tech").textContent = q.modTitle;
+          const exp = document.getElementById("arena-exp");
+          exp.style.display = "block";
+          exp.innerHTML = `${esc(q.explanation)}${gained ? `<div class="gain">${ico("star")} Estrella 2: ${esc(q.modTitle)}</div>` : ""}<br><button class="btn-primary" id="arena-next" style="margin-top:8px;">Continuar</button>`;
+          document.getElementById("arena-next").onclick = () => { qIdx += 1; renderQ(); };
+        };
+        optsEl.appendChild(b);
+      });
+    }
+
+    renderQ();
+  };
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+init();

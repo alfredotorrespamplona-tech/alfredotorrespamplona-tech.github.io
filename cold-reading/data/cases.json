@@ -1,0 +1,592 @@
+[
+  {
+    "id": "case_01",
+    "title": "Caso 1: El Socio con Prisa en la Cafetería",
+    "difficulty": "Nivel 1 — Observar + distancias",
+    "gif": "assets/gifs/pj_proxemics_barriers.gif",
+    "clues": [
+      "Llega con el cuello de la camisa mal doblado del lado derecho y sin reloj, aunque tiene una marca pálida circular en la muñeca izquierda.",
+      "Al sentarse, coloca su maletín y taza justo en el centro de la mesa entre ambos.",
+      "Cuando mencionas el presupuesto del trimestre, sonríe solo con la boca (ojos neutros) y su pie derecho gira hacia la puerta.",
+      "Responde «todo está perfecto» en menos de un segundo, sin dar ningún detalle."
+    ],
+    "step1_question": "Paso 1 (Método L): ¿Cuál afirmación es un HECHO PURO y no una interpretación?",
+    "step1_options": [
+      "Colocó el maletín y la taza en el centro de la mesa y giró su pie derecho hacia la puerta.",
+      "Está ocultando un fraude financiero porque tiene prisa.",
+      "Odia trabajar contigo y quiere renunciar hoy."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2 (Juntar pistas: Holmes + Jane): ¿Qué explicación explica mejor los 4 datos juntos?",
+    "step2_options": [
+      "Salió con prisa hoy (cuello/sin reloj) y el tema del presupuesto le genera incomodidad o deseo de cerrar rápido la charla.",
+      "Está completamente relajado y quiere alargar la reunión dos horas.",
+      "Acaba de comprar una camisa nueva y es zurdo."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3 (Siguiente paso — Poumpouras / L): ¿Cuál es tu mejor siguiente movimiento?",
+    "step3_options": [
+      "Guardar 3–4 segundos de silencio tranquilo tras su «todo está perfecto» y luego hacer una pregunta abierta sobre un punto específico del presupuesto.",
+      "Acusarlo directamente de mentir porque giró el pie.",
+      "Cambiar de tema al clima para no incomodarlo."
+    ],
+    "step3_correct": 0,
+    "debrief": "El conjunto de pistas de prisa (cuello + muñeca sin reloj) más barrera física (maletín/taza) y sonrisa no-Duchenne indica tensión localizada. El silencio controlado evita confrontar y lo invita a ampliar."
+  },
+  {
+    "id": "case_02",
+    "title": "Caso 2: La Historia Demasiado Perfecta",
+    "difficulty": "Nivel 2 — Método Verbal (Poumpouras)",
+    "gif": "assets/gifs/pj_poumpouras_linearity.gif",
+    "clues": [
+      "Al preguntarle cómo ocurrió el retraso de la entrega, da un relato muy corto, fluido y sin ningún contratiempo menor.",
+      "No se corrige en ningún detalle ni cita lo que dijo el transportista.",
+      "Cuando le preguntas qué hizo exactamente 10 minutos antes de llamar al cliente, repite tu pregunta («¿Que qué hice 10 minutos antes?») y se toca el cuello.",
+      "Durante esa pausa su parpadeo cae casi a cero y al terminar parpadea 5 veces seguidas."
+    ],
+    "step1_question": "Paso 1 (Método L): ¿Qué dato es estrictamente observable?",
+    "step1_options": [
+      "Repitió la pregunta antes de responder, se tocó el cuello y parpadeó 5 veces seguidas al terminar.",
+      "Está mintiendo por omisión porque es una persona deshonesta.",
+      "Olvidó llamar al cliente por pereza."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2 (Diagnóstico): ¿Qué indica la combinación de relato sin tropiezos + bloqueo al romper el orden?",
+    "step2_options": [
+      "El relato pudo ser ensayado de forma lineal; al pedir un punto intermedio subió el esfuerzo mental y apareció un gesto apaciguador.",
+      "Es señal segura de que dice la verdad porque su historia no tiene errores.",
+      "Tiene alergia en el cuello."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3 (Verificación — Poumpouras): ¿Qué debes hacer ahora?",
+    "step3_options": [
+      "Pedir datos verificables concretos (hora exacta de la llamada, nombre de quien recibió, comprobante) sin acusar.",
+      "Dar por cerrado el caso porque ya detectaste un gesto en el cuello.",
+      "Interrumpirlo cada 5 segundos para presionarlo."
+    ],
+    "step3_correct": 0,
+    "debrief": "Según Poumpouras, el objetivo no es forzar una confesión por un gesto, sino usar la ruptura de linealidad para detectar dónde hay carga mental y luego verificar hechos independientes."
+  },
+  {
+    "id": "case_03",
+    "title": "Caso 3: El Candidato en Entrevista",
+    "difficulty": "Nivel 2 — Leer cara y cuerpo",
+    "gif": "assets/gifs/pj_jaw_lips_tension.gif",
+    "clues": [
+      "Durante los primeros 3 minutos de charla neutra gesticula amplio con palmas abiertas y parpadea ~16 veces por minuto.",
+      "Al mencionar a su antiguo jefe, sus manos bajan al regazo y aprieta brevemente la mandíbula.",
+      "Dice «nos separamos en excelentes términos», pero comprime ambos labios hacia adentro y su hombro izquierdo sube ligeramente.",
+      "Apenas pasas a la siguiente pregunta, su sonrisa vuelve de golpe sin transición gradual."
+    ],
+    "step1_question": "Paso 1 (Lo normal en él): ¿Por qué sabemos que bajar las manos y apretar la mandíbula es relevante aquí?",
+    "step1_options": [
+      "Porque se desvía claramente de su forma de actuar de antes (gesticulación amplia y relajada) justo al tocar el tema del exjefe.",
+      "Porque apretar la mandíbula siempre significa despido.",
+      "Porque todas las personas mienten cuando bajan las manos."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2 (Lectura): ¿Qué pasa por su mente al hablar de su antiguo jefe?",
+    "step2_options": [
+      "Contiene frustración o desacuerdo (mandíbula + labios comprimidos) y duda de la frase positiva que acaba de decir (asimetría de hombro).",
+      "Siente admiración profunda y total tranquilidad.",
+      "Tiene frío en la sala."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3 (Sondeo — Patrick Jane): ¿Cómo profundizas sin ponerlo a la defensiva?",
+    "step3_options": [
+      "Colocarte en ángulo cómodo, usar palmas abiertas y decir: «Es normal que con jefes exigentes haya roces de estilo; ¿en qué punto chocaban más?»",
+      "Decirle: «Vi tu mandíbula tensa, dime por qué te despidieron».",
+      "Anotar que es conflictivo y terminar la entrevista."
+    ],
+    "step3_correct": 0,
+    "debrief": "Validar la tensión sin acusar (estilo Patrick Jane) permite que el candidato confirme la fricción real con su exjefe."
+  },
+  {
+    "id": "case_04",
+    "title": "Caso 4: La Filtración Silenciosa",
+    "difficulty": "Nivel 3 — Estrategia (Método L)",
+    "gif": "assets/gifs/l_scan_cadence.gif",
+    "clues": [
+      "Tres personas (A, B y C) tienen acceso a un borrador confidencial que apareció filtrado ayer.",
+      "Al entrar a la sala de reunión, B camina rápido y encorvado, pero al verte sonríe de golpe y acomoda su chaqueta.",
+      "Durante la charla, A habla en voz pasiva («el documento no fue compartido por mi equipo») y repite «para ser honesto».",
+      "C permanece callado observando a A y B sin interrumpir."
+    ],
+    "step1_question": "Paso 1 (Sin prejuicios — L): ¿Cuál sería el error más grave en este punto?",
+    "step1_options": [
+      "Concluir al 100% que A es culpable solo por su lenguaje distanciador, o que B es culpable por su ajuste al entrar.",
+      "Mantener abiertas las explicaciones A, B y C con probabilidades provisionales.",
+      "Registrar por separado los hechos de A, B y C."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2 (Evaluación): ¿Qué revelan las señales observadas hasta ahora?",
+    "step2_options": [
+      "Tanto A (lenguaje distanciador) como B (ajuste brusco al ser observado) muestran señales de tensión, pero ninguno es prueba concluyente.",
+      "C es culpable seguro porque está callado.",
+      "Nadie está tenso en la sala."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3 (Prueba Silenciosa — L): ¿Qué acción discrimina objetivamente quién filtra?",
+    "step3_options": [
+      "Entregar una versión del siguiente borrador con un dato distinto (fecha o cifra) a cada persona y esperar a ver cuál aparece filtrada.",
+      "Interrogar a gritos a A frente a B y C.",
+      "Despedir a B por acomodarse la chaqueta."
+    ],
+    "step3_correct": 0,
+    "debrief": "L combina la observación conductual para priorizar explicaciones con pruebas objetivas de información controlada que evitan ver solo lo que confirma tu idea."
+  },
+  {
+    "id": "case_05",
+    "title": "Caso 5: La Oficina Impecable (Lectura Territorial)",
+    "difficulty": "Nivel 3 — Territorio y Hábitos (Sherlock)",
+    "gif": "assets/gifs/sh_room_reading.gif",
+    "clues": [
+      "Estantería llena de manuales técnicos perfectamente alineados, sin rastro de polvo en los bordes frontales pero con polvo acumulado sobre los lomos superiores.",
+      "Sobre el escritorio de vidrio hay un rectángulo perfectamente limpio rodeado de una fina película de polvo.",
+      "La silla ejecutiva está girada 45 grados apuntando hacia la puerta, y el ratón del computador está al lado izquierdo del teclado.",
+      "El cable del cargador sobre la mesa tiene la funda doblada y gastada justo donde cae hacia la derecha de la silla."
+    ],
+    "step1_question": "Paso 1 (Hecho Puro vs. Interpretación): ¿Qué observación es un hecho verificable?",
+    "step1_options": [
+      "Hay un rectángulo limpio rodeado de polvo fino en el escritorio y el ratón está a la izquierda del teclado.",
+      "El dueño es un impostor que nunca trabaja.",
+      "Alguien robó una computadora portátil hace 5 minutos."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2 (Deducción Territorial): ¿Qué revelan juntos el rectángulo limpio, los libros intactos y el ratón a la izquierda?",
+    "step2_options": [
+      "Los libros son de exhibición (no de consulta diaria), se retiró un objeto rectangular recientemente del escritorio y quien usa el equipo probablemente maneja el ratón con la izquierda.",
+      "El dueño lee todos los manuales a diario y es 100% diestro.",
+      "Nadie ha entrado a esa oficina en meses."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3 (Confirmación Discreta): ¿Cómo validas si el objeto faltante se retiró por prisa o rutina?",
+    "step3_options": [
+      "Observar si el cargador sigue conectado o si falta también la mochila/maletín habitual junto a la silla, y preguntar casualmente si trabajó fuera hoy.",
+      "Acusar al recepcionista de haber movido los muebles.",
+      "Ignorar el escritorio y mirar solo la decoración de la pared."
+    ],
+    "step3_correct": 0,
+    "debrief": "El 'espacio negativo' en el polvo, la diferencia entre objetos de exhibición y de uso real, y el lado en que está cada aparato permiten reconstruir rutinas sin preguntar nada."
+  },
+  {
+    "id": "case_06",
+    "title": "Caso 6: La Mesa de Trabajo (Reconstrucción Temporal)",
+    "difficulty": "Nivel 4 — Secuencia Temporal (Sherlock + L)",
+    "gif": "assets/gifs/sh_microdetails_time.gif",
+    "clues": [
+      "Sobre la mesa hay un contrato impreso con fecha de hoy, y exactamente encima de él descansa una revista de hace tres días.",
+      "Junto a la revista hay un vaso de agua fría cuya condensación exterior ya formó un charco pequeño pero las gotas laterales casi se han secado.",
+      "La libreta de notas está abierta en una página con tinta azul fresca que mancha ligeramente al roce, con la esquina superior doblada.",
+      "En el llavero junto a la libreta, una sola llave de latón está muy pulida y brillante mientras las otras cuatro están opacas."
+    ],
+    "step1_question": "Paso 1 (Superposición): ¿Qué ocurrió primero en la mesa?",
+    "step1_options": [
+      "El contrato de hoy se colocó sobre la mesa antes de que alguien pusiera encima la revista de hace tres días.",
+      "La revista se dejó hace tres días y nadie la tocó hoy.",
+      "El contrato llegó después que la revista."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2 (Tiempo Transcurrido): ¿Qué indican la tinta aún ligeramente fresca y el vaso con condensación casi evaporada?",
+    "step2_options": [
+      "La persona estuvo escribiendo hace muy pocos minutos y el vaso lleva más tiempo en la mesa (20–40 min) que la última anotación.",
+      "Nadie ha estado en la mesa desde ayer.",
+      "Acaba de servir el agua hace 5 segundos."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3 (Microdetalle de Uso): ¿Qué te indica la única llave pulida del llavero?",
+    "step3_options": [
+      "Es la llave de uso diario (casa u oficina principal), útil para distinguir su rutina principal frente a accesos ocasionales.",
+      "Es una llave nueva que nunca se ha usado.",
+      "Significa que tiene cinco casas."
+    ],
+    "step3_correct": 0,
+    "debrief": "Combinar superposición física (qué está encima), pistas de evaporación o tinta y desgaste diferencial permite reconstruir el orden y el tiempo aproximado de los hechos."
+  },
+  {
+    "id": "case_07",
+    "title": "Caso 7: La Calma Actuada y el Anclaje de Verdad",
+    "difficulty": "Nivel 4 — Falsabilidad y Contramedidas (Jane + L)",
+    "gif": "assets/gifs/l_falsification.gif",
+    "clues": [
+      "El interlocutor mantiene contacto visual fijo sin apenas parpadear y los hombros completamente inmóviles mientras responde.",
+      "Por debajo de la silla, sus tobillos están trabados fuertemente detrás de las patas y sus dedos presionan el borde del asiento.",
+      "Te da 3 cifras exactas y verificables del informe del mes pasado y, en la misma frase, acelera la voz para decir que 'el proveedor ya aprobó el reembolso total'.",
+      "Cuando haces silencio 3 segundos, añade rápido: 'Para ser totalmente honesto contigo, todo está resuelto'."
+    ],
+    "step1_question": "Paso 1 (Detección de Calma Actuada): ¿Qué delata que su calma no es natural?",
+    "step1_options": [
+      "La rigidez fija de la parte superior contrasta con la fuga de tensión en tobillos trabados y dedos presionando la silla.",
+      "Que mantenga contacto visual demuestra 100% honestidad.",
+      "Que dé cifras exactas prueba que todo lo demás también es cierto."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2 (Anclaje de Verdad): ¿Dónde está el punto que debes verificar con prioridad?",
+    "step2_options": [
+      "En la afirmación sobre el reembolso aprobado por el proveedor, donde aceleró el ritmo y luego añadió 'para ser totalmente honesto'.",
+      "En las 3 cifras del mes pasado que ya sabes que son ciertas.",
+      "En el color de la silla."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3 (Demostrar que te equivocas — L): ¿Cómo compruebas tu explicación sin confrontar?",
+    "step3_options": [
+      "Pedir por escrito el correo o número de confirmación del proveedor ('para archivarlo en contabilidad') y observar si colabora o evade.",
+      "Decirle que está mintiendo porque trabó los pies.",
+      "Aceptar el paquete completo porque las cifras iniciales eran reales."
+    ],
+    "step3_correct": 0,
+    "debrief": "Los anclajes de verdad buscan que bajes la guardia con datos ciertos. Aislar la afirmación clave y pedir verificación documental neutra aplica el la regla de intentar demostrar que te equivocas de L."
+  },
+  {
+    "id": "case_08",
+    "title": "Caso 8: Sacar información en vivo (sin interrogar)",
+    "difficulty": "Nivel 4 — Sacar información (Patrick Jane)",
+    "gif": "assets/gifs/pj_elicitation.gif",
+    "clues": [
+      "Necesitas saber por qué se canceló una alianza comercial, pero tu contacto evita hablar del tema si le preguntas directo.",
+      "Cuando mencionaste antes 'ese proyecto', él apretó los labios y cambió rápido de tema.",
+      "Lo normal en él muestra que le gusta corregir imprecisiones técnicas para demostrar dominio de su área.",
+      "Están tomando café en un ángulo de 90° en un ambiente relajado."
+    ],
+    "step1_question": "Paso 1 (Lectura previa): ¿Por qué no conviene preguntar directo '¿por qué cancelaron la alianza?'?",
+    "step1_options": [
+      "Porque ya mostró cierre labial ante el tema; una pregunta directa activará su defensa y te dará una respuesta genérica.",
+      "Porque está prohibido hablar de alianzas.",
+      "Porque no sabe nada del proyecto."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2 (Sacar información — Patrick Jane): ¿Qué frase usa su necesidad de corregir para obtener el dato real?",
+    "step2_options": [
+      "'Imagino que se canceló por un recorte de presupuesto en ventas, como pasa siempre...' y guardar silencio tranquilo.",
+      "'Sé perfectamente que fue culpa tuya, cuéntamelo todo.'",
+      "'¿Me puedes enviar el acta de cancelación firmada ahora mismo?'"
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3 (Espejo Verbal): Si responde 'no, fue porque el proveedor falló en la entrega de marzo', ¿cómo profundizas?",
+    "step3_options": [
+      "Repetir con tono curioso: '¿...falló en marzo?' y esperar 3 segundos en silencio.",
+      "Interrumpirlo para contarle una historia tuya.",
+      "Cambiar de tema inmediatamente."
+    ],
+    "step3_correct": 0,
+    "debrief": "Combinar suposición ligeramente errónea + espejo de las últimas palabras + silencio controlado permite extraer detalles reales sin generar resistencia."
+  },
+  {
+    "id": "case_09",
+    "title": "Caso 9: El Correo en Voz Pasiva y la Videollamada",
+    "difficulty": "Nivel 4 — Lectura Digital (L + Jane)",
+    "gif": "assets/gifs/l_digital_cold_reading.gif",
+    "clues": [
+      "En sus últimos 15 mensajes de chat siempre escribía frases cortas de 1 línea y directo al grano.",
+      "Hoy te envía un correo de 3 párrafos diciendo: 'Lamentablemente el envío no fue autorizado a tiempo por el sistema, aunque se hicieron todos los esfuerzos'.",
+      "Al conectarse a la videollamada, sus manos quedan fuera de cámara y su mirada rebota 4 veces hacia la esquina derecha de la pantalla cada vez que da fechas.",
+      "Cuando le pides confirmar si habló personalmente con logística, hace una pausa larga y repite la pregunta."
+    ],
+    "step1_question": "Paso 1 (Lo normal en sus mensajes): ¿Qué cambió respecto a su patrón habitual?",
+    "step1_options": [
+      "Pasó de mensajes cortos y directos a 3 párrafos en voz pasiva ('no fue autorizado', 'se hicieron esfuerzos') evitando el 'yo'.",
+      "Usó un correo en lugar de una carta física.",
+      "Tiene una cámara con poca luz."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2 (Videollamada): ¿Qué sugiere la mirada repetida hacia la esquina de la pantalla justo al dar fechas?",
+    "step2_options": [
+      "Posible lectura de notas/guion o consulta de otra ventana para sostener los datos bajo presión.",
+      "Es prueba automática de que nunca habla con nadie.",
+      "Tiene problemas de visión."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3 (Demostrar que te equivocas — L): ¿Cuál es el siguiente paso objetivo?",
+    "step3_options": [
+      "Pedir en la misma llamada el número de ticket o correo de respuesta de logística para dar seguimiento conjunto.",
+      "Acusarlo en vivo de estar leyendo un guion.",
+      "Ignorar las inconsistencias porque escribió un correo largo y cortés."
+    ],
+    "step3_correct": 0,
+    "debrief": "El contraste entre su forma normal de escribir, voz pasiva, rebote visual en pantalla y latencia al responder marca exactamente dónde pedir evidencia verificable."
+  },
+  {
+    "id": "case_10",
+    "title": "Caso 10 (Reto Maestro): La Huella y el Viaje Imposible",
+    "difficulty": "Nivel 4 — Abducción + Contradicción Temporal (Sherlock + L)",
+    "gif": "assets/gifs/sh_abductive_chain.gif",
+    "clues": [
+      "Un testigo afirma haber estado en su casa toda la tarde y haber salido solo a las 6:00 PM hacia el centro (a 40 minutos en tráfico).",
+      "Sin embargo, llega a la reunión a las 6:20 PM con polvo blanco fino en el borde externo del zapato derecho y un recibo de peaje de las 5:35 PM en la autopista sur.",
+      "Su reloj de pulsera está limpio pero tiene la correa húmeda por dentro y su chaqueta tiene arrugas horizontales en la cintura.",
+      "Al preguntarle qué hizo a las 5:30 PM, responde rápido 'dormía la siesta' pero su respiración sube al pecho y traga saliva."
+    ],
+    "step1_question": "Paso 1 (Contradicción Física — L): ¿Qué dato destruye objetivamente la coartada de haber dormido hasta las 6:00 PM?",
+    "step1_options": [
+      "El recibo de peaje de las 5:35 PM en la autopista sur + imposibilidad de llegar en 20 min desde su casa.",
+      "Que tragó saliva al responder.",
+      "Que su reloj es caro."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2 (Abducción — Sherlock): ¿Qué reconstruyes hacia atrás desde sus zapatos, chaqueta y reloj?",
+    "step2_options": [
+      "Condujo bastante rato antes de las 6:00 PM (arrugas en cintura + peaje), pasó por una zona con obra/polvo blanco y tuvo prisa/calor reciente (correa húmeda).",
+      "Estuvo acostado en cama hasta las 6:00 PM.",
+      "Caminó 5 horas bajo la lluvia."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3 (Cierre Estratégico): ¿Cómo presentas la contradicción para obtener una reacción útil?",
+    "step3_options": [
+      "Mostrar con calma el recibo de las 5:35 PM sin acusar: 'Parece que hubo un desvío por la autopista sur antes de venir, ¿qué te retrasó allí?'",
+      "Gritarle que es un mentiroso por el polvo del zapato.",
+      "Ignorar el peaje y aceptar la coartada."
+    ],
+    "step3_correct": 0,
+    "debrief": "Combinar abducción física (Sherlock) con contradicciones temporales objetivas (L) convierte cualquier coartada débil en datos verificables."
+  },
+  {
+    "id": "case_11",
+    "title": "Caso 11 (Reto Maestro): El Bucle en Vivo y la Trampa del Ego",
+    "difficulty": "Nivel 4 — Bucle Interactivo + Ego (Patrick Jane + L)",
+    "gif": "assets/gifs/pj_feedback_loop.gif",
+    "clues": [
+      "Un consultor externo muy orgulloso de su reputación niega haber tenido acceso al archivo confidencial.",
+      "Cuando dices 'imagino que ese sistema de seguridad era demasiado complejo para cualquiera fuera de TI', aprieta la mandíbula y sus ojos se tensan.",
+      "Al instante notas un micro-asentimiento cuando mencionas que 'alguien con ingenio pudo entrar sin dejar rastro técnico'.",
+      "En el grupo, otros dos colegas miran discretamente hacia él cada vez que se habla del fallo."
+    ],
+    "step1_question": "Paso 1 (Perfilación del Ego — L): ¿Qué emoción acabas de activar en él?",
+    "step1_options": [
+      "Su orgullo intelectual: no soporta que subestimen su capacidad técnica.",
+      "Miedo físico inmediato.",
+      "Indiferencia total."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2 (Bucle en Vivo — Patrick Jane): Al notar su micro-asentimiento cuando hablas de 'alguien con ingenio', ¿cómo pivotas?",
+    "step2_options": [
+      "Validar la complejidad: 'De hecho, quien lo hizo entendía muy bien la arquitectura... probablemente mejor que el propio equipo de TI, ¿no crees?' y guardar silencio.",
+      "Acusarlo de inmediato frente a todos.",
+      "Cambiar de conversación al clima."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3 (Dinámica Grupal + Verificación): ¿Qué confirma la mirada de los otros dos colegas hacia él?",
+    "step3_options": [
+      "Que en el grupo lo reconocen como referente o figura central en ese tema; ahora debes pedir registros objetivos de acceso para confirmar.",
+      "Que los dos colegas son culpables.",
+      "Que la reunión ya terminó."
+    ],
+    "step3_correct": 0,
+    "debrief": "Patrick Jane y L usan la vanidad intelectual del interlocutor junto con bucles de retroalimentación en tiempo real para que revele información sin confrontación frontal."
+  },
+  {
+    "id": "case_12",
+    "title": "Caso 12 (Real · Poumpouras): El fraude del cajero y el «normal» al revés",
+    "difficulty": "Nivel 2 — Lo normal en cada persona",
+    "gif": "assets/gifs/pj_baseline.gif",
+    "clues": [
+      "Durante toda la entrevista el hombre permanece encorvado y mira al suelo, incluso en preguntas triviales.",
+      "Responde a todo con voz baja y frases cortas.",
+      "Al llegar a la pregunta sobre el esquema de fraude con cajeros automáticos, se endereza de golpe.",
+      "En ese momento mira directamente a los ojos de la entrevistadora y niega con firmeza."
+    ],
+    "debrief": "Caso real de Poumpouras (cap. 11): el mito dice que mirar a los ojos = honestidad, pero en este hombre lo anómalo era precisamente mirar a los ojos. La señal es la desviación respecto a lo que es normal en esa persona, no un 'diccionario de gestos' universal.",
+    "source": "Evy Poumpouras, Becoming Bulletproof (2020), cap. 11 · sop-poumpouras-lectura-de-personas, paso 4",
+    "real": true,
+    "step1_question": "Paso 1 (Método L): ¿Cuál es el HECHO PURO más relevante?",
+    "step1_options": [
+      "Su postura y su mirada cambiaron abruptamente justo en la pregunta sobre el fraude.",
+      "Mira a los ojos, por lo tanto dice la verdad.",
+      "Es una persona tímida y deprimida."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2 (Jane): ¿Qué explicación respeta la regla de comparar con lo normal?",
+    "step2_options": [
+      "La bandera roja es el cambio respecto a SU patrón (no la mirada en sí): ese tema le activa algo distinto.",
+      "El contacto visual directo demuestra honestidad según el mito popular.",
+      "Mirar al suelo todo el tiempo demuestra culpa desde el inicio."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3 (Siguiente paso): ¿Siguiente movimiento?",
+    "step3_options": [
+      "Profundizar con preguntas abiertas sobre ese punto y buscar verificación independiente, sin acusar.",
+      "Acusarlo de mentir porque se enderezó.",
+      "Cambiar de tema para no incomodarlo."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_13",
+    "title": "Caso 13 (Real · Poumpouras): La Candidata y la Pierna que Rebota",
+    "difficulty": "Nivel 2 — Señales de piernas y pies",
+    "gif": "assets/gifs/sh_shoes_posture.gif",
+    "clues": [
+      "Candidata con historial impecable; durante la mayor parte de la entrevista permanece quieta con la pierna cruzada.",
+      "Al llegar a la pregunta sobre consumo de drogas, la pierna cruzada empieza a rebotar de forma repetida.",
+      "El movimiento se detiene en cuanto la entrevistadora cambia de tema.",
+      "Cuando se le ofrece una segunda oportunidad de corregir su respuesta, el rebote vuelve, más intenso. Ella niega todo consumo."
+    ],
+    "debrief": "Caso real: la candidata falló después el polígrafo. Lección de Poumpouras: vigila piernas, tobillos y pies, y sobre todo CUÁNDO empieza y CUÁNDO se detiene el movimiento respecto al tema. Y nunca corrijas el gesto: perderías la señal.",
+    "source": "Evy Poumpouras, Becoming Bulletproof (2020), cap. 11 · sop-poumpouras-lectura-de-personas, paso 6",
+    "real": true,
+    "step1_question": "Paso 1: ¿Qué hace valiosa esta observación?",
+    "step1_options": [
+      "El movimiento empieza y termina sincronizado con un tema concreto.",
+      "Que mover la pierna siempre significa mentir.",
+      "Que la candidata tiene un historial impecable."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué explicación es más sólida?",
+    "step2_options": [
+      "El tema de las drogas le genera una carga específica; hay información por explorar en ese punto.",
+      "Está nerviosa por la entrevista en general.",
+      "Le duele la pierna."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué hace un lector entrenado?",
+    "step3_options": [
+      "Volver al tema con preguntas abiertas y, si es posible, contrastar con una prueba independiente.",
+      "Descartarla de inmediato por mentirosa.",
+      "Pedirle que deje de mover la pierna."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_14",
+    "title": "Caso 14 (Real · LAPD/Poumpouras): Dos Viajes a Egipto",
+    "difficulty": "Nivel 3 — Palabras que delatan",
+    "gif": "assets/gifs/l_timeline_contradiction.gif",
+    "clues": [
+      "Dos detectives encubiertos cuentan cada uno una historia de siete minutos sobre un viaje a Egipto.",
+      "Uno de ellos fue realmente; el otro nunca ha estado allí.",
+      "Ambos relatos son fluidos, ricos en detalles y sin titubeos evidentes.",
+      "En un momento, uno de ellos dice: 'la columna estaría aquí' en lugar de 'la columna estaba aquí'."
+    ],
+    "debrief": "Ejemplo citado por Poumpouras: el mentiroso se delató con un solo desliz de tiempo verbal. Combinado con su método de romper el orden de la historia (pedir un punto intermedio fuera de orden), es una de las herramientas verbales más finas de detección.",
+    "source": "Evy Poumpouras, Becoming Bulletproof (2020), caps. 12 y 15 · sop-poumpouras-lectura-de-personas, paso 12",
+    "real": true,
+    "step1_question": "Paso 1: ¿Qué dato es la señal clave?",
+    "step1_options": [
+      "Un único cambio de tiempo verbal (condicional en lugar de pasado) dentro de un recuerdo.",
+      "La longitud de siete minutos de ambos relatos.",
+      "Que los dos son detectives."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué explicación explica ese desliz?",
+    "step2_options": [
+      "Quien inventa construye la escena en tiempo real y se le escapa el tiempo de la imaginación, no el de la memoria.",
+      "Es un simple error gramatical sin importancia.",
+      "Indica que ese detective sí estuvo y lo recuerda con precisión."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Cómo lo verificarías sin acusar?",
+    "step3_options": [
+      "Romper la linealidad: preguntar por un detalle intermedio fuera de orden y observar la fluidez.",
+      "Decirle que sabes que miente.",
+      "Pedirle que repita la historia exactamente igual desde el principio."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_15",
+    "title": "Caso 15 (Real · Poumpouras): Las Cuatro Banderas de la Madre",
+    "difficulty": "Nivel 4 — Palabras y conducta juntas",
+    "gif": "assets/gifs/pj_fade_period_cluster.gif",
+    "clues": [
+      "La madre de un menor lesionado colabora libremente en las primeras entrevistas; la sospechosa es la niñera.",
+      "De forma repentina aparece con un abogado.",
+      "Presiona para terminar rápido: 'tengo cosas que hacer', 'hace calor aquí'.",
+      "Da respuestas breves y vagas a preguntas abiertas y pide clemencia para la niñera."
+    ],
+    "debrief": "Caso real (cap. 10): Poumpouras dijo 'empiecen a mirar a la madre' antes incluso de que fallara el polígrafo. La lección no es una señal mágica, sino el conjunto de cuatro cambios simultáneos frente a lo que haría una persona inocente y afectada.",
+    "source": "Evy Poumpouras, Becoming Bulletproof (2020), cap. 10 · sop-poumpouras-deteccion-de-mentiras, paso 9",
+    "real": true,
+    "step1_question": "Paso 1: ¿Qué hecho es más anómalo frente al comportamiento esperado de una madre afectada?",
+    "step1_options": [
+      "Pedir clemencia para la sospechosa y dar respuestas vagas, cuando lo habitual es aportar ideas y pedir un castigo proporcional.",
+      "Que haya contratado a una niñera.",
+      "Que haga calor en la sala."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Cómo debe pesarse la evidencia?",
+    "step2_options": [
+      "Cada bandera sola tiene explicación inocente; las cuatro juntas forman un conjunto coherente.",
+      "Basta con el abogado para concluir culpabilidad.",
+      "Sin confesión ninguna señal cuenta."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Cuál fue la acción correcta?",
+    "step3_options": [
+      "Recomendar a los investigadores enfocar la atención en la madre y buscar pruebas independientes.",
+      "Cerrar el caso contra la niñera.",
+      "Confrontar a la madre en público."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_16",
+    "title": "Caso 16 (Práctica · Contra-Lectura): El Vidente del Centro Comercial",
+    "difficulty": "Nivel 2 — Defensa contra Lectura en Frío",
+    "gif": "assets/gifs/pj_cold_reading_verbal.gif",
+    "clues": [
+      "El vidente abre con: 'Eres alguien generoso, pero has aprendido a protegerte porque te han fallado'.",
+      "Lanza unas 10 afirmaciones rápidas sobre familia, trabajo y salud; aciertas a recordar 3.",
+      "Cuando dice 'veo una J o una M...', tu amiga se tensa y él continúa: 'una mujer, ¿verdad?'.",
+      "Al final dice: 'Siento que recientemente tomaste una decisión importante'."
+    ],
+    "debrief": "Caso de práctica para el Pilar VI. Barnum/Forer (4,3 de 5 de 'precisión' con un texto genérico), shotgunning y Clever Hans explican la 'lectura asombrosa'. La neutralidad corta el canal de retroalimentación del que depende el lector.",
+    "source": "Cerebro · sop-catalogo-de-tacticas-de-manipulacion-y-sesgos-cognitivos (#13, #29)",
+    "real": false,
+    "step1_question": "Paso 1: ¿Qué afirmación es puro efecto Barnum / rainbow ruse?",
+    "step1_options": [
+      "'Eres alguien generoso, pero has aprendido a protegerte porque te han fallado.'",
+      "Ninguna: todas eran específicas.",
+      "'Veo una J o una M' es una lectura exacta."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué técnica explica los 3 aciertos que recordáis?",
+    "step2_options": [
+      "Shotgunning + lectura corporal tipo Clever Hans: muchas afirmaciones y ajuste según vuestras reacciones.",
+      "Percepción extrasensorial.",
+      "Había investigado vuestras redes."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Cómo lo compruebas sin confrontar?",
+    "step3_options": [
+      "Responder con cara neutra, sin confirmar ni corregir, y contar aciertos y fallos.",
+      "Darle más datos para ver si acierta más.",
+      "Discutir con él sobre la ciencia."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_17",
+    "title": "Caso 17 (Práctica · Entrevista Conjunta): La Coartada de los Dos Amigos",
+    "difficulty": "Nivel 4 — Relevo del Relato",
+    "gif": "assets/gifs/pj_group_dynamics.gif",
+    "clues": [
+      "Dos compañeros afirman que pasaron juntos la tarde del viernes cerrando el inventario del almacén.",
+      "Separados, ambos relatos coinciden casi palabra por palabra en el orden de los hechos.",
+      "Ninguno de los dos menciona ningún contratiempo ni detalle anecdótico.",
+      "Sentados juntos, al interrumpir a uno a media frase, el otro dice: 'pues eso... lo normal, cerramos y nos fuimos'."
+    ],
+    "debrief": "Los relatos verdaderos incluyen complicaciones y correcciones mutuas; los coordinados suenan ensayados y se vuelven vagos en el relevo. El objetivo de Poumpouras nunca es la confesión, sino datos verificables.",
+    "source": "Cerebro · sop-poumpouras-deteccion-de-mentiras (pasos 14-16)",
+    "real": false,
+    "step1_question": "Paso 1: ¿Qué dato es una señal según Poumpouras?",
+    "step1_options": [
+      "La ausencia total de complicaciones y el relevo vago al interrumpir.",
+      "Que sean compañeros de trabajo.",
+      "Que el inventario se haga los viernes."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué explicación es más prudente?",
+    "step2_options": [
+      "Patrón compatible con un relato coordinado; hay que verificar por vías independientes.",
+      "Dicen la verdad porque sus relatos coinciden palabra por palabra.",
+      "Son culpables con total certeza."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué pides para cerrar?",
+    "step3_options": [
+      "Detalles verificables: hora de cierre del sistema, registros de acceso, tickets o testigos.",
+      "Una confesión por escrito.",
+      "Que repitan la historia más despacio."
+    ],
+    "step3_correct": 0
+  }
+]

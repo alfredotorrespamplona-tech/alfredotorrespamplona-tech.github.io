@@ -1,0 +1,75 @@
+{
+  "myths": [
+    {
+      "myth": "La 'nariz de Pinocho': un gesto aislado prueba la mentira.",
+      "truth": "Ningún gesto aislado prueba nada. Se necesitan 3-4 cambios coherentes respecto a lo normal en al menos dos canales (cara, voz, cuerpo).",
+      "source": "sop-generar-confianza-y-deteccion-de-mentiras · Poumpouras"
+    },
+    {
+      "myth": "Mirar a la derecha = mentir (PNL).",
+      "truth": "La mirada indica dónde se procesa la información y depende de la cultura de escritura. No es un detector de mentiras.",
+      "source": "sop-lectura-de-personas (García, estudios de la Sorbona)"
+    },
+    {
+      "myth": "El 93% de la comunicación es no verbal (Mehrabian).",
+      "truth": "Solo vale cuando el tono no encaja con una palabra emocional. Mehrabian concluye que lo verbal es lo más importante.",
+      "source": "sop-lectura-de-personas · Notas"
+    },
+    {
+      "myth": "Quien mira a los ojos dice la verdad.",
+      "truth": "Los mentirosos experimentados sobrecompensan con contacto visual y calma. En el caso del cajero, mirar a los ojos fue la anomalía.",
+      "source": "sop-generar-confianza · Poumpouras cap. 11"
+    },
+    {
+      "myth": "Corregirse a mitad del relato delata una mentira.",
+      "truth": "Las correcciones espontáneas son señal de VERDAD: recordar de verdad activa el impulso de corregir el orden.",
+      "source": "sop-poumpouras-deteccion-de-mentiras · paso 12"
+    },
+    {
+      "myth": "Los 'expertos' en mentiras detectan mejor.",
+      "truth": "En el estudio de Ekman (509 personas) acertaron igual o peor que la media. Solo el Servicio Secreto la superó, por entrenamiento.",
+      "source": "caso-05-ekman-servicio-secreto"
+    },
+    {
+      "myth": "Los brazos cruzados significan rechazo.",
+      "truth": "Primero el entorno: frío, comodidad o costumbre. De pie, cruzar las piernas casi nunca es cierre (el cerebro lo impide ante peligro real).",
+      "source": "sop-lectura-de-personas · pasos 1 y 4"
+    }
+  ],
+  "mastery_levels": [
+    {
+      "n": 1,
+      "name": "Reconocer nombrada",
+      "how": "Resuelve correctamente el drill del módulo (sabes qué es cuando te dicen su nombre)."
+    },
+    {
+      "n": 2,
+      "name": "Reconocer sin nombrar",
+      "how": "Acierta preguntas de esa técnica en la Arena, donde el nombre del módulo está oculto hasta responder."
+    },
+    {
+      "n": 3,
+      "name": "Aplicada en tu vida real",
+      "how": "Registra en la Bitácora una situación real vinculada a la técnica."
+    },
+    {
+      "n": 4,
+      "name": "Enseñarla (efecto protégé)",
+      "how": "Escribe en el módulo una explicación con un ejemplo propio, sin consultar la teoría."
+    }
+  ],
+  "daily_habits": [
+    "Observa a una persona 60 s sin interactuar y anota solo cómo se comporta normalmente.",
+    "Mira 2 minutos de entrevista sin sonido, anota hechos puros y comprueba con el audio.",
+    "Regla de los 3 segundos: al saludar, mira realmente a la persona 3 s.",
+    "Escribe en la bitácora una observación al día que te haya sorprendido.",
+    "Observa tus propios gestos: la autoconciencia es la base para leer a otros.",
+    "Cambia un solo hábito de voz durante 28 días."
+  ],
+  "ethics": [
+    "¿La otra persona tiene toda la información real para decidir?",
+    "¿Podría cambiar de opinión mañana sin coste (reversibilidad)?",
+    "¿Gana también ella, o pierde para que tú ganes?",
+    "¿Es alguien en posición vulnerable (menor, crisis, dependencia)? Entonces no."
+  ]
+}

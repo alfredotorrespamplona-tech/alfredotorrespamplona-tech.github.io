@@ -1,0 +1,175 @@
+{
+  "markers": [
+    {
+      "id": "no_respuesta",
+      "label": "No responde (habla de una costumbre)",
+      "kind": "alerta"
+    },
+    {
+      "id": "pregunta_pregunta",
+      "label": "Responde con otra pregunta",
+      "kind": "alerta"
+    },
+    {
+      "id": "calificador",
+      "label": "Jura o dice «sinceramente»",
+      "kind": "alerta"
+    },
+    {
+      "id": "distanciamiento",
+      "label": "Se aleja del hecho (sin «yo»)",
+      "kind": "alerta"
+    },
+    {
+      "id": "tercera_persona",
+      "label": "Habla de sí en tercera persona",
+      "kind": "alerta"
+    },
+    {
+      "id": "tiempo_verbal",
+      "label": "Habla en presente o con «habría» al recordar",
+      "kind": "alerta"
+    },
+    {
+      "id": "minimizacion",
+      "label": "Le quita importancia a la pregunta",
+      "kind": "alerta"
+    },
+    {
+      "id": "escudo_estatus",
+      "label": "Se escuda en su cargo o se hace la víctima",
+      "kind": "alerta"
+    },
+    {
+      "id": "por_cierto",
+      "label": "Lo importante al final ('por cierto')",
+      "kind": "alerta"
+    },
+    {
+      "id": "correccion",
+      "label": "Se corrige solo",
+      "kind": "verdad"
+    },
+    {
+      "id": "cita_textual",
+      "label": "Repite las palabras exactas",
+      "kind": "verdad"
+    },
+    {
+      "id": "complicacion",
+      "label": "Un imprevisto en la historia",
+      "kind": "verdad"
+    }
+  ],
+  "items": [
+    {
+      "context": "Le preguntas a tu pareja a qué hora salió anoche de la oficina.",
+      "statement": "Yo normalmente salgo a las seis, ya lo sabes. ¿Por qué me preguntas eso ahora?",
+      "markers": [
+        "no_respuesta",
+        "pregunta_pregunta"
+      ],
+      "explanation": "Responde con su rutina ('normalmente') y luego devuelve una pregunta para ganar tiempo. Repite la pregunta anclada al hecho: '¿y anoche?'."
+    },
+    {
+      "context": "Un proveedor explica por qué no llegó un pedido.",
+      "statement": "Honestamente, te lo juro por mis hijos, el pedido fue enviado a tiempo. Llevo veinte años en esto, jamás he fallado a un cliente.",
+      "markers": [
+        "calificador",
+        "distanciamiento",
+        "escudo_estatus"
+      ],
+      "explanation": "Juramento + calificador, voz pasiva ('fue enviado') justo en el hecho clave y escudo de estatus ('veinte años'). Pide el albarán o el número de seguimiento."
+    },
+    {
+      "context": "Preguntas a un compañero si borró el archivo compartido.",
+      "statement": "El archivo fue eliminado en algún momento de la mañana. Sinceramente, ¿de verdad es tan importante un archivo?",
+      "markers": [
+        "distanciamiento",
+        "calificador",
+        "minimizacion"
+      ],
+      "explanation": "Desaparece el 'yo' en el punto sensible, añade un calificador y minimiza la importancia de la pregunta."
+    },
+    {
+      "context": "Un amigo cuenta qué pasó en la fiesta del sábado.",
+      "statement": "Llegamos tarde porque se nos pinchó una rueda, un desastre. Luego Marta me dijo: 'si no traes hielo no entras', y tuve que volver a la gasolinera. No, espera, primero fuimos a por el hielo y luego aparcamos.",
+      "markers": [
+        "complicacion",
+        "cita_textual",
+        "correccion"
+      ],
+      "explanation": "Tres señales de VERDAD: un contratiempo no planeado, una cita textual y una corrección espontánea del orden. Ninguno es prueba absoluta, pero apuntan a memoria real."
+    },
+    {
+      "context": "Un candidato relata sus vacaciones en Roma.",
+      "statement": "Visitamos el Coliseo por la mañana. La entrada estaría por la parte de atrás y habría una fila enorme con turistas por todas partes.",
+      "markers": [
+        "tiempo_verbal"
+      ],
+      "explanation": "Como en el caso LAPD/Egipto: pasa del pasado al condicional al describir el lugar. Rompe la linealidad: pregunta qué hicieron justo antes de entrar."
+    },
+    {
+      "context": "Cuestionas a un directivo sobre una partida de gastos.",
+      "statement": "Roberto Salinas ha construido este departamento desde cero. Roberto Salinas no necesita justificar cada factura.",
+      "markers": [
+        "tercera_persona",
+        "escudo_estatus"
+      ],
+      "explanation": "Illeísmo (habla de sí en tercera persona) unido a un escudo de estatus. Vuelve a la factura concreta con una pregunta TED."
+    },
+    {
+      "context": "Termina una reunión de seguimiento de proyecto y tu socio recoge sus cosas.",
+      "statement": "Bueno, todo bien entonces. Ah, por cierto, puede que el cliente principal no renueve el contrato.",
+      "markers": [
+        "por_cierto"
+      ],
+      "explanation": "La información crítica llega al final con 'por cierto' para minimizar la conversación sobre ella. Ese es el verdadero tema de la reunión."
+    },
+    {
+      "context": "Preguntas a un empleado si sabía del error en la factura.",
+      "statement": "¿Yo? ¿Me estás acusando de algo? Eso ya te lo expliqué la semana pasada, no sé qué más quieres que te diga.",
+      "markers": [
+        "pregunta_pregunta",
+        "escudo_estatus",
+        "minimizacion"
+      ],
+      "explanation": "Responde con preguntas, juega a la víctima ('¿me estás acusando?') y te hace sentir torpe ('ya te lo expliqué'). Ninguna parte responde al hecho."
+    },
+    {
+      "context": "Una testigo describe un pequeño accidente de tráfico.",
+      "statement": "El coche azul frenó tarde; yo estaba cruzando y se me cayó el café del susto, me manché toda la chaqueta. El conductor bajó y gritó: '¡no te había visto!'.",
+      "markers": [
+        "complicacion",
+        "cita_textual"
+      ],
+      "explanation": "Detalle irrelevante pero vivido (el café), complicación y cita textual: patrón típico de recuerdo real, rico en detalle espontáneo."
+    },
+    {
+      "context": "Preguntas a tu hijo adolescente dónde estuvo la tarde del jueves.",
+      "statement": "Normalmente los jueves voy a la biblioteca con los de clase. En serio, de verdad, no miento.",
+      "markers": [
+        "no_respuesta",
+        "calificador"
+      ],
+      "explanation": "Rutina en lugar del jueves concreto y doble calificador de honestidad. No acuses: pide un detalle verificable (con quién, qué estudiaron)."
+    },
+    {
+      "context": "Un socio explica por qué se retrasó el informe trimestral.",
+      "statement": "Se produjeron una serie de retrasos en la recogida de datos que impidieron que el informe fuera completado a tiempo.",
+      "markers": [
+        "distanciamiento"
+      ],
+      "explanation": "Todo en voz pasiva y sin un solo 'yo' ni responsables. Pregunta abierta: '¿qué parte del proceso dependía de ti?'."
+    },
+    {
+      "context": "Un conocido narra cómo encontró la cartera que había perdido.",
+      "statement": "La busqué por toda la casa y nada. Al final apareció en el abrigo del perchero, en el bolsillo interior, que nunca uso. Mi hermana se rió y me dijo: 'siempre igual'.",
+      "markers": [
+        "complicacion",
+        "cita_textual"
+      ],
+      "explanation": "Contratiempo, detalle específico e irrelevante y cita textual: señales de memoria real. Recuerda: solo funcionan en un sentido."
+    }
+  ]
+}

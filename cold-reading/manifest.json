@@ -1,0 +1,32 @@
+{
+  "name": "Cold Reading Lab",
+  "short_name": "Cold Reading",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100634",
+  "theme_color": "#0f0b24",
+  "description": "Aprende lectura en frío, lenguaje corporal y deducción jugando (Sherlock, Patrick Jane, L y Poumpouras).",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "es"
+}
