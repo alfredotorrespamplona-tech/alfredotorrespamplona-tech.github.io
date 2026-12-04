@@ -76,6 +76,71 @@
           ]
         },
         {
+          "id": "sh_brain_glitches",
+          "title": "Tu cerebro te engaña al mirar",
+          "level": "Nivel 1 — Lo básico",
+          "gif": "assets/gifs/sh_brain_glitches.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una sala de estar sencilla vista de frente: sofá, lámpara, cuadro en la pared, jarrón azul en una mesa y un reloj. Viñetas 1-3: la escena quieta, una lupa dorada recorre lentamente la sala. Viñeta 4: la escena se oscurece casi por completo, como un parpadeo. Viñetas 5-6: la escena vuelve, pero el jarrón azul es ahora rojo y el cuadro está un poco torcido; todo lo demás igual. Viñetas 7-8: un contorno dorado rodea el jarrón y luego el cuadro. Viñeta 9: las dos zonas cambiadas brillan a la vez.",
+          "theory": [
+            "Ceguera al cambio: si algo cambia mientras parpadeas o miras a otro lado, casi nunca lo notas. Ni siquiera un objeto grande.",
+            "Ceguera por atención: cuando te concentras en una cosa, dejas de ver otras que están delante de ti (el famoso experimento del gorila que cruza la cancha y nadie ve).",
+            "Tu cerebro rellena los huecos con lo que espera ver. Por eso dos testigos cuentan la misma escena de forma distinta.",
+            "Ilusión de frecuencia: cuando algo te llama la atención (un coche, una palabra), de repente lo ves en todas partes. No hay más: solo lo notas más.",
+            "La defensa de Sherlock: mirar a propósito, en orden, y volver a mirar buscando lo que NO esperabas encontrar."
+          ],
+          "protocol": [
+            "Hoy, en un sitio conocido (tu calle, tu oficina), busca 3 cosas que nunca habías notado.",
+            "Antes de entrar a una habitación, di qué esperas ver. Al entrar, busca lo que no encaja con eso.",
+            "Juega a «¿Qué cambió?» en el Gimnasio de memoria: entrena justo esta ceguera.",
+            "Cuando estés seguro de un detalle que viste, pregúntate: ¿lo vi o lo supuse?"
+          ],
+          "drills": [
+            {
+              "scenario": "Llevas un año pasando cada día por el mismo pasillo de la oficina. Un compañero te pregunta de qué color es el cuadro que hay junto al ascensor y no lo sabes.",
+              "question": "¿Qué explica mejor que no lo sepas?",
+              "options": [
+                "Que lo ves por costumbre pero nunca te has fijado a propósito; el cerebro no guarda lo que no le parece importante.",
+                "Que tienes mala memoria y no tiene arreglo.",
+                "Que el cuadro debe ser nuevo."
+              ],
+              "correct_index": 0,
+              "explanation": "Es ceguera por costumbre: lo conocido se vuelve invisible. Se arregla mirando a propósito, no con «mejor memoria»."
+            },
+            {
+              "scenario": "Dos testigos vieron el mismo robo. Uno jura que el ladrón llevaba gorra roja y el otro que no llevaba nada en la cabeza.",
+              "question": "¿Qué es lo más probable?",
+              "options": [
+                "Que al menos uno rellenó el hueco con lo que esperaba ver; hay que buscar otro dato que lo confirme (una cámara, un tercer testigo).",
+                "Que uno de los dos miente a propósito.",
+                "Que hubo dos ladrones distintos."
+              ],
+              "correct_index": 0,
+              "explanation": "La memoria no es un vídeo: el cerebro completa lo que falta. Antes de pensar en mentiras, piensa en esos huecos rellenados."
+            },
+            {
+              "scenario": "Estás tan concentrado en las manos de un sospechoso que no notas que su acompañante ha salido de la sala.",
+              "question": "¿Qué te enseña esto?",
+              "options": [
+                "Que cuando te fijas mucho en algo dejas de ver lo demás: cada cierto tiempo hay que abrir el foco y repasar toda la escena.",
+                "Que nunca hay que mirar las manos.",
+                "Que el acompañante no importa."
+              ],
+              "correct_index": 0,
+              "explanation": "Es ceguera por atención. La solución es alternar: foco en un detalle, luego vistazo general, luego otra vez foco."
+            }
+          ],
+          "icon": "sh_brain_glitches",
+          "essence": "No ves lo que hay: ves lo que tu cerebro espera. Por eso hay que mirar a propósito y dos veces.",
+          "errors": [
+            "Creer que «lo habrías notado» si algo cambiara: casi nadie lo nota.",
+            "Confiar más en tu recuerdo cuanto más seguro te sientes: la seguridad no es prueba."
+          ],
+          "sources": [
+            "Cerebro · sop-49-real-life-glitches-that-prove-your-brain-is-lying-to-you (ceguera al cambio, ceguera por atención, ilusión de frecuencia)",
+            "Simons y Chabris (1999), experimento del gorila invisible"
+          ]
+        },
+        {
           "id": "sh_hands",
           "title": "Leer las manos",
           "level": "Nivel 1 — Lo básico",
@@ -124,6 +189,17 @@
               ],
               "correct_index": 0,
               "explanation": "Uñas cortas + durezas en yemas izquierdas es clásico de trastes de cuerda; el reloj en la derecha suele indicar que es zurdo."
+            },
+            {
+              "scenario": "Te presentan a alguien con manchas de tinta azul en el lado del meñique de la mano izquierda.",
+              "question": "¿Qué es lo más probable?",
+              "options": [
+                "Que es zurdo y escribe mucho a mano: al escribir con la izquierda, la mano arrastra la tinta fresca.",
+                "Que es diestro y se manchó al abrir un bolígrafo.",
+                "Que trabaja en una imprenta."
+              ],
+              "correct_index": 0,
+              "explanation": "Los zurdos que escriben a mano suelen mancharse justo ese borde. Es una pista fácil de comprobar: mira con qué mano firma."
             }
           ],
           "icon": "sh_hands",
@@ -178,6 +254,17 @@
               ],
               "correct_index": 0,
               "explanation": "El desgaste asimétrico revela patrón de pisada habitual y el polvo blanco fino delata el tipo de superficie reciente."
+            },
+            {
+              "scenario": "Unos zapatos caros y brillantes tienen el talón muy gastado por fuera y la suela casi lisa.",
+              "question": "¿Qué combinación de datos tiene más sentido?",
+              "options": [
+                "Que cuida su imagen pero camina mucho (o no puede cambiar de zapatos a menudo); la suela cuenta más que el brillo.",
+                "Que los compró ayer.",
+                "Que nunca camina: va siempre en coche."
+              ],
+              "correct_index": 0,
+              "explanation": "El brillo dice cómo quiere verse; el desgaste dice cómo vive. Cuando no coinciden, el desgaste suele ser más fiable."
             }
           ],
           "icon": "sh_shoes_posture",
@@ -296,6 +383,17 @@
               ],
               "correct_index": 0,
               "explanation": "Abrigo seco arriba + salpicaduras bajas traseras indican suelo mojado sin lluvia activa."
+            },
+            {
+              "scenario": "Una compañera llega con arena en los bordes de los zapatos, la piel algo roja en la nariz y una marca clara de gafas de sol.",
+              "question": "¿Qué conclusión une mejor las tres pistas?",
+              "options": [
+                "Que estuvo hace poco en la playa o al aire libre con mucho sol: tres pistas independientes apuntan a lo mismo.",
+                "Que es jardinera.",
+                "Que se quemó en la cocina."
+              ],
+              "correct_index": 0,
+              "explanation": "Una pista sola puede engañar; tres que apuntan a la misma causa ya son una deducción sólida."
             }
           ],
           "icon": "sh_microclues",
@@ -414,6 +512,17 @@
               ],
               "correct_index": 0,
               "explanation": "Las arrugas en cintura y detrás de las rodillas se forman tras permanecer sentado mucho tiempo."
+            },
+            {
+              "scenario": "Un hombre lleva una camisa planchada, pero con los puños gastados y brillantes, y un botón cosido con hilo de otro color.",
+              "question": "¿Qué te dice la ropa?",
+              "options": [
+                "Que cuida su aspecto pero la camisa tiene muchos años y la arregla él mismo o alguien de casa: probablemente vigila sus gastos.",
+                "Que es rico y descuidado.",
+                "Que la camisa es nueva."
+              ],
+              "correct_index": 0,
+              "explanation": "El desgaste de puños y los arreglos caseros cuentan la historia de la prenda, no solo de cómo se viste hoy."
             }
           ],
           "icon": "sh_clothing_wear",
@@ -484,6 +593,71 @@
           ]
         },
         {
+          "id": "sh_five_senses",
+          "title": "Observar con los 5 sentidos",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/sh_five_senses.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Un detective con gabardina de espaldas a cámara en un recibidor con poca luz; entra una mujer con abrigo mojado. Viñeta 1: ella entra, gotas en el abrigo. Viñeta 2: primer plano de un llavero con muchas llaves que se balancea, con suaves ondas de sonido doradas. Viñeta 3: hilo de humo tenue que sale de su manga, símbolo de olor a tabaco. Viñeta 4: primer plano del apretón de manos, la mano de ella áspera con callos. Viñeta 5: gotas que caen del dobladillo al suelo. Viñetas 6-8: cada pista (llaves, humo, callos, gotas) se ilumina con un contorno dorado una tras otra. Viñeta 9: las cuatro pistas brillan a la vez alrededor de la mujer.",
+          "theory": [
+            "Sherlock escribió un estudio sobre 140 tipos de ceniza de tabaco: sabía qué fumaba alguien solo por el resto que dejaba.",
+            "El olfato da pistas rápidas: tabaco, gasolina, hospital, cocina, perfume caro o barato, humedad de un sótano.",
+            "El oído también: el acento, un llavero que suena mucho (muchas llaves = muchas puertas a su cargo), pasos apurados o arrastrados.",
+            "El tacto: una mano áspera o suave, ropa húmeda (acaba de llegar de la lluvia), un capó de coche todavía caliente (lo usaron hace poco).",
+            "Regla de oro: un sentido da una pista; dos o tres sentidos que apuntan a lo mismo dan una conclusión."
+          ],
+          "protocol": [
+            "Al entrar en un sitio, cierra los ojos 5 segundos y di 3 cosas que oyes y 2 que hueles.",
+            "Al saludar a alguien, fíjate en una cosa que no sea visual: olor, voz, apretón de manos.",
+            "Apunta en la Bitácora una deducción que hiciste con un sentido distinto de la vista.",
+            "Confírmala: pregunta con naturalidad o busca una segunda pista que apunte a lo mismo."
+          ],
+          "drills": [
+            {
+              "scenario": "Un hombre entra a la reunión con traje impecable, pero huele mucho a tabaco y lleva un llavero enorme que suena al moverse.",
+              "question": "¿Qué deducción es más sólida?",
+              "options": [
+                "Que probablemente fuma y tiene muchas puertas o espacios a su cargo (encargado, conserje, responsable de un local); lo confirmaría con otra pista.",
+                "Que es un ejecutivo importante porque lleva traje.",
+                "Que miente sobre su trabajo."
+              ],
+              "correct_index": 0,
+              "explanation": "Olor y sonido dan dos pistas independientes. El traje solo dice cómo quiere verse. Aun así es una hipótesis que hay que confirmar."
+            },
+            {
+              "scenario": "Tocas el capó del coche de tu vecino, que dice que no ha salido en todo el día. Está caliente y hay gotas de lluvia recientes en el parabrisas.",
+              "question": "¿Qué puedes concluir?",
+              "options": [
+                "Que el coche se usó hace poco; su versión no cuadra con lo que dicen el tacto y la vista.",
+                "Nada: el tacto no sirve para observar.",
+                "Que lo robaron."
+              ],
+              "correct_index": 0,
+              "explanation": "Dos sentidos distintos (tacto y vista) apuntan a lo mismo: uso reciente. Eso no explica por qué lo niega; solo que no cuadra."
+            },
+            {
+              "scenario": "Notas que una compañera huele a hospital (desinfectante) varios días seguidos, aunque trabaja en una oficina.",
+              "question": "¿Qué es lo más prudente?",
+              "options": [
+                "Tomarlo como una pista (quizá visita a alguien en un hospital) y no decir nada hasta tener más datos o que ella lo cuente.",
+                "Preguntarle delante de todos si está enferma.",
+                "Concluir que tiene un segundo trabajo de enfermera."
+              ],
+              "correct_index": 0,
+              "explanation": "Un olor es una pista, no una conclusión. Y aunque aciertes, los temas de salud se tratan con discreción."
+            }
+          ],
+          "icon": "sh_five_senses",
+          "essence": "Observar no es solo mirar: el olor, los sonidos y el tacto también dejan pistas que casi nadie usa.",
+          "errors": [
+            "Sacar conclusiones de un olor suelto: el perfume puede ser de otra persona.",
+            "Acercarse demasiado para oler u oír: la observación tiene que ser discreta."
+          ],
+          "sources": [
+            "Arthur Conan Doyle, «El signo de los cuatro» (el estudio sobre las cenizas de tabaco)",
+            "Cerebro · sop-how-spies-see-what-others-can-t-master-observation-stay-safe (observación con todos los sentidos)"
+          ]
+        },
+        {
           "id": "sh_room_reading",
           "title": "Leer un lugar",
           "level": "Nivel 3 — Avanzado",
@@ -533,6 +707,17 @@
               ],
               "correct_index": 0,
               "explanation": "El desgaste diferencial identifica uso frecuente y la orientación hacia la puerta marca posición de control."
+            },
+            {
+              "scenario": "En el despacho de un nuevo cliente hay diplomas en la pared, pero todos los libros de la estantería tienen polvo y el escritorio está lleno de folletos de viajes.",
+              "question": "¿Qué lectura es más prudente?",
+              "options": [
+                "Que la estantería es decoración y ahora mismo le interesa más viajar que leer; un buen tema para conectar es su próximo viaje.",
+                "Que es un gran lector.",
+                "Que miente sobre sus diplomas."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo que se usa no tiene polvo. Lo expuesto para los demás (diplomas, libros) dice cómo quiere verse; lo usado dice qué le importa hoy."
             }
           ],
           "icon": "sh_room_reading",
@@ -587,6 +772,17 @@
               ],
               "correct_index": 0,
               "explanation": "Superposición (llave encima) + temperatura fría residual confirman llegada reciente tras la compra."
+            },
+            {
+              "scenario": "Encuentras una taza de café con una película fría en la superficie y la marca seca del borde, junto a una nota escrita a las 9:00.",
+              "question": "¿Qué puedes decir del tiempo?",
+              "options": [
+                "Que el café lleva bastante rato ahí (más de una hora) y que la persona salió con prisa sin terminarlo.",
+                "Que alguien acaba de servirlo.",
+                "Nada: el café no da información de tiempo."
+              ],
+              "correct_index": 0,
+              "explanation": "Los restos que cambian con el tiempo (café, hielo, comida) son relojes naturales. Úsalos para ordenar lo que pasó."
             }
           ],
           "icon": "sh_microdetails_time",
@@ -641,6 +837,17 @@
               ],
               "correct_index": 0,
               "explanation": "Cambio de instrumento (tinta) + aumento de tamaño/rapidez marcan evento distinto y prisa."
+            },
+            {
+              "scenario": "En una lista de la compra, las primeras palabras son redondas y claras y las últimas están apretadas contra el borde del papel.",
+              "question": "¿Qué puedes afirmar con datos objetivos?",
+              "options": [
+                "Que se quedó sin espacio y fue añadiendo cosas: la lista se escribió en varios momentos o sin planificarla.",
+                "Que la persona tiene doble personalidad.",
+                "Que mintió en la lista."
+              ],
+              "correct_index": 0,
+              "explanation": "La escritura da datos físicos (espacio, presión, prisa), no rasgos de personalidad mágicos."
             }
           ],
           "icon": "sh_handwriting_notes",
@@ -684,6 +891,17 @@
               ],
               "correct_index": 0,
               "explanation": "La combinación asimétrica de rasguño en puntera/lateral derecho y polvo en rodilla izquierda describe la mecánica exacta de un tropiezo."
+            },
+            {
+              "scenario": "Tu vecino tiene el césped sin cortar, tres periódicos en la puerta y el coche cubierto de hojas.",
+              "question": "¿Qué causa explica todos los efectos a la vez?",
+              "options": [
+                "Que lleva varios días fuera de casa; lo sensato es avisarle o comprobar que está bien.",
+                "Que le da igual el jardín.",
+                "Que se ha mudado definitivamente."
+              ],
+              "correct_index": 0,
+              "explanation": "Razonar del efecto a la causa: buscas la explicación que da cuenta de TODOS los efectos, no solo de uno."
             }
           ],
           "icon": "sh_abductive_chain",
@@ -727,6 +945,17 @@
               ],
               "correct_index": 0,
               "explanation": "El contexto previo evita falsos positivos y mejora tu precisión empática."
+            },
+            {
+              "scenario": "Mañana te reúnes con un posible socio. Encuentras su perfil profesional público, donde dice que acaba de cambiar de empresa.",
+              "question": "¿Cómo usas ese dato con ética?",
+              "options": [
+                "Lo mencionas con naturalidad y honestidad: «He visto que acabas de empezar en tu nueva empresa, ¿qué tal?».",
+                "Finges que lo adivinas leyendo su cara para impresionarle.",
+                "Lo ignoras para no parecer interesado."
+              ],
+              "correct_index": 0,
+              "explanation": "Llegar preparado es profesional. Fingir que es un poder de lectura es engañar y destruye la confianza si se descubre."
             }
           ],
           "icon": "sh_hot_reading",
@@ -853,6 +1082,17 @@
               ],
               "correct_index": 0,
               "explanation": "Comparar con cómo se comporta normalmente muestra un cambio de estado que merece exploración suave."
+            },
+            {
+              "scenario": "Tu amigo siempre habla rápido y gesticula mucho. Hoy, al hablar de su nuevo trabajo, está igual de rápido y animado.",
+              "question": "¿Qué deberías concluir de su forma de hablar?",
+              "options": [
+                "Nada especial: es su forma normal. Lo importante sería un cambio respecto a eso.",
+                "Que está nervioso porque habla rápido.",
+                "Que miente porque gesticula mucho."
+              ],
+              "correct_index": 0,
+              "explanation": "Hablar rápido no significa nada si siempre lo hace. La lectura empieza en el cambio, no en el gesto."
             }
           ],
           "icon": "pj_baseline",
@@ -923,6 +1163,72 @@
           ]
         },
         {
+          "id": "pj_misdirection",
+          "title": "Dónde mira la gente: el truco del mago",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/pj_misdirection.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una calle o andén de metro con gente. Un hombre con mapa abierto pregunta algo a una mujer con bolso; detrás de ella hay otro hombre. Viñeta 1: el hombre del mapa se acerca sonriendo. Viñeta 2: abre el mapa grande y señala lejos con el brazo extendido; la mujer mira hacia donde señala (líneas doradas desde sus ojos hacia el mapa). Viñeta 3: al mismo tiempo, la mano del segundo hombre se acerca a su bolso, marcada con un contorno rojo. Viñetas 4-5: la mano casi toca la cremallera. Viñeta 6: la mujer baja la mirada a su bolso y lleva su mano encima. Viñeta 7: la mano del otro se retira. Viñetas 8-9: el bolso protegido brilla con un contorno dorado y ella mira a ambos hombres con calma.",
+          "theory": [
+            "Patrick Jane fue mentalista de feria: sabe que el público mira lo que el mago quiere. A eso se le llama desviar la atención.",
+            "La atención se va sola a: un movimiento grande, una pregunta directa, un ruido, una cara que mira hacia algún sitio y algo que brilla o cambia.",
+            "Si alguien te hace mirar a un lado justo cuando pasa algo al otro, no es casualidad: así trabajan los carteristas.",
+            "La confusión también desvía: con muchas cosas a la vez, el cerebro busca el atajo más fácil y acaba siguiendo al que guía.",
+            "Para leer a alguien, mira lo que hacen sus manos mientras todos miran su cara. Para protegerte, pregúntate: ¿qué no estoy mirando ahora?"
+          ],
+          "protocol": [
+            "Mira un truco de magia sencillo y fíjate solo en la mano que el mago NO quiere que mires.",
+            "En una reunión, cuando alguien haga un gesto grande, mira qué hacen los demás en ese momento.",
+            "En la calle o el transporte, si alguien te distrae con una pregunta o un empujón, lleva la mano a tu cartera y tu móvil.",
+            "Apunta en la Bitácora un momento en que te desviaron la atención (en una tienda, una venta, una discusión)."
+          ],
+          "drills": [
+            {
+              "scenario": "En la calle, un desconocido te para con un mapa enorme y te pide indicaciones señalando a lo lejos, mientras otra persona se pone muy cerca de ti por detrás.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Llevas una mano a tu cartera o bolso y das un paso para ver a los dos; el mapa grande puede ser una distracción.",
+                "Te concentras en el mapa para ayudar lo mejor posible.",
+                "Gritas que es un robo."
+              ],
+              "correct_index": 0,
+              "explanation": "Un movimiento grande delante y alguien muy cerca detrás es el patrón clásico del carterista. Proteger lo tuyo y abrir el foco es suficiente."
+            },
+            {
+              "scenario": "En una reunión, el jefe hace una broma muy llamativa justo cuando presentan el dato de las pérdidas del trimestre.",
+              "question": "¿Qué te conviene observar?",
+              "options": [
+                "Qué pasa con el dato que quedó en segundo plano y quién intenta pasar rápido a otro tema.",
+                "Solo la broma, porque es lo más llamativo.",
+                "Nada: las bromas no significan nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Puede que no sea a propósito, pero lo llamativo arrastra la atención. Un lector fijo mira lo que queda en la sombra."
+            },
+            {
+              "scenario": "Un vendedor te habla rápido, te muestra tres planes a la vez y te pide firmar «antes de que se acabe la oferta».",
+              "question": "¿Qué está pasando?",
+              "options": [
+                "Te satura de opciones y prisa para que sigas su camino en lugar de pensar; pide tiempo y compáralo con calma.",
+                "Te está dando un trato especial.",
+                "Es así como se vende siempre: firma."
+              ],
+              "correct_index": 0,
+              "explanation": "La confusión y la prisa hacen que el cerebro tome el atajo de seguir al que guía. Bajar el ritmo te devuelve el control."
+            }
+          ],
+          "icon": "pj_misdirection",
+          "essence": "La atención va a lo que se mueve, brilla o hace ruido. Quien controla eso, controla lo que ves (y lo que no).",
+          "errors": [
+            "Pensar que a ti no te pasa: la atención funciona igual en todos.",
+            "Usarlo para engañar o quitar algo a alguien: aquí se aprende para leer mejor y protegerte."
+          ],
+          "sources": [
+            "Cerebro · sop-confusion-is-a-weapon-how-spies-secretly-control-people (la confusión hace que sigas al que guía)",
+            "Cerebro · sop-catalogo-de-tacticas-de-manipulacion-y-sesgos-cognitivos",
+            "Serie «The Mentalist» (Patrick Jane, mentalista de feria)"
+          ]
+        },
+        {
           "id": "pj_microexpressions",
           "title": "Microexpresiones: emociones que se escapan",
           "level": "Nivel 2 — Practicando",
@@ -971,6 +1277,17 @@
               ],
               "correct_index": 0,
               "explanation": "Elevación simétrica de cejas + apertura rápida de ojos es la microexpresión breve de sorpresa."
+            },
+            {
+              "scenario": "Al decirle a un compañero que lo han ascendido a otro, notas un gesto muy rápido de asco (nariz arrugada) antes de que diga «¡qué bien!».",
+              "question": "¿Qué puedes leer?",
+              "options": [
+                "Que hubo una reacción real negativa que tapó enseguida; no sabes por qué, así que conviene observar o preguntar con cuidado.",
+                "Que está totalmente contento por su compañero.",
+                "Que odia a su compañero y va a vengarse."
+              ],
+              "correct_index": 0,
+              "explanation": "La microexpresión te dice que hubo una emoción, no su causa ni qué hará. Es un punto de partida, no una sentencia."
             }
           ],
           "icon": "pj_microexpressions",
@@ -980,8 +1297,8 @@
           "id": "pj_eyes_blink",
           "title": "La mirada y el parpadeo",
           "level": "Nivel 2 — Practicando",
-          "gif": "assets/gifs/pj_pacifiers_blink.gif",
-          "gif_prompt": "GIF en bucle, primer plano de unos ojos sobre fondo oscuro, sin texto: parpadeo regular y tranquilo que pasa a un parpadeo muy lento y concentrado mientras la persona lee algo interesante.",
+          "gif": "assets/gifs/pj_eyes_blink.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Primer plano de la cara de una mujer sentada leyendo una carta, sólo ojos y cejas en el encuadre. Viñetas 1-3: parpadea con un ritmo normal y tranquilo (ojos abiertos, cerrados, abiertos). Viñetas 4-6: la carta le interesa mucho: los ojos se quedan muy abiertos y fijos, casi sin parpadear, las cejas un poco bajas de concentración. Viñetas 7-9: levanta la vista, algo la pone nerviosa y parpadea muy rápido varias veces seguidas, con los párpados medio cerrados en la última viñeta.",
           "theory": [
             "Mito: «mirar a la derecha = mentir» es falso. Mover los ojos solo indica que la persona está pensando o recordando.",
             "Lo normal son unos 15 parpadeos por minuto. Con nervios o mucho que pensar suben; con mucha concentración bajan.",
@@ -1091,6 +1408,17 @@
               ],
               "correct_index": 0,
               "explanation": "Une un anclaje visual real (reloj cuidado vs. prisa) con una lectura ajustada a sus reacciones que invita a confirmar."
+            },
+            {
+              "scenario": "Una «vidente» te dice: «Siento que hay alguien mayor en tu familia con quien tuviste algo pendiente».",
+              "question": "¿Qué técnica usa?",
+              "options": [
+                "Una frase que sirve para casi todo el mundo: casi todos tenemos a alguien mayor con algo pendiente; luego leerá tu reacción.",
+                "Un poder real para conocer tu familia.",
+                "Una pregunta cerrada."
+              ],
+              "correct_index": 0,
+              "explanation": "Son frases de alto acierto: parecen personales pero encajan con casi cualquiera. El resto lo hace tu reacción."
             }
           ],
           "icon": "pj_cold_reading_techniques",
@@ -1145,6 +1473,17 @@
               ],
               "correct_index": 0,
               "explanation": "Autocontacto en nuca + aumento de parpadeo señalan subida de tensión en ese punto exacto."
+            },
+            {
+              "scenario": "En una entrevista de trabajo, la candidata se frota la nuca justo cuando le preguntas por qué dejó su último empleo.",
+              "question": "¿Qué significa?",
+              "options": [
+                "Que esa pregunta le generó tensión y su cuerpo busca calmarse; no dice si miente, solo que el tema le pesa.",
+                "Que está mintiendo.",
+                "Que tiene calor."
+              ],
+              "correct_index": 0,
+              "explanation": "Los gestos para calmarse marcan un pico de estrés. El paso siguiente es preguntar con calma, no acusar."
             }
           ],
           "icon": "pj_pacifiers_blink",
@@ -1264,6 +1603,17 @@
               ],
               "correct_index": 0,
               "explanation": "El movimiento sincronizado del objeto al centro tras algo concreto que se dijo marca resistencia."
+            },
+            {
+              "scenario": "En una cita, la otra persona aparta su vaso que estaba entre los dos y se inclina un poco hacia ti.",
+              "question": "¿Qué te dice ese cambio?",
+              "options": [
+                "Que se siente cómoda y quiere más cercanía: quitar una barrera es buena señal.",
+                "Que quiere irse.",
+                "Que le molesta el vaso."
+              ],
+              "correct_index": 0,
+              "explanation": "Igual que poner objetos en medio marca distancia, quitarlos marca apertura."
             }
           ],
           "icon": "pj_proxemics_barriers",
@@ -1273,8 +1623,8 @@
           "id": "pj_rapport_pacing",
           "title": "Conectar de verdad",
           "level": "Nivel 2 — Practicando",
-          "gif": "assets/gifs/pj_feedback_loop.gif",
-          "gif_prompt": "GIF en bucle, dos personas sentadas en ángulo de 90° sobre fondo oscuro, sin texto: una se reclina en la silla y, segundos después, la otra la sigue con la misma postura de forma natural.",
+          "gif": "assets/gifs/pj_rapport_pacing.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Dos personas conversan sentadas en sillones en ángulo de 90 grados en una sala con luz cálida. Viñeta 1: ambos sentados rectos. Viñeta 2: el de la izquierda se reclina hacia atrás y cruza las piernas. Viñetas 3-4: el de la derecha sigue hablando igual. Viñetas 5-6: de forma natural, el de la derecha también se reclina y cruza las piernas igual que el otro. Viñeta 7: el de la izquierda se inclina hacia delante y apoya los codos en las rodillas. Viñetas 8-9: el de la derecha lo sigue, también se inclina hacia delante; ambos sonríen relajados.",
           "theory": [
             "Atención total: guarda el móvil y que lo vea. Di su nombre varias veces desde el principio.",
             "Empatía no es lástima. «Parece que fue muy duro para ti» conecta; «ay, pobrecito» suena falso.",
@@ -1384,6 +1734,17 @@
               ],
               "correct_index": 0,
               "explanation": "Mandíbula apretada + supresión labial contradicen el «por supuesto» verbal."
+            },
+            {
+              "scenario": "Tu pareja dice «me parece bien» sobre el viaje, pero aprieta los labios hasta que casi desaparecen.",
+              "question": "¿Qué conviene hacer?",
+              "options": [
+                "Darle espacio para decir lo que de verdad piensa: «Te noto con dudas, ¿hay algo que no te convence?».",
+                "Tomar el «me parece bien» como un sí definitivo.",
+                "Decirle que está mintiendo."
+              ],
+              "correct_index": 0,
+              "explanation": "Labios apretados suelen ser palabras que se guardan. Abrir la puerta con suavidad suele sacarlas."
             }
           ],
           "icon": "pj_jaw_lips_tension",
@@ -1438,6 +1799,17 @@
               ],
               "correct_index": 0,
               "explanation": "Las autocorrecciones espontáneas y citas textuales son señales de un recuerdo real, no de fabricación."
+            },
+            {
+              "scenario": "Un empleado cuenta qué hizo la noche del incidente de forma perfecta, en orden. Le pides que lo cuente empezando por el final y se bloquea.",
+              "question": "¿Qué indica?",
+              "options": [
+                "Que puede haber ensayado la historia; es una señal para pedir más detalles, no una prueba de mentira.",
+                "Que es culpable seguro.",
+                "Que tiene mala memoria y no hay nada que mirar."
+              ],
+              "correct_index": 0,
+              "explanation": "Los recuerdos reales se pueden contar desde cualquier punto; una historia ensayada suele romperse fuera de orden."
             }
           ],
           "icon": "pj_poumpouras_linearity",
@@ -1492,6 +1864,17 @@
               ],
               "correct_index": 0,
               "explanation": "Ángulo de 90° + palmas visibles en el plano de verdad bajan la reactividad defensiva."
+            },
+            {
+              "scenario": "Tienes que darle una mala noticia a un compañero. Estáis de pie, frente a frente y muy cerca.",
+              "question": "¿Qué ajuste ayuda más?",
+              "options": [
+                "Ponerte un poco de lado, dar un paso atrás y mantener las manos visibles a la altura del ombligo.",
+                "Cruzar los brazos para parecer firme.",
+                "Acercarte más para mostrar apoyo."
+              ],
+              "correct_index": 0,
+              "explanation": "De frente y cerca se siente como enfrentamiento. De lado y con manos visibles, como alguien que acompaña."
             }
           ],
           "icon": "pj_truth_plane_angle",
@@ -1546,6 +1929,17 @@
               ],
               "correct_index": 0,
               "explanation": "Las emociones reales se desvanecen gradualmente; las sociales se apagan de golpe al cesar el contacto."
+            },
+            {
+              "scenario": "Cuentas un chiste. Tu amiga se ríe y la sonrisa se le va apagando poco a poco durante varios segundos.",
+              "question": "¿Qué te dice la forma en que se apaga?",
+              "options": [
+                "Que probablemente le hizo gracia de verdad: las emociones reales se apagan despacio.",
+                "Que fingió la risa.",
+                "Que se aburrió."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo fingido se apaga de golpe; lo genuino se desvanece. La velocidad de salida es una pista muy útil."
             }
           ],
           "icon": "pj_fade_period_cluster",
@@ -1600,6 +1994,17 @@
               ],
               "correct_index": 0,
               "explanation": "Tres señales que coinciden (tarda en responder, tono y muletilla de sinceridad) señalan exactamente qué dato verificar."
+            },
+            {
+              "scenario": "Preguntas a tu hijo si terminó los deberes. Responde: «¿Los deberes? Sí, sí, claro que sí, de verdad».",
+              "question": "¿Qué señales verbales notas?",
+              "options": [
+                "Repite la pregunta, repite el sí y añade «de verdad»: ganar tiempo y reforzar son señales para mirar los deberes con calma.",
+                "Ninguna: respondió que sí.",
+                "Que ha hecho más deberes de los que tocaban."
+              ],
+              "correct_index": 0,
+              "explanation": "Una respuesta real suele ser simple. Repetir la pregunta y reforzar de más son señales (no pruebas) que merecen comprobarse."
             }
           ],
           "icon": "pj_vocal_syntax",
@@ -1654,6 +2059,17 @@
               ],
               "correct_index": 0,
               "explanation": "La suposición ligeramente errónea aprovecha el impulso natural de corregir imprecisiones."
+            },
+            {
+              "scenario": "Quieres saber cuánto cobran en la empresa de tu amigo sin preguntárselo directamente.",
+              "question": "¿Qué frase funciona mejor?",
+              "options": [
+                "«Supongo que allí pagan menos que en el sector, ¿no?». Mucha gente corrige la cifra con orgullo.",
+                "«¿Cuánto ganas exactamente?».",
+                "Quedarte callado y esperar a que lo cuente."
+              ],
+              "correct_index": 0,
+              "explanation": "Afirmar algo casi correcto invita a corregirte. Úsalo con respeto: si no quiere contarlo, no insistas."
             }
           ],
           "icon": "pj_elicitation",
@@ -1708,6 +2124,17 @@
               ],
               "correct_index": 0,
               "explanation": "En situaciones sociales espontáneas, la primera mirada busca validación del líder o referente del grupo."
+            },
+            {
+              "scenario": "En una cena de trabajo, todos se ríen cuando habla el gerente, pero cuando habla una mujer de la esquina, todos se callan y la escuchan.",
+              "question": "¿Quién tiene más influencia real?",
+              "options": [
+                "Probablemente la mujer de la esquina: la atención y el silencio de los demás muestran a quién respetan de verdad.",
+                "El gerente, porque todos se ríen.",
+                "Nadie: son solo conversaciones."
+              ],
+              "correct_index": 0,
+              "explanation": "La risa puede ser cortesía con el cargo; el silencio atento es más difícil de fingir."
             }
           ],
           "icon": "pj_group_dynamics",
@@ -1717,7 +2144,7 @@
           "id": "pj_game_tells",
           "title": "Practica con juegos de cartas",
           "level": "Nivel 3 — Avanzado",
-          "gif": "assets/gifs/pj_jaw_lips_tension.gif",
+          "gif": "assets/gifs/pj_game_tells.gif",
           "theory": [
             "Patrick Jane gana a las cartas leyendo a la gente. Los juegos son el mejor sitio para entrenar: hay emoción real y al final ves las cartas, así que sabes si acertaste.",
             "Primero mira cómo juega cada uno cuando no pasa nada: cuánto tarda, cómo habla, cómo mueve las fichas. Ese es su normal.",
@@ -1775,7 +2202,8 @@
           "sources": [
             "Cerebro · sop-how-spies-see-what-others-can-t-master-observation-stay-safe (conoce lo normal antes de juzgar)",
             "Serie «The Mentalist» (Patrick Jane)"
-          ]
+          ],
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Vista cenital desde un lado de una mesa de póker con fichas, un jugador frente a la cámara. Viñetas 1-3: mira sus dos cartas con cara relajada, hombros sueltos y manos quietas. Viñeta 4: ve una buena mano: se queda muy quieto, aprieta los labios, deja de respirar. Viñetas 5-6: empuja las fichas al centro con la mano un poco temblorosa y la mirada fija en las fichas. Viñetas 7-8: se toca el cuello y se recuesta de golpe. Viñeta 9: el rival, de espaldas en primer plano, retira sus cartas."
         },
         {
           "id": "pj_breathing_physiology",
@@ -1826,6 +2254,17 @@
               ],
               "correct_index": 0,
               "explanation": "Respiración alta + sequedad bucal reflejan activación del sistema nervioso simpático."
+            },
+            {
+              "scenario": "Durante una discusión, tu compañero empieza a tragar saliva a menudo y a respirar con el pecho, rápido.",
+              "question": "¿Qué está pasando en su cuerpo?",
+              "options": [
+                "Su cuerpo está en alerta: está estresado. Bajar el ritmo y la tensión ayudará a que la conversación sea útil.",
+                "Que está tranquilo.",
+                "Que tiene hambre."
+              ],
+              "correct_index": 0,
+              "explanation": "Boca seca y respiración alta son alarma del cuerpo. No dicen por qué; dicen que no es buen momento para presionar."
             }
           ],
           "icon": "pj_breathing_physiology",
@@ -1869,6 +2308,17 @@
               ],
               "correct_index": 0,
               "explanation": "En lectura en frío real, cada corrección de la persona afina tu puntería sin romper la fluidez."
+            },
+            {
+              "scenario": "Le dices a alguien: «Pareces una persona muy organizada». Frunce un poco el ceño y sonríe con ironía.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Corriges al momento: «…al menos en el trabajo; en casa seguro que es otra historia». Y observas si ahora asiente.",
+                "Insistes en que es organizada.",
+                "Cambias de tema sin más."
+              ],
+              "correct_index": 0,
+              "explanation": "El truco de Jane: afirmar, mirar la reacción y ajustar al instante. Así parece que «siempre acierta»."
             }
           ],
           "icon": "pj_feedback_loop",
@@ -1912,10 +2362,151 @@
               ],
               "correct_index": 0,
               "explanation": "La sincronización postural (conexión) indica reducción de amenaza y mayor apertura."
+            },
+            {
+              "scenario": "Una amiga se pone a la defensiva: «¡No me juzgues, ya sé que lo hice mal!».",
+              "question": "¿Qué respuesta la ayuda a abrirse?",
+              "options": [
+                "«No te estoy juzgando. Parece que esto te pesa mucho». Y luego callas y esperas.",
+                "«Bueno, sí lo hiciste mal».",
+                "«Cálmate, no es para tanto»."
+              ],
+              "correct_index": 0,
+              "explanation": "Ante la defensa, validar y callar baja la guardia. Empujar o minimizar la sube."
             }
           ],
           "icon": "pj_anchoring_silence",
           "essence": "Ante la defensa, no empujes: valida, calla y deja que se abra."
+        },
+        {
+          "id": "pj_mirror_trap",
+          "title": "Calmar a alguien agresivo sin contagiarte",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/pj_mirror_trap.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Dos personas frente a frente en una oficina, vistas de perfil. A la izquierda un hombre enfadado; a la derecha una mujer tranquila. Un aura roja rodea al hombre. Viñeta 1: él grita inclinado hacia delante, puño cerrado, aura roja intensa. Viñeta 2: ella respira hondo, hombros relajados, aura azul suave. Viñeta 3: ella se gira un poco de lado y muestra las palmas abiertas a la altura del ombligo. Viñeta 4: ella habla despacio, con boca tranquila. Viñetas 5-6: el aura roja del hombre se hace más pequeña y su puño se abre. Viñeta 7: él se endereza y baja los hombros. Viñeta 8: los dos hablan a la misma altura, auras suaves. Viñeta 9: él asiente y el aura azul envuelve a ambos.",
+          "theory": [
+            "La agresión se contagia: una voz alta provoca otra, y en segundos los dos cuerpos están en modo pelea.",
+            "Quien grita suele buscar que reacciones: alguien nervioso es más fácil de presionar y de prever.",
+            "La trampa del espejo: sin darte cuenta copias su tono y su postura. Eso le da todavía más fuerza.",
+            "Los negociadores y agentes hacen lo contrario: bajan la voz, hablan más despacio, respiran hondo y nombran la emoción («veo que esto te tiene muy enfadado»).",
+            "Tu calma se contagia también, pero más despacio. Dale tiempo: casi nadie puede seguir gritando a alguien que no le devuelve el grito."
+          ],
+          "protocol": [
+            "Cuando alguien te levante la voz, respira hondo antes de responder y baja tu volumen a la mitad.",
+            "Ponte un poco de lado, manos visibles y relajadas, y mantén la distancia (no te acerques).",
+            "Nombra la emoción sin juzgar: «Parece que esto te ha molestado mucho».",
+            "Cuando baje el tono, pregunta qué necesita. Apunta en la Bitácora cuánto tardó en calmarse."
+          ],
+          "drills": [
+            {
+              "scenario": "Un cliente llega gritando al mostrador porque su pedido no llegó. Tu compañero le responde subiendo también la voz.",
+              "question": "¿Qué harías tú?",
+              "options": [
+                "Hablar más bajo y despacio, ponerte un poco de lado con las manos visibles y decir: «Veo que llevas días esperando y eso molesta mucho».",
+                "Decirle «cálmate» con firmeza.",
+                "Gritar más fuerte para que se dé cuenta de quién manda."
+              ],
+              "correct_index": 0,
+              "explanation": "Si copias su volumen, le das gasolina. Bajar el ritmo y nombrar la emoción rompe el contagio."
+            },
+            {
+              "scenario": "Durante una discusión familiar notas que tus hombros se tensan, tu voz sube y hablas cada vez más rápido.",
+              "question": "¿Qué te está pasando?",
+              "options": [
+                "Estás cayendo en la trampa del espejo: copias su enfado sin darte cuenta. Es el momento de respirar y bajar el ritmo.",
+                "Es normal y no hay nada que hacer.",
+                "Estás ganando la discusión."
+              ],
+              "correct_index": 0,
+              "explanation": "Darte cuenta de que estás copiando la agresión es el primer paso para salir de ella."
+            },
+            {
+              "scenario": "Alguien te grita en la calle y se acerca cada vez más, con los puños cerrados.",
+              "question": "¿Qué es lo primero?",
+              "options": [
+                "Tu seguridad: mantener distancia, buscar una salida y pedir ayuda si hace falta. Calmar con palabras va después, y solo si es seguro.",
+                "Quedarte quieto y nombrar su emoción.",
+                "Acercarte para demostrar que no tienes miedo."
+              ],
+              "correct_index": 0,
+              "explanation": "Las técnicas para calmar sirven en conversaciones, no para sustituir tu seguridad cuando hay amenaza física."
+            }
+          ],
+          "icon": "pj_mirror_trap",
+          "essence": "La agresión se alimenta de tu reacción. Si no la copias (voz baja, ritmo lento, cuerpo abierto), se queda sin gasolina.",
+          "errors": [
+            "Decir «cálmate»: casi siempre enfada más.",
+            "Quedarte si hay peligro real: tu seguridad va primero; aléjate y pide ayuda."
+          ],
+          "sources": [
+            "Cerebro · sop-the-mirror-trap-how-intelligence-officers-control-aggressive-personalities",
+            "Cerebro · sop-negociacion-estilo-fbi (nombrar la emoción)"
+          ]
+        },
+        {
+          "id": "pj_suggestion",
+          "title": "Sugerir sin ordenar (y darte cuenta cuando te lo hacen)",
+          "level": "Nivel 4 — Experto",
+          "gif": "assets/gifs/pj_cold_reading_verbal.gif",
+          "theory": [
+            "Patrick Jane usa la sugestión: no da órdenes, deja caer ideas que el otro termina sintiendo como propias.",
+            "Elección falsa: «¿Lo hablamos hoy o mañana?». Las dos opciones dan por hecho que lo hablarás.",
+            "Dar algo por supuesto: «Cuando te des cuenta de lo útil que es…». La frase no discute si es útil: lo supone.",
+            "«No pienses en…»: para no pensar en algo, primero hay que pensarlo. Por eso es una forma de poner una idea en la cabeza.",
+            "La línea ética: sugerir para ayudar (calmar a alguien, que se anime a hablar) sí; para que alguien decida contra su interés, no. Si te lo hacen a ti, nombra la opción que falta: «¿Y si no lo hablamos?»."
+          ],
+          "protocol": [
+            "Durante un día, apunta cada elección falsa que oigas (vendedores, anuncios, tu jefe, tú mismo).",
+            "Practica una en algo inocente y útil: «¿Prefieres empezar por la parte fácil o por la difícil?».",
+            "Cuando te ofrezcan dos opciones, pregúntate cuál es la tercera que no te dijeron.",
+            "Anota en la Bitácora una sugerencia que te hicieron sin que te dieras cuenta en el momento."
+          ],
+          "drills": [
+            {
+              "scenario": "Un comercial te dice: «¿Te lo llevas en negro o en azul?» cuando aún no has decidido comprarlo.",
+              "question": "¿Qué técnica usa?",
+              "options": [
+                "Una elección falsa: las dos opciones dan por hecho que lo compras. La opción que falta es «no me lo llevo».",
+                "Te está ayudando a decidir el color.",
+                "Una pregunta abierta."
+              ],
+              "correct_index": 0,
+              "explanation": "Detectarla es fácil si te preguntas qué opción no te dieron."
+            },
+            {
+              "scenario": "Quieres que tu hijo haga los deberes sin pelear.",
+              "question": "¿Qué sugerencia es ética y útil?",
+              "options": [
+                "«¿Empiezas por matemáticas o por lengua?»: los deberes se hacen igual y él elige cómo.",
+                "«Si no los haces, no te querré igual».",
+                "«No pienses en el móvil mientras estudias»."
+              ],
+              "correct_index": 0,
+              "explanation": "Una elección dentro de algo que de todas formas hay que hacer ayuda sin presionar. Las otras dos usan el miedo o plantan la idea contraria."
+            },
+            {
+              "scenario": "Alguien te dice: «Cuando veas lo bien que te va a ir con nosotros, me lo agradecerás».",
+              "question": "¿Qué hace esa frase?",
+              "options": [
+                "Da por supuesto que te irá bien, así que no lo discutes; conviene separar la promesa de las pruebas.",
+                "Solo es una frase amable sin efecto.",
+                "Te da una garantía."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo que se da por supuesto se cuela sin ser revisado. Pregúntate: ¿qué pruebas tengo de que me irá bien?"
+            }
+          ],
+          "icon": "pj_suggestion",
+          "essence": "Una sugerencia funciona porque parece idea tuya. Aprende a ver las tres formas más comunes para usarlas con ética y no caer en ellas.",
+          "errors": [
+            "Usarlo para presionar a alguien a decidir algo que no quiere: es manipulación.",
+            "Creer que es «hipnosis mágica»: solo funciona si la idea ya encaja con lo que la persona quiere o teme."
+          ],
+          "sources": [
+            "Cerebro · sop-catalogo-de-tacticas-de-manipulacion-y-sesgos-cognitivos (elección falsa y presuposición)",
+            "Cerebro · sop-defensa-contra-manipulacion-y-engano",
+            "Serie «The Mentalist» (sugestión e hipnosis de Patrick Jane)"
+          ]
         }
       ],
       "icon": "pillar_jane",
@@ -1926,6 +2517,70 @@
       "name": "Pilar III: Perfiles y psicología forense",
       "description": "Construye una idea de cómo es alguien a partir de pequeñas pruebas, no de prejuicios.",
       "modules": [
+        {
+          "id": "fp_mmo",
+          "title": "Motivo, medios y oportunidad",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/fp_bottom_up.gif",
+          "theory": [
+            "Es el método clásico de los investigadores (y de Sherlock): motivo, medios y oportunidad.",
+            "Motivo: ¿por qué lo haría? (dinero, celos, miedo, venganza, proteger a alguien).",
+            "Medios: ¿podía hacerlo? (fuerza, conocimientos, herramientas, acceso a la llave o a la contraseña).",
+            "Oportunidad: ¿estaba donde y cuando hacía falta? Aquí entran los horarios y las coartadas.",
+            "Si falta una de las tres, la sospecha se debilita mucho. Y aunque estén las tres, solo es una sospecha razonable, no una prueba."
+          ],
+          "protocol": [
+            "Elige un caso del simulador o una serie policíaca y haz una tabla: sospechosos en filas; motivo, medios y oportunidad en columnas.",
+            "Marca cada casilla con sí, no o no sé.",
+            "Busca primero lo que descarta: ¿quién no pudo estar allí?",
+            "Explica en voz alta por qué el sospechoso con 3 «sí» todavía podría ser inocente."
+          ],
+          "drills": [
+            {
+              "scenario": "Robaron dinero de la caja de una tienda. La encargada tiene deudas (motivo), tiene la llave (medios), pero ese día estaba de vacaciones fuera de la ciudad, con billetes y fotos que lo prueban.",
+              "question": "¿Qué dice el método?",
+              "options": [
+                "Que la sospecha sobre ella se debilita mucho: le falta la oportunidad. Hay que mirar quién más tenía acceso a la llave ese día.",
+                "Que es culpable porque tiene deudas.",
+                "Que hay que acusarla igual porque tiene la llave."
+              ],
+              "correct_index": 0,
+              "explanation": "Sin oportunidad, motivo y medios no bastan. El método sirve sobre todo para descartar."
+            },
+            {
+              "scenario": "Tres compañeros podrían haber borrado un archivo importante. Solo uno tenía la contraseña, pero los tres tenían motivos para estar molestos.",
+              "question": "¿Por dónde empiezas?",
+              "options": [
+                "Por los medios: quién podía entrar de verdad, y luego quién estaba conectado a esa hora.",
+                "Por quién estaba más enfadado.",
+                "Por quien te cae peor."
+              ],
+              "correct_index": 0,
+              "explanation": "Los motivos son comunes; los medios y la oportunidad filtran mucho más rápido."
+            },
+            {
+              "scenario": "Un sospechoso tiene motivo, medios y oportunidad.",
+              "question": "¿Qué puedes afirmar?",
+              "options": [
+                "Que es una sospecha razonable que hay que contrastar con pruebas; aún puede ser inocente.",
+                "Que es culpable seguro.",
+                "Que el método ya terminó la investigación."
+              ],
+              "correct_index": 0,
+              "explanation": "El método ordena las sospechas, no las prueba. Sigue buscando datos que lo confirmen o lo descarten."
+            }
+          ],
+          "icon": "fp_mmo",
+          "essence": "Para sospechar de alguien con fundamento necesitas tres cosas a la vez: una razón, la forma de hacerlo y el momento para hacerlo.",
+          "errors": [
+            "Quedarte solo con el motivo: mucha gente tiene motivos y nunca hace nada.",
+            "Confundir sospecha con culpa: el método ordena, no condena."
+          ],
+          "sources": [
+            "Método clásico de investigación criminal (motivo, medios y oportunidad)",
+            "Cerebro · sop-pensamiento-estrategico-y-anticipacion"
+          ]
+        },
         {
           "id": "fp_bottom_up",
           "title": "De las pruebas al perfil (sin prejuicios)",
@@ -1975,10 +2630,86 @@
               ],
               "correct_index": 0,
               "explanation": "La coherencia interpersonal predice que los patrones de poder/trato se repiten en el tiempo."
+            },
+            {
+              "scenario": "Te dicen que un vecino «tiene pinta de peligroso» por cómo viste. Tú solo has visto que saluda a todos y recoge la basura de la calle.",
+              "question": "¿Cómo debes formar tu opinión?",
+              "options": [
+                "Desde lo que observas de verdad (sus actos), no desde el estereotipo de su ropa.",
+                "Fiarte de la opinión del grupo.",
+                "Desconfiar por si acaso, por su aspecto."
+              ],
+              "correct_index": 0,
+              "explanation": "El perfil se construye de abajo arriba: de los hechos pequeños a la conclusión, nunca desde la etiqueta."
             }
           ],
           "icon": "fp_bottom_up",
           "essence": "Construye el perfil desde la evidencia pequeña, no desde el estereotipo."
+        },
+        {
+          "id": "fp_staging",
+          "title": "Escena preparada: cuando todo está demasiado perfecto",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/fp_staging.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Un salón con una ventana rota y aspecto de robo, visto de frente. Viñeta 1: vista general: cajón abierto, papeles por el suelo, ventana rota. Viñeta 2: primer plano de los cristales rotos, que han caído hacia FUERA de la ventana. Viñeta 3: primer plano del suelo limpio bajo la ventana, sin huellas de barro aunque afuera llueve. Viñeta 4: primer plano de un joyero cerrado y sin tocar en la estantería. Viñeta 5: papeles en el suelo alineados casi en fila, demasiado ordenados. Viñetas 6-8: cada pista (cristales, suelo limpio, joyero, papeles en fila) se ilumina con un contorno dorado una tras otra. Viñeta 9: una lupa dorada sobre la escena con las cuatro pistas brillando.",
+          "theory": [
+            "Una escena preparada es la que alguien arregla para contar otra historia (un robo falso, un accidente que no lo fue, una visita que no ocurrió).",
+            "Lo que sobra: pistas demasiado visibles, como un cajón abierto justo donde todos miran mientras los cajones de valor siguen cerrados.",
+            "Lo que falta: lo que la historia necesitaría y no está (huellas de barro si llovía, cristales hacia dentro si rompieron desde fuera).",
+            "Lo demasiado perfecto: la vida real es desordenada. Un desorden «bonito», con todo caído en el mismo sentido, huele a montaje.",
+            "Pregunta clave de Sherlock: ¿esto pasó así o alguien quiere que piense que pasó así?"
+          ],
+          "protocol": [
+            "Pide a alguien que «desordene» una habitación como si hubiera entrado un ladrón, sin decirte qué hizo.",
+            "Busca lo que sobra, lo que falta y lo que está demasiado perfecto.",
+            "Compara con un desorden real (después de una mudanza o una fiesta): ¿qué diferencias ves?",
+            "Escribe qué historia quería contar la escena y qué historia cuentan las pistas de verdad."
+          ],
+          "drills": [
+            {
+              "scenario": "En un supuesto robo, la ventana está rota pero los cristales están casi todos fuera, en el jardín.",
+              "question": "¿Qué indica?",
+              "options": [
+                "Que probablemente la rompieron desde dentro: no encaja con alguien que entra desde fuera.",
+                "Que el ladrón era muy fuerte.",
+                "Nada: los cristales caen al azar."
+              ],
+              "correct_index": 0,
+              "explanation": "Los cristales suelen caer hacia el lado contrario del golpe. Es una pista de que la historia del robo no cuadra."
+            },
+            {
+              "scenario": "En el piso «robado», el cajón de los cubiertos está tirado por el suelo, pero el joyero de la mesilla sigue cerrado y lleno.",
+              "question": "¿Qué te llama la atención?",
+              "options": [
+                "Que el desorden está donde se ve y lo valioso está intacto: típico de una escena preparada.",
+                "Que el ladrón tenía prisa.",
+                "Que al ladrón le gustaban los cubiertos."
+              ],
+              "correct_index": 0,
+              "explanation": "Un ladrón real va a lo que vale. Mucho desorden visible y lo valioso sin tocar es una señal de montaje (no una prueba)."
+            },
+            {
+              "scenario": "Ves un cuarto muy desordenado después de una fiesta.",
+              "question": "¿Qué no debes hacer?",
+              "options": [
+                "Ver un montaje solo porque hay desorden: la vida real es desordenada y casi siempre no hay nada más.",
+                "Mirar si hay algo fuera de lugar.",
+                "Preguntar qué pasó."
+              ],
+              "correct_index": 0,
+              "explanation": "Buscar montajes sin motivo te lleva a error. Necesitas varias rarezas que apunten a lo mismo."
+            }
+          ],
+          "icon": "fp_staging",
+          "essence": "Quien prepara una escena piensa en cómo se verá, no en cómo pasaría de verdad. Busca lo que sobra, lo que falta y lo que está demasiado ordenado.",
+          "errors": [
+            "Ver montajes en todas partes: muchas escenas desordenadas son simplemente desordenadas.",
+            "Quedarte con una sola rareza: necesitas varias que apunten a lo mismo."
+          ],
+          "sources": [
+            "Criminalística: escenas alteradas o preparadas (staging)",
+            "Arthur Conan Doyle, «La aventura de la Granja Abbey» (un robo preparado para ocultar otra cosa)"
+          ]
         }
       ],
       "icon": "pillar_forensic",
@@ -2038,6 +2769,17 @@
               ],
               "correct_index": 0,
               "explanation": "Pensar en probabilidades es ajustarlas con cada dato nuevo en lugar de aferrarse al ego."
+            },
+            {
+              "scenario": "Crees al 70 % que tu compañero se va de la empresa. Hoy le ves pedir vacaciones para la semana de la feria de empleo.",
+              "question": "¿Qué hace un pensador como L?",
+              "options": [
+                "Sube un poco su estimación (quizá al 80 %), pero mantiene otras explicaciones posibles abiertas.",
+                "Pasa al 100 %: ya está claro.",
+                "Ignora el dato porque ya tenía su idea."
+              ],
+              "correct_index": 0,
+              "explanation": "Cada dato mueve la balanza un poco. Saltar al 100 % con un solo dato es un error."
             }
           ],
           "icon": "l_bayesian",
@@ -2108,6 +2850,70 @@
           ]
         },
         {
+          "id": "l_competing_hypotheses",
+          "title": "Enfrenta varias explicaciones (como un analista)",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/l_bayesian_tree.gif",
+          "theory": [
+            "Los analistas de inteligencia aprenden un método llamado «análisis de hipótesis enfrentadas».",
+            "Paso 1: escribe TODAS las explicaciones posibles, también las que no te gustan.",
+            "Paso 2: para cada dato, pregúntate a cuál de ellas contradice. Un dato que encaja con todas no sirve para decidir.",
+            "Paso 3: gana la explicación con menos datos en contra, no la que tiene más a favor.",
+            "Abogado del diablo: alguien (o tú mismo) defiende a propósito la explicación contraria. Si no puedes rebatirla, aún no sabes la respuesta."
+          ],
+          "protocol": [
+            "Elige una duda real (¿por qué un amigo dejó de escribirte?) y escribe al menos 4 explicaciones.",
+            "Haz una tabla: datos en filas, explicaciones en columnas. Marca «encaja» o «contradice».",
+            "Tacha los datos que encajan con todas: no ayudan a decidir.",
+            "Quédate con la explicación con menos contradicciones y busca un dato nuevo que la ponga a prueba."
+          ],
+          "drills": [
+            {
+              "scenario": "Un compañero llega tarde tres días seguidos. Tus explicaciones: está enfermo, tiene problemas en casa, busca otro trabajo o cambió de transporte. Dato: llega cansado.",
+              "question": "¿Qué valor tiene el dato «llega cansado»?",
+              "options": [
+                "Poco: encaja con casi todas las explicaciones, así que no ayuda a decidir. Hay que buscar un dato que distinga.",
+                "Mucho: demuestra que está enfermo.",
+                "Ninguno, porque no es una prueba física."
+              ],
+              "correct_index": 0,
+              "explanation": "Un dato que encaja con todas las explicaciones no las separa. El valor está en los datos que contradicen a alguna."
+            },
+            {
+              "scenario": "Siguiendo el caso anterior, descubres que se va justo a su hora y entra a reuniones con el móvil apagado.",
+              "question": "¿Qué dato distingue mejor entre «busca otro trabajo» y «está enfermo»?",
+              "options": [
+                "Si sale a horas raras con ropa más formal de lo normal (como para entrevistas); eso encaja con una y no con la otra.",
+                "Si sigue llegando cansado.",
+                "Si es simpático contigo."
+              ],
+              "correct_index": 0,
+              "explanation": "Busca el dato que una explicación predice y la otra no. Ese es el que te hace avanzar."
+            },
+            {
+              "scenario": "Estás muy seguro de por qué tu socio actúa raro. Un amigo se ofrece a defender la explicación contraria.",
+              "question": "¿Qué te conviene?",
+              "options": [
+                "Aceptar: si no puedes rebatir sus argumentos, todavía no sabes la respuesta.",
+                "Rechazarlo: ya lo tienes claro.",
+                "Discutir hasta que te dé la razón."
+              ],
+              "correct_index": 0,
+              "explanation": "Es el «equipo rojo» de los analistas: una forma barata de descubrir tus puntos ciegos."
+            }
+          ],
+          "icon": "l_competing_hypotheses",
+          "essence": "No busques pruebas de tu explicación favorita: busca el dato que distingue entre todas las explicaciones posibles.",
+          "errors": [
+            "Pensar solo en dos explicaciones (la buena y la mala).",
+            "Contar pruebas a favor: casi cualquier idea tiene alguna."
+          ],
+          "sources": [
+            "Cerebro · sop-how-the-world-s-top-intelligence-agencies-train-their-analysts (hipótesis enfrentadas y equipo rojo)",
+            "Richards J. Heuer, Psychology of Intelligence Analysis (CIA, 1999)"
+          ]
+        },
+        {
           "id": "l_information_trap",
           "title": "Pruebas discretas",
           "level": "Nivel 3 — Avanzado",
@@ -2156,6 +2962,17 @@
               ],
               "correct_index": 0,
               "explanation": "La información controlada (canario) entrega confirmación objetiva y silenciosa."
+            },
+            {
+              "scenario": "Sospechas que alguien de tu grupo de amigos cuenta tus secretos. Tienes tres amigos posibles.",
+              "question": "¿Qué prueba discreta te serviría?",
+              "options": [
+                "Contar a cada uno un detalle distinto e inofensivo y ver cuál de esos detalles vuelve a ti por otro lado.",
+                "Acusar a los tres en el chat del grupo.",
+                "Dejar de contar nada a nadie para siempre."
+              ],
+              "correct_index": 0,
+              "explanation": "Es la prueba de L: información distinta para cada sospechoso. Úsala solo con datos inofensivos."
             }
           ],
           "icon": "l_information_trap",
@@ -2210,6 +3027,17 @@
               ],
               "correct_index": 0,
               "explanation": "El cambio abrupto exactamente al hacer contacto visual marca el disparador del ajuste conductual."
+            },
+            {
+              "scenario": "Entras a casa y en los primeros segundos ves a tu pareja con la cara seria; al verte, sonríe enseguida.",
+              "question": "¿Qué te dicen esos primeros segundos?",
+              "options": [
+                "Que antes de verte estaba preocupada o cansada; la sonrisa vino después. Merece una pregunta cariñosa.",
+                "Que todo está bien porque sonrió.",
+                "Que está enfadada contigo."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo que hay antes de la máscara es el estado real; no sabes la causa, pero sabes que hay algo."
             }
           ],
           "icon": "l_scan_cadence",
@@ -2264,6 +3092,17 @@
               ],
               "correct_index": 0,
               "explanation": "El silencio controlado evita que una respuesta mínima cierre el tema y empuja al otro a llenar el vacío."
+            },
+            {
+              "scenario": "Preguntas a un vendedor por qué el coche tiene ese precio. Responde y tú no dices nada durante 4 segundos.",
+              "question": "¿Qué suele pasar?",
+              "options": [
+                "Que añade información que no tenía pensada dar (un descuento, un defecto, un margen) para llenar el silencio.",
+                "Que se va sin decir nada.",
+                "Que te sube el precio."
+              ],
+              "correct_index": 0,
+              "explanation": "El silencio incomoda y la gente lo llena hablando. Es una de las herramientas más simples y potentes."
             }
           ],
           "icon": "l_controlled_silence",
@@ -2318,10 +3157,86 @@
               ],
               "correct_index": 0,
               "explanation": "Buscar activamente explicaciones alternativas evita personalizar señales causadas por el contexto."
+            },
+            {
+              "scenario": "Crees que tu vecino es antipático porque no te saluda.",
+              "question": "¿Qué dato podría demostrar que te equivocas?",
+              "options": [
+                "Ver si saluda a otros, o si lleva auriculares o va distraído: si no saluda a nadie, quizá no es contigo.",
+                "Buscar más veces en que no te saludó.",
+                "Preguntar a otro vecino si también le cae mal."
+              ],
+              "correct_index": 0,
+              "explanation": "Busca lo que rompería tu idea. Si buscas solo lo que la confirma, siempre lo encontrarás."
             }
           ],
           "icon": "l_falsification",
           "essence": "Busca el dato que DESTRUIRÍA tu teoría; si sobrevive, gana peso."
+        },
+        {
+          "id": "l_reverse_thinking",
+          "title": "Piensa al revés: ¿cómo podría salir mal?",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/l_falsification.gif",
+          "theory": [
+            "Casi todos piensan en cómo ganar. Los estrategas empiezan al revés: ¿cómo podría fallar esto?",
+            "Pre-mortem: imagina que ya te equivocaste y pregúntate por qué. Salen errores que antes no veías.",
+            "L lo hace con Kira: se pone en su lugar y piensa qué haría él para no ser descubierto. Así sabe dónde buscar.",
+            "Para leer personas: «Si yo quisiera ocultar esto, ¿qué tema evitaría?, ¿qué detalle cuidaría demasiado?».",
+            "También para protegerte: «Si alguien quisiera engañarme aquí, ¿cómo lo haría?»."
+          ],
+          "protocol": [
+            "Antes de una decisión importante, escribe 3 razones por las que podría salir mal.",
+            "Antes de sacar una conclusión sobre alguien, imagina que te equivocaste: ¿qué se te escapó?",
+            "En un caso del simulador, ponte en el lugar del culpable: ¿qué habrías escondido tú?",
+            "Busca justo ahí. Apunta en la Bitácora si encontraste algo."
+          ],
+          "drills": [
+            {
+              "scenario": "Vas a confiar un dinero a un socio nuevo. Todo parece ir bien.",
+              "question": "¿Qué pregunta te protege más?",
+              "options": [
+                "«Si esto saliera mal dentro de un año, ¿qué habría pasado?». Te deja ver los riesgos antes.",
+                "«¿Cuánto vamos a ganar?».",
+                "«¿Le caigo bien?»."
+              ],
+              "correct_index": 0,
+              "explanation": "El pre-mortem saca a la luz los riesgos que el entusiasmo esconde."
+            },
+            {
+              "scenario": "Sospechas que un empleado oculta errores en sus informes.",
+              "question": "¿Dónde mirarías primero pensando al revés?",
+              "options": [
+                "En lo que yo cuidaría si quisiera ocultarlo: los informes que nadie revisa y los números que siempre salen redondos.",
+                "En los informes que el jefe revisa cada semana.",
+                "En sus redes sociales."
+              ],
+              "correct_index": 0,
+              "explanation": "Ponerte en el lugar de quien oculta te dice dónde busca menos la gente: justo ahí suele estar."
+            },
+            {
+              "scenario": "Estás convencido de que tu lectura de una persona es correcta.",
+              "question": "¿Qué te ayuda a evitar el error?",
+              "options": [
+                "Imaginar que te equivocaste y buscar qué dato lo explicaría.",
+                "Buscar más datos que te den la razón.",
+                "Contárselo a alguien que piensa como tú."
+              ],
+              "correct_index": 0,
+              "explanation": "Pensar al revés es el antídoto contra la certeza rápida."
+            }
+          ],
+          "icon": "l_reverse_thinking",
+          "essence": "En lugar de preguntar «¿cómo acierto?», pregunta «¿cómo podría equivocarme?» y «si yo fuera el culpable, ¿qué escondería?».",
+          "errors": [
+            "Quedarte en el miedo: pensar en fallos sirve para preparar, no para paralizarte.",
+            "Creer que el otro piensa exactamente como tú: tu versión es solo un punto de partida."
+          ],
+          "sources": [
+            "Cerebro · sop-the-reverse-thinking-method-the-spy-technique-used-against-mistakes",
+            "Cerebro · sop-100-most-powerful-mental-models-to-fall-asleep-to (inversión)",
+            "Death Note (L se pone en el lugar de Kira)"
+          ]
         },
         {
           "id": "l_digital_cold_reading",
@@ -2372,6 +3287,17 @@
               ],
               "correct_index": 0,
               "explanation": "Romper el patrón habitual de canal, tiempo y tono en chat es una desviación clara de su forma normal de escribir."
+            },
+            {
+              "scenario": "Tu amiga siempre responde con emojis y mensajes largos. Hoy contesta «ok.» con punto final, tres horas después.",
+              "question": "¿Qué te dice?",
+              "options": [
+                "Que hay un cambio fuerte respecto a su forma normal de escribir; conviene preguntar con cariño si está bien.",
+                "Que está contenta.",
+                "Nada: los mensajes no dicen nada."
+              ],
+              "correct_index": 0,
+              "explanation": "En lo digital también hay un «normal». Lo que importa es el cambio: longitud, tiempo de respuesta y tono."
             }
           ],
           "icon": "l_digital_cold_reading",
@@ -2426,6 +3352,17 @@
               ],
               "correct_index": 0,
               "explanation": "Las restricciones de tiempo y distancia permiten refutar relatos sin depender de lenguaje corporal."
+            },
+            {
+              "scenario": "Alguien dice que salió del cine a las 22:00 y llegó a casa a las 22:10. El cine está a 40 minutos en coche.",
+              "question": "¿Qué detectas?",
+              "options": [
+                "Una imposibilidad física: con 40 minutos de trayecto no se llega en 10. Una de las horas no es correcta.",
+                "Que condujo muy rápido.",
+                "Nada raro."
+              ],
+              "correct_index": 0,
+              "explanation": "Contrasta el relato con el mundo físico: distancias, horarios y recibos no mienten."
             }
           ],
           "icon": "l_timeline_contradiction",
@@ -2469,6 +3406,17 @@
               ],
               "correct_index": 0,
               "explanation": "Aislar las condiciones exactas donde ocurre el fenómeno evita investigar variables irrelevantes."
+            },
+            {
+              "scenario": "Tu móvil se queda sin batería muy rápido desde hace una semana. Esa semana instalaste dos apps y cambiaste de cargador.",
+              "question": "¿Qué haces primero?",
+              "options": [
+                "Cambiar una sola cosa cada vez: volver al cargador antiguo unos días y ver si mejora; luego probar las apps.",
+                "Cambiar todo a la vez.",
+                "Comprar otro móvil."
+              ],
+              "correct_index": 0,
+              "explanation": "Si cambias varias cosas a la vez, nunca sabrás cuál era. Aislar variables es el método de L."
             }
           ],
           "icon": "l_variable_isolation",
@@ -2478,7 +3426,7 @@
           "id": "l_routine_patterns",
           "title": "Patrones en la rutina (como L con Kira)",
           "level": "Nivel 3 — Avanzado",
-          "gif": "assets/gifs/l_timeline_contradiction.gif",
+          "gif": "assets/gifs/l_routine_patterns.gif",
           "theory": [
             "L dedujo que Kira era estudiante porque las muertes ocurrían después del horario de clases y casi nunca en horas de colegio.",
             "Las rutinas dibujan a una persona: horarios, lugares y con quién se ve. No hace falta seguir a nadie: basta con notar lo que ya se repite.",
@@ -2536,7 +3484,8 @@
           "sources": [
             "«Death Note» (la deducción del horario de Kira)",
             "Cerebro · sop-conciencia-situacional-y-paso-desapercibido (paso 10: rompe tus propios patrones)"
-          ]
+          ],
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Un pasillo de un edificio de oficinas visto desde una cámara de seguridad en lo alto, con un reloj grande en la pared. Viñetas 1-3: el mismo hombre con maletín pasa por el pasillo siempre cuando el reloj marca las 8:00, con la misma ropa y el mismo café en la mano, en tres días distintos (cambia sólo la luz de la ventana). Viñetas 4-5: otro día igual a las 8:00. Viñeta 6: el reloj marca las 8:00 y el pasillo está vacío. Viñeta 7: el reloj marca las 9:40 y el hombre pasa corriendo, sin café, con la corbata suelta. Viñetas 8-9: la imagen se acerca a su cara tensa y a su mano que aprieta el teléfono."
         },
         {
           "id": "l_ego_profiling",
@@ -2576,6 +3525,17 @@
               ],
               "correct_index": 0,
               "explanation": "Mantener incertidumbre controlada y cercanía obliga al ego del interlocutor a calcular cada paso bajo fatiga."
+            },
+            {
+              "scenario": "Un compañero necesita que le reconozcan que es el que más sabe. No quiere contarte cómo resolvió un problema.",
+              "question": "¿Qué enfoque es más probable que funcione?",
+              "options": [
+                "«Seguro que esto fue complicadísimo; no sé cómo lo sacaste». Su necesidad de ser admirado le invita a explicarlo.",
+                "Decirle que cualquiera lo habría resuelto.",
+                "Ordenarle que te lo cuente."
+              ],
+              "correct_index": 0,
+              "explanation": "Leer qué necesita su ego te dice qué puerta abrir. Úsalo para conectar, no para humillar."
             }
           ],
           "icon": "l_ego_profiling",
@@ -2643,6 +3603,69 @@
           "sources": [
             "Cerebro · sop-100-most-powerful-mental-models-to-fall-asleep-to (pensamiento de segundo orden e inversión)",
             "«Death Note» (L contra Light)"
+          ]
+        },
+        {
+          "id": "l_after_action",
+          "title": "Repasa tus lecturas: el hábito que evita repetir errores",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/l_variable_isolation.gif",
+          "theory": [
+            "Los militares y los servicios de inteligencia hacen una «revisión después de la acción» tras cada misión, salga bien o mal.",
+            "No busca culpables: busca la diferencia entre lo que esperabas y lo que pasó.",
+            "Las preguntas: ¿qué esperaba que pasara?, ¿qué pasó de verdad?, ¿por qué hubo diferencia?, ¿qué repito y qué cambio?",
+            "L revisa cada movimiento de Kira para afinar el siguiente. Sin repaso, repites los mismos errores con más confianza.",
+            "Funciona mejor si lo haces pronto (el mismo día) y por escrito: la memoria arregla los recuerdos para quedar bien."
+          ],
+          "protocol": [
+            "Después de una conversación importante, abre la Bitácora.",
+            "Escribe qué esperabas leer en la persona y qué pasó de verdad.",
+            "Anota una cosa que acertaste (para repetirla) y una que fallaste (para cambiarla).",
+            "Al final de la semana, relee tus repasos y busca el error que más se repite."
+          ],
+          "drills": [
+            {
+              "scenario": "Pensaste que tu jefe estaba enfadado contigo, pero luego supiste que tenía un problema familiar.",
+              "question": "¿Qué te sirve más ahora?",
+              "options": [
+                "Escribir qué señales leíste, por qué las atribuiste a ti y qué preguntarás la próxima vez antes de concluir.",
+                "Olvidarlo: ya pasó.",
+                "Pensar que no sirves para leer personas."
+              ],
+              "correct_index": 0,
+              "explanation": "El error es información. Escribirlo convierte un fallo en una regla nueva."
+            },
+            {
+              "scenario": "Una negociación salió muy bien.",
+              "question": "¿Hace falta repasarla?",
+              "options": [
+                "Sí: saber qué funcionó y por qué te permite repetirlo a propósito y no por suerte.",
+                "No: solo se repasa lo que sale mal.",
+                "Solo si alguien se queja."
+              ],
+              "correct_index": 0,
+              "explanation": "La revisión no busca culpables, busca entender. Lo que sale bien también enseña."
+            },
+            {
+              "scenario": "Haces tu repaso una semana después de la conversación.",
+              "question": "¿Cuál es el riesgo?",
+              "options": [
+                "Que tu memoria ya haya arreglado lo que pasó: conviene repasar el mismo día y por escrito.",
+                "Ninguno: la memoria es fiel.",
+                "Que se te olvide la fecha."
+              ],
+              "correct_index": 0,
+              "explanation": "Con el tiempo el recuerdo se ajusta a lo que te conviene creer. Pronto y por escrito es más fiel."
+            }
+          ],
+          "icon": "l_after_action",
+          "essence": "Después de cada lectura importante, 3 preguntas: ¿qué esperaba?, ¿qué pasó?, ¿qué haré distinto? Así se aprende de verdad.",
+          "errors": [
+            "Repasar solo lo que salió mal: lo que salió bien también enseña.",
+            "Hacerlo de memoria días después: ya habrás arreglado el recuerdo."
+          ],
+          "sources": [
+            "Cerebro · sop-the-spy-habit-that-prevents-the-same-mistake-twice (revisión después de la acción)"
           ]
         }
       ],
@@ -3325,8 +4348,8 @@
           "id": "cl_your_signal",
           "title": "Lo que tú transmites",
           "level": "Nivel 2 — Practicando",
-          "gif": "assets/gifs/pj_truth_plane_angle.gif",
-          "gif_prompt": "GIF en bucle, fondo oscuro, sin texto: una persona sentada aparta la carpeta que tenía en el regazo, descruza los brazos, apoya las palmas abiertas a la altura del ombligo y se inclina ligeramente hacia adelante.",
+          "gif": "assets/gifs/cl_your_signal.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una persona sentada en una silla frente a la cámara, como en una entrevista. Viñetas 1-2: brazos cruzados, una carpeta sobre el regazo, hombros encogidos y mirada desviada. Viñeta 3: aparta la carpeta a un lado de la silla. Viñeta 4: descruza los brazos. Viñeta 5: apoya las manos con las palmas abiertas a la altura del ombligo. Viñeta 6: relaja los hombros. Viñeta 7: se inclina un poco hacia delante. Viñetas 8-9: mira de frente con una media sonrisa tranquila, cuerpo abierto y estable.",
           "theory": [
             "Leer y ser leído son la misma habilidad vista desde los dos lados.",
             "Cara de póker no es cara de piedra: asiente, mantén una expresión suave y échate un poco hacia delante. Evita poner los ojos en blanco, apretar la mandíbula o cruzar los brazos.",
