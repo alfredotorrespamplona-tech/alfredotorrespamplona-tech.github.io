@@ -572,7 +572,7 @@ function levelUp(level) {
 }
 
 /* ---------- Respiración táctica guiada (4-4-6) ---------- */
-const BREATH_MODS = ["cl_calm_pressure", "pj_poker_face", "pv_provocation"];
+const BREATH_MODS = ["cl_calm_pressure", "pj_poker_face", "pv_provocation", "cl_loyalty_tests", "cl_fear_f3"];
 const BREATH_PHASES = [
   { label: "Toma aire", secs: 4, scale: 1 },
   { label: "Aguanta", secs: 4, scale: 1 },
@@ -833,7 +833,8 @@ const VIEWS = {
   verbal: renderVerbalLabView,
   forensic: renderForensicView,
   stats: renderStatsView,
-  log: renderLogView
+  log: renderLogView,
+  ai: renderAiView
 };
 
 function renderWorkspace() {
@@ -913,6 +914,10 @@ function renderHomeView(ws) {
       <button class="play-tile" style="--tc:#ff9f1c" data-go="challenges">
         <span class="t-ico">${ico("swords")}</span>
         <span><span class="t-name">Arena 60s</span><br><span class="t-sub">5 preguntas · 3 vidas</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#a855f7" data-go="ai">
+        <span class="t-ico">${ico("ai_lab")}</span>
+        <span><span class="t-name">Pregúntale a la IA</span><br><span class="t-sub">Cuéntale lo que viste y deduce contigo</span></span>
       </button>
       <button class="play-tile" style="--tc:#14b8a6" data-go="simulator">
         <span class="t-badge">${unsolved} abiertos</span>
@@ -1077,7 +1082,8 @@ const STAGES = [
   { id: "drill", label: "Reto", icon: "target" },
   { id: "cards", label: "Cartas", icon: "cards" },
   { id: "mission", label: "Misión", icon: "map" },
-  { id: "teach", label: "Enséñalo", icon: "cap" }
+  { id: "teach", label: "Enséñalo", icon: "cap" },
+  { id: "ai", label: "IA", icon: "ai_lab" }
 ];
 
 function stageDone(mod, stage) {
@@ -1093,7 +1099,7 @@ function stageDone(mod, stage) {
 function stageLabel(mod, s) {
   const seen = Math.min(state.progress.game.cards_seen[mod.id] || 0, mod.theory.length);
   const extra = s.id === "cards" ? ` ${seen}/${mod.theory.length}` : "";
-  const done = s.id !== "hook" && stageDone(mod, s.id);
+  const done = s.id !== "hook" && s.id !== "ai" && stageDone(mod, s.id);
   return `${ico(s.icon)} ${s.label}${extra}${done ? ` <span class="tick">${ico("check")}</span>` : ""}`;
 }
 
@@ -1142,7 +1148,7 @@ function renderModuleView(ws) {
   document.getElementById("btn-mod-surprise").onclick = () => go("surprise", { surprise: null });
 
   const body = document.getElementById("stage-body");
-  const renderers = { hook: stageHook, drill: stageDrill, cards: stageCards, mission: stageMission, teach: stageTeach };
+  const renderers = { hook: stageHook, drill: stageDrill, cards: stageCards, mission: stageMission, teach: stageTeach, ai: stageAi };
   (renderers[stage] || stageHook)(body, mod, pillar, ws);
 }
 
@@ -1165,6 +1171,7 @@ function stageHook(body, mod, pillar, ws) {
             <button class="btn-secondary" id="cta-mission">${ico("map")} Misión de campo</button>
             ${memGameForModule(mod.id) ? `<button class="btn-secondary" id="cta-memory">${ico(memGameForModule(mod.id).icon)} Entrénalo: ${esc(memGameForModule(mod.id).name)}</button>` : ""}
             ${senForModule(mod.id) ? `<button class="btn-secondary" id="cta-senses">${ico("pillar_senses")} Entrénalo: Gimnasio de los sentidos</button>` : ""}
+            <button class="btn-secondary" id="cta-ai">${ico("ai_lab")} Pregúntale a la IA</button>
             ${BREATH_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-breath">${ico("cl_calm_pressure")} Respira conmigo (4-4-6)</button>` : ""}
           </div>
         </div>
@@ -1180,6 +1187,7 @@ function stageHook(body, mod, pillar, ws) {
   document.getElementById("cta-drill").onclick = () => setStage(mod, "drill", ws);
   document.getElementById("cta-cards").onclick = () => setStage(mod, "cards", ws);
   document.getElementById("cta-mission").onclick = () => setStage(mod, "mission", ws);
+  document.getElementById("cta-ai").onclick = () => setStage(mod, "ai", ws);
   const memBtn = document.getElementById("cta-memory");
   if (memBtn) memBtn.onclick = () => { sfx("click"); go("memory", { memGameId: memGameForModule(mod.id).id, memCircuit: null }); };
   const senBtn = document.getElementById("cta-senses");
@@ -2327,6 +2335,30 @@ const FLASH_ITEMS = [
   { gif: "assets/gifs/cl_manipulation_tactics.gif", cue: "Ante una prueba, niega, ataca tu tono y acaba diciendo que la víctima es él", answer: "DARVO: negar, atacar e invertir víctima y culpable", options: ["DARVO: negar, atacar e invertir víctima y culpable", "Una disculpa sincera", "Un malentendido sin importancia"] },
   { gif: "assets/gifs/cl_calm_pressure.gif", cue: "Hombros tensos y puños cerrados; respira con la salida del aire más larga y los hombros bajan", answer: "Respiración táctica: el cuerpo se calma y vuelve a pensar con claridad", options: ["Respiración táctica: el cuerpo se calma y vuelve a pensar con claridad", "Se está quedando dormido", "Se prepara para discutir"] },
   { gif: "assets/gifs/cl_situational.gif", cue: "Al entrar, mira las salidas, el ambiente y se sienta de cara a la puerta", answer: "Conciencia situacional: tres segundos para tener un mapa", options: ["Conciencia situacional: tres segundos para tener un mapa", "Está buscando a un amigo", "Está nervioso sin motivo"] },
+  { gif: "assets/gifs/fp_mo_signature.gif", cue: "Dos casos con herramientas distintas (palanca y piedra), pero en los dos aparece la misma grulla de papel que no hacía falta", answer: "El modus operandi cambió, pero la firma se repite: posible mismo autor", options: ["El modus operandi cambió, pero la firma se repite: posible mismo autor", "Son autores distintos porque usaron herramientas distintas", "La grulla es un detalle sin importancia"] },
+  { gif: "assets/gifs/fp_geographic.gif", cue: "Cinco puntos en un mapa; se dibuja un círculo con los dos más alejados y la búsqueda se concentra hacia el centro", answer: "Perfil geográfico: la base suele estar dentro del círculo, cerca pero no encima de los hechos", options: ["Perfil geográfico: la base suele estar dentro del círculo, cerca pero no encima de los hechos", "El autor vive en el último punto", "Los puntos son al azar y no dicen nada"] },
+  { gif: "assets/gifs/pv_truth_criteria.gif", cue: "Un relato con olores, una frase citada, un contratiempo y una corrección; el otro, una línea recta sin detalles", answer: "El primero tiene los criterios de un relato vivido; el segundo no prueba nada, pero pide más preguntas", options: ["El primero tiene los criterios de un relato vivido; el segundo no prueba nada, pero pide más preguntas", "El segundo es más creíble por ser directo", "Los dos son igual de creíbles"] },
+  { gif: "assets/gifs/pv_cognitive_load.gif", cue: "Le piden dibujar el lugar y contarlo al revés; la bañera de su mente se desborda y el dibujo queda incompleto", answer: "Carga mental: lo inventado se rompe con preguntas que no esperaba", options: ["Carga mental: lo inventado se rompe con preguntas que no esperaba", "Está cansado y no significa nada", "Dibuja mal porque es zurdo"] },
+  { gif: "assets/gifs/pj_influence_principles.gif", cue: "Un regalo pequeño, siluetas que hacen lo mismo, una bata blanca y un reloj de arena: las cerraduras giran una a una", answer: "Los atajos de Cialdini: reciprocidad, prueba social, autoridad y escasez", options: ["Los atajos de Cialdini: reciprocidad, prueba social, autoridad y escasez", "Una persona que decide con calma y por razones", "Una cerradura que se abre por casualidad"] },
+  { gif: "assets/gifs/cl_influence_defense.gif", cue: "La mano va a firmar con prisa; se para, da la vuelta al reloj de arena y el regalo deja ver un anzuelo", answer: "Defensa ante los atajos: pausa, quitar la prisa y ver el regalo como táctica", options: ["Defensa ante los atajos: pausa, quitar la prisa y ver el regalo como táctica", "Firmar rápido para no perder la oferta", "Devolver el favor firmando"] },
+  { gif: "assets/gifs/l_mice_motives.gif", cue: "Cuatro símbolos alrededor de una silueta: moneda, bandera, candado y corona; se enciende la corona unida a una grieta en el pecho", answer: "MICE: el ego (sentirse reconocido) es lo que más le mueve", options: ["MICE: el ego (sentirse reconocido) es lo que más le mueve", "Solo le mueve el dinero", "No tiene ningún motivo"] },
+  { gif: "assets/gifs/cl_recruitment.gif", cue: "Alguien amable ofrece un café; luego peldaños pequeños que suben y los de abajo desaparecen", answer: "Reclutamiento por escalada: primero confianza, luego tareas pequeñas, al final el punto de no retorno", options: ["Reclutamiento por escalada: primero confianza, luego tareas pequeñas, al final el punto de no retorno", "Una amistad normal sin ningún patrón", "Un ascenso en el trabajo"] },
+  { gif: "assets/gifs/cl_dark_tactics.gif", cue: "Una persona en un laberinto: cada salida se cierra con un muro; al mirar desde arriba, los muros eran solo sombras", answer: "El doble vínculo: no hay respuesta correcta dentro; hay que salir del marco y nombrarlo", options: ["El doble vínculo: no hay respuesta correcta dentro; hay que salir del marco y nombrarlo", "Hay que probar todas las salidas hasta acertar", "Un laberinto normal sin ninguna trampa"] },
+  { gif: "assets/gifs/cl_scams.gif", cue: "Un mensaje amable, pequeñas monedas que llegan, un reloj de arena con prisa y luego piden meter un montón grande", answer: "El guion de las estafas: contacto, confianza, pequeña ganancia, prisa y pago irreversible", options: ["El guion de las estafas: contacto, confianza, pequeña ganancia, prisa y pago irreversible", "Una inversión que funciona porque ya pagó algo", "Un amigo que comparte su suerte"] },
+  { gif: "assets/gifs/cl_obedience.gif", cue: "Una figura con bata señala interruptores; la persona duda, pero cuando otros dos se levantan, ella también aparta la mano", answer: "Obediencia a la autoridad (Milgram): un aliado que dice «no» hace que los demás también se atrevan", options: ["Obediencia a la autoridad (Milgram): un aliado que dice «no» hace que los demás también se atrevan", "La autoridad siempre tiene razón", "La gente obedece solo cuando la amenazan"] },
+  { gif: "assets/gifs/cl_fear_f3.gif", cue: "Ante una sombra, de la persona salen tres siluetas: puños en alto, corriendo y quieta como piedra; luego da un paso fuera de una X", answer: "Patrón F3 (luchar, huir o congelarse) y «sal de la X»", options: ["Patrón F3 (luchar, huir o congelarse) y «sal de la X»", "La persona se queda helada porque es cobarde", "Una persona haciendo ejercicio"] },
+  { gif: "assets/gifs/pv_authorship.gif", cue: "Una lupa pasa por un texto; los trazos sueltan una huella dorada que encaja con la de otra hoja y aparece una silueta con maletín", answer: "Huella lingüística: el idiolecto y la jerga de oficio delatan quién escribió el texto", options: ["Huella lingüística: el idiolecto y la jerga de oficio delatan quién escribió el texto", "Análisis de la letra para saber la personalidad", "Una hoja copiada de otra"] },
+  { gif: "assets/gifs/sh_spatial_memory.gif", cue: "Una habitación vista desde arriba se divide en cuatro zonas que se iluminan por turnos; luego un plano dorado delata la silla que se movió", answer: "Memoria espacial: barrido por zonas y plano mental para detectar cambios", options: ["Memoria espacial: barrido por zonas y plano mental para detectar cambios", "Decorar una habitación con orden", "Contar cuántos muebles hay"] },
+  { gif: "assets/gifs/sh_naturalist.gif", cue: "Una lupa sobre el barro de un zapato descubre polen y una semilla; de ahí sale un mapa hasta un bosque junto a un río", answer: "Inteligencia naturalista: barro, polen y semillas cuentan dónde estuvo alguien", options: ["Inteligencia naturalista: barro, polen y semillas cuentan dónde estuvo alguien", "Limpiar zapatos con cuidado", "Adivinar el tiempo que hará"] },
+  { gif: "assets/gifs/se_kinesthetic.gif", cue: "Una luz recorre el cuerpo de alguien y suelta sus hombros tensos; luego copia un instante la postura encogida de otra persona y le tiende la mano", answer: "Inteligencia corporal: escanear tu cuerpo, calmarlo e imitar para sentir lo que siente el otro", options: ["Inteligencia corporal: escanear tu cuerpo, calmarlo e imitar para sentir lo que siente el otro", "Una clase de baile", "Corregir la postura para no tener dolor de espalda"] },
+  { gif: "assets/gifs/l_intrapersonal.gif", cue: "Alguien mira su reflejo, ve engranajes que se atascan y traza un desvío alrededor de la roca que bloquea su camino hacia una estrella", answer: "Inteligencia intrapersonal: conocer tus fallos, planear el obstáculo y dirigir tu mente", options: ["Inteligencia intrapersonal: conocer tus fallos, planear el obstáculo y dirigir tu mente", "Mirarse al espejo para ganar confianza", "Arreglar una máquina estropeada"] },
+  { gif: "assets/gifs/pj_emotion_map.gif", cue: "Alguien escucha inclinado a una persona encogida; la nube gris de su pecho toma forma, se aclara y aparece un camino de luz entre las dos", answer: "Inteligencia interpersonal: nombrar la emoción, validarla y preguntar qué necesita", options: ["Inteligencia interpersonal: nombrar la emoción, validarla y preguntar qué necesita", "Una sesión de hipnosis", "Convencer a alguien de que no está triste"] },
+  { gif: "assets/gifs/pj_life_reading.gif", cue: "Un adulto en un banco proyecta la sombra encogida de un niño; alguien le escucha y un hilo dorado hace que la sombra se levante y brille", answer: "Leer la historia de una vida: las heridas de la infancia se comprenden y se acompañan, no se etiquetan", options: ["Leer la historia de una vida: las heridas de la infancia se comprenden y se acompañan, no se etiquetan", "Recordar la infancia con nostalgia", "Adivinar la edad de alguien"] },
+  { gif: "assets/gifs/pj_behavior_design.gif", cue: "Una luz se enciende, alguien tira de una palanca y a veces cae una moneda; unos hilos atan sus muñecas a la máquina hasta que los corta", answer: "Psicología conductual: disparador, conducta y recompensa impredecible que engancha", options: ["Psicología conductual: disparador, conducta y recompensa impredecible que engancha", "Ganar dinero con suerte", "Arreglar una máquina tragaperras"] },
+  { gif: "assets/gifs/pj_tailored_persuasion.gif", cue: "Alguien le habla a tres personas con un símbolo distinto sobre cada una (escalera, escudo, corazón) y a cada una le ofrece lo que encaja con su símbolo", answer: "Persuasión a medida: hablar según cómo decide y qué valora cada persona", options: ["Persuasión a medida: hablar según cómo decide y qué valora cada persona", "Repartir regalos en una reunión", "Dar la misma charla a todo el mundo"] },
+  { gif: "assets/gifs/cl_dark_personalities.gif", cue: "Una persona encantadora ofrece una flor, pero desprecia a un camarero y su sombra en la pared es angulosa y enorme; cuando le dicen «alto», finge tristeza", answer: "Personalidades oscuras: el patrón se ve en cómo tratan a quien no les sirve y en su reacción al «no»", options: ["Personalidades oscuras: el patrón se ve en cómo tratan a quien no les sirve y en su reacción al «no»", "Una persona tímida que se pone nerviosa", "Un actor ensayando un papel"] },
+  { gif: "assets/gifs/l_pattern_recognition.gif", cue: "Sobre un tablero de ajedrez las piezas se agrupan en bloques dorados; en un tablero al azar no se forma ninguno, y una pieza que rompe el patrón brilla en rojo", answer: "Reconocer patrones: el experto ve bloques conocidos y nota lo que no encaja", options: ["Reconocer patrones: el experto ve bloques conocidos y nota lo que no encaja", "Memorizar todas las piezas una a una", "Mover las piezas al azar"] },
+  { gif: "assets/gifs/l_strategy.gif", cue: "En un mapa, una ficha dorada con un círculo de cuatro flechas espera junto a un río mientras la gris se atasca, y cruza cuando se ilumina el puente", answer: "Estrategia: objetivo claro, ciclo observar-orientarse-decidir-actuar y elegir el momento", options: ["Estrategia: objetivo claro, ciclo observar-orientarse-decidir-actuar y elegir el momento", "Un juego de mesa de carreras", "Ir siempre por el camino más corto"] },
 ];
 
 function renderFlashTestView(ws) {

@@ -1,0 +1,439 @@
+/* ---------- IA (Groq) ----------
+   Mismo esquema que la app Charla: la clave de Groq se guarda SOLO en este aparato (localStorage propio),
+   nunca en el progreso ni en el servidor. Se prueban los modelos de Groq en orden; si uno llega a su
+   límite gratis se pausa y se pasa al siguiente. La clave «demo» da respuestas de ejemplo sin gastar nada. */
+
+const AI_STORE = "crl.ai.v1";
+const GROQ_BASE = "https://api.groq.com/openai/v1";
+const GROQ_MODELS = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"];
+const AI_TIMEOUT_MS = 35000;
+
+class AiError extends Error {}
+
+function aiCfg() {
+  try { return Object.assign({ groqKey: "", groqModel: GROQ_MODELS[0], pause: {} }, JSON.parse(localStorage.getItem(AI_STORE) || "{}")); }
+  catch { return { groqKey: "", groqModel: GROQ_MODELS[0], pause: {} }; }
+}
+function aiSave(cfg) { localStorage.setItem(AI_STORE, JSON.stringify(cfg)); }
+function aiHasKey() { return !!aiCfg().groqKey.trim(); }
+function aiIsDemo() { return aiCfg().groqKey.trim().toLowerCase() === "demo"; }
+
+function aiModels(cfg = aiCfg(), now = Date.now()) {
+  return [cfg.groqModel || GROQ_MODELS[0], ...GROQ_MODELS]
+    .filter((m, i, a) => m && a.indexOf(m) === i)
+    .filter(m => !((cfg.pause || {})[m] > now));
+}
+
+function aiRetryMs(res, body = "") {
+  const h = Number(res.headers.get("retry-after"));
+  if (h > 0) return h * 1000;
+  const m = /try again in\s+((?:\d+(?:\.\d+)?[hms]\s*)+)/i.exec(body);
+  if (m) {
+    let ms = 0;
+    for (const [, n, u] of m[1].matchAll(/(\d+(?:\.\d+)?)([hms])/g)) ms += Number(n) * { h: 3600000, m: 60000, s: 1000 }[u];
+    if (ms > 0) return ms;
+  }
+  return 60000;
+}
+
+function aiPause(model, ms) {
+  const cfg = aiCfg();
+  const now = Date.now();
+  for (const k of Object.keys(cfg.pause || {})) if (cfg.pause[k] <= now) delete cfg.pause[k];
+  cfg.pause = cfg.pause || {};
+  cfg.pause[model] = now + Math.max(5000, ms);
+  aiSave(cfg);
+}
+
+async function aiFetch(url, init) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), AI_TIMEOUT_MS);
+  try { return await fetch(url, { ...init, signal: ctrl.signal }); }
+  catch (e) {
+    if (e.name === "AbortError") throw new AiError("Groq tardó demasiado en responder. Revisa tu conexión e inténtalo otra vez.");
+    throw new AiError("No hay conexión con Groq. Revisa tu internet.");
+  }
+  finally { clearTimeout(t); }
+}
+
+/* Llamada principal. messages = [{role, content}]. json = true pide un objeto JSON. */
+async function aiChat(messages, { json = false, maxTokens = 1400, temperature = 0.6 } = {}) {
+  const cfg = aiCfg();
+  const key = cfg.groqKey.trim();
+  if (!key) throw new AiError("Falta tu clave de Groq. Ponla en «Pregúntale a la IA» → Ajustes.");
+  if (key.toLowerCase() === "demo") return aiDemo(messages, json);
+  const models = aiModels(cfg);
+  if (!models.length) {
+    const until = Math.min(...Object.values(cfg.pause || {}));
+    throw new AiError(`Groq llegó a su límite gratis. Vuelve a las ${new Date(until).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" })}.`);
+  }
+  let lastErr = null;
+  for (const model of models) {
+    const body = { model, messages, temperature, max_tokens: maxTokens };
+    if (json) body.response_format = { type: "json_object" };
+    if (/gpt-oss/.test(model)) body.reasoning_effort = "low";
+    else if (/qwen/.test(model)) body.reasoning_effort = "none";
+    const res = await aiFetch(GROQ_BASE + "/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+      body: JSON.stringify(body)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const text = data.choices?.[0]?.message?.content?.trim() || "";
+      if (!text) { lastErr = new AiError("La IA devolvió una respuesta vacía."); continue; }
+      if (!json) return text;
+      try { return JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, "")); }
+      catch { lastErr = new AiError("La IA no devolvió el formato esperado. Inténtalo otra vez."); continue; }
+    }
+    const txt = await res.text().catch(() => "");
+    if (res.status === 401) throw new AiError("La clave de Groq no es válida (401). Revísala en Ajustes.");
+    if (res.status === 429) { aiPause(model, aiRetryMs(res, txt)); lastErr = new AiError("Groq llegó a su límite gratis por ahora. Prueba en un rato."); continue; }
+    if ((res.status === 400 || res.status === 404) && /model/i.test(txt)) { lastErr = new AiError(`El modelo «${model}» no está disponible.`); continue; }
+    if (res.status >= 500) { lastErr = new AiError("Groq está ocupado. Inténtalo en un momento."); continue; }
+    throw new AiError(`Groq respondió ${res.status}: ${txt.slice(0, 160)}`);
+  }
+  throw lastErr || new AiError("No se pudo obtener respuesta de la IA.");
+}
+
+/* Lista los modelos para «Probar conexión». */
+async function aiTest() {
+  const key = aiCfg().groqKey.trim();
+  if (!key) throw new AiError("Escribe primero tu clave.");
+  if (key.toLowerCase() === "demo") return "Modo demo activo: respuestas de ejemplo, sin conexión real.";
+  const res = await aiFetch(GROQ_BASE + "/models", { headers: { Authorization: "Bearer " + key } });
+  if (res.status === 401) throw new AiError("La clave no es válida (401).");
+  if (!res.ok) throw new AiError(`Groq respondió ${res.status}.`);
+  const ids = ((await res.json()).data || []).map(m => m.id);
+  const ok = GROQ_MODELS.filter(m => ids.includes(m));
+  return ok.length ? `Conexión correcta. Modelos disponibles: ${ok.join(", ")}.` : `Conexión correcta, pero ninguno de los modelos previstos está disponible (${ids.slice(0, 5).join(", ")}…).`;
+}
+
+function aiDemo(messages, json) {
+  if (json) {
+    return Promise.resolve({
+      scenario: "(Demo) En la cola del banco, un hombre trajeado mira el reloj cada pocos segundos y tiene la chaqueta mojada solo en el hombro derecho.",
+      question: "¿Qué deducción es más prudente?",
+      options: ["Ha venido andando con un paraguas pequeño o inclinado y tiene prisa por una cita: hipótesis que se pueden comprobar.", "Es un ladrón nervioso planeando algo.", "Está enfermo y tiene fiebre."],
+      correct_index: 0,
+      explanation: "(Demo) Dos pistas concretas, dos hipótesis comprobables. Saltar a «ladrón» ignora explicaciones comunes."
+    });
+  }
+  return Promise.resolve("## Hechos\n- (Demo) Esta es una respuesta de ejemplo: pon tu clave real de Groq en Ajustes para obtener análisis de verdad.\n\n## Hipótesis\n- **A (60 %)**: la explicación más común.\n- **B (30 %)**: una alternativa.\n- **C (10 %)**: la menos probable.\n\n## Qué comprobar\n- Una pregunta o una observación que separe A de B.");
+}
+
+/* ---------- Prompts ---------- */
+
+const AI_BASE_RULES = `Eres el mentor de «Cold Reading Lab», una app para aprender a observar como Sherlock Holmes, leer a las personas como Patrick Jane y pensar en probabilidades como L.
+Responde SIEMPRE en español sencillo, de tú, con frases cortas y sin tecnicismos innecesarios. Usa títulos con «## » y listas con «- ». Máximo unas 250 palabras salvo que pidan más.
+Reglas que nunca rompes:
+- Separa hechos observables de interpretaciones. Da varias hipótesis con un porcentaje aproximado (estilo L) y di qué comprobar para separarlas. Incluye siempre la explicación inocente o más común.
+- Nunca afirmes certezas sobre personas reales ni diagnostiques enfermedades; habla de posibilidades.
+- Si hay posible riesgo (sangre, heridas, violencia, alguien en peligro), lo primero es la seguridad: ofrecer ayuda, llamar a emergencias (112) si hace falta.
+- No ayudes a manipular, engañar, acosar ni dañar a nadie. Si te lo piden, explica cómo defenderse en su lugar.
+- Recuerda los mitos: no hay una señal única de mentira; la grafología no revela la personalidad; mirar a un lado no significa mentir.`;
+
+const AI_MODES = {
+  deduce: {
+    label: "Deducir de una observación",
+    icon: "pillar_sherlock",
+    placeholder: "Ej.: Vi a un señor con un costado del pantalón roto y con sangre, cojeando un poco y con las manos sucias de grasa.",
+    instruction: "El usuario describe algo que observó. Analízalo como Sherlock y L: ## Hechos (solo lo observable), ## Hipótesis (3-4, con % aproximado y la pista que apoya cada una), ## Qué comprobar (preguntas u observaciones concretas para descartar), ## Lo que no puedes saber, y si aplica ## Seguridad."
+  },
+  explain: {
+    label: "Explícame qué significa",
+    icon: "bulb",
+    placeholder: "Ej.: ¿Qué significa que alguien se toque el cuello cuando habla de su jefe?",
+    instruction: "Explica el significado de lo que pregunta el usuario de forma sencilla: ## Qué es, ## Por qué ocurre, ## Cuándo NO significa eso (explicaciones alternativas), ## Cómo comprobarlo."
+  },
+  examples: {
+    label: "Dame ejemplos",
+    icon: "sparkles",
+    placeholder: "Ej.: Dame ejemplos de la técnica del perro que no ladró en la vida diaria.",
+    instruction: "Da 4 ejemplos concretos y cotidianos (trabajo, familia, calle, internet) de lo que pide el usuario. Para cada uno: la escena en 1-2 frases y qué se deduce o qué se debe hacer."
+  },
+  myth: {
+    label: "¿Es una señal fiable?",
+    icon: "question",
+    placeholder: "Ej.: ¿Es verdad que si alguien cruza los brazos es porque está a la defensiva?",
+    instruction: "Evalúa si la creencia del usuario tiene base científica: ## Veredicto (fiable / depende / mito), ## Qué dice la investigación (cita autores o estudios conocidos solo si estás seguro), ## Cómo usarlo bien."
+  }
+};
+
+/* Qué hace el botón de práctica de cada pilar dentro de una técnica. */
+const AI_PILLAR_PRACTICE = {
+  sherlock: { label: "Analiza mi observación", placeholder: "Describe algo que viste (una persona, un lugar, un objeto) y lo analizamos con esta técnica." },
+  jane: { label: "Lee esta situación", placeholder: "Describe cómo se comportaba alguien (gestos, voz, contexto) y lo leemos con esta técnica." },
+  forensic: { label: "Analiza este caso", placeholder: "Cuenta un caso (una noticia, algo que pasó en tu barrio) y lo analizamos con esta técnica." },
+  l_method: { label: "Calcula conmigo las hipótesis", placeholder: "Plantea una situación con varias explicaciones posibles y les ponemos números." },
+  verbal: { label: "Analiza esta frase o mensaje", placeholder: "Pega una frase, un mensaje o un correo y lo analizamos con esta técnica." },
+  defense: { label: "¿Me están manipulando?", placeholder: "Cuenta la situación (qué te dijeron, qué te piden, cómo te sientes) y vemos si encaja con esta técnica." },
+  senses: { label: "Ponme un ejercicio a mi medida", placeholder: "Dime dónde estás y cuánto tiempo tienes, y te propongo un ejercicio de sentidos." }
+};
+
+/* Atajos propios de algunas técnicas (mandan sobre el del pilar). */
+const AI_MODULE_PRACTICE = {
+  sh_spatial_memory: { label: "Revisa mi plano de memoria", placeholder: "Describe de memoria un sitio que acabas de ver (qué había y dónde) y, si puedes, lo que viste de verdad.",
+    instruction: "El usuario describe de memoria un lugar. Ordénalo como un plano (puntos fijos, zonas y posiciones), señala qué posiciones son vagas o parecen rellenadas por suposición y propón un ejercicio de barrido por zonas para mejorar." },
+  sh_naturalist: { label: "¿Qué me dice esta pista natural?", placeholder: "Describe barro, plantas, huellas, animales o el clima que viste y el contexto.",
+    instruction: "Clasifica las pistas naturales que describe el usuario (tipo de suelo, planta, animal, huella, clima), explica qué podrían indicar sobre dónde o cuándo, con porcentajes prudentes, y qué comprobarías. No inventes datos de una zona concreta que no conoces." },
+  se_kinesthetic: { label: "Ejercicio corporal a mi medida", placeholder: "Dime dónde estás, cuánto tiempo tienes y qué quieres mejorar (calma, coordinación, leer a otros…).",
+    instruction: "Propón un ejercicio corporal breve y seguro (escáner corporal, propiocepción, respiración o imitación discreta de posturas) adaptado a lo que cuenta el usuario, con pasos numerados y cómo medir el progreso. Nada que pueda lesionar." },
+  l_intrapersonal: { label: "Hazme un WOOP con mi meta", placeholder: "Escribe una meta que tengas y qué te suele frenar.",
+    instruction: "Ayuda al usuario a convertir su meta en un WOOP (Deseo, Resultado, Obstáculo interno, Plan «si… entonces…»). Hazle 1-2 preguntas si falta el obstáculo real y termina con un plan concreto y medible." },
+  pj_emotion_map: { label: "¿Qué siente y qué necesita?", placeholder: "Cuenta qué dijo o hizo la persona y cómo lo dijo.",
+    instruction: "Identifica con palabras precisas 2-3 emociones posibles (con porcentajes), el mensaje y la necesidad de cada una, y escribe una respuesta modelo que nombre, valide y pregunte qué necesita, sin aconsejar todavía." },
+  pj_life_reading: { label: "Ayúdame a comprender (con ética)", placeholder: "Describe la conducta de la persona y el contexto, sin nombres reales.",
+    instruction: "Ofrece hipótesis comprensivas (no diagnósticos) sobre qué historia o estilo de apego podría explicar la conducta, qué las apoyaría o contradiría y cómo tratar a la persona. Si aparece cualquier indicio de maltrato, abuso o peligro para un menor o un adulto, prioriza la seguridad: indica no interrogar, creer, no prometer secretos y avisar a servicios de protección o al 112." },
+  pj_behavior_design: { label: "Analiza el ABC de esta conducta", placeholder: "Describe una conducta (tuya o de otra persona) que quieras entender o cambiar.",
+    instruction: "Haz el análisis ABC (antecedente, conducta, consecuencia que la mantiene) y propón un plan con el modelo B=MAP: quitar o añadir fricción, disparador y refuerzo. Avisa del estallido de extinción si aplica. Nada de castigos humillantes." },
+  pj_tailored_persuasion: { label: "Prepara mi mensaje para esta persona", placeholder: "Describe a la persona (cómo habla, qué valora) y qué quieres proponerle.",
+    instruction: "Analiza si la persona decidirá por ruta central o periférica, si su foco es de promoción o de prevención y qué valores le importan. Escribe dos versiones del mensaje, 3 preguntas para que dé sus propias razones y una salida digna. Solo persuasión ética: información veraz y libertad para decir que no." },
+  cl_dark_personalities: { label: "¿Es un patrón oscuro?", placeholder: "Cuenta hechos concretos de cómo se comporta esa persona (sin nombres).",
+    instruction: "Compara los hechos con los patrones de personalidades oscuras (prueba del camarero, reacción al «no», juego de la lástima, falta de remordimiento) sin diagnosticar. Di qué encaja, qué no y qué falta observar, y propón límites y respuestas de roca gris. Si hay peligro, recomienda ayuda profesional o el 112." },
+  l_pattern_recognition: { label: "¿Es un patrón o una casualidad?", placeholder: "Describe lo que crees que se repite y cuántas veces lo has visto.",
+    instruction: "Evalúa si lo que describe el usuario es un patrón real: pide o estima la línea base y la tasa normal, señala el riesgo de ver rachas en el azar y propón cómo comprobarlo con más observaciones." },
+  l_strategy: { label: "Diseña conmigo la estrategia", placeholder: "Cuenta tu objetivo, con qué cuentas y quién más juega en esta situación.",
+    instruction: "Construye una estrategia con fines, medios y caminos; aplica el ciclo OODA; indica la señal que marcará el momento de actuar, cómo responderán los demás (piensa si el juego se repite) y un plan B con su señal de cambio. Solo estrategias éticas." }
+};
+
+function aiModuleContext(mod, pillar) {
+  return `Técnica que el usuario está estudiando: «${mod.title}» (${pillar.name || pillar.id}, ${mod.level}).
+Idea clave: ${mod.essence || ""}
+Teoría:
+- ${(mod.theory || []).join("\n- ")}
+Protocolo:
+- ${(mod.protocol || []).join("\n- ")}
+Errores típicos:
+- ${(mod.errors || []).join("\n- ")}
+Básate en este contenido y amplíalo con conocimiento fiable. Si algo no tiene relación con la técnica, dilo y redirige.`;
+}
+
+/* Markdown mínimo y seguro: escapa todo y luego aplica ##, **negrita**, listas y saltos de línea. */
+function aiFormat(text) {
+  const lines = esc(text).split(/\r?\n/);
+  let html = "";
+  let inList = false;
+  for (const raw of lines) {
+    const line = raw.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    const li = /^\s*(?:[-*•]|\d+[.)])\s+(.*)$/.exec(line);
+    if (li) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${li[1]}</li>`; continue; }
+    if (inList) { html += "</ul>"; inList = false; }
+    const h = /^\s*#{1,4}\s+(.*)$/.exec(line);
+    if (h) html += `<h4>${h[1]}</h4>`;
+    else if (line.trim()) html += `<p>${line}</p>`;
+  }
+  if (inList) html += "</ul>";
+  return html;
+}
+
+/* ---------- Ajustes de la clave ---------- */
+
+function aiSettingsHtml() {
+  const cfg = aiCfg();
+  return `
+    <details class="card ai-settings" ${cfg.groqKey ? "" : "open"}>
+      <summary>${ico("lock")} Ajustes de la IA (Groq) ${cfg.groqKey ? `<span class="ai-ok">${aiIsDemo() ? "modo demo" : "clave guardada"}</span>` : `<span class="ai-missing">falta la clave</span>`}</summary>
+      <p class="muted small">La IA usa <strong>Groq</strong>, que es gratis con un límite diario. Crea tu clave en <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> y pégala aquí. Se guarda <strong>solo en este aparato</strong>: no se sube a tu progreso ni a ningún servidor. Escribe <code>demo</code> para probar sin clave.</p>
+      <div class="ai-key-row">
+        <input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="gsk_..." value="${esc(cfg.groqKey)}" />
+        <select id="ai-model">${GROQ_MODELS.map(m => `<option value="${m}" ${m === cfg.groqModel ? "selected" : ""}>${m}</option>`).join("")}</select>
+      </div>
+      <div class="row-actions">
+        <button class="btn-primary" id="ai-save">${ico("save")} Guardar</button>
+        <button class="btn-secondary" id="ai-test">${ico("check")} Probar conexión</button>
+        <button class="btn-secondary" id="ai-clear">${ico("cross")} Borrar clave</button>
+      </div>
+      <p class="muted small" id="ai-test-out"></p>
+      <p class="muted small">Lo que escribes se envía a Groq para generar la respuesta. No pongas nombres completos ni datos privados de otras personas.</p>
+    </details>`;
+}
+
+function aiBindSettings(root, onChange) {
+  const out = root.querySelector("#ai-test-out");
+  const save = () => {
+    const cfg = aiCfg();
+    cfg.groqKey = root.querySelector("#ai-key").value.trim();
+    cfg.groqModel = root.querySelector("#ai-model").value;
+    aiSave(cfg);
+  };
+  root.querySelector("#ai-save").onclick = () => { save(); toast("IA", aiHasKey() ? "Clave guardada en este aparato." : "Sin clave.", "good", "lock"); onChange && onChange(); };
+  root.querySelector("#ai-clear").onclick = () => { const cfg = aiCfg(); cfg.groqKey = ""; aiSave(cfg); onChange && onChange(); };
+  root.querySelector("#ai-test").onclick = async () => {
+    save();
+    out.textContent = "Probando…";
+    try { out.textContent = await aiTest(); } catch (e) { out.textContent = e.message; }
+  };
+}
+
+/* ---------- Conversación reutilizable ---------- */
+
+/* Crea un panel de chat dentro de `host`. system = texto de sistema; history se guarda en memoria (no en disco). */
+function aiMountChat(host, { system, placeholder, quick = [], intro = "", saveContext = "" }) {
+  const convo = [];
+  host.innerHTML = `
+    ${intro ? `<p class="muted small">${intro}</p>` : ""}
+    ${quick.length ? `<div class="ai-quick">${quick.map((q, i) => `<button class="chip" data-q="${i}">${ico(q.icon || "sparkles")} ${esc(q.label)}</button>`).join("")}</div>` : ""}
+    <div class="ai-thread" aria-live="polite"></div>
+    <form class="ai-form">
+      <textarea rows="3" placeholder="${esc(placeholder)}"></textarea>
+      <div class="row-actions">
+        <button class="btn-primary" type="submit">${ico("sparkles")} Preguntar</button>
+        <button class="btn-secondary ai-reset" type="button">${ico("repeat")} Empezar de nuevo</button>
+      </div>
+    </form>`;
+  const thread = host.querySelector(".ai-thread");
+  const form = host.querySelector(".ai-form");
+  const ta = form.querySelector("textarea");
+  const btn = form.querySelector("button[type=submit]");
+
+  const addBubble = (role, html) => {
+    const div = document.createElement("div");
+    div.className = `ai-msg ai-${role}`;
+    div.innerHTML = html;
+    thread.appendChild(div);
+    div.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return div;
+  };
+
+  async function send(userText, extraInstruction = "") {
+    if (!userText.trim()) return;
+    if (!aiHasKey()) { toast("IA", "Primero pon tu clave de Groq en los Ajustes de la IA.", "", "lock"); return; }
+    addBubble("user", `<p>${esc(userText)}</p>`);
+    convo.push({ role: "user", content: extraInstruction ? `${extraInstruction}\n\n${userText}` : userText });
+    const wait = addBubble("bot", `<p class="muted">${ico("ai_lab")} Pensando…</p>`);
+    btn.disabled = true;
+    try {
+      const msgs = [{ role: "system", content: system }, ...convo.slice(-10)];
+      const answer = await aiChat(msgs);
+      convo.push({ role: "assistant", content: answer });
+      wait.innerHTML = aiFormat(answer) + `<div class="ai-actions"><button class="link-btn ai-to-log">${ico("notebook")} Guardar en la Bitácora</button></div>`;
+      wait.querySelector(".ai-to-log").onclick = () => aiSaveToLog(userText, answer, saveContext);
+    } catch (e) {
+      convo.pop();
+      wait.innerHTML = `<p class="ai-err">${ico("warning")} ${esc(e.message)}</p>`;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  ta.onkeydown = (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); } };
+  host.querySelector(".ai-reset").onclick = () => { convo.length = 0; thread.innerHTML = ""; };
+  host.querySelectorAll("[data-q]").forEach(b => {
+    b.onclick = () => {
+      const q = quick[Number(b.dataset.q)];
+      if (q.run) return q.run({ send, addBubble, thread, ta });
+      if (q.needsText) { ta.placeholder = q.placeholder || ta.placeholder; ta.focus(); host._pending = q; return; }
+      send(q.prompt, q.instruction || "");
+    };
+  });
+  // Si hay un atajo «necesita texto» pendiente, su instrucción acompaña al siguiente envío.
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const t = ta.value; ta.value = "";
+    const p = host._pending; host._pending = null;
+    send(t, p ? p.instruction : "");
+  };
+  return { send, addBubble };
+}
+
+/* Guarda una respuesta en la Bitácora como borrador para que el usuario la complete. */
+function aiSaveToLog(question, answer, moduleId) {
+  state.progress.calibration_notes.unshift({
+    date: new Date().toISOString(),
+    module: moduleId || null,
+    context: "Consulta a la IA",
+    cue: question.slice(0, 400),
+    hypothesis: answer.replace(/[#*]/g, "").replace(/\s+/g, " ").slice(0, 500),
+    lesson: "",
+    outcome: "Parcial"
+  });
+  persistProgress();
+  toast("Bitácora", "Guardado. Compruébalo en la vida real y actualiza el resultado.", "good", "notebook");
+}
+
+/* ---------- Vista «Pregúntale a la IA» ---------- */
+
+function renderAiView(ws) {
+  const mode = state.aiMode || "deduce";
+  const m = AI_MODES[mode];
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">${ico("ai_lab")} Pregúntale a la IA · Groq</span>
+      <h2>Laboratorio de deducción</h2>
+      <p class="muted small" style="margin-top:6px;">Cuéntale lo que viste y la IA lo analiza como Sherlock y L: hechos, hipótesis con probabilidades y qué comprobar. También te explica significados y te da ejemplos.</p>
+    </div>
+    <div id="ai-settings-host">${aiSettingsHtml()}</div>
+    <div class="ai-modes">${Object.entries(AI_MODES).map(([id, x]) => `<button class="chip ${id === mode ? "active" : ""}" data-mode="${id}">${ico(x.icon)} ${esc(x.label)}</button>`).join("")}</div>
+    <div class="card" id="ai-chat"></div>`;
+  aiBindSettings(ws.querySelector("#ai-settings-host"), () => renderAiView(ws));
+  ws.querySelectorAll("[data-mode]").forEach(b => { b.onclick = () => { state.aiMode = b.dataset.mode; renderAiView(ws); }; });
+  aiMountChat(ws.querySelector("#ai-chat"), {
+    system: `${AI_BASE_RULES}\n\nModo: ${m.label}. ${m.instruction}`,
+    placeholder: m.placeholder,
+    intro: "Consejo: describe solo lo que viste (hechos) y el contexto. Puedes seguir preguntando sobre la misma respuesta."
+  });
+}
+
+/* ---------- Etapa «IA» dentro de cada técnica ---------- */
+
+function stageAi(body, mod, pillar) {
+  const practice = AI_MODULE_PRACTICE[mod.id] || AI_PILLAR_PRACTICE[pillar.id] || AI_PILLAR_PRACTICE.sherlock;
+  body.innerHTML = `<div id="ai-settings-host">${aiSettingsHtml()}</div><div class="card" id="ai-chat"></div><div class="card" id="ai-drill" style="display:none;"></div>`;
+  aiBindSettings(body.querySelector("#ai-settings-host"), () => stageAi(body, mod, pillar));
+  const system = `${AI_BASE_RULES}\n\n${aiModuleContext(mod, pillar)}`;
+  aiMountChat(body.querySelector("#ai-chat"), {
+    system,
+    saveContext: mod.id,
+    placeholder: practice.placeholder,
+    intro: `Pregunta lo que quieras sobre «${esc(mod.title)}», o usa un atajo:`,
+    quick: [
+      { label: practice.label, icon: pillar.icon || "target", needsText: true, placeholder: practice.placeholder,
+        instruction: practice.instruction || "Aplica ESTA técnica al caso que cuenta el usuario, paso a paso, siguiendo su protocolo. Señala qué hizo bien y qué se le escapa." },
+      { label: "Explícamelo más fácil", icon: "bulb", prompt: `Explícame «${mod.title}» como si tuviera 12 años, con una comparación de la vida diaria.` },
+      { label: "Dame 3 ejemplos reales", icon: "sparkles", prompt: `Dame 3 ejemplos cotidianos y concretos de «${mod.title}»: en el trabajo, en casa y en la calle o en internet.` },
+      { label: "Ponme un reto nuevo", icon: "target", run: () => aiDrill(body.querySelector("#ai-drill"), mod, system) },
+      { label: "Corrige mi deducción", icon: "check", needsText: true, placeholder: "Escribe lo que viste y lo que dedujiste. La IA te dice qué está bien, qué es un salto y qué te falta comprobar.",
+        instruction: "El usuario te da una observación y su deducción. Corrígela con amabilidad: ## Lo que está bien, ## Saltos sin pruebas, ## Hipótesis que se le escaparon, ## Cómo comprobarlo. Pon una nota de 0 a 10." }
+    ]
+  });
+}
+
+/* Reto generado por la IA, con el mismo formato que los retos de la app (sin XP: es práctica libre). */
+async function aiDrill(host, mod, system) {
+  if (!aiHasKey()) { toast("IA", "Primero pon tu clave de Groq en los Ajustes de la IA.", "", "lock"); return; }
+  host.style.display = "";
+  host.innerHTML = `<p class="muted">${ico("ai_lab")} Creando un reto nuevo…</p>`;
+  host.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  try {
+    const d = await aiChat([
+      { role: "system", content: system },
+      { role: "user", content: `Crea UN reto nuevo y original para practicar «${mod.title}», distinto de los ejemplos de la teoría. Devuelve SOLO un objeto JSON con: "scenario" (2-3 frases, escena cotidiana concreta), "question" (pregunta corta), "options" (array de 3 respuestas: la correcta y dos errores típicos creíbles), "correct_index" (0, 1 o 2), "explanation" (2 frases: por qué es la correcta y qué error evitan las otras).` }
+    ], { json: true, maxTokens: 900, temperature: 0.9 });
+    if (!d || !Array.isArray(d.options) || d.options.length < 2 || !d.scenario) throw new AiError("El reto no vino completo. Pide otro.");
+    const correct = Math.max(0, Math.min(d.options.length - 1, Number(d.correct_index) || 0));
+    const order = d.options.map((o, i) => i).sort(() => Math.random() - 0.5);
+    host.innerHTML = `
+      <span class="level-pill">${ico("sparkles")} Reto creado por la IA · práctica libre</span>
+      <p class="scenario" style="margin-top:10px;">${esc(d.scenario)}</p>
+      <p><strong>${esc(d.question || "¿Qué es lo más acertado?")}</strong></p>
+      <div class="options">${order.map(i => `<button class="option-btn" data-i="${i}">${esc(d.options[i])}</button>`).join("")}</div>
+      <div class="ai-drill-out"></div>
+      <div class="row-actions"><button class="btn-secondary" id="ai-drill-next">${ico("dice")} Otro reto</button></div>`;
+    host.querySelectorAll(".option-btn").forEach(b => {
+      b.onclick = () => {
+        const ok = Number(b.dataset.i) === correct;
+        host.querySelectorAll(".option-btn").forEach(x => {
+          x.disabled = true;
+          if (Number(x.dataset.i) === correct) x.classList.add("correct");
+        });
+        if (!ok) b.classList.add("wrong");
+        sfx(ok ? "ok" : "bad");
+        host.querySelector(".ai-drill-out").innerHTML = `<div class="explanation ${ok ? "good" : "bad"}">${ok ? "¡Bien visto!" : "No era esa."} ${esc(d.explanation || "")}</div>`;
+      };
+    });
+    host.querySelector("#ai-drill-next").onclick = () => aiDrill(host, mod, system);
+  } catch (e) {
+    host.innerHTML = `<p class="ai-err">${ico("warning")} ${esc(e.message)}</p>`;
+  }
+}

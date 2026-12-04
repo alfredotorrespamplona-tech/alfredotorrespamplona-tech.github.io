@@ -588,5 +588,437 @@
       "Que repitan la historia más despacio."
     ],
     "step3_correct": 0
+  },
+  {
+    "id": "case_18",
+    "title": "Caso 18 (Forense): Las grullas de papel",
+    "difficulty": "Nivel 3 — Firma, victimología y mapa",
+    "gif": "assets/gifs/fp_mo_signature.gif",
+    "clues": [
+      "En tres semanas hay cuatro robos en pequeñas tiendas de un mismo barrio. En dos entraron por la puerta trasera; en los otros dos, por una ventana.",
+      "En las cuatro tiendas, el autor dejó una grulla de papel doblada sobre el mostrador y se llevó solo billetes, no la mercancía.",
+      "Las cuatro tiendas cierran tarde y tienen al dueño solo en el último turno; ninguna tiene cámara en la parte trasera.",
+      "Marcadas en el mapa, las cuatro tiendas rodean una plaza con una parada de autobús nocturno. Ninguna está justo en la plaza."
+    ],
+    "debrief": "La forma de entrar cambia (modus operandi), pero la grulla, que no hacía falta, se repite: es la conducta que más une los casos. Las víctimas comparten riesgo (dueño solo, sin cámara trasera), lo que indica que el autor elige tiendas que conoce. El mapa dibuja un círculo con la plaza en el centro y una zona vacía alrededor de la parada: hay que buscar cerca, no encima. Ninguna de estas piezas señala a una persona: dicen dónde y cómo buscar.",
+    "source": "Douglas y Ressler (MO y firma); Turvey (victimología); Canter y Rossmo (perfil geográfico)",
+    "real": false,
+    "step1_question": "Paso 1: ¿Qué dato une mejor los cuatro robos?",
+    "step1_options": [
+      "La grulla de papel: una conducta innecesaria y rara que se repite.",
+      "Que entraran por la puerta trasera.",
+      "Que se llevaran dinero."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué te dicen las víctimas sobre el autor?",
+    "step2_options": [
+      "Elige tiendas que conoce: dueño solo al cierre y sin cámara trasera. Probablemente las ha observado antes.",
+      "Elige al azar las tiendas que encuentra abiertas.",
+      "Los dueños tienen la culpa por cerrar tarde."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Dónde y cómo seguirías?",
+    "step3_options": [
+      "Dentro del círculo que forman las tiendas, cerca de la plaza y de la parada de autobús nocturno, revisando a quién se ha visto observar los cierres.",
+      "En otra ciudad, porque nadie roba cerca de casa.",
+      "Solo en la tienda que más dinero perdió."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_19",
+    "title": "Caso 19 (Entrevista): El ticket del martes",
+    "difficulty": "Nivel 4 — SUE + carga mental",
+    "gif": "assets/gifs/pv_evidence_timing.gif",
+    "clues": [
+      "Faltan 600 € de la caja de una asociación. Solo tres personas tienen llave; una de ellas, Laura, dice que el martes estuvo en casa toda la tarde.",
+      "Tienes un ticket de una ferretería del centro, del martes a las 18:40, pagado con la tarjeta de Laura. Ella todavía no sabe que lo tienes.",
+      "Al pedirle que cuente su tarde de atrás hacia delante, lo hace sin problema, pero no menciona ninguna salida.",
+      "Cuando le preguntas si pasó por el centro esa semana, responde rápido: «No, ni lo he pisado»."
+    ],
+    "debrief": "Guardar el ticket permitió obtener su versión sin condicionarla. Su relato al revés fue fluido, así que la carga mental no basta para concluir nada. La contradicción con el ticket sí es un dato, pero tiene explicaciones inocentes posibles (prestó la tarjeta, la usó otra persona, se equivocó de día). Lo correcto es revelar con calma, en embudo, y pedir datos comprobables. Ni el ticket ni la contradicción prueban por sí solos que tomara el dinero.",
+    "source": "Granhag y Hartwig (SUE); Vrij (carga mental y verificabilidad)",
+    "real": false,
+    "step1_question": "Paso 1: ¿Por qué fue buena idea no enseñar el ticket al principio?",
+    "step1_options": [
+      "Porque así su versión no se ajustó a lo que tú sabías, y la contradicción aparece sola.",
+      "Porque el ticket no tiene ningún valor.",
+      "Para poder acusarla por sorpresa delante de todos."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué conclusión es más prudente ahora?",
+    "step2_options": [
+      "Hay una contradicción importante entre su versión y el ticket, pero aún no prueba que tomara el dinero: puede tener otra explicación.",
+      "Es culpable con total certeza.",
+      "Es inocente, porque contó su tarde al revés sin dudar."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Cuál es tu siguiente movimiento?",
+    "step3_options": [
+      "Revelar en embudo («tenemos un ticket del centro del martes, ¿puede haber alguna explicación?») y pedir datos comprobables: quién tenía su tarjeta, qué compró.",
+      "Enseñarle el ticket gritando y exigir que confiese.",
+      "Olvidar el ticket porque contradice lo que ella dijo."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_20",
+    "title": "Caso 20 (Real): El ensayo de los 120 dólares",
+    "difficulty": "Nivel 3 — Reclutamiento por escalada",
+    "gif": "assets/gifs/cl_recruitment.gif",
+    "clues": [
+      "Un estudiante estadounidense en Shanghái, con poco dinero, responde en 2004 a un anuncio: piden un ensayo sobre las relaciones entre su país y China. Le pagan 120 dólares.",
+      "La mujer que le paga le presenta a dos «amigos» encantadores. Le invitan a comer, le dan más dinero «por su amistad» y le animan a seguir su carrera.",
+      "Le sugieren que intente entrar en el Departamento de Estado o en la CIA de su país. Durante años recibe unos 70.000 dólares en total.",
+      "En 2010, al pedir entrar en la CIA, miente en los formularios sobre sus contactos. El FBI lo detiene; le condenan a cuatro años de prisión."
+    ],
+    "debrief": "Es el caso de Glenn Duffie Shriver, que el FBI convirtió en la película educativa «Game of Pawns». El ensayo pagado era la primera tarea inofensiva: no tenía nada secreto, pero creó la relación y el hábito de recibir dinero. Después vinieron la amistad, los regalos sin pedir nada y la propuesta disfrazada de consejo de carrera. Su vulnerabilidad (poco dinero, ganas de destacar) era visible desde el primer anuncio. Cada paso parecía pequeño; el conjunto era un reclutamiento de manual.",
+    "source": "FBI, «Game of Pawns» (2014); Departamento de Justicia de EE. UU. (2011)",
+    "real": true,
+    "step1_question": "Paso 1: ¿Qué papel tenía el ensayo de 120 dólares?",
+    "step1_options": [
+      "Era la primera tarea inofensiva: crea la relación y la costumbre de recibir dinero sin pedir nada secreto.",
+      "Era un trabajo normal sin relación con lo que vino después.",
+      "Era la parte más peligrosa de la operación porque contenía secretos."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué motivos (MICE) se trabajaron en él?",
+    "step2_options": [
+      "Dinero (pagos «por amistad») y ego (le animaban a una carrera importante): la grieta entre lo que tenía y lo que quería.",
+      "Ideología: creía en el sistema político del otro país.",
+      "Ninguno: lo hizo todo por casualidad."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Cuál era el momento más sensato para cortar la escalada?",
+    "step3_options": [
+      "Cuando empezaron los pagos sin trabajo a cambio y los consejos para entrar en su gobierno: ahí avisar a la embajada o a seguridad habría parado todo.",
+      "Nunca: una vez aceptado el primer pago ya no había salida.",
+      "Solo cuando le pidieran secretos concretos."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_21",
+    "title": "Caso 21 (Influencia): La cena del viernes",
+    "difficulty": "Nivel 3 — Atajos de Cialdini + MICE",
+    "gif": "assets/gifs/cl_influence_defense.gif",
+    "clues": [
+      "Un compañero de otra empresa, que conociste en un curso, te invita a cenar y paga todo. Descubrís que sois del mismo pueblo y ríe mucho con tus historias.",
+      "Durante la cena se queja de lo mal que tratan a la gente brillante como tú y te dice que «en su empresa te valorarían el doble».",
+      "Al final te pide un favor «sin importancia»: la lista de vuestros clientes, «solo para no pisaros».",
+      "Añade: «La oferta para entrar con nosotros acaba el lunes, ya hay otros dos candidatos»."
+    ],
+    "debrief": "La cena pagada crea deuda (reciprocidad). El mismo pueblo y las risas activan simpatía y unidad. La queja sobre cómo te tratan trabaja tu ego (la E de MICE). El favor «sin importancia» es el pie en la puerta, y la oferta que acaba el lunes con otros dos candidatos añade escasez y prisa. Puede que la oferta sea real, pero tantos atajos juntos ante una petición de datos confidenciales piden frenar: agradecer la cena, negar la lista y decidir sobre la oferta con tiempo y por separado.",
+    "source": "Cialdini, «Influence»; Burkett (2013), de MICE a RASCLS; Cerebro · sop-influencia-reclutamiento-y-lealtad",
+    "real": false,
+    "step1_question": "Paso 1: ¿Qué atajos se están acumulando?",
+    "step1_options": [
+      "Reciprocidad (la cena), simpatía y unidad (el pueblo), pie en la puerta (el favor) y escasez (la oferta acaba el lunes).",
+      "Solo autoridad.",
+      "Ninguno: es una cena normal entre colegas."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué motivo tuyo están trabajando?",
+    "step2_options": [
+      "El ego: sentirte poco valorado y que alguien te reconozca por fin.",
+      "La ideología: tus ideas políticas.",
+      "El miedo a la violencia."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué respuesta te protege sin cerrar puertas?",
+    "step3_options": [
+      "Agradecer la cena, decir con calma que la lista de clientes no se comparte y pedir tiempo para estudiar la oferta por separado.",
+      "Dar la lista para no quedar mal tras la cena.",
+      "Acusarle de espía delante del restaurante."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_22",
+    "title": "Caso 22 (Real): La llamada de la hija",
+    "difficulty": "Nivel 2 — Voz clonada y prisa",
+    "gif": "assets/gifs/cl_scams.gif",
+    "clues": [
+      "Enero de 2023, Arizona (EE. UU.). Una madre recibe una llamada de un número desconocido. Oye a su hija de 15 años, que está de viaje de esquí, llorando: «Mamá, la he liado».",
+      "Un hombre se pone al teléfono: dice que tiene a su hija y pide un millón de dólares; luego baja a 50.000. Le prohíbe colgar y le amenaza si avisa a alguien.",
+      "La voz es idéntica: el tono, el llanto, la forma de hablar. La madre dirá después que no dudó ni un segundo de que era ella.",
+      "Mientras tanto, otra madre que está con ella llama al 911, y el marido localiza a la hija: está a salvo en la estación de esquí, sin saber nada."
+    ],
+    "debrief": "Es el caso de Jennifer DeStefano, que lo contó ante el Senado de EE. UU. en junio de 2023. La voz se generó con IA a partir de audio de la hija. La estafa usaba el guion completo: emoción extrema (el llanto), autoridad por miedo (el secuestrador), prisa y aislamiento («no cuelgues, no avises»). Lo que la rompió fue comprobar por otro canal: alguien llamó a la policía y otro localizó a la hija. Una palabra clave familiar lo habría resuelto en segundos.",
+    "source": "Testimonio de Jennifer DeStefano ante el Comité Judicial del Senado de EE. UU. (13 de junio de 2023); Cerebro · sop-the-biggest-active-scams-exposed-to-fall-asleep-to",
+    "real": true,
+    "step1_question": "Paso 1: ¿Qué hace tan eficaz esta llamada?",
+    "step1_options": [
+      "La voz clonada dispara la emoción y la prisa; prohibir colgar impide comprobar nada.",
+      "Que la cantidad de dinero es razonable.",
+      "Que el secuestrador habla con mucha educación."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué detalle es la mayor señal de estafa?",
+    "step2_options": [
+      "La orden de no colgar ni avisar a nadie: existe para que no puedas comprobar por otro canal.",
+      "Que la hija esté de viaje.",
+      "Que el número fuera desconocido, nada más."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué protocolo familiar habría parado esto antes?",
+    "step3_options": [
+      "Una palabra clave secreta para emergencias y la regla de comprobar siempre llamando al número de siempre.",
+      "Tener dinero preparado para estas situaciones.",
+      "No contestar nunca al teléfono."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_23",
+    "title": "Caso 23 (Defensa): El círculo de los domingos",
+    "difficulty": "Nivel 3 — Grupo que controla + obediencia",
+    "gif": "assets/gifs/cl_cults.gif",
+    "clues": [
+      "Tu primo se mudó de ciudad hace cuatro meses tras perder el trabajo. Allí conoció un «círculo de emprendedores» que se reúne los domingos y le recibió como a un hermano.",
+      "Ahora habla con frases nuevas («hay que soltar a los que te frenan», «la duda es miedo disfrazado») y ha dejado de ir a las comidas familiares porque «la familia tiene la mentalidad baja».",
+      "Ha pagado tres cursos, cada uno más caro, y dice que el líder le ha pedido que no comente los ejercicios fuera del grupo.",
+      "Cuando le preguntaste por el dinero, contestó: «Si dudas, es que todavía no estás preparado para entenderlo»."
+    ],
+    "debrief": "Están todas las piezas: ventana vulnerable (mudanza y despido), pertenencia antes que doctrina, lenguaje propio que corta la duda, aislamiento de la familia, pagos para avanzar y secreto. No hace falta que el grupo sea ilegal para que controle. Atacar al grupo empujaría a tu primo hacia dentro; lo más eficaz es mantener la relación, hacer preguntas abiertas y ser el sitio seguro al que pueda volver.",
+    "source": "Lifton (1961); Hassan, modelo BITE; Cerebro · sop-tacticas-de-manipulacion-avanzadas (secciones F y G)",
+    "real": false,
+    "step1_question": "Paso 1: ¿Qué señales de control ves?",
+    "step1_options": [
+      "Ventana vulnerable, lenguaje que corta la duda, aislamiento de la familia, pagos crecientes y secreto.",
+      "Ninguna: es un grupo de emprendedores normal.",
+      "Solo que gasta demasiado en cursos."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué frase revela más control sobre su pensamiento?",
+    "step2_options": [
+      "«Si dudas, es que no estás preparado para entenderlo»: convierte la duda en un fallo personal.",
+      "«Hay que trabajar duro los domingos».",
+      "«Los cursos son caros»."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué es lo más útil que puedes hacer?",
+    "step3_options": [
+      "Mantener el contacto sin atacar al grupo, hacer preguntas abiertas («¿qué pasaría si quisieras dejarlo?») y recordarle que siempre puede volver.",
+      "Decirle que es una secta y que está siendo tonto.",
+      "Dejar de hablarle hasta que salga."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_24",
+    "title": "Caso 24 (Real): Las palabras del Unabomber",
+    "difficulty": "Nivel 4 — Huella lingüística",
+    "gif": "assets/gifs/pv_authorship.gif",
+    "clues": [
+      "Durante 17 años, alguien envía bombas por correo en EE. UU. En 1995 exige que los periódicos publiquen su manifiesto de 35.000 palabras. El FBI acepta que se publique.",
+      "Un perfilador del FBI con formación en lingüística, James Fitzgerald, estudia el texto: vocabulario culto y algo anticuado, ideas muy concretas sobre la tecnología, y expresiones repetidas que podrían aparecer en otros escritos del autor.",
+      "Al leerlo, un hombre reconoce ideas y frases de su hermano mayor, del que guarda cartas antiguas. Entre otras, una forma rara de decir un refrán: «no puedes comerte el pastel y seguir teniéndolo», dicha al revés de lo habitual en inglés.",
+      "El FBI compara el manifiesto con las cartas y con un ensayo de 1971 del hermano: coinciden ideas, giros y palabras. Con eso se consigue una orden de registro."
+    ],
+    "debrief": "Es el caso de Ted Kaczynski, detenido en abril de 1996 en su cabaña de Montana gracias a que su hermano David reconoció su forma de escribir. Fue uno de los primeros grandes casos de lingüística forense en un tribunal federal. La lección: la huella lingüística no está en una palabra, sino en la suma de ideas, giros, vocabulario y errores repetidos, y se confirma comparando con textos conocidos. Sola no condena a nadie; sirvió para saber dónde buscar, y las pruebas físicas de la cabaña hicieron el resto.",
+    "source": "FBI, «Unabomber» (historia oficial); James R. Fitzgerald, «A Journey to the Center of the Mind» (2014)",
+    "real": true,
+    "step1_question": "Paso 1: ¿Por qué fue útil publicar el manifiesto?",
+    "step1_options": [
+      "Porque un texto largo muestra muchas huellas del autor, y alguien que le conociera podía reconocerlas.",
+      "Porque así el autor dejaría de enviar bombas.",
+      "Porque el texto incluía su dirección."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué tipo de pista fue más fuerte?",
+    "step2_options": [
+      "La suma de ideas, vocabulario y giros raros repetidos en el manifiesto y en sus cartas antiguas.",
+      "Una sola palabra muy rara.",
+      "La caligrafía del manifiesto."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué papel tuvo el análisis lingüístico en la detención?",
+    "step3_options": [
+      "Dio motivos para una orden de registro; las pruebas físicas encontradas después confirmaron la autoría.",
+      "Fue la única prueba del juicio.",
+      "Ninguno: lo detuvieron por casualidad."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_25",
+    "title": "Caso 25 (Real): «AF se queda sin agua»",
+    "difficulty": "Nivel 4 — Estrategia y patrones",
+    "gif": "assets/gifs/l_strategy.gif",
+    "clues": [
+      "Primavera de 1942. La Marina de EE. UU. descifra parte de los mensajes japoneses. Aparece una y otra vez un objetivo llamado «AF» en los preparativos de un gran ataque.",
+      "El equipo de Joseph Rochefort, en Hawái, cree por el patrón de los mensajes que AF es la isla de Midway. En Washington, otros piensan que puede ser otro lugar. Hay pocos portaaviones y no se pueden defender todos los sitios.",
+      "Se les ocurre una prueba. Ordenan a Midway que envíe un mensaje sin cifrar diciendo que su planta potabilizadora se ha averiado.",
+      "Días después interceptan un mensaje japonés: «AF se ha quedado sin agua». El almirante Nimitz coloca sus portaaviones al noreste de Midway, en el punto donde el enemigo no los espera."
+    ],
+    "debrief": "Es la batalla de Midway (4-7 de junio de 1942). Japón perdió cuatro portaaviones y fue un punto de inflexión de la guerra del Pacífico. La lección tiene tres partes. Primero, el reconocimiento de patrones: el equipo de Rochefort leyó la repetición de «AF» y su contexto. Segundo, no se quedaron con una corazonada: diseñaron una prueba discreta que separaba las hipótesis (una trampa de información). Tercero, la estrategia: con medios escasos, concentraron la fuerza en el lugar y el momento correctos y esperaron en una posición que el enemigo no esperaba.",
+    "source": "Naval History and Heritage Command (Marina de EE. UU.), «Battle of Midway»; Cerebro · sop-pensamiento-estrategico-y-anticipacion",
+    "real": true,
+    "step1_question": "Paso 1: ¿Por qué no bastaba con la sospecha de que AF era Midway?",
+    "step1_options": [
+      "Porque con pocos portaaviones, equivocarse de lugar era desastroso: había que comprobar la hipótesis antes de concentrar la fuerza.",
+      "Porque los mensajes descifrados nunca sirven para nada.",
+      "Porque Midway era demasiado pequeña para importar."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué hizo tan buena la prueba del agua?",
+    "step2_options": [
+      "Era discreta, barata y daba una respuesta clara: si el enemigo repetía la avería, AF tenía que ser Midway.",
+      "Asustó al enemigo para que no atacara.",
+      "Permitió a Midway conseguir agua."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué decisión estratégica siguió a la confirmación?",
+    "step3_options": [
+      "Concentrar los portaaviones donde el enemigo no los esperaba y esperar el momento de atacar.",
+      "Repartir los barcos entre todas las islas por si acaso.",
+      "Anunciar públicamente que sabían el plan."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_26",
+    "title": "Caso 26 (Real): La escalera de madera",
+    "difficulty": "Nivel 4 — Inteligencia naturalista",
+    "gif": "assets/gifs/sh_naturalist.gif",
+    "clues": [
+      "1932, Nueva Jersey. Secuestran al bebé del aviador Charles Lindbergh. En el lugar queda una escalera de madera casera, hecha con tablas de distintos tipos.",
+      "Arthur Koehler, experto en madera del Servicio Forestal de EE. UU., estudia la escalera durante meses: la especie de cada tabla, los anillos, las marcas de la máquina que las cepilló y los agujeros de clavos viejos.",
+      "Las marcas de la cepilladora le llevan a un aserradero de Carolina del Sur y, siguiendo sus envíos, a un almacén de madera del Bronx, en Nueva York.",
+      "En 1934 detienen a Bruno Hauptmann, que tenía billetes del rescate. Koehler revisa su casa: en el desván falta un trozo de tabla del suelo. Los anillos y los agujeros de clavo de uno de los largueros de la escalera coinciden con el hueco."
+    ],
+    "debrief": "Hauptmann fue condenado en 1935, en parte gracias al testimonio de Koehler, uno de los primeros casos en los que la ciencia de la madera entró en un tribunal (el caso aún se debate, pero la prueba de la madera fue de las más sólidas). La lección naturalista: conocer las categorías (especies de árbol, anillos, marcas de herramienta) convierte un objeto vulgar en un mapa. Y fíjate en el método: no fue una sola pista, sino varias independientes (especie, cepillado, envíos, anillos y clavos) que apuntaban al mismo sitio.",
+    "source": "Servicio Forestal de EE. UU. (Forest Products Laboratory), historia de Arthur Koehler; Cerebro · sop-100-biggest-ideas-in-psychology-to-fall-asleep-to",
+    "real": true,
+    "step1_question": "Paso 1: ¿Por qué una escalera casera podía decir tanto?",
+    "step1_options": [
+      "Porque la madera guarda huellas (especie, anillos, marcas de herramientas y clavos) que un experto sabe clasificar.",
+      "Porque tenía huellas dactilares claras.",
+      "Porque llevaba escrito el nombre del fabricante."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué hizo fuerte la conclusión de Koehler?",
+    "step2_options": [
+      "Varias pistas independientes (cepillado, envíos, anillos y agujeros de clavos) que coincidían en el mismo punto.",
+      "Que la madera era muy rara y solo existía en una casa.",
+      "Su intuición de experto, sin necesidad de comprobar nada."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué enseña este caso sobre la inteligencia naturalista?",
+    "step3_options": [
+      "Que distinguir y clasificar bien los materiales naturales permite reconstruir de dónde vienen y quién los tocó.",
+      "Que hay que ser carpintero para resolver crímenes.",
+      "Que la naturaleza no sirve en las investigaciones modernas."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_27",
+    "title": "Caso 27 (Práctica · Interpersonal): La sudadera en julio",
+    "difficulty": "Nivel 3 — Leer una vida con ética",
+    "gif": "assets/gifs/pj_life_reading.gif",
+    "clues": [
+      "Eres monitor de un campamento de verano. Mateo, de 9 años, lleva siempre sudadera de manga larga aunque hace 34 grados, y no quiere bañarse en la piscina.",
+      "Cuando un monitor levanta la mano para chocarla, Mateo se encoge. Come con mucha prisa y guarda pan en los bolsillos.",
+      "El viernes, cuando le dices que mañana viene su padre a buscarle, se pone pálido y pregunta si puede quedarse otro día.",
+      "Mientras le ayudas con una manga enganchada, ves moratones de distintos colores en el brazo. Mateo dice rápido: «Me caí de la bici»."
+    ],
+    "debrief": "Ninguna de estas señales prueba nada por sí sola: la sudadera puede ser vergüenza, el pan puede ser costumbre y los moratones pueden ser de la bici. Pero juntas (ocultar el cuerpo, sobresaltos, hambre, miedo a volver a casa y moratones de distintas fechas) forman un patrón que obliga a actuar. Lo correcto no es interrogarle ni enfrentarte al padre: es tratar a Mateo con calma, decirle que si quiere contarte algo le creerás, no prometerle secretos y comunicarlo de inmediato al responsable del campamento y a los servicios de protección de menores (o al 112 si hay peligro inmediato). Leer una vida sirve para proteger, no para juzgar.",
+    "source": "Práctica basada en las señales de alarma de maltrato infantil (OMS; regla TEN-4) y en Cerebro · nlm-afin-libro-poumpouras-02-parte2-lectura-de-personas",
+    "real": false,
+    "step1_question": "Paso 1: ¿Cómo valoras las señales?",
+    "step1_options": [
+      "Ninguna es una prueba sola, pero juntas forman un patrón de posible maltrato o abandono que no se puede ignorar.",
+      "Es evidente que su padre le pega.",
+      "Son cosas de niños: no significan nada."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué haces con Mateo?",
+    "step2_options": [
+      "Le trato con calma, le digo que puede contarme lo que quiera y que le creeré, sin interrogarle ni prometer guardar secretos.",
+      "Le hago preguntas detalladas hasta que me cuente qué pasa en casa.",
+      "Le pido que me enseñe todos los moratones y les hago fotos."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿A quién avisas?",
+    "step3_options": [
+      "Al responsable del campamento y a los servicios de protección de menores (o al 112 si hay peligro inmediato), que son quienes pueden valorar y actuar.",
+      "Al padre, para preguntarle directamente si pega a su hijo.",
+      "A nadie hasta estar completamente seguro."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_28",
+    "title": "Caso 28 (Práctica · Memoria espacial): La habitación 214",
+    "difficulty": "Nivel 2 — Mapa de la escena",
+    "gif": "assets/gifs/sh_spatial_memory.gif",
+    "clues": [
+      "Llegas a la habitación 214 de un hotel. Antes de deshacer la maleta haces el barrido de cuatro zonas: la maleta abierta sobre el banco a los pies de la cama, el portátil cerrado en el escritorio junto a la ventana y el cargador enchufado a la izquierda de la lámpara.",
+      "Cierras la cortina hasta la mitad. En el baño dejas la bolsa de aseo a la derecha del lavabo. Sales a cenar.",
+      "Al volver, la camarera de piso ha pasado (hay toallas nuevas). Repasas el plano zona a zona: la cortina está cerrada del todo; eso puede ser la limpieza.",
+      "En el escritorio, el portátil sigue cerrado, pero el cargador está enchufado a la derecha de la lámpara, y la cremallera interior de la maleta, que estaba cerrada, ahora está abierta."
+    ],
+    "debrief": "La memoria espacial convierte una sensación («algo es distinto») en una lista de cambios. Hay que separarlos: la cortina y las toallas encajan con la limpieza; el cargador cambiado de lado y la cremallera interior abierta no son tareas de limpieza. No prueban un robo, pero justifican revisar tus pertenencias, comprobar si falta algo y comentarlo en recepción. Sin el plano previo, nunca habrías notado el cargador.",
+    "source": "Práctica basada en Cerebro · sop-how-spies-remember-everything-without-writing-it-down-real-techniques-used-in-espionage (el mapa mental y el cambio como señal)",
+    "real": false,
+    "step1_question": "Paso 1: ¿Por qué sirve el barrido inicial al llegar?",
+    "step1_options": [
+      "Porque crea un plano de referencia con posiciones exactas para poder compararlo después.",
+      "Porque así la habitación queda más ordenada.",
+      "Porque se recuerdan mejor los colores."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué cambios explica la limpieza y cuáles no?",
+    "step2_options": [
+      "Las toallas y la cortina encajan con la limpieza; el cargador cambiado de lado y la cremallera interior abierta, no.",
+      "Todos los cambios son de la limpieza.",
+      "Ninguno: alguien ha registrado toda la habitación."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué haces?",
+    "step3_options": [
+      "Reviso mis cosas, compruebo si falta algo y lo comento en recepción, sin dar por hecho que es un robo.",
+      "Acuso a la camarera de piso de robar.",
+      "Lo ignoro: seguro que me equivoco."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_29",
+    "title": "Caso 29 (Práctica · Psicología oscura): El socio encantador",
+    "difficulty": "Nivel 4 — Personalidades oscuras",
+    "gif": "assets/gifs/cl_dark_personalities.gif",
+    "clues": [
+      "Conoces a Óscar en un evento de emprendedores. En dos semanas te ha dicho que eres «el socio que siempre buscó», conoce tus libros favoritos y te ha presentado a gente importante.",
+      "En una cena, trata muy mal al camarero porque tarda con el vino y luego bromea: «Hay que tenerlos firmes». Te pregunta mucho por tus deudas y por tu ruptura reciente.",
+      "Le dices que necesitas una semana para leer el contrato. Se enfría, deja de contestar dos días y luego escribe: «Pensaba que confiabas en mí, después de todo lo que he hecho por ti».",
+      "Un antiguo socio suyo te cuenta que Óscar le dejó con las deudas de la empresa. Cuando se lo comentas, Óscar llora, dice que ese socio le traicionó y que tú eres la única persona que le entiende."
+    ],
+    "debrief": "Ningún detalle aislado basta para diagnosticar a nadie, pero el patrón es claro y peligroso: encanto y prisa al principio (love bombing y aceleración), desprecio a quien no le sirve (la prueba del camarero), interés por tus puntos débiles (minería de vulnerabilidad), castigo y deuda cuando dices que no, un historial de dejar a otros con el daño y el juego de la lástima cuando aparece. La respuesta estratégica no es enfrentarte ni insultarle: es frenar, no firmar sin asesoría, comprobar sus antecedentes por escrito y, si sigues tratando con él, usar la roca gris. Confía en lo que hace, no en lo que dice.",
+    "source": "Práctica basada en Cerebro · sop-tacticas-de-manipulacion-narcisista y sop-principios-de-maquiavelo; Martha Stout, «El sociópata de la puerta de al lado»",
+    "real": false,
+    "step1_question": "Paso 1: ¿Qué patrón ves en las primeras semanas?",
+    "step1_options": [
+      "Encanto acelerado, desprecio a quien no le sirve y preguntas por tus puntos débiles: señales de alarma que hay que vigilar.",
+      "Un socio ideal muy entusiasta.",
+      "Nada relevante: todo el mundo trata mal a algún camarero."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué revela su reacción cuando pides una semana?",
+    "step2_options": [
+      "Tu «no» genera castigo (frialdad) y una deuda emocional, en lugar de una decepción normal.",
+      "Que está ocupado y no ha visto los mensajes.",
+      "Que tiene razón: deberías confiar sin leer."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Cuál es la respuesta más estratégica?",
+    "step3_options": [
+      "Frenar, revisar el contrato con un asesor, comprobar sus antecedentes por escrito y mantener límites claros con respuestas neutras.",
+      "Acusarle en público de ser un psicópata.",
+      "Firmar ya para no perder la relación."
+    ],
+    "step3_correct": 0
   }
 ]

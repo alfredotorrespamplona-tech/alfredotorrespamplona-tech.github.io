@@ -96,7 +96,7 @@ function senTierOpen(field, tierId) {
 
 function senForModule(modId) {
   const map = { se_sight: "sight", se_hearing: "hearing", se_smell: "smell", se_taste: "taste", se_touch: "touch",
-    se_training_plan: "sight", sh_five_senses: "sight", pj_muscle_reading: "touch", pv_paralinguistics: "hearing" };
+    se_training_plan: "sight", sh_five_senses: "sight", pj_muscle_reading: "touch", pv_paralinguistics: "hearing", se_kinesthetic: "touch", sh_naturalist: "smell" };
   return map[modId] || null;
 }
 

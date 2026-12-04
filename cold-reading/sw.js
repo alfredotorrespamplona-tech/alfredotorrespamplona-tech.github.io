@@ -1,4 +1,4 @@
-const CACHE_NAME = "cold-reading-lab-v13";
+const CACHE_NAME = "cold-reading-lab-v14";
 const CORE_ASSETS = [
   "./",
   "index.html",
@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   "app.js",
   "memory.js",
   "senses.js",
+  "ai.js",
   "manifest.json",
   "data/curriculum.json",
   "data/forensic_cards.json",
