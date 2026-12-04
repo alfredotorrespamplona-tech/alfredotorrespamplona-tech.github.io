@@ -577,6 +577,50 @@ function levelUp(level) {
   document.getElementById("lu-ok").focus();
 }
 
+/* ---------- Ficha «?» de cada técnica: de qué trata, para qué sirve, cuándo se usa y fuentes ---------- */
+function openAbout(mod, pillar, ws) {
+  const root = document.getElementById("modal-root");
+  const brain = (mod.sources || []).filter(s => /^Cerebro\s*·/.test(s)).map(s => s.replace(/^Cerebro\s*·\s*/, ""));
+  const science = (mod.sources || []).filter(s => !/^Cerebro\s*·/.test(s));
+  const stars = masteryCount(mod.id);
+  root.innerHTML = `
+    <div class="modal-backdrop" id="ab-backdrop">
+      <div class="about-modal" role="dialog" aria-modal="true" aria-labelledby="ab-title" style="${pc(pillar.color)}">
+        <button class="about-close" id="ab-close" aria-label="Cerrar">${ico("cross")}</button>
+        <div class="about-head">
+          ${ico(mod.icon, "about-ico")}
+          <div>
+            <div class="crumb">${ico(pillar.icon)} ${esc(shortName(pillar))} · ${esc(mod.level || "")}</div>
+            <h3 id="ab-title">${esc(mod.title)}</h3>
+          </div>
+        </div>
+        <div class="about-sec"><h4>${ico("bulb")} De qué trata</h4><p>${esc(mod.essence || mod.theory[0])}</p></div>
+        <div class="about-sec"><h4>${ico("target")} Para qué sirve</h4><p>${esc(mod.purpose || "")}</p></div>
+        <div class="about-sec"><h4>${ico("calendar")} Cuándo se utiliza</h4><p>${esc(mod.when || "")}</p></div>
+        <div class="about-sec"><h4>${ico("cap")} Autor o fuente principal</h4><p>${esc(mod.author || science[0] || "")}</p></div>
+        ${science.length || brain.length ? `
+          <details class="about-sources">
+            <summary>${ico("books")} Todas las fuentes (${science.length + brain.length})</summary>
+            ${science.length ? `<p class="muted small">Investigación y libros</p><ul>${science.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+            ${brain.length ? `<p class="muted small">Cerebro «Ciencia de la persuasión»</p><ul>${brain.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+          </details>` : ""}
+        <p class="muted small about-path">Cómo se aprende aquí: ${mod.theory.length} cartas · ${drillsOf(mod).length} retos · misión de ${mod.protocol.length} pasos · enséñalo. Llevas ${stars}/4 estrellas.</p>
+        <div class="row-actions">
+          <button class="btn-primary" data-ab="drill">${ico("target")} Ponme a prueba</button>
+          <button class="btn-secondary" data-ab="cards">${ico("cards")} Ver las cartas</button>
+          <button class="btn-secondary" data-ab="ai">${ico("ai_lab")} Pregúntale a la IA</button>
+        </div>
+      </div>
+    </div>`;
+  const close = () => { root.innerHTML = ""; document.removeEventListener("keydown", onKey); };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  document.getElementById("ab-close").onclick = close;
+  document.getElementById("ab-backdrop").onclick = (e) => { if (e.target.id === "ab-backdrop") close(); };
+  root.querySelectorAll("[data-ab]").forEach(b => { b.onclick = () => { close(); setStage(mod, b.dataset.ab, ws); }; });
+  document.getElementById("ab-close").focus();
+}
+
 /* ---------- Respiración táctica guiada (4-4-6) ---------- */
 const BREATH_MODS = ["cl_calm_pressure", "pj_poker_face", "pv_provocation", "cl_loyalty_tests", "cl_fear_f3"];
 const BREATH_PHASES = [
@@ -1146,6 +1190,7 @@ function renderModuleView(ws) {
     <div class="mod-hero" style="${pc(pillar.color)}">${ico(mod.icon, "wm")}
       <div class="crumb">${ico(pillar.icon)} ${esc(shortName(pillar))} · Nivel ${levelNum(mod)}</div>
       <h2>${esc(mod.title)}</h2>
+      <button class="about-btn" id="btn-about" aria-label="¿De qué trata esta técnica?" title="¿De qué trata? Para qué sirve, cuándo se usa y fuentes">?</button>
       <div class="mod-hero-row">${masteryStars(mod.id)}<span class="muted small" id="hero-star-count">${masteryCount(mod.id)}/4 estrellas</span></div>
     </div>
     <div class="stage-tabs" style="${pc(pillar.color)}">
@@ -1164,6 +1209,7 @@ function renderModuleView(ws) {
     };
   });
   document.getElementById("btn-mod-surprise").onclick = () => go("surprise", { surprise: null });
+  document.getElementById("btn-about").onclick = () => { sfx("click"); openAbout(mod, pillar, ws); };
 
   const body = document.getElementById("stage-body");
   const renderers = { hook: stageHook, drill: stageDrill, cards: stageCards, mission: stageMission, teach: stageTeach, ai: stageAi };

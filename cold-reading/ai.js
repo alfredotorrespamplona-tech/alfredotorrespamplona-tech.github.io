@@ -208,6 +208,9 @@ const AI_MODULE_PRACTICE = {
 function aiModuleContext(mod, pillar) {
   return `Técnica que el usuario está estudiando: «${mod.title}» (${pillar.name || pillar.id}, ${mod.level}).
 Idea clave: ${mod.essence || ""}
+Para qué sirve: ${mod.purpose || ""}
+Cuándo se usa: ${mod.when || ""}
+Autor o fuente principal: ${mod.author || ""}
 Teoría:
 - ${(mod.theory || []).join("\n- ")}
 Protocolo:

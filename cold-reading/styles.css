@@ -981,3 +981,26 @@ button.mem-cell { cursor: pointer; }
 .srch-ai-hit { border-radius: 12px; border: 1px solid var(--border); margin-top: 8px; background: var(--surface-2); }
 .srch-tip { margin-top: 10px; }
 @media (max-width: 640px) { .srch-spots { padding-left: 14px; } }
+
+/* ---------- Ficha «?» de la técnica ---------- */
+.mod-hero h2 { padding-right: 52px; }
+.about-btn { position: absolute; right: 16px; bottom: 16px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--pc) 70%, #fff); background: color-mix(in srgb, var(--pc) 35%, var(--surface)); color: #fff; font: 900 21px/1 inherit; font-family: inherit; cursor: pointer; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); transition: transform 0.12s; }
+.about-btn:hover { transform: translateY(-2px) scale(1.06); }
+.about-btn:active { transform: translateY(2px); }
+.about-modal { position: relative; width: min(620px, 100%); max-height: 88vh; overflow-y: auto; background: var(--surface); border: 1px solid color-mix(in srgb, var(--pc) 55%, var(--border)); border-top: 5px solid var(--pc); border-radius: 20px; padding: 22px 22px 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); animation: fade-in 0.2s ease; }
+.about-close { position: absolute; top: 12px; right: 12px; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 50%; width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer; }
+.about-close .ico { width: 18px; height: 18px; }
+.about-head { display: flex; gap: 14px; align-items: center; margin: 0 40px 12px 0; }
+.about-head .about-ico { width: 64px; height: 64px; flex-shrink: 0; }
+.about-head .crumb { font-size: 11.5px; font-weight: 800; color: color-mix(in srgb, var(--pc) 70%, #fff); display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.about-head .crumb .ico { width: 16px; height: 16px; }
+.about-head h3 { font-size: 20px; font-weight: 900; margin: 4px 0 0; line-height: 1.25; }
+.about-sec { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; }
+.about-sec h4 { margin: 0 0 4px; font-size: 13px; color: color-mix(in srgb, var(--pc) 60%, #fff); display: flex; align-items: center; gap: 6px; }
+.about-sec h4 .ico { width: 20px; height: 20px; }
+.about-sec p { margin: 0; line-height: 1.5; }
+.about-sources { margin: 4px 0 10px; }
+.about-sources summary { cursor: pointer; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.about-sources ul { margin: 4px 0 8px 18px; padding: 0; line-height: 1.45; font-size: 13px; }
+.about-path { margin: 6px 0 12px; }
+@media (max-width: 640px) { .about-modal { padding: 18px 16px 14px; } .about-btn { right: 12px; bottom: 12px; } }

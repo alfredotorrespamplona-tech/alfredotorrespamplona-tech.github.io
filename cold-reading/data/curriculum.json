@@ -66,6 +66,9 @@
           ],
           "icon": "sh_kim_game",
           "essence": "Mirar no es observar: elige qué mirar, ponle nombre y comprueba luego qué recuerdas.",
+          "purpose": "Entrena la atención y la memoria de trabajo para que, tras un vistazo, recuerdes qué había y dónde.",
+          "when": "Al entrar en una sala, antes de una reunión o como ejercicio diario de 5 minutos con objetos de casa.",
+          "author": "Rudyard Kipling, «Kim» (1901); lo adoptaron los scouts y el entrenamiento militar de observación.",
           "errors": [
             "Mirar todo deprisa sin nombrar nada.",
             "Practicar un día y abandonar: funciona con ratos cortos todos los días."
@@ -131,6 +134,9 @@
           ],
           "icon": "sh_brain_glitches",
           "essence": "No ves lo que hay: ves lo que tu cerebro espera. Por eso hay que mirar a propósito y dos veces.",
+          "purpose": "Te enseña por qué el cerebro no ve lo que no espera, para que mires a propósito y dos veces.",
+          "when": "Cuando estás seguro de que «no había nada», en escenas con mucho movimiento o cuando tienes una idea fija.",
+          "author": "Daniel Simons y Christopher Chabris, el gorila invisible (1999); investigación sobre ceguera al cambio.",
           "errors": [
             "Creer que «lo habrías notado» si algo cambiara: casi nadie lo nota.",
             "Confiar más en tu recuerdo cuanto más seguro te sientes: la seguridad no es prueba."
@@ -203,7 +209,14 @@
             }
           ],
           "icon": "sh_hands",
-          "essence": "Las manos hablan antes que la boca: callos, uñas y desgaste delatan su oficio y qué mano usa."
+          "essence": "Las manos hablan antes que la boca: callos, uñas y desgaste delatan su oficio y qué mano usa.",
+          "purpose": "Deducir oficio, hábitos y mano dominante a partir de callos, uñas, manchas y desgaste.",
+          "when": "Al saludar a alguien o en una conversación tranquila, como primera hipótesis que luego compruebas.",
+          "author": "Arthur Conan Doyle y el doctor Joseph Bell, el cirujano que inspiró a Sherlock Holmes.",
+          "sources": [
+            "Arthur Conan Doyle, «Estudio en escarlata» (1887), y el doctor Joseph Bell",
+            "Cerebro · sop-poumpouras-lectura-de-personas (observar las manos)"
+          ]
         },
         {
           "id": "sh_shoes_posture",
@@ -268,7 +281,15 @@
             }
           ],
           "icon": "sh_shoes_posture",
-          "essence": "Mira los zapatos: el desgaste de la suela cuenta cómo vive y se mueve la persona."
+          "essence": "Mira los zapatos: el desgaste de la suela cuenta cómo vive y se mueve la persona.",
+          "purpose": "Sacar pistas de cómo vive y se mueve una persona por el desgaste de su calzado y su forma de estar de pie.",
+          "when": "Cuando la ves caminar o esperar, y para completar otras pistas de ropa y manos.",
+          "author": "Arthur Conan Doyle (Sherlock Holmes) y Joe Navarro, «El cuerpo habla» (2008).",
+          "sources": [
+            "Arthur Conan Doyle (Sherlock Holmes)",
+            "Joe Navarro, «El cuerpo habla» (2008)",
+            "Cerebro · sop-poumpouras-lectura-de-personas (zapatos y postura)"
+          ]
         },
         {
           "id": "sh_body_marks",
@@ -326,6 +347,9 @@
           ],
           "icon": "sh_body_marks",
           "essence": "El cuerpo guarda la historia de alguien: el sol, el peso, las cicatrices y su forma de estar de pie.",
+          "purpose": "Leer la historia física de alguien: sol, peso, cicatrices, postura y forma de cuidarse.",
+          "when": "Al observar a una persona nueva, siempre como hipótesis y con respeto.",
+          "author": "Arthur Conan Doyle y la tradición de la medicina de observación de Joseph Bell.",
           "errors": [
             "Hablar del cuerpo o la salud de alguien en voz alta.",
             "Sacar una conclusión con una sola marca."
@@ -397,7 +421,14 @@
             }
           ],
           "icon": "sh_microclues",
-          "essence": "Holmes no adivina: une 3 o más pistas independientes que apuntan a la misma causa."
+          "essence": "Holmes no adivina: une 3 o más pistas independientes que apuntan a la misma causa.",
+          "purpose": "Unir varias pistas pequeñas e independientes para llegar a una conclusión con fundamento.",
+          "when": "Cada vez que quieras deducir algo: si solo tienes una pista, todavía no tienes conclusión.",
+          "author": "Arthur Conan Doyle, «El signo de los cuatro» (1890), y el método de convergencia de pruebas.",
+          "sources": [
+            "Arthur Conan Doyle, «El signo de los cuatro» (1890)",
+            "Cerebro · sop-how-spies-see-what-others-can-t-master-observation-stay-safe (observación y línea base)"
+          ]
         },
         {
           "id": "sh_plain_sight",
@@ -455,6 +486,9 @@
           ],
           "icon": "sh_plain_sight",
           "essence": "Un dato suelto no dice nada; cuatro datos corrientes puestos juntos cuentan una historia. El secreto casi nunca está escondido: está repartido.",
+          "purpose": "Juntar datos corrientes y repartidos para ver la historia que forman entre todos.",
+          "when": "Cuando la información está dispersa: redes sociales, conversaciones sueltas, documentos o rutinas.",
+          "author": "Arthur Conan Doyle y el análisis de inteligencia de fuentes abiertas.",
           "errors": [
             "Unir piezas que no están confirmadas: una cadena es tan fuerte como su pieza más floja.",
             "Usarlo para investigar a alguien sin su permiso: practícalo contigo, con casos o con lo que la gente te cuenta a la cara."
@@ -521,6 +555,9 @@
           ],
           "icon": "sh_mind_palace",
           "essence": "Deja cada dato en un lugar de una casa que conoces y vuelve a pasear por ella para recordarlo.",
+          "purpose": "Guardar mucha información en orden usando lugares que ya conoces.",
+          "when": "Para recordar listas, nombres, datos de una escena o un discurso sin papel.",
+          "author": "Simónides de Ceos (método de los lugares); Joshua Foer, «Los desafíos de la memoria» (2011).",
           "errors": [
             "Usar un lugar que no conoces bien.",
             "Imágenes aburridas o abstractas: no se quedan."
@@ -598,6 +635,9 @@
           ],
           "icon": "sh_spatial_memory",
           "essence": "No recuerdes una lista de cosas: recuerda un mapa. Fija los puntos fijos, coloca cada detalle respecto a ellos y repasa el plano. Así notarás al momento lo que se ha movido.",
+          "purpose": "Recordar dónde estaba cada cosa para notar enseguida qué se ha movido o falta.",
+          "when": "Al entrar en un sitio que tendrás que recordar o comparar después: casa, oficina, coche, escena.",
+          "author": "John O'Keefe (células de lugar, Nobel 2014) y Eleanor Maguire (taxistas de Londres, 2000).",
           "errors": [
             "Memorizar objetos sueltos sin su posición: recordarás «qué había», pero no podrás notar qué se movió.",
             "Mirar sin orden: el barrido al azar siempre se deja la misma zona sin ver.",
@@ -674,7 +714,14 @@
             }
           ],
           "icon": "sh_clothing_wear",
-          "essence": "Arrugas, bolsillos y cuidado de la ropa revelan las últimas horas de alguien."
+          "essence": "Arrugas, bolsillos y cuidado de la ropa revelan las últimas horas de alguien.",
+          "purpose": "Deducir las últimas horas de alguien por arrugas, manchas, bolsillos y cuidado de la ropa.",
+          "when": "En un primer contacto, sumado a otras pistas y comprobándolo con preguntas.",
+          "author": "Arthur Conan Doyle (Sherlock Holmes) y el entrenamiento de observación de los servicios de inteligencia.",
+          "sources": [
+            "Arthur Conan Doyle (Sherlock Holmes)",
+            "Cerebro · sop-how-spies-see-what-others-can-t-master-observation-stay-safe"
+          ]
         },
         {
           "id": "sh_personal_objects",
@@ -732,6 +779,9 @@
           ],
           "icon": "sh_personal_objects",
           "essence": "Lo que alguien lleva encima a diario se gasta justo donde lo usa: el desgaste no miente.",
+          "purpose": "Leer el móvil, las llaves o el bolso por su desgaste para saber cómo se usan cada día.",
+          "when": "Cuando alguien deja sus cosas a la vista: mesa, barra, mostrador, reunión.",
+          "author": "Arthur Conan Doyle (el reloj de «El signo de los cuatro») y la psicología de los objetos personales de Sam Gosling.",
           "errors": [
             "Revisar o tocar objetos ajenos sin permiso.",
             "Tomar un llavero o una pegatina como prueba de quién es alguien."
@@ -796,6 +846,9 @@
           ],
           "icon": "sh_five_senses",
           "essence": "Observar no es solo mirar: el olor, los sonidos y el tacto también dejan pistas que casi nadie usa.",
+          "purpose": "Usar olores, sonidos y tacto como pistas, no solo la vista.",
+          "when": "En cualquier escena: al entrar en un lugar, al conocer a alguien o al reconstruir lo que pasó.",
+          "author": "Arthur Conan Doyle y el entrenamiento sensorial de detectives y catadores.",
           "errors": [
             "Sacar conclusiones de un olor suelto: el perfume puede ser de otra persona.",
             "Acercarse demasiado para oler u oír: la observación tiene que ser discreta."
@@ -874,6 +927,9 @@
           ],
           "icon": "sh_naturalist",
           "essence": "Clasifica lo que ves en la naturaleza y pregúntale de dónde viene: el barro, el polen, una hoja o un pájaro inquieto cuentan dónde ha estado alguien y qué ha pasado.",
+          "purpose": "Clasificar barro, plantas, animales y clima para saber dónde ha estado alguien o qué ha pasado.",
+          "when": "Al aire libre, en el campo o cuando una pista viene de la naturaleza (suelo, polen, huellas).",
+          "author": "Howard Gardner (inteligencia naturalista, 1995) y Louis Liebenberg (rastreo).",
           "errors": [
             "Confundir categorías («todos los bichos son insectos»): sin clasificación no ves la excepción.",
             "Sacar una dirección exacta de una sola pista natural: un barro apunta a un tipo de terreno, no a una calle.",
@@ -951,7 +1007,14 @@
             }
           ],
           "icon": "sh_room_reading",
-          "essence": "Un espacio miente menos que su dueño: nadie maquilla cada centímetro de su entorno."
+          "essence": "Un espacio miente menos que su dueño: nadie maquilla cada centímetro de su entorno.",
+          "purpose": "Conocer a alguien por cómo tiene su casa, su mesa o su coche.",
+          "when": "Al visitar un espacio ajeno o en videollamadas, como hipótesis respetuosa.",
+          "author": "Sam Gosling, «Snoop: lo que tus cosas dicen de ti» (2008).",
+          "sources": [
+            "Sam Gosling, «Snoop» (2008)",
+            "Cerebro · sop-how-spies-see-what-others-can-t-master-observation-stay-safe"
+          ]
         },
         {
           "id": "sh_missing",
@@ -1009,6 +1072,9 @@
           ],
           "icon": "sh_missing",
           "essence": "A veces la pista más fuerte no es lo que pasó, sino lo que debería haber pasado y no pasó.",
+          "purpose": "Detectar lo que debería estar o pasar y no está: la ausencia como pista.",
+          "when": "Cuando una historia «cuadra demasiado» o algo habitual no ocurre (un ruido, un mensaje, un objeto).",
+          "author": "Arthur Conan Doyle, «Estrella de plata» (1892): el perro que no ladró.",
           "errors": [
             "Buscar ausencias sin saber qué es lo normal: sin línea base, todo parece que falta.",
             "Convertir un silencio en una acusación: lo que falta abre una pregunta, no la cierra."
@@ -1082,7 +1148,14 @@
             }
           ],
           "icon": "sh_microdetails_time",
-          "essence": "No solo qué pasó: cuándo pasó. Polvo, restos y orden reconstruyen la secuencia."
+          "essence": "No solo qué pasó: cuándo pasó. Polvo, restos y orden reconstruyen la secuencia.",
+          "purpose": "Averiguar cuándo pasó algo con polvo, restos, temperatura y orden de las cosas.",
+          "when": "Al llegar a un sitio después de un hecho o para comprobar si un relato encaja en el tiempo.",
+          "author": "Edmond Locard (principio de intercambio) y Arthur Conan Doyle.",
+          "sources": [
+            "Edmond Locard (principio de intercambio)",
+            "Arthur Conan Doyle (Sherlock Holmes)"
+          ]
         },
         {
           "id": "sh_handwriting_notes",
@@ -1147,7 +1220,14 @@
             }
           ],
           "icon": "sh_handwriting_notes",
-          "essence": "La escritura da datos objetivos — presión, prisa, mano que usa — no horóscopos."
+          "essence": "La escritura da datos objetivos — presión, prisa, mano que usa — no horóscopos.",
+          "purpose": "Sacar datos objetivos de una nota (prisa, presión, mano, errores) sin caer en la grafología.",
+          "when": "Con notas, listas, firmas o mensajes escritos a mano cuya autoría o contexto quieras entender.",
+          "author": "Albert S. Osborn, «Questioned Documents» (1910); la grafología no tiene validez científica (Dean, 1992).",
+          "sources": [
+            "Albert S. Osborn, «Questioned Documents» (1910)",
+            "Geoffrey Dean (1992): la grafología no predice la personalidad"
+          ]
         },
         {
           "id": "sh_abductive_chain",
@@ -1201,7 +1281,14 @@
             }
           ],
           "icon": "sh_abductive_chain",
-          "essence": "Razona hacia atrás: del efecto visible a la causa más probable."
+          "essence": "Razona hacia atrás: del efecto visible a la causa más probable.",
+          "purpose": "Razonar del efecto que ves a la causa más probable, sin saltarte las alternativas.",
+          "when": "Ante cualquier pista o situación extraña antes de sacar una conclusión.",
+          "author": "Charles S. Peirce (razonamiento abductivo) y Arthur Conan Doyle.",
+          "sources": [
+            "Charles S. Peirce (razonamiento abductivo)",
+            "Arthur Conan Doyle (Sherlock Holmes)"
+          ]
         },
         {
           "id": "sh_hot_reading",
@@ -1255,7 +1342,14 @@
             }
           ],
           "icon": "sh_hot_reading",
-          "essence": "El profesional nunca llega a ciegas: contexto previo ético + observación en vivo."
+          "essence": "El profesional nunca llega a ciegas: contexto previo ético + observación en vivo.",
+          "purpose": "Preparar una conversación con información previa legítima y unirla a lo que observas en directo.",
+          "when": "Antes de una entrevista, reunión o negociación; nunca para engañar a nadie.",
+          "author": "Ray Hyman (1977) e Ian Rowland, estudiosos de la lectura en frío y en caliente.",
+          "sources": [
+            "Ray Hyman (1977) e Ian Rowland, «The Full Facts Book of Cold Reading»",
+            "Cerebro · sop-100-dark-psychology-tricks-that-feel-illegal-to-know (lectura en caliente)"
+          ]
         }
       ],
       "icon": "pillar_sherlock",
@@ -1327,7 +1421,10 @@
             "Cerebro · sop-lectura-de-personas-y-lenguaje-corporal (Juan Manuel García y fuentes de inteligencia)"
           ],
           "icon": "pj_general_to_specific",
-          "essence": "Entorno → cuerpo → gesto. Nunca empieces por el gesto suelto."
+          "essence": "Entorno → cuerpo → gesto. Nunca empieces por el gesto suelto.",
+          "purpose": "Leer a una persona en orden: primero el entorno, luego el cuerpo y al final el gesto.",
+          "when": "Siempre que observes a alguien, para no sacar conclusiones de un gesto suelto.",
+          "author": "Joe Navarro, exagente del FBI, «El cuerpo habla» (2008)."
         },
         {
           "id": "pj_baseline",
@@ -1392,7 +1489,15 @@
             }
           ],
           "icon": "pj_baseline",
-          "essence": "Sin saber cómo es normalmente, no hay lectura: lo que importa es el CAMBIO respecto a su normal."
+          "essence": "Sin saber cómo es normalmente, no hay lectura: lo que importa es el CAMBIO respecto a su normal.",
+          "purpose": "Saber cómo es alguien normalmente para notar los cambios que sí significan algo.",
+          "when": "Al inicio de cualquier conversación importante, con charla tranquila antes de lo difícil.",
+          "author": "Evy Poumpouras (Servicio Secreto) y Joe Navarro (FBI).",
+          "sources": [
+            "Evy Poumpouras, «Becoming Bulletproof» (2020)",
+            "Joe Navarro, «El cuerpo habla» (2008)",
+            "Cerebro · sop-poumpouras-lectura-de-personas (línea base)"
+          ]
         },
         {
           "id": "pj_peripheral_vision",
@@ -1450,6 +1555,9 @@
           ],
           "icon": "pj_peripheral_vision",
           "essence": "Observa con el rabillo del ojo: absorbe todo y no reacciones a nada.",
+          "purpose": "Observar sin mirar fijamente, para no incomodar ni delatar lo que miras.",
+          "when": "En lugares públicos, reuniones y cuando no quieres que noten tu interés.",
+          "author": "Entrenamiento de vigilancia y contravigilancia de los servicios de inteligencia.",
           "errors": [
             "Mirar fijamente o girar la cabeza cada vez que algo se mueve.",
             "Pedirle detalles finos (letras, colores pequeños) a la visión periférica."
@@ -1514,6 +1622,9 @@
           ],
           "icon": "pj_grey_man",
           "essence": "Para observar sin que te observen, no llames la atención por ningún extremo: ni el más arreglado, ni el más raro, ni el más nervioso.",
+          "purpose": "Pasar desapercibido para poder observar sin que te observen.",
+          "when": "En viajes, lugares desconocidos, multitudes o cuando quieres discreción.",
+          "author": "Concepto del «hombre gris» de la seguridad personal y la inteligencia.",
           "errors": [
             "Creer que pasar desapercibido es disfrazarse: es justo lo contrario, parecer corriente.",
             "Ser siempre igual de previsible (misma ruta, misma hora): la rutina fija también te hace fácil de leer."
@@ -1580,6 +1691,9 @@
           ],
           "icon": "pj_misdirection",
           "essence": "La atención va a lo que se mueve, brilla o hace ruido. Quien controla eso, controla lo que ves (y lo que no).",
+          "purpose": "Entender cómo se dirige la atención de otros (y la tuya) para no perderte lo importante.",
+          "when": "Cuando hay distracciones a propósito: trucos, ventas, estafas o discusiones.",
+          "author": "Magos e investigadores como Gustav Kuhn y Susana Martínez-Conde (neuromagia).",
           "errors": [
             "Pensar que a ti no te pasa: la atención funciona igual en todos.",
             "Usarlo para engañar o quitar algo a alguien: aquí se aprende para leer mejor y protegerte."
@@ -1653,7 +1767,15 @@
             }
           ],
           "icon": "pj_microexpressions",
-          "essence": "Una microexpresión dura 40–200 ms: es la emoción real que se escapa antes de la máscara."
+          "essence": "Una microexpresión dura 40–200 ms: es la emoción real que se escapa antes de la máscara.",
+          "purpose": "Captar emociones reales que se escapan en una fracción de segundo.",
+          "when": "En conversaciones con carga emocional: negociaciones, entrevistas, malas noticias.",
+          "author": "Paul Ekman y Wallace Friesen; Haggard e Isaacs (1966).",
+          "sources": [
+            "Paul Ekman y Wallace Friesen",
+            "Haggard e Isaacs (1966)",
+            "Cerebro · sop-lectura-de-personas-y-lenguaje-corporal"
+          ]
         },
         {
           "id": "pj_duping_delight",
@@ -1724,6 +1846,9 @@
           ],
           "icon": "pj_duping_delight",
           "essence": "Algunos mentirosos disfrutan cuando creen que se están saliendo con la suya, y ese disfrute se les escapa en una sonrisa breve que no encaja con lo que están contando. Es una pista para preguntar más, nunca una prueba: los inocentes también sonríen por nervios.",
+          "purpose": "Reconocer la sonrisa breve de quien disfruta creyendo que engaña, sin confundirla con nervios.",
+          "when": "Cuando alguien da una explicación y parece aliviado de que la aceptes; solo como pista para preguntar más.",
+          "author": "Paul Ekman, «Cómo detectar mentiras» (1985); ten Brinke y Porter (2012).",
           "errors": [
             "Tomar una sonrisa como prueba de culpa: es una pista para preguntar mejor.",
             "Confundir la sonrisa nerviosa o de vergüenza (constante, con rubor) con el placer de engañar (breve, en el momento justo, tapada).",
@@ -1795,6 +1920,9 @@
           ],
           "icon": "pj_poker_face",
           "essence": "No se trata de congelar la cara, sino de calmar el cuerpo primero y volver rápido a tu expresión normal.",
+          "purpose": "Que no puedan leerte: calmar el cuerpo y volver rápido a tu expresión normal.",
+          "when": "En negociaciones, partidas, entrevistas o cuando recibes una noticia delante de otros.",
+          "author": "Jugadores profesionales de póker y entrenamiento de control emocional.",
           "errors": [
             "Congelar la cara: una cara inmóvil es tan llamativa como una muy expresiva.",
             "Usarlo para engañar a alguien que confía en ti: el objetivo es no regalar información bajo presión, no manipular."
@@ -1868,7 +1996,10 @@
             "Cerebro · sop-generar-confianza-y-deteccion-de-mentiras"
           ],
           "icon": "pj_eyes_blink",
-          "essence": "La mirada no detecta mentiras; el parpadeo sube con estrés y baja con foco."
+          "essence": "La mirada no detecta mentiras; el parpadeo sube con estrés y baja con foco.",
+          "purpose": "Usar la mirada y el parpadeo como señales de estrés o concentración, sin mitos.",
+          "when": "Al comparar con la línea base de la persona, en momentos de presión.",
+          "author": "Joe Navarro y la investigación sobre parpadeo y carga mental."
         },
         {
           "id": "pj_cold_reading_techniques",
@@ -1934,7 +2065,15 @@
             }
           ],
           "icon": "pj_cold_reading_techniques",
-          "essence": "Lanza sondeos suaves y lee la reacción: el otro te da la respuesta sin saberlo."
+          "essence": "Lanza sondeos suaves y lee la reacción: el otro te da la respuesta sin saberlo.",
+          "purpose": "Entender cómo se «adivina» con frases vagas y lectura de reacciones, para usarlo con ética o detectarlo.",
+          "when": "Cuando alguien parece saber cosas de ti sin motivo, o para practicar la observación en vivo.",
+          "author": "Ray Hyman (1977), Ian Rowland y el efecto Barnum (Forer, 1949).",
+          "sources": [
+            "Ray Hyman (1977)",
+            "Bertram Forer (1949): el efecto Barnum",
+            "Cerebro · sop-catalogo-de-tacticas-de-manipulacion-y-sesgos-cognitivos (efecto Barnum)"
+          ]
         },
         {
           "id": "pj_pacifiers_blink",
@@ -1999,7 +2138,14 @@
             }
           ],
           "icon": "pj_pacifiers_blink",
-          "essence": "Tocarse cuello o cara = el cuerpo calmándose tras un pico de estrés."
+          "essence": "Tocarse cuello o cara = el cuerpo calmándose tras un pico de estrés.",
+          "purpose": "Reconocer los gestos con los que el cuerpo se calma tras un momento de estrés.",
+          "when": "Justo después de una pregunta o noticia difícil: ver qué tema la provocó.",
+          "author": "Joe Navarro, «El cuerpo habla» (2008).",
+          "sources": [
+            "Joe Navarro, «El cuerpo habla» (2008)",
+            "Cerebro · sop-lectura-de-personas-y-lenguaje-corporal (tocarse el cuello)"
+          ]
         },
         {
           "id": "pj_muscle_reading",
@@ -2057,6 +2203,9 @@
           ],
           "icon": "pj_muscle_reading",
           "essence": "El cuerpo se mueve un poco hacia lo que la persona piensa, aunque no quiera: síguelo con suavidad.",
+          "purpose": "Seguir los pequeños movimientos involuntarios del cuerpo hacia lo que la persona piensa.",
+          "when": "En juegos de objeto escondido y como entrenamiento de sensibilidad física.",
+          "author": "Efecto ideomotor (William Carpenter, 1852); mentalistas como J. Randall Brown.",
           "errors": [
             "Ir rápido o tirar del brazo: así tapas las señales pequeñas.",
             "Hacerlo sin permiso o venderlo como un poder real."
@@ -2129,7 +2278,14 @@
             }
           ],
           "icon": "pj_proxemics_barriers",
-          "essence": "Distancia y objetos interpuestos miden la comodidad real con el tema."
+          "essence": "Distancia y objetos interpuestos miden la comodidad real con el tema.",
+          "purpose": "Medir la comodidad de alguien por la distancia y los objetos que pone entre los dos.",
+          "when": "En reuniones, citas y conversaciones donde cambia el tema o la tensión.",
+          "author": "Edward T. Hall, «La dimensión oculta» (1966).",
+          "sources": [
+            "Edward T. Hall, «La dimensión oculta» (1966)",
+            "Cerebro · sop-poumpouras-lectura-de-personas (distancia)"
+          ]
         },
         {
           "id": "pj_rapport_pacing",
@@ -2195,7 +2351,10 @@
             "Cerebro · sop-catalogo-de-tacticas-de-manipulacion-y-sesgos-cognitivos"
           ],
           "icon": "pj_rapport_pacing",
-          "essence": "Sincroniza ritmo y tono; si te sigue cuando cambias, la conexión es real."
+          "essence": "Sincroniza ritmo y tono; si te sigue cuando cambias, la conexión es real.",
+          "purpose": "Crear una conexión real ajustando tu ritmo y tono al del otro.",
+          "when": "Al empezar una conversación, en ventas, entrevistas, terapia o con alguien tenso.",
+          "author": "Investigación sobre sincronía y rapport; Robin Dreeke (FBI)."
         },
         {
           "id": "pj_emotion_map",
@@ -2266,6 +2425,9 @@
           ],
           "icon": "pj_emotion_map",
           "essence": "Cada emoción trae un mensaje y una necesidad. Ponle el nombre exacto, valida lo que siente la persona y ayúdale a dar un paso: así se pasa del dolor a la acción.",
+          "purpose": "Ponerle nombre a lo que siente alguien y acompañarle para que se sienta comprendido.",
+          "when": "Cuando alguien está triste, enfadado, asustado o confundido y quieres ayudar.",
+          "author": "Paul Ekman, Lisa Feldman Barrett (granularidad emocional) y Marc Brackett.",
           "errors": [
             "Saltar al consejo antes de nombrar y validar: la persona siente que no la escuchas.",
             "Usar palabras vagas («mal», «raro»): sin el nombre exacto no sabes qué necesita.",
@@ -2349,6 +2511,9 @@
           ],
           "icon": "pj_life_reading",
           "essence": "La forma de confiar, de defenderse y de pedir ayuda guarda la huella de la infancia. Léela como una hipótesis para comprender, nunca para etiquetar. Y si ves señales de maltrato, protege: escucha, no interrogues y avisa a quien puede actuar.",
+          "purpose": "Entender la huella de la historia de alguien en su forma de confiar y defenderse, y saber cuándo pedir ayuda.",
+          "when": "Al tratar con personas que sufren o en contextos educativos y de cuidado; nunca para etiquetar.",
+          "author": "John Bowlby (apego) y el estudio ACE (Felitti y colaboradores, 1998).",
           "errors": [
             "Convertir una hipótesis en etiqueta («es un niño maltratado», «es un evitativo»): son ideas para comprender, no diagnósticos.",
             "Investigar o interrogar a un niño por tu cuenta: avisa a quien puede actuar y deja que trabajen los profesionales.",
@@ -2427,7 +2592,15 @@
             }
           ],
           "icon": "pj_jaw_lips_tension",
-          "essence": "Mandíbula apretada y labios comprimidos = desacuerdo que no se dice."
+          "essence": "Mandíbula apretada y labios comprimidos = desacuerdo que no se dice.",
+          "purpose": "Detectar el desacuerdo o la tensión que alguien no dice con palabras.",
+          "when": "Cuando propones algo, das una noticia o tocas un tema delicado.",
+          "author": "Joe Navarro (compresión de labios) y Paul Ekman.",
+          "sources": [
+            "Joe Navarro (compresión de labios)",
+            "Paul Ekman",
+            "Cerebro · sop-lectura-de-personas-y-lenguaje-corporal"
+          ]
         },
         {
           "id": "pj_poumpouras_linearity",
@@ -2492,7 +2665,15 @@
             }
           ],
           "icon": "pj_poumpouras_linearity",
-          "essence": "La mentira se cuenta en línea recta: pide un punto intermedio fuera de orden."
+          "essence": "La mentira se cuenta en línea recta: pide un punto intermedio fuera de orden.",
+          "purpose": "Comprobar si una historia es vivida o inventada pidiendo partes fuera de orden.",
+          "when": "Cuando alguien cuenta un relato demasiado ordenado y quieres comprobarlo sin acusar.",
+          "author": "Evy Poumpouras, «Becoming Bulletproof» (2020); Aldert Vrij (orden inverso).",
+          "sources": [
+            "Evy Poumpouras, «Becoming Bulletproof» (2020)",
+            "Aldert Vrij y colaboradores (2008): relato en orden inverso",
+            "Cerebro · sop-poumpouras-deteccion-de-mentiras (orden inverso)"
+          ]
         },
         {
           "id": "pj_truth_plane_angle",
@@ -2557,7 +2738,14 @@
             }
           ],
           "icon": "pj_truth_plane_angle",
-          "essence": "Ángulo de 90° y palmas a la altura del ombligo bajan defensas y suben credibilidad."
+          "essence": "Ángulo de 90° y palmas a la altura del ombligo bajan defensas y suben credibilidad.",
+          "purpose": "Usar tu postura (de lado y manos visibles) para bajar defensas y transmitir confianza.",
+          "when": "Al empezar conversaciones delicadas, entrevistas o cuando el otro está a la defensiva.",
+          "author": "Mark Bowden («el plano de la verdad», 2010) y Evy Poumpouras.",
+          "sources": [
+            "Mark Bowden, «Winning Body Language» (2010)",
+            "Cerebro · sop-generar-confianza-y-deteccion-de-mentiras (ángulo y palmas)"
+          ]
         },
         {
           "id": "pj_fade_period_cluster",
@@ -2622,7 +2810,14 @@
             }
           ],
           "icon": "pj_fade_period_cluster",
-          "essence": "Lo genuino se apaga despacio; lo fingido desaparece de golpe."
+          "essence": "Lo genuino se apaga despacio; lo fingido desaparece de golpe.",
+          "purpose": "Distinguir una emoción real (se apaga despacio) de una fingida (desaparece de golpe).",
+          "when": "Al ver una sonrisa, sorpresa o tristeza que quieres comprobar.",
+          "author": "Paul Ekman, investigación sobre expresiones genuinas y fingidas.",
+          "sources": [
+            "Paul Ekman: expresiones genuinas y fingidas",
+            "Cerebro · sop-lectura-de-personas-y-lenguaje-corporal"
+          ]
         },
         {
           "id": "pj_vocal_syntax",
@@ -2687,7 +2882,14 @@
             }
           ],
           "icon": "pj_vocal_syntax",
-          "essence": "El recuerdo real sale rápido; lo fabricado añade pausa o repite la pregunta."
+          "essence": "El recuerdo real sale rápido; lo fabricado añade pausa o repite la pregunta.",
+          "purpose": "Leer las pausas, repeticiones y cambios de voz que aparecen al fabricar una respuesta.",
+          "when": "Tras una pregunta directa y sencilla que debería tener respuesta rápida.",
+          "author": "Philip Houston y colaboradores, «Spy the Lie» (2012).",
+          "sources": [
+            "Philip Houston, Michael Floyd y Susan Carnicero, «Spy the Lie» (2012)",
+            "Cerebro · sop-poumpouras-deteccion-de-mentiras"
+          ]
         },
         {
           "id": "pj_elicitation",
@@ -2752,7 +2954,15 @@
             }
           ],
           "icon": "pj_elicitation",
-          "essence": "No preguntes: afirma algo casi correcto y deja que te corrijan."
+          "essence": "No preguntes: afirma algo casi correcto y deja que te corrijan.",
+          "purpose": "Obtener información en una charla natural sin hacer preguntas directas.",
+          "when": "En conversaciones informales, entrevistas o investigaciones; con ética y sin manipular.",
+          "author": "John Nolan, «Confidential» (1999); Robin Dreeke y el FBI (técnicas de elicitación).",
+          "sources": [
+            "John Nolan, «Confidential» (1999)",
+            "Robin Dreeke (FBI)",
+            "Cerebro · nlm-afin-arte-persuasion-espionaje-tanda2 (elicitación)"
+          ]
         },
         {
           "id": "pj_group_dynamics",
@@ -2817,7 +3027,14 @@
             }
           ],
           "icon": "pj_group_dynamics",
-          "essence": "Mira a quién miran todos antes de responder: ahí está el poder real."
+          "essence": "Mira a quién miran todos antes de responder: ahí está el poder real.",
+          "purpose": "Descubrir quién manda de verdad en un grupo, más allá del cargo.",
+          "when": "En reuniones, familias, equipos o cualquier grupo nuevo.",
+          "author": "Michael Chance (estructura de atención, 1967) e investigación sobre dominancia visual.",
+          "sources": [
+            "Michael Chance (1967): la estructura de la atención en los grupos",
+            "Joe Navarro"
+          ]
         },
         {
           "id": "pj_big_five",
@@ -2888,6 +3105,9 @@
           ],
           "icon": "pj_big_five",
           "essence": "La personalidad deja huellas en tu cuarto, tu mesa, tu forma de hablar y tus redes. Cinco rasgos medidos con ciencia te dicen qué mirar y qué no puedes saber.",
+          "purpose": "Hacerte una idea de la personalidad de alguien con pistas fiables y saber qué no se puede deducir.",
+          "when": "Al conocer a alguien por su espacio, su forma de hablar o sus redes.",
+          "author": "Modelo de los Cinco Grandes (Costa y McCrae) y Sam Gosling.",
           "errors": [
             "Meter a la gente en cajas («es introvertido»): los rasgos son escalas y cambian según la situación.",
             "Creer que puedes leer la ansiedad o la bondad a primera vista: son los rasgos menos visibles.",
@@ -2956,6 +3176,9 @@
           ],
           "icon": "pj_game_tells",
           "essence": "En un juego hay nervios reales pero sin riesgo: el mejor gimnasio para aprender a leer cambios.",
+          "purpose": "Practicar la lectura de cambios con nervios reales pero sin riesgo.",
+          "when": "En partidas de cartas o juegos de faroles con amigos.",
+          "author": "Mike Caro, «El libro de los tells» (2003).",
           "errors": [
             "Querer leer a toda la mesa a la vez.",
             "Fiarte de «señales universales» sin conocer el normal de cada jugador."
@@ -3029,7 +3252,15 @@
             }
           ],
           "icon": "pj_breathing_physiology",
-          "essence": "Respiración alta, pulso visible y boca seca = activación de alarma (F3)."
+          "essence": "Respiración alta, pulso visible y boca seca = activación de alarma (F3).",
+          "purpose": "Reconocer las señales del cuerpo en alarma: respiración, pulso y boca seca.",
+          "when": "Cuando alguien está bajo presión, en conflicto o en una situación de miedo.",
+          "author": "Walter Cannon (lucha o huida, 1915) y Joe Navarro.",
+          "sources": [
+            "Walter Cannon (1915): lucha o huida",
+            "Joe Navarro",
+            "Cerebro · sop-lectura-de-personas-y-lenguaje-corporal (respiración)"
+          ]
         },
         {
           "id": "pj_feedback_loop",
@@ -3083,7 +3314,15 @@
             }
           ],
           "icon": "pj_feedback_loop",
-          "essence": "Afirma, observa, corrige en vivo: así 'acierta' Patrick Jane."
+          "essence": "Afirma, observa, corrige en vivo: así 'acierta' Patrick Jane.",
+          "purpose": "Acertar sobre alguien corrigiendo sobre la marcha según cómo reacciona.",
+          "when": "En conversaciones donde vas formando una hipótesis y la ajustas en directo.",
+          "author": "Ian Rowland (lectura en frío) y el personaje de Patrick Jane (El mentalista).",
+          "sources": [
+            "Ian Rowland (lectura en frío)",
+            "Bruno Heller, «El mentalista» (Patrick Jane)",
+            "Cerebro · sop-catalogo-de-tacticas-de-manipulacion-y-sesgos-cognitivos"
+          ]
         },
         {
           "id": "pj_anchoring_silence",
@@ -3137,7 +3376,14 @@
             }
           ],
           "icon": "pj_anchoring_silence",
-          "essence": "Ante la defensa, no empujes: valida, calla y deja que se abra."
+          "essence": "Ante la defensa, no empujes: valida, calla y deja que se abra.",
+          "purpose": "Bajar la defensa de alguien validando y callando, en lugar de empujar.",
+          "when": "Cuando la otra persona se cierra, se justifica o se pone a la defensiva.",
+          "author": "Chris Voss (FBI), «Rompe la barrera del no» (2016).",
+          "sources": [
+            "Chris Voss, «Rompe la barrera del no» (2016)",
+            "Cerebro · sop-negociacion-estilo-fbi (etiquetar y espejo)"
+          ]
         },
         {
           "id": "pj_mirror_trap",
@@ -3195,6 +3441,9 @@
           ],
           "icon": "pj_mirror_trap",
           "essence": "La agresión se alimenta de tu reacción. Si no la copias (voz baja, ritmo lento, cuerpo abierto), se queda sin gasolina.",
+          "purpose": "No contagiarte de la agresividad ajena y calmar la situación.",
+          "when": "Ante alguien que grita, insulta o te provoca.",
+          "author": "Técnicas de desescalada policial y de negociación de crisis.",
           "errors": [
             "Decir «cálmate»: casi siempre enfada más.",
             "Quedarte si hay peligro real: tu seguridad va primero; aléjate y pide ayuda."
@@ -3259,6 +3508,9 @@
           ],
           "icon": "pj_suggestion",
           "essence": "Una sugerencia funciona porque parece idea tuya. Aprende a ver las tres formas más comunes para usarlas con ética y no caer en ellas.",
+          "purpose": "Reconocer cómo se influye sin órdenes para usarlo con ética y no caer en ello.",
+          "when": "En ventas, publicidad, discusiones o cuando notas que «se te ocurre» algo demasiado oportuno.",
+          "author": "Milton Erickson (sugestión indirecta) e investigación sobre priming.",
           "errors": [
             "Usarlo para presionar a alguien a decidir algo que no quiere: es manipulación.",
             "Creer que es «hipnosis mágica»: solo funciona si la idea ya encaja con lo que la persona quiere o teme."
@@ -3338,6 +3590,9 @@
           ],
           "icon": "pj_influence_principles",
           "essence": "Casi nadie decide pensando cada cosa: usamos atajos. Siete de ellos explican la mayoría de los «sí». Conocerlos te deja usarlos con honestidad y verlos venir.",
+          "purpose": "Conocer los 7 atajos mentales que llevan al «sí».",
+          "when": "Para persuadir con honestidad o detectar cuándo los usan contigo.",
+          "author": "Robert Cialdini, «Influencia» (1984) y «Pre-suasión» (2016).",
           "errors": [
             "Pensar que conocer los atajos te hace inmune: funcionan igual, solo que ahora puedes notarlos.",
             "Fabricar atajos falsos (escasez inventada, autoridad prestada): funciona una vez y destruye la confianza para siempre.",
@@ -3420,6 +3675,9 @@
           ],
           "icon": "pj_behavior_design",
           "essence": "La conducta no se explica con «es así»: se explica con lo que pasa antes (el disparador) y lo que pasa después (la recompensa). Cambia esas dos cosas y cambiará la conducta, la tuya o la de otros.",
+          "purpose": "Entender y cambiar conductas cambiando lo que pasa antes y después.",
+          "when": "Para crear hábitos, dejar otros o entender por qué alguien repite una conducta.",
+          "author": "B. F. Skinner, Iván Pávlov y B. J. Fogg («Tiny Habits», 2019).",
           "errors": [
             "Explicar la conducta por el carácter («es así») en vez de buscar su ABC: así no la puedes cambiar.",
             "Confiar en la fuerza de voluntad en lugar de diseñar el entorno (fricción y disparadores).",
@@ -3504,6 +3762,9 @@
           ],
           "icon": "pj_tailored_persuasion",
           "essence": "No hay un mensaje que convenza a todos. Averigua si la persona va a pensar a fondo o por atajos, si busca ganar o no perder y qué valora; luego deja que llegue ella a la conclusión y dale una salida digna.",
+          "purpose": "Adaptar tu mensaje a cómo piensa y qué valora cada persona.",
+          "when": "Antes de pedir algo importante, convencer a alguien o dar una mala noticia.",
+          "author": "Petty y Cacioppo (modelo de probabilidad de elaboración) y la entrevista motivacional (Miller y Rollnick).",
           "errors": [
             "Usar el mismo argumento con todos: lo que convence a quien busca ganar aburre a quien teme perder.",
             "Presionar o dar órdenes: cuanto más empujas, más se resiste la otra persona.",
@@ -3584,6 +3845,9 @@
           ],
           "icon": "fp_mmo",
           "essence": "Para sospechar de alguien con fundamento necesitas tres cosas a la vez: una razón, la forma de hacerlo y el momento para hacerlo.",
+          "purpose": "Sospechar con fundamento comprobando motivo, medios y oportunidad a la vez.",
+          "when": "Al analizar quién pudo hacer algo, antes de señalar a nadie.",
+          "author": "Principio clásico de la investigación criminal.",
           "errors": [
             "Quedarte solo con el motivo: mucha gente tiene motivos y nunca hace nada.",
             "Confundir sospecha con culpa: el método ordena, no condena."
@@ -3656,7 +3920,13 @@
             }
           ],
           "icon": "fp_bottom_up",
-          "essence": "Construye el perfil desde la evidencia pequeña, no desde el estereotipo."
+          "essence": "Construye el perfil desde la evidencia pequeña, no desde el estereotipo.",
+          "purpose": "Construir un perfil desde las pruebas pequeñas y no desde estereotipos.",
+          "when": "Al analizar un caso o a una persona desconocida a partir de lo que dejó.",
+          "author": "David Canter, psicología investigativa, «Criminal Shadows» (1994).",
+          "sources": [
+            "David Canter, «Criminal Shadows» (1994)"
+          ]
         },
         {
           "id": "fp_victimology",
@@ -3727,6 +3997,9 @@
           ],
           "icon": "fp_victimology",
           "essence": "De la víctima es de quien más se puede saber. Entender por qué fue ella, y no otra, dice mucho de quien actuó.",
+          "purpose": "Entender por qué alguien fue elegido como víctima para saber más del autor y prevenir.",
+          "when": "Al estudiar un caso o al revisar tu propio riesgo.",
+          "author": "John Douglas y la Unidad de Ciencias del Comportamiento del FBI.",
           "errors": [
             "Culpar a la víctima: entender el riesgo es para prevenir, no para juzgar.",
             "Olvidar el riesgo del autor: lo que se arriesgó para llegar a ella es tan revelador como la víctima misma.",
@@ -3808,6 +4081,9 @@
           ],
           "icon": "fp_mo_signature",
           "essence": "El modus operandi es lo que alguien hace para conseguir su objetivo y cambia con la práctica; la firma es lo que hace sin necesitarlo y casi nunca cambia.",
+          "purpose": "Distinguir lo que alguien hace para conseguir su objetivo de lo que hace por necesidad personal.",
+          "when": "Al comparar varios hechos para saber si son de la misma persona.",
+          "author": "John Douglas y Robert Ressler (FBI).",
           "errors": [
             "Pensar que un MO distinto significa otro autor: el MO aprende y cambia.",
             "Dar peso a coincidencias comunes: lo que hace casi todo el mundo no une casos.",
@@ -3889,6 +4165,9 @@
           ],
           "icon": "fp_geographic",
           "essence": "Nadie actúa en un mapa en blanco: lo hacemos dentro de nuestras rutas conocidas, ni muy lejos de casa ni justo en la puerta.",
+          "purpose": "Estimar la zona de alguien a partir de dónde actúa.",
+          "when": "Al analizar varios hechos en un mapa.",
+          "author": "Kim Rossmo, «Geographic Profiling» (2000).",
           "errors": [
             "Usarlo como una flecha que señala a alguien: solo dice dónde buscar primero.",
             "Olvidar a los «viajeros»: algunas personas se desplazan lejos a propósito y rompen el círculo.",
@@ -3957,6 +4236,9 @@
           ],
           "icon": "fp_staging",
           "essence": "Quien prepara una escena piensa en cómo se verá, no en cómo pasaría de verdad. Busca lo que sobra, lo que falta y lo que está demasiado ordenado.",
+          "purpose": "Detectar escenas preparadas para parecer otra cosa.",
+          "when": "Cuando una escena o un relato está demasiado ordenado o «perfecto».",
+          "author": "Vernon Geberth y la investigación criminal sobre escenas simuladas.",
           "errors": [
             "Ver montajes en todas partes: muchas escenas desordenadas son simplemente desordenadas.",
             "Quedarte con una sola rareza: necesitas varias que apunten a lo mismo."
@@ -4038,7 +4320,14 @@
             }
           ],
           "icon": "l_bayesian",
-          "essence": "Nunca una sola explicación: asigna probabilidades y actualízalas con cada dato."
+          "essence": "Nunca una sola explicación: asigna probabilidades y actualízalas con cada dato.",
+          "purpose": "Mantener varias explicaciones con su probabilidad y actualizarlas con cada dato.",
+          "when": "Siempre que tengas que interpretar algo incierto: personas, noticias, decisiones.",
+          "author": "Thomas Bayes (1763) y Philip Tetlock, «Superpronosticadores» (2015).",
+          "sources": [
+            "Thomas Bayes (1763)",
+            "Philip Tetlock y Dan Gardner, «Superpronosticadores» (2015)"
+          ]
         },
         {
           "id": "l_confidence",
@@ -4096,6 +4385,9 @@
           ],
           "icon": "l_confidence",
           "essence": "L nunca dice «es él»: dice «hay un 5 % de probabilidad». Poner un número a tu seguridad te obliga a pensar mejor y a cambiar de idea a tiempo.",
+          "purpose": "Poner un número a tu seguridad para pensar mejor y cambiar de idea a tiempo.",
+          "when": "Antes de decidir, acusar o apostar por una conclusión.",
+          "author": "Sherman Kent (CIA, escalas de probabilidad) y Philip Tetlock.",
           "errors": [
             "Usar siempre 50 % para no mojarte: eso no es prudencia, es no pensar.",
             "No apuntar los aciertos: sin revisar, nunca sabrás si tu «80 %» vale algo."
@@ -4175,6 +4467,9 @@
           ],
           "icon": "l_decision_threshold",
           "essence": "No necesitas estar seguro para actuar: necesitas que la probabilidad supere el umbral que marca lo que cuesta equivocarse. Si fallar sale carísimo y protegerse sale barato, actúa con poca certeza; si acusar puede destrozar a un inocente, exige mucha.",
+          "purpose": "Saber cuándo tienes suficiente información para actuar según lo que cuesta equivocarte.",
+          "when": "En precauciones, acusaciones, inversiones y decisiones con información incompleta.",
+          "author": "Green y Swets (detección de señales, 1966), Jeff Bezos y Annie Duke («Quit», 2022).",
           "errors": [
             "Esperar a estar «seguro» para todo: en las precauciones baratas, ese retraso es el error más caro.",
             "Usar el mismo listón para protegerte que para acusar: los costes de equivocarse son muy distintos.",
@@ -4246,6 +4541,9 @@
           ],
           "icon": "l_base_rates",
           "essence": "Antes de una explicación rara, pregúntate qué es lo que pasa casi siempre en estos casos.",
+          "purpose": "Empezar por lo que pasa casi siempre antes de pensar en lo raro.",
+          "when": "Ante cualquier explicación llamativa o sospecha.",
+          "author": "Daniel Kahneman y Amos Tversky (olvido de la tasa base).",
           "errors": [
             "Elegir la explicación más interesante en vez de la más frecuente.",
             "Olvidar cuánta gente hay de cada tipo."
@@ -4310,6 +4608,9 @@
           ],
           "icon": "l_competing_hypotheses",
           "essence": "No busques pruebas de tu explicación favorita: busca el dato que distingue entre todas las explicaciones posibles.",
+          "purpose": "Comparar varias explicaciones buscando el dato que las distingue.",
+          "when": "En investigaciones, conflictos o decisiones donde hay varias versiones.",
+          "author": "Richards Heuer (CIA), «Psicología del análisis de inteligencia» (1999).",
           "errors": [
             "Pensar solo en dos explicaciones (la buena y la mala).",
             "Contar pruebas a favor: casi cualquier idea tiene alguna."
@@ -4388,6 +4689,9 @@
           ],
           "icon": "l_source_grading",
           "essence": "Antes de creerte algo, haz dos preguntas por separado: ¿quién lo dice y cómo lo sabe?, y ¿lo confirma alguien que no dependa de esa misma fuente? Diez personas repitiendo lo mismo pueden ser una sola fuente.",
+          "purpose": "Calificar quién lo dice y lo que dice, y no confundir el eco con una confirmación.",
+          "when": "Con noticias, rumores, chismes, mensajes reenviados e informes.",
+          "author": "Código del Almirantazgo (OTAN), Wineburg y McGrew (2017) y Mike Caulfield (SIFT).",
           "errors": [
             "Dejar que lo fiable que es una persona decida lo cierto que es lo que cuenta: se califican por separado.",
             "Contar repeticiones como si fueran fuentes: el eco no confirma nada.",
@@ -4459,6 +4763,9 @@
           ],
           "icon": "l_red_team",
           "essence": "Cuando llevas tiempo pensando en una dirección, dejas de ver lo que hay en la otra. Pide a alguien (o a ti mismo con otro sombrero) que ataque tu conclusión.",
+          "purpose": "Pedir que alguien ataque tu conclusión para encontrar lo que no ves.",
+          "when": "Antes de una decisión importante o cuando estás muy seguro.",
+          "author": "Equipos rojos de la CIA y del ejército de EE. UU.",
           "errors": [
             "Hacer un equipo rojo «de mentira» con gente que piensa como tú: solo confirma lo que ya crees.",
             "Tomarlo como algo personal: atacan la idea, no a ti."
@@ -4532,7 +4839,14 @@
             }
           ],
           "icon": "l_information_trap",
-          "essence": "Diseña pruebas silenciosas con información controlada en lugar de acusar."
+          "essence": "Diseña pruebas silenciosas con información controlada en lugar de acusar.",
+          "purpose": "Comprobar algo con información controlada en lugar de acusar.",
+          "when": "Cuando sospechas de una filtración o quieres saber por dónde se mueve un dato.",
+          "author": "Práctica de contrainteligencia (la «trampa del canario»); el caso de Midway (1942).",
+          "sources": [
+            "Práctica de contrainteligencia: la «trampa del canario»",
+            "Batalla de Midway (1942): el falso aviso de agua en «AF»"
+          ]
         },
         {
           "id": "l_scan_cadence",
@@ -4597,7 +4911,14 @@
             }
           ],
           "icon": "l_scan_cadence",
-          "essence": "Los primeros 3 segundos al entrar muestran el estado real, antes de la máscara."
+          "essence": "Los primeros 3 segundos al entrar muestran el estado real, antes de la máscara.",
+          "purpose": "Aprovechar los primeros segundos al entrar para ver el estado real de las personas.",
+          "when": "Al llegar a una reunión, una casa o cualquier sitio con gente.",
+          "author": "Evy Poumpouras (Servicio Secreto).",
+          "sources": [
+            "Evy Poumpouras (Servicio Secreto)",
+            "Cerebro · sop-generar-confianza-y-deteccion-de-mentiras (los primeros segundos)"
+          ]
         },
         {
           "id": "l_controlled_silence",
@@ -4662,7 +4983,14 @@
             }
           ],
           "icon": "l_controlled_silence",
-          "essence": "Tras la respuesta, 3–4 s de silencio: quien oculta algo lo llena."
+          "essence": "Tras la respuesta, 3–4 s de silencio: quien oculta algo lo llena.",
+          "purpose": "Usar el silencio después de una respuesta para que el otro siga hablando.",
+          "when": "En entrevistas, negociaciones y conversaciones donde quieres más información.",
+          "author": "Técnicas de entrevista e interrogatorio; Chris Voss (FBI).",
+          "sources": [
+            "Chris Voss (FBI): el silencio eficaz",
+            "Cerebro · sop-tecnicas-de-interrogatorio (el silencio)"
+          ]
         },
         {
           "id": "l_falsification",
@@ -4727,7 +5055,14 @@
             }
           ],
           "icon": "l_falsification",
-          "essence": "Busca el dato que DESTRUIRÍA tu teoría; si sobrevive, gana peso."
+          "essence": "Busca el dato que DESTRUIRÍA tu teoría; si sobrevive, gana peso.",
+          "purpose": "Buscar el dato que destruiría tu teoría para ver si aguanta.",
+          "when": "Cuando ya tienes una explicación favorita.",
+          "author": "Karl Popper, «La lógica de la investigación científica» (1934); Peter Wason (1960).",
+          "sources": [
+            "Karl Popper, «La lógica de la investigación científica» (1934)",
+            "Peter Wason (1960): sesgo de confirmación"
+          ]
         },
         {
           "id": "l_reverse_thinking",
@@ -4784,6 +5119,9 @@
           ],
           "icon": "l_reverse_thinking",
           "essence": "En lugar de preguntar «¿cómo acierto?», pregunta «¿cómo podría equivocarme?» y «si yo fuera el culpable, ¿qué escondería?».",
+          "purpose": "Preguntar cómo podría salir mal o qué escondería el culpable para ver lo que se escapa.",
+          "when": "Al planificar, investigar o antes de decidir.",
+          "author": "Charlie Munger (inversión) y Gary Klein (premortem).",
           "errors": [
             "Quedarte en el miedo: pensar en fallos sirve para preparar, no para paralizarte.",
             "Creer que el otro piensa exactamente como tú: tu versión es solo un punto de partida."
@@ -4850,6 +5188,9 @@
           ],
           "icon": "l_must_go_right",
           "essence": "Todo éxito es una cadena de cosas que tienen que salir bien. Busca el eslabón del que depende todo y lo que pasa después de que falle.",
+          "purpose": "Encontrar el eslabón del que depende todo un plan o una historia.",
+          "when": "Al revisar planes, coartadas o sistemas.",
+          "author": "Análisis de puntos únicos de fallo; análisis de inteligencia.",
           "errors": [
             "Pensar solo en el primer efecto: los problemas grandes suelen venir en el segundo o tercer paso.",
             "Paralizarte buscando riesgos infinitos: busca los 2 o 3 eslabones de los que más depende todo."
@@ -4923,7 +5264,13 @@
             }
           ],
           "icon": "l_digital_cold_reading",
-          "essence": "En chats también hay un «normal»: longitud, emojis, tiempo de respuesta."
+          "essence": "En chats también hay un «normal»: longitud, emojis, tiempo de respuesta.",
+          "purpose": "Leer chats, correos y videollamadas comparando con el «normal» de cada persona.",
+          "when": "Cuando la comunicación es escrita o a distancia y algo cambia.",
+          "author": "James Pennebaker, «The Secret Life of Pronouns» (2011).",
+          "sources": [
+            "James Pennebaker, «The Secret Life of Pronouns» (2011)"
+          ]
         },
         {
           "id": "l_timeline_contradiction",
@@ -4988,7 +5335,13 @@
             }
           ],
           "icon": "l_timeline_contradiction",
-          "essence": "Contrasta el relato con el mundo físico: horarios, trayectos, clima, recibos."
+          "essence": "Contrasta el relato con el mundo físico: horarios, trayectos, clima, recibos.",
+          "purpose": "Comprobar si un relato encaja con horarios, trayectos, clima y recibos.",
+          "when": "Ante una coartada o una historia con tiempos y lugares.",
+          "author": "Aldert Vrij, «Detecting Lies and Deceit» (2008) e investigación policial.",
+          "sources": [
+            "Aldert Vrij, «Detecting Lies and Deceit» (2008)"
+          ]
         },
         {
           "id": "l_variable_isolation",
@@ -5042,7 +5395,13 @@
             }
           ],
           "icon": "l_variable_isolation",
-          "essence": "Aísla variables y reduce el universo de sospechosos paso a paso."
+          "essence": "Aísla variables y reduce el universo de sospechosos paso a paso.",
+          "purpose": "Reducir las opciones paso a paso cambiando una cosa cada vez.",
+          "when": "Al buscar la causa de un problema o entre varios sospechosos.",
+          "author": "John Stuart Mill (método de la diferencia, 1843) y el método científico.",
+          "sources": [
+            "John Stuart Mill, «Sistema de lógica» (1843): método de la diferencia"
+          ]
         },
         {
           "id": "l_routine_patterns",
@@ -5099,6 +5458,9 @@
           ],
           "icon": "l_routine_patterns",
           "essence": "Lo que alguien hace siempre a la misma hora dice quién es; lo que cambia de golpe dice qué le pasa.",
+          "purpose": "Conocer a alguien por sus rutinas y notar cuándo cambian de golpe.",
+          "when": "Con personas cercanas, en el trabajo o al analizar comportamientos en el tiempo.",
+          "author": "Análisis de patrones de vida en inteligencia; L en «Death Note».",
           "errors": [
             "Sacar un patrón con solo 2 o 3 datos.",
             "Espiar o seguir a alguien: basta con lo que ves en el día a día."
@@ -5178,6 +5540,9 @@
           ],
           "icon": "l_pattern_recognition",
           "essence": "Los expertos no piensan más rápido: han guardado miles de patrones y los reconocen de un vistazo. Entrena con casos y respuesta rápida, y desconfía de tu intuición donde no hay reglas fijas ni respuesta clara.",
+          "purpose": "Reconocer patrones de un vistazo, como los expertos, y saber cuándo fiarte de la intuición.",
+          "when": "En tu área de experiencia y al entrenar con casos y respuesta rápida.",
+          "author": "Chase y Simon (ajedrez, 1973), Gary Klein y Kahneman.",
           "errors": [
             "Fiarte de corazonadas en terrenos sin reglas estables ni respuesta clara: ahí la intuición no aprende.",
             "Sacar un patrón de un solo hecho: necesitas línea base y repetición.",
@@ -5261,6 +5626,9 @@
           ],
           "icon": "l_mice_motives",
           "essence": "Para prever lo que hará alguien, pregunta qué le mueve y qué teme perder. Los espías lo resumen en cuatro letras: dinero, ideas, compromiso y ego.",
+          "purpose": "Entender qué mueve a una persona (dinero, ideas, compromiso, ego) y qué teme perder.",
+          "when": "Para prever conductas, negociar o protegerte de quien busca reclutarte.",
+          "author": "Modelo MICE de la contrainteligencia estadounidense.",
           "errors": [
             "Ver un motivo y convertirlo en culpa: una deuda o un ego grande no hacen a nadie traidor.",
             "Buscar un solo motivo: casi siempre se mezclan dos o tres, y el miedo de fondo pesa más que la letra.",
@@ -5326,7 +5694,14 @@
             }
           ],
           "icon": "l_ego_profiling",
-          "essence": "Descubre qué necesita su ego (razón, admiración, control) y úsalo para leerlo."
+          "essence": "Descubre qué necesita su ego (razón, admiración, control) y úsalo para leerlo.",
+          "purpose": "Descubrir qué necesita el ego de alguien (razón, admiración, control) para entenderle.",
+          "when": "En conflictos, negociaciones y relaciones de trabajo.",
+          "author": "Evy Poumpouras (influencia) y la psicología de la necesidad de estima.",
+          "sources": [
+            "Evy Poumpouras (influencia y ego)",
+            "Cerebro · nlm-afin-libro-poumpouras-03-parte3-influencia"
+          ]
         },
         {
           "id": "l_think_ahead",
@@ -5383,6 +5758,9 @@
           ],
           "icon": "l_think_ahead",
           "essence": "Pregúntate siempre «¿y después qué?»: anticipa lo que hará el otro y lo que pasará luego.",
+          "purpose": "Anticipar lo que hará el otro y lo que pasará después de cada jugada.",
+          "when": "Antes de decir o hacer algo con consecuencias.",
+          "author": "Ajedrez y teoría de juegos (pensamiento de segundo orden).",
           "errors": [
             "Pensar solo en lo que tú quieres, no en lo que piensa el otro.",
             "Prepararlo todo y no adaptarte cuando pasa algo distinto."
@@ -5461,6 +5839,9 @@
           ],
           "icon": "l_strategy",
           "essence": "Estrategia es elegir: sabe por qué juegas (objetivo), con qué cuentas (medios), por dónde vas (camino) y cuándo mover. Observa, oriéntate, decide y actúa más rápido y mejor que la situación, y juega pensando en la partida larga.",
+          "purpose": "Elegir con cabeza: objetivo, medios, camino y momento.",
+          "when": "En proyectos, negociaciones, conflictos y decisiones a largo plazo.",
+          "author": "Sun Tzu, John Boyd (ciclo OODA) y Thomas Schelling.",
           "errors": [
             "Planear sin un fin claro: sin «para qué», el plan es una lista de tareas.",
             "Confundir rapidez con precipitación, o paciencia con parálisis: decide de antemano la señal que te hará actuar.",
@@ -5546,6 +5927,9 @@
           ],
           "icon": "l_game_theory",
           "essence": "Para predecir lo que hará alguien, no preguntes qué dice que va a hacer: pregunta qué le conviene, sabiendo que él también piensa en lo que harás tú. Cambia los incentivos o el tablero, y cambia la jugada.",
+          "purpose": "Predecir lo que hará alguien según lo que le conviene y cambiar los incentivos.",
+          "when": "En negociaciones, conflictos, equipos y al poner objetivos.",
+          "author": "John Nash, Thomas Schelling, Güth (ultimátum) y Charles Goodhart.",
           "errors": [
             "Creer lo que la gente dice que hará en lugar de mirar lo que le conviene hacer.",
             "Poner objetivos con números sin pensar cómo se pueden cumplir con trampa.",
@@ -5616,6 +6000,9 @@
           ],
           "icon": "l_after_action",
           "essence": "Después de cada lectura importante, 3 preguntas: ¿qué esperaba?, ¿qué pasó?, ¿qué haré distinto? Así se aprende de verdad.",
+          "purpose": "Aprender de cada lectura comparando lo que esperabas con lo que pasó.",
+          "when": "Después de cualquier situación importante, en 5 minutos.",
+          "author": "Revisión tras la acción (After Action Review) del ejército de EE. UU.",
           "errors": [
             "Repasar solo lo que salió mal: lo que salió bien también enseña.",
             "Hacerlo de memoria días después: ya habrás arreglado el recuerdo."
@@ -5693,6 +6080,9 @@
           ],
           "icon": "l_intrapersonal",
           "essence": "Mírate como mirarías a un sospechoso: con datos, no con opiniones. Sabe en qué eres bueno y en qué fallas, ponte metas con plan para los obstáculos y vigila cómo piensas, no solo qué piensas.",
+          "purpose": "Conocerte, ponerte metas con plan y dirigir tus pensamientos.",
+          "when": "Para planificar, revisar tus errores y mantener la calma.",
+          "author": "Howard Gardner (inteligencia intrapersonal) y Gabriele Oettingen (WOOP).",
           "errors": [
             "Fiarte de tu impresión sobre ti mismo en vez de tus datos: la seguridad no mide la habilidad.",
             "Poner metas sin pensar en el obstáculo: soñar sin plan baja la energía.",
@@ -5780,7 +6170,10 @@
             "Cerebro · sop-generar-confianza-y-deteccion-de-mentiras"
           ],
           "icon": "pv_trap_phrases",
-          "essence": "'Normalmente…', '¿a mí me preguntas?', 'te lo juro': respuestas que esquivan el hecho."
+          "essence": "'Normalmente…', '¿a mí me preguntas?', 'te lo juro': respuestas que esquivan el hecho.",
+          "purpose": "Reconocer las frases que esquivan una pregunta en lugar de responderla.",
+          "when": "Tras una pregunta directa cuya respuesta debería ser sencilla.",
+          "author": "Philip Houston y colaboradores, «Spy the Lie» (2012)."
         },
         {
           "id": "pv_linguistic_markers",
@@ -5845,7 +6238,10 @@
             "Cerebro · sop-generar-confianza-y-deteccion-de-mentiras"
           ],
           "icon": "pv_linguistic_markers",
-          "essence": "Pasado = recuerdo; presente/condicional, voz pasiva o sin 'yo' = distancia."
+          "essence": "Pasado = recuerdo; presente/condicional, voz pasiva o sin 'yo' = distancia.",
+          "purpose": "Detectar en las palabras la distancia de alguien con lo que cuenta.",
+          "when": "Al escuchar o leer un relato, una disculpa o una declaración.",
+          "author": "Análisis de declaraciones (SCAN) e investigación de James Pennebaker."
         },
         {
           "id": "pv_authorship",
@@ -5916,6 +6312,9 @@
           ],
           "icon": "pv_authorship",
           "essence": "Cada persona escribe con una huella propia: sus palabras de oficio, sus muletillas, su orden y sus errores. Leyéndola, puedes saber quién escribió un texto y si alguien lo ha tocado.",
+          "purpose": "Saber quién escribió un texto por su huella de palabras.",
+          "when": "Con mensajes anónimos, perfiles falsos o textos de dudosa autoría.",
+          "author": "Lingüística forense: James Fitzgerald (Unabomber) y Malcolm Coulthard.",
           "errors": [
             "Sacar conclusiones con un solo mensaje corto: hacen falta varios textos y varias pistas que coincidan.",
             "Confundir estilo con culpa: saber quién escribió algo no dice si lo que dice es verdad o mentira.",
@@ -5992,7 +6391,10 @@
             "Cerebro · sop-generar-confianza-y-deteccion-de-mentiras"
           ],
           "icon": "pv_lie_types_redflags",
-          "essence": "Completa, mezclada u omisión. Necesitas 3–4 banderas juntas, nunca una."
+          "essence": "Completa, mezclada u omisión. Necesitas 3–4 banderas juntas, nunca una.",
+          "purpose": "Distinguir tipos de mentira y exigir varias señales juntas antes de sospechar.",
+          "when": "Cuando dudas de un relato y quieres evaluarlo con cuidado.",
+          "author": "Evy Poumpouras y Paul Ekman."
         },
         {
           "id": "pv_truth_criteria",
@@ -6063,6 +6465,9 @@
           ],
           "icon": "pv_truth_criteria",
           "essence": "Lo vivido se cuenta distinto que lo inventado: con contexto, sensaciones, diálogos, contratiempos y hasta con huecos. Busca la calidad del relato, no los nervios.",
+          "purpose": "Evaluar la calidad de un relato: los vividos tienen contexto, detalles y hasta huecos.",
+          "when": "Al escuchar testimonios o versiones de un hecho.",
+          "author": "Análisis de contenido basado en criterios (CBCA, Steller y Köhnken).",
           "errors": [
             "Usar un solo criterio como prueba: se valora el conjunto.",
             "Olvidar la línea base: hay personas que siempre hablan poco o siempre adornan.",
@@ -6145,6 +6550,9 @@
           ],
           "icon": "pv_cognitive_load",
           "essence": "Mentir ya cansa la mente. Si le pides contar más, en otro orden y con preguntas que no esperaba, la verdad aguanta y la mentira se resquebraja.",
+          "purpose": "Hacer que mentir cueste más pidiendo más detalle, otro orden y preguntas inesperadas.",
+          "when": "En entrevistas o conversaciones donde necesitas comprobar una versión.",
+          "author": "Aldert Vrij y colaboradores (2008).",
           "errors": [
             "Confundir esfuerzo con mentira: el cansancio, los nervios o hablar en otro idioma también cargan la mente. Compara siempre con la línea base.",
             "Hacer muchas preguntas inesperadas como si fuera un interrogatorio: bastan dos o tres, con calma.",
@@ -6223,7 +6631,10 @@
             "Cerebro · sop-generar-confianza-y-deteccion-de-mentiras"
           ],
           "icon": "pv_repeat_joint",
-          "essence": "Repite la pregunta y entrevista a dos juntos: la verdad fluye, la mentira se vuelve vaga."
+          "essence": "Repite la pregunta y entrevista a dos juntos: la verdad fluye, la mentira se vuelve vaga.",
+          "purpose": "Comprobar versiones repitiendo preguntas o entrevistando a dos personas juntas.",
+          "when": "Cuando dos personas cuentan lo mismo o una historia se repite.",
+          "author": "Técnicas de entrevista de investigación; Aldert Vrij."
         },
         {
           "id": "pv_evidence_timing",
@@ -6294,6 +6705,9 @@
           ],
           "icon": "pv_evidence_timing",
           "essence": "Si enseñas lo que sabes al principio, el otro ajusta su historia a tus pruebas. Pide primero su versión completa y revela lo que sabes al final, poco a poco.",
+          "purpose": "Pedir primero la versión completa y mostrar tus pruebas al final.",
+          "when": "En entrevistas, reclamaciones o conversaciones donde ya sabes algo.",
+          "author": "Pär Anders Granhag y Maria Hartwig, técnica SUE.",
           "errors": [
             "Abrir con tu mejor prueba: le regalas la información que necesita para ajustar su historia.",
             "Olvidar las explicaciones inocentes: una prueba puede tener una razón honrada.",
@@ -6371,7 +6785,10 @@
             "Cerebro · sop-control-de-la-conversacion (Chase Hughes, García)"
           ],
           "icon": "pv_tactical_empathy",
-          "essence": "Etiqueta la emoción, refleja palabras clave y adelántate a su peor pensamiento."
+          "essence": "Etiqueta la emoción, refleja palabras clave y adelántate a su peor pensamiento.",
+          "purpose": "Calmar y abrir a alguien etiquetando su emoción y reflejando sus palabras.",
+          "when": "En negociaciones, quejas, conflictos o con alguien enfadado.",
+          "author": "Chris Voss (FBI), «Rompe la barrera del no» (2016)."
         },
         {
           "id": "pv_provocation",
@@ -6429,6 +6846,9 @@
           ],
           "icon": "pv_provocation",
           "essence": "Quien te provoca no busca información: busca tu reacción. Si no se la das, la presión vuelve a él.",
+          "purpose": "No morder el anzuelo cuando te provocan y devolver la presión.",
+          "when": "En discusiones, redes sociales, negociaciones tensas o acoso verbal.",
+          "author": "Técnicas de negociación de crisis y control emocional.",
           "errors": [
             "Confundir no reaccionar con tragarte todo: puedes poner un límite después, con calma y en tu momento.",
             "Usar el silencio para humillar o castigar: la idea es no perder el control, no ganar una guerra."
@@ -6503,7 +6923,10 @@
             "Cerebro · sop-control-de-la-conversacion (Chase Hughes, García)"
           ],
           "icon": "pv_ted_questions",
-          "essence": "Cuéntame · Explícame · Descríbeme. Nunca preguntas que sugieran la respuesta."
+          "essence": "Cuéntame · Explícame · Descríbeme. Nunca preguntas que sugieran la respuesta.",
+          "purpose": "Hacer preguntas abiertas que no sugieren la respuesta.",
+          "when": "Al empezar una entrevista o cuando quieres el relato completo.",
+          "author": "Modelo PEACE de entrevista policial (Reino Unido)."
         },
         {
           "id": "pv_better_questions",
@@ -6561,6 +6984,9 @@
           ],
           "icon": "pv_better_questions",
           "essence": "Los grandes errores no empiezan con una mala respuesta, sino con la pregunta que nadie pensó en hacer.",
+          "purpose": "Encontrar la pregunta que nadie ha hecho y que cambia todo.",
+          "when": "Antes de decidir o al revisar un problema que parece resuelto.",
+          "author": "Investigación sobre análisis de fallos y pensamiento crítico.",
           "errors": [
             "Hacer preguntas solo para confirmar lo que ya crees.",
             "Convertir las preguntas en un interrogatorio: el tono importa tanto como la pregunta."
@@ -6640,6 +7066,9 @@
           ],
           "icon": "pv_cognitive_interview",
           "essence": "La memoria no es un vídeo: se reconstruye. Revive el contexto, deja que lo cuente todo, cambia el orden y nunca metas tú las respuestas.",
+          "purpose": "Ayudar a alguien a recordar sin contaminar su memoria.",
+          "when": "Con testigos, víctimas o cualquiera que tenga que recordar un hecho.",
+          "author": "Ronald Fisher y Edward Geiselman (entrevista cognitiva, 1984).",
           "errors": [
             "Hacer preguntas que ya traen la respuesta: cambias el recuerdo sin querer.",
             "Interrumpir para seguir tu lista: el orden de la memoria del testigo manda.",
@@ -6716,7 +7145,10 @@
             "Cerebro · sop-catalogo-de-tacticas-de-manipulacion-y-sesgos-cognitivos"
           ],
           "icon": "pv_scharff",
-          "essence": "Charla amistosa, habla como si ya lo supieras y nunca muestres sorpresa."
+          "essence": "Charla amistosa, habla como si ya lo supieras y nunca muestres sorpresa.",
+          "purpose": "Conseguir información con amabilidad, como si ya lo supieras.",
+          "when": "En conversaciones donde el otro no quiere contar algo directamente.",
+          "author": "Hanns Scharff (Segunda Guerra Mundial); Granhag y colaboradores."
         },
         {
           "id": "pv_paralinguistics",
@@ -6783,7 +7215,10 @@
             "Cerebro · sop-generar-confianza-y-deteccion-de-mentiras"
           ],
           "icon": "pv_paralinguistics",
-          "essence": "Lento, firme, sin muletillas ni finales en pregunta. Y lee la voz del otro igual."
+          "essence": "Lento, firme, sin muletillas ni finales en pregunta. Y lee la voz del otro igual.",
+          "purpose": "Leer el tono, el ritmo y las pausas, y cuidar cómo suena tu voz.",
+          "when": "En llamadas, presentaciones y conversaciones importantes.",
+          "author": "Investigación de paralingüística y Evy Poumpouras."
         },
         {
           "id": "pv_speech_identity",
@@ -6854,6 +7289,9 @@
           ],
           "icon": "pv_speech_identity",
           "essence": "Al hablar enseñas de dónde eres, a qué te dedicas y a qué grupo perteneces. Patrick Jane lo lee y luego habla en el idioma del otro para conectar. También es la forma de detectar a quien finge ser lo que no es.",
+          "purpose": "Leer de dónde es y a qué grupo pertenece alguien por cómo habla, y hablar su idioma.",
+          "when": "Al conocer a alguien o para conectar con un grupo.",
+          "author": "Sociolingüística (William Labov) y la acomodación comunicativa (Howard Giles).",
           "errors": [
             "Afirmar el origen o el oficio de alguien sin comprobarlo: es una hipótesis, se confirma con preguntas.",
             "Imitar el acento del otro para conectar: suele sonar a burla. Ajusta el ritmo y las palabras, no el acento.",
@@ -6938,7 +7376,10 @@
             "Cerebro · ref-principios-eticos-persuasion (prueba de la mentira y el daño de García)"
           ],
           "icon": "cl_ethics",
-          "essence": "Leer es legítimo; mentir o explotar el miedo ajeno, no. Prueba: ¿tiene toda la información?"
+          "essence": "Leer es legítimo; mentir o explotar el miedo ajeno, no. Prueba: ¿tiene toda la información?",
+          "purpose": "Saber dónde está la línea entre leer, influir y aprovecharse.",
+          "when": "Siempre que uses cualquier técnica de esta app con otra persona.",
+          "author": "Principios éticos de la persuasión y el consentimiento informado."
         },
         {
           "id": "cl_cold_reader_toolkit",
@@ -7004,7 +7445,10 @@
             "Cerebro · sop-generar-confianza-y-deteccion-de-mentiras"
           ],
           "icon": "cl_cold_reader_toolkit",
-          "essence": "El 'vidente' dispara frases vagas y lee tus reacciones: cuenta sus fallos."
+          "essence": "El 'vidente' dispara frases vagas y lee tus reacciones: cuenta sus fallos.",
+          "purpose": "Reconocer cómo te «adivina» un vidente para no dejarte engañar.",
+          "when": "Con videntes, gurús, vendedores o cualquiera que parezca saber demasiado de ti.",
+          "author": "Ray Hyman (1977), Ian Rowland y el efecto Barnum."
         },
         {
           "id": "cl_manipulation_tactics",
@@ -7062,6 +7506,9 @@
           ],
           "icon": "cl_manipulation_tactics",
           "essence": "La manipulación casi nunca se ve en un gesto suelto: se ve en el patrón. Ponle nombre a la táctica y pierde la mitad de su fuerza.",
+          "purpose": "Ponerle nombre a las tácticas de manipulación para perder su fuerza.",
+          "when": "En relaciones, trabajo, familia o redes cuando algo te hace sentir culpable o confuso.",
+          "author": "George Simon, «In Sheep's Clothing» (1996).",
           "errors": [
             "Ver manipulación en cualquier discusión: todos negamos o exageramos alguna vez. Busca el patrón que se repite.",
             "Usar estas tácticas tú: conocerlas es para defenderte, no para aplicarlas."
@@ -7142,6 +7589,9 @@
           ],
           "icon": "cl_influence_defense",
           "essence": "Los atajos se disparan solos; la defensa es una pausa y una pregunta concreta para cada uno. No se trata de desconfiar de todo, sino de notar cuándo alguien los fabrica.",
+          "purpose": "Defenderte cuando usan los atajos del «sí» contra ti.",
+          "when": "Ante ofertas, prisas, regalos, presión social o autoridad.",
+          "author": "Robert Cialdini, «Influencia» (1984).",
           "errors": [
             "Volverte desconfiado con todo: la mayoría de favores y consejos son honestos. Busca atajos fabricados, no cualquier atajo.",
             "Creer que «a mí no me pasa»: los que se creen inmunes son los que menos se paran a pensar.",
@@ -7224,6 +7674,9 @@
           ],
           "icon": "cl_dark_tactics",
           "essence": "Algunas conversaciones están diseñadas para que pierdas hagas lo que hagas. Ponerle nombre a la trampa te saca de ella: deja de ser un problema tuyo y pasa a ser un patrón suyo.",
+          "purpose": "Salir de conversaciones diseñadas para que pierdas hagas lo que hagas.",
+          "when": "En discusiones con dobles mensajes, culpa o preguntas trampa.",
+          "author": "Investigación sobre manipulación psicológica y luz de gas.",
           "errors": [
             "Buscar la respuesta perfecta dentro de la trampa: en un doble vínculo no existe. Sal del marco, nómbralo.",
             "Justificar cada «no»: cada razón que das es una pieza más para desmontar.",
@@ -7305,6 +7758,9 @@
           ],
           "icon": "cl_dark_personalities",
           "essence": "Narcisismo, maquiavelismo, psicopatía y sadismo comparten un núcleo: usar a los demás sin que les importe el daño. No se ve en una frase, sino en el patrón: cómo tratan a quien no les sirve, qué pasa cuando les dices que no y si sienten culpa.",
+          "purpose": "Reconocer personalidades oscuras por el patrón, no por una frase.",
+          "when": "Al conocer socios, parejas o jefes que te encantan muy rápido.",
+          "author": "Paulhus y Williams (tríada oscura, 2002) y Moshagen (factor D, 2018).",
           "errors": [
             "Diagnosticar a la gente («es un psicópata») por una frase o un rasgo: busca el patrón de conductas en el tiempo.",
             "Creer las palabras en vez de los hechos: el encanto y las disculpas se fingen; el trato repetido, no.",
@@ -7389,6 +7845,9 @@
           ],
           "icon": "cl_scams",
           "essence": "Todas las estafas modernas siguen cinco pasos: contacto casual, confianza, una pequeña ganancia, prisa y un pago que no se puede deshacer. Si reconoces el guion, el disfraz da igual.",
+          "purpose": "Reconocer el guion común de las estafas modernas.",
+          "when": "Ante mensajes, llamadas, inversiones o ligues por internet que piden dinero.",
+          "author": "Policía y organismos de consumo; investigación sobre fraude.",
           "errors": [
             "Pensar que solo caen los mayores o los ingenuos: los jóvenes denuncian muchas estafas, y las de inversión atrapan a gente formada.",
             "Comprobar usando el teléfono o el enlace que te da el propio mensaje: hay que comprobar por un canal tuyo.",
@@ -7465,7 +7924,10 @@
             "Cerebro · sop-generar-confianza-y-deteccion-de-mentiras"
           ],
           "icon": "cl_your_signal",
-          "essence": "Tú también eres leído: sin barreras, palmas visibles y cara de póker activa."
+          "essence": "Tú también eres leído: sin barreras, palmas visibles y cara de póker activa.",
+          "purpose": "Cuidar lo que tú transmites, porque también te leen.",
+          "when": "En entrevistas, negociaciones y primeras impresiones.",
+          "author": "Joe Navarro y Evy Poumpouras."
         },
         {
           "id": "cl_controlled_errors",
@@ -7530,7 +7992,10 @@
             "Cerebro · sop-defensa-contra-manipulacion-y-engano"
           ],
           "icon": "cl_controlled_errors",
-          "essence": "Si te sueltan un dato erróneo sobre ti, piensa antes de corregirlo."
+          "essence": "Si te sueltan un dato erróneo sobre ti, piensa antes de corregirlo.",
+          "purpose": "No corregir sin pensar cuando te sueltan un dato erróneo para leerte.",
+          "when": "Cuando alguien «se equivoca» sobre ti de forma sospechosa.",
+          "author": "Técnicas de elicitación y contrainteligencia."
         },
         {
           "id": "cl_recruitment",
@@ -7601,6 +8066,9 @@
           ],
           "icon": "cl_recruitment",
           "essence": "Nadie te pide traicionar a nadie el primer día. Te escuchan, te entienden, te piden algo inofensivo y van subiendo poco a poco. Se detecta por la forma del camino, no por un momento concreto.",
+          "purpose": "Detectar cómo te van reclutando poco a poco.",
+          "when": "Cuando alguien muy amable te pide favores que suben de nivel.",
+          "author": "Ciclo de reclutamiento de los servicios de inteligencia.",
           "errors": [
             "Buscar al malo de película: el reclutamiento real es amable, paciente y muchas veces sincero en casi todo.",
             "Juzgar un momento suelto en vez del patrón: lo que delata es hacia dónde vuelven siempre las conversaciones.",
@@ -7684,6 +8152,9 @@
           ],
           "icon": "cl_loyalty_tests",
           "essence": "Las pruebas que importan nunca se anuncian: un silencio, un error a propósito, un secreto pequeño. Lo que miden es cómo reaccionas cuando algo se sale del guion.",
+          "purpose": "Reconocer las pruebas que te ponen sin decírtelo.",
+          "when": "En trabajos nuevos, grupos o relaciones donde te observan.",
+          "author": "Prácticas de inteligencia y psicología de la confianza.",
           "errors": [
             "Montar pruebas para atrapar a la gente que quieres: rompe la confianza que querías medir.",
             "Interpretar una sola reacción: una vez no es nada; lo que cuenta es lo que se repite en varias situaciones.",
@@ -7764,6 +8235,9 @@
           ],
           "icon": "cl_cults",
           "essence": "Nadie entra en una secta: entra en un grupo que le acoge en un mal momento. La señal de alarma no es cuánto das, sino si todavía puedes dudar y salir sin que te traten de traidor.",
+          "purpose": "Reconocer cómo atrapa un grupo controlador.",
+          "when": "Cuando un grupo te acoge en un mal momento y exige cada vez más.",
+          "author": "Steven Hassan (modelo BITE) y Robert Lifton (1961).",
           "errors": [
             "Pensar «a mí no me pasaría»: los más seguros y los más idealistas son buenos candidatos.",
             "Atacar el grupo de un ser querido: refuerza la idea de que «los de fuera no entienden» y le aísla más.",
@@ -7846,6 +8320,9 @@
           ],
           "icon": "cl_obedience",
           "essence": "La mayoría de las atrocidades las hace gente corriente que obedece, mira a otro lado o usa palabras que esconden el daño. Saber cómo funciona te da la oportunidad de ser quien dice que no.",
+          "purpose": "Entender por qué gente normal obedece órdenes malas, para resistirlo.",
+          "when": "Ante órdenes que te incomodan o presión de una autoridad.",
+          "author": "Stanley Milgram (1963) y Hannah Arendt.",
           "errors": [
             "Creer que tú no habrías obedecido: casi todos los participantes de Milgram pensaban lo mismo antes.",
             "Usar la cárcel de Stanford como prueba definitiva: tuvo fallos importantes; Milgram y Asch se han replicado mucho mejor.",
@@ -7928,6 +8405,9 @@
           ],
           "icon": "cl_fear_f3",
           "essence": "Ante una amenaza, tu cuerpo elige solo entre luchar, huir o congelarse. Conocer tu reacción habitual te permite preparar un plan para cuando no sea la mejor.",
+          "purpose": "Conocer tu reacción al miedo (luchar, huir o congelarte) y preparar un plan.",
+          "when": "Antes de situaciones de riesgo y para entender reacciones ajenas.",
+          "author": "Walter Cannon e investigación sobre la respuesta de congelación.",
           "errors": [
             "Pensar que hay una reacción buena para todo: luchar, huir o quedarse quieto dependen de la situación.",
             "Culparte (o culpar a otros) por haberse quedado helado: es una respuesta automática del cuerpo.",
@@ -7996,6 +8476,9 @@
           ],
           "icon": "cl_calm_pressure",
           "essence": "El miedo y la ira no se apagan con razones, se calman con el cuerpo: alarga la salida del aire, espera 90 segundos y piensa solo en el siguiente paso.",
+          "purpose": "Calmar el cuerpo bajo presión y pensar en el siguiente paso.",
+          "when": "Ante el miedo, la ira, un examen, una discusión o una emergencia.",
+          "author": "Investigación sobre respiración lenta y regulación emocional.",
           "errors": [
             "Tragarte la emoción: suprimirla la acumula. La idea es retrasar la respuesta, no fingir que no sientes nada.",
             "Practicar la respiración solo cuando ya estás desbordado: entrénala en calma para que salga sola."
@@ -8063,6 +8546,9 @@
           ],
           "icon": "cl_situational",
           "essence": "No preguntes «¿esto es peligroso?», sino «¿qué podría salir mal y qué tan pronto lo notaría?». Tres segundos al entrar bastan.",
+          "purpose": "Estar atento sin miedo y notar a tiempo lo que puede salir mal.",
+          "when": "Al entrar en cualquier lugar, al viajar o de noche.",
+          "author": "Jeff Cooper (código de colores) y la conciencia situacional.",
           "errors": [
             "Confundir atención con paranoia: se trata de notar, no de sospechar de todo el mundo.",
             "Ir mirando el móvil en sitios solitarios: es el momento en que menos ves y más vulnerable pareces."
@@ -8142,6 +8628,9 @@
           ],
           "icon": "cl_phone_privacy",
           "essence": "No hace falta espiar tu móvil para saber de ti: basta con unir lo que publicas, dónde estás y a qué hora. El peligro casi nunca es un dato, sino la suma.",
+          "purpose": "Proteger lo que tu móvil y tus redes revelan de ti.",
+          "when": "Al publicar, compartir ubicación o instalar aplicaciones.",
+          "author": "Expertos en privacidad digital e inteligencia de fuentes abiertas.",
           "errors": [
             "Pensar «no soy tan interesante»: la mayoría de los riesgos (robos, acoso, estafas) no buscan famosos, buscan rutinas fáciles.",
             "Proteger solo las contraseñas y olvidar las fotos y la ubicación, que dicen más de tu vida diaria.",
@@ -8219,7 +8708,10 @@
             "Cerebro · casos/historicos/caso-05-ekman-servicio-secreto"
           ],
           "icon": "cl_reader_biases",
-          "essence": "La certeza rápida es una alarma: busca qué evidencia te haría estar equivocado."
+          "essence": "La certeza rápida es una alarma: busca qué evidencia te haría estar equivocado.",
+          "purpose": "Reconocer tus propios sesgos al leer a otros.",
+          "when": "Cuando estás muy seguro muy rápido.",
+          "author": "Daniel Kahneman y la investigación sobre sesgos cognitivos."
         },
         {
           "id": "cl_interrogation_cycle",
@@ -8284,7 +8776,10 @@
             "Cerebro · sop-tecnicas-de-interrogatorio (para reconocer, no para coaccionar)"
           ],
           "icon": "cl_interrogation_cycle",
-          "essence": "Silencio = presión, hablar = alivio. Nómbralo y no llenes el vacío."
+          "essence": "Silencio = presión, hablar = alivio. Nómbralo y no llenes el vacío.",
+          "purpose": "Reconocer un interrogatorio de presión y no llenar el silencio.",
+          "when": "Cuando te presionan para que hables o confieses algo.",
+          "author": "Investigación sobre interrogatorios y confesiones falsas (Saul Kassin)."
         }
       ],
       "icon": "pillar_defense",
@@ -8302,6 +8797,9 @@
           "title": "Afina la vista: ver más en menos tiempo",
           "level": "Nivel 1 — Lo básico",
           "essence": "La vista no se agudiza mirando más, sino mirando con una pregunta: ¿qué color exacto?, ¿cuántos?, ¿qué es distinto?",
+          "purpose": "Ver más en menos tiempo mirando con una pregunta.",
+          "when": "En la calle, en escenas y como entrenamiento diario.",
+          "author": "Investigación sobre atención visual y entrenamiento perceptivo.",
           "theory": [
             "Tus ojos captan mucho más de lo que tu cerebro guarda. El cerebro tira casi todo y rellena el resto con lo que espera ver. Por eso dos personas miran la misma calle y ven cosas distintas.",
             "La buena noticia: el cerebro aprende a quedarse con más. Se llama aprendizaje perceptivo y funciona igual que un músculo: ratos cortos, todos los días, sabiendo al momento si acertaste y subiendo la dificultad poco a poco.",
@@ -8372,6 +8870,9 @@
           "title": "Afina el oído: escuchar lo que otros no oyen",
           "level": "Nivel 1 — Lo básico",
           "essence": "El oído entrenado separa capas: primero el ruido de fondo, luego cada sonido, su dirección, su distancia y lo que cambia.",
+          "purpose": "Separar capas de sonido y notar lo que cambia.",
+          "when": "En lugares nuevos, de noche o al escuchar a personas.",
+          "author": "Investigación sobre atención auditiva y entrenamiento de músicos.",
           "theory": [
             "Oír es automático; escuchar se entrena. Casi todo lo que suena a tu alrededor tu cerebro lo apaga para no cansarte. Escuchar bien es volver a encender lo que importa.",
             "El oído se entrena en cuatro cosas: separar capas (cuántos sonidos hay a la vez), saber de dónde vienen, notar diferencias pequeñas de tono o ritmo, y seguir una sola voz entre el ruido (el «efecto cóctel»).",
@@ -8443,6 +8944,9 @@
           "title": "Afina el olfato: el sentido que nadie entrena",
           "level": "Nivel 2 — Practicando",
           "essence": "El olfato mejora oliendo con atención unos pocos olores cada día y poniéndoles nombre. Un olor sin nombre se olvida.",
+          "purpose": "Afinar el olfato poniéndole nombre a los olores.",
+          "when": "Al cocinar, en casa, en escenas o como ejercicio diario.",
+          "author": "Investigación sobre entrenamiento olfativo (Hummel y colaboradores).",
           "theory": [
             "El olfato es el sentido que menos usamos con atención, y por eso es el que más se puede mejorar. El problema casi nunca es la nariz: es que no tenemos palabras para lo que olemos.",
             "Hay un entrenamiento olfativo estudiado: oler cuatro olores muy distintos (floral, cítrico, especiado y resinoso, por ejemplo rosa, limón, clavo y eucalipto) unos 20 segundos cada uno, dos veces al día, durante semanas. Se usa incluso para recuperar el olfato perdido.",
@@ -8513,6 +9017,9 @@
           "title": "Afina el gusto: comer como un catador",
           "level": "Nivel 2 — Practicando",
           "essence": "Saborear es separar: dulce, salado, ácido, amargo y umami, más textura, temperatura y olor. El catador va despacio y compara.",
+          "purpose": "Saborear separando sabores, texturas y olores, como un catador.",
+          "when": "En cada comida, despacio, como entrenamiento.",
+          "author": "Análisis sensorial de catadores y sumilleres.",
           "theory": [
             "El gusto de la lengua solo distingue cinco sabores: dulce, salado, ácido, amargo y umami (el sabor «a caldo», de tomate maduro o queso curado). Casi todo lo demás que llamas «sabor» es olor que sube por detrás de la nariz.",
             "Haz la prueba: tápate la nariz y come un trozo de manzana y otro de cebolla cruda. Se parecen mucho más de lo que crees. Por eso entrenar el gusto también entrena el olfato.",
@@ -8583,6 +9090,9 @@
           "title": "Afina el tacto: leer con las manos",
           "level": "Nivel 2 — Practicando",
           "essence": "Las yemas de los dedos son tan precisas como la vista si les das atención: textura, temperatura, peso, vibración y tensión.",
+          "purpose": "Leer con las manos texturas, temperaturas y tensiones.",
+          "when": "Al manipular objetos o con los ojos cerrados como ejercicio.",
+          "author": "Investigación sobre percepción táctil.",
           "theory": [
             "Las yemas de los dedos tienen muchísimos sensores. Por eso distinguen diferencias de textura que los ojos no ven. Pero casi nunca les prestamos atención: tocamos sin sentir.",
             "Hay una prueba sencilla, la de los dos puntos: con dos palillos juntos, ¿notas uno o dos? En la yema distingues puntos muy cercanos; en la espalda necesitas que estén mucho más separados. La atención y la práctica mejoran esa finura.",
@@ -8717,6 +9227,9 @@
           ],
           "icon": "se_kinesthetic",
           "essence": "Tu cuerpo es un instrumento de lectura: si sabes dónde está cada parte, lo controlas bajo presión, y si imitas un poco la postura del otro, notas por dentro lo que siente.",
+          "purpose": "Usar el cuerpo como instrumento para controlarte y sentir al otro.",
+          "when": "Bajo presión, al hablar en público o para entender cómo se siente alguien.",
+          "author": "Howard Gardner (inteligencia corporal) e investigación sobre propiocepción e interocepción.",
           "errors": [
             "Tomar lo que notas al imitar como una certeza sobre el otro: es una pista que hay que comprobar.",
             "Creer en las posturas mágicas o en los estilos de aprendizaje: lo que funciona es la respiración, la práctica y combinar formas de aprender.",
@@ -8736,6 +9249,9 @@
           "title": "Tu plan de sentidos: de básico a avanzado",
           "level": "Nivel 3 — Avanzado",
           "essence": "Los sentidos suben de nivel con 10 minutos diarios, un sentido cada vez, comprobando y subiendo la dificultad cuando aciertas el 80 %.",
+          "purpose": "Organizar tu entrenamiento sensorial de básico a avanzado.",
+          "when": "Para practicar 10 minutos al día y medir tu progreso.",
+          "author": "Principios de práctica deliberada (Anders Ericsson).",
           "theory": [
             "Sherlock, Jane y L no tienen sentidos especiales: tienen años de práctica. Lo que parece un don es entrenamiento repetido, con atención y con respuesta inmediata.",
             "Las reglas del aprendizaje perceptivo son pocas: practicar poco y a menudo (10 minutos al día valen más que una hora el domingo), saber al momento si acertaste, y subir la dificultad solo cuando aciertas 8 de cada 10.",

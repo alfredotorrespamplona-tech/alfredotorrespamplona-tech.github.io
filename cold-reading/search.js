@@ -54,6 +54,8 @@ function srchIndex() {
       const base = { type: "mod", mod, pillar };
       add({ ...base, where: "Título", stage: "hook", text: mod.title, w: 10 });
       if (mod.essence) add({ ...base, where: "La idea en una frase", stage: "hook", text: mod.essence, w: 5 });
+      if (mod.purpose) add({ ...base, where: "Para qué sirve", stage: "hook", text: `${mod.purpose} ${mod.when || ""}`, w: 4, about: true });
+      if (mod.author) add({ ...base, where: "Autor", stage: "hook", text: mod.author, w: 3, about: true });
       (mod.theory || []).forEach((t, k) => add({ ...base, where: `Carta ${k + 1}`, stage: "cards", card: k, text: t, w: 3 }));
       (mod.protocol || []).forEach((t, k) => add({ ...base, where: `Misión · paso ${k + 1}`, stage: "mission", text: t, w: 2 }));
       (mod.errors || []).forEach((t, k) => add({ ...base, where: `Trampa ${k + 1}`, stage: "mission", text: t, w: 2 }));
