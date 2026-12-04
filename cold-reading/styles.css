@@ -1004,3 +1004,20 @@ button.mem-cell { cursor: pointer; }
 .about-sources ul { margin: 4px 0 8px 18px; padding: 0; line-height: 1.45; font-size: 13px; }
 .about-path { margin: 6px 0 12px; }
 @media (max-width: 640px) { .about-modal { padding: 18px 16px 14px; } .about-btn { right: 12px; bottom: 12px; } }
+
+/* ---------- Mis claves API ---------- */
+.keys-vault summary { cursor: pointer; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.keys-vault[open] summary { margin-bottom: 10px; }
+.keys-list { display: grid; gap: 8px; margin: 10px 0; }
+.keys-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--border); border-radius: 14px; background: rgba(0, 0, 0, 0.18); }
+.keys-info { display: grid; gap: 4px; min-width: 0; flex: 1 1 200px; }
+.keys-val { font-size: 0.85rem; background: rgba(0, 0, 0, 0.3); padding: 2px 8px; border-radius: 8px; word-break: break-all; }
+.keys-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.keys-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.keys-form input { flex: 1 1 200px; min-width: 0; }
+.keys-modal .keys-vault { margin: 0; border: none; background: transparent; padding: 0; box-shadow: none; }
+.keys-form input, .ai-key-row input, .ai-key-row select {
+  background: #120e30; border: 1px solid var(--border-strong); color: var(--text);
+  border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 14px;
+}
+.keys-form input:focus, .ai-key-row input:focus, .ai-key-row select:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(155, 107, 255, 0.25); }

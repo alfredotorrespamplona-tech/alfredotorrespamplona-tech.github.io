@@ -9317,6 +9317,791 @@
           "gif_prompt": ""
         }
       ]
+    },
+    {
+      "id": "persuasion",
+      "name": "Pilar VIII: Persuasión e influencia",
+      "description": "Escucha de verdad, negocia como el FBI, usa el lenguaje que sugiere y entiende qué necesita cada persona (Chris Voss, Chase Hughes, Milton Erickson y la psicología de la persuasión), siempre con ética.",
+      "modules": [
+        {
+          "id": "pe_active_listening",
+          "title": "Escucha activa: que el otro se sienta escuchado de verdad",
+          "level": "Nivel 1 — Lo básico",
+          "gif": "assets/gifs/pe_active_listening.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Dos personas sentadas frente a frente en una cafetería en penumbra. Viñeta 1: una persona habla con las manos y la otra la mira atenta. Viñeta 2: quien escucha guarda su móvil en el bolsillo. Viñeta 3: quien habla se inclina hacia delante, más relajada. Viñeta 4: quien escucha asiente despacio. Viñeta 5: quien escucha dice algo breve con la palma abierta. Viñeta 6: quien habla sonríe y asiente con fuerza. Viñeta 7: un silencio, las dos tazas humeando. Viñeta 8: quien habla sigue contando, con más soltura. Viñeta 9: un halo dorado suave une a las dos personas.",
+          "theory": [
+            "Escuchar no es esperar tu turno. El psicólogo Carl Rogers y Richard Farson publicaron en 1957 «Active Listening»: escuchar de verdad es intentar entender lo que el otro dice Y lo que siente, sin juzgar, y demostrárselo. La mayoría escuchamos para contestar: mientras el otro habla, preparamos la respuesta. El otro lo nota y se cierra.",
+            "Habla poco. La regla del 80/20 que usan los negociadores: escucha el 75-80 % del tiempo y habla el 20-25 %. Cuanto más habla la otra persona, más información te da, más conexión siente contigo y más cómoda está. Si al salir de una conversación sabes poco del otro, hablaste demasiado.",
+            "La técnica OARS, de la entrevista motivacional (William Miller y Stephen Rollnick), resume las cuatro herramientas: Preguntas abiertas («¿cómo lo viviste?», «¿qué te preocupa más?»), Afirmaciones sinceras de lo que la persona hace bien («hiciste bien en decírmelo»), Reflejos (devolver lo que oyes con tus palabras: «o sea, que te sentiste solo en esto») y Resúmenes («a ver si lo he entendido: primero…, luego…, y lo que más te pesa es…»).",
+            "Parafrasea, no repitas. Repetir literalmente lo que alguien dijo suena a loro o a burla. Parafrasear (mismo contenido, tus palabras) dice «te escuché y quiero entenderte bien» y «abre el grifo»: la persona sigue hablando y suele corregirte o añadir lo más importante. Un buen resumen hace que el otro diga «¡eso es!».",
+            "Usa el silencio. Después de una pregunta importante, o cuando el otro termina de hablar, aguanta 3 o 4 segundos sin decir nada. El silencio incomoda y la mayoría lo llena explicando más: muchas veces lo más valioso llega justo ahí. No rescates el silencio con otra pregunta.",
+            "Lo que dice la ciencia. Harry Weger y colaboradores (2014) comprobaron que las personas se sentían más comprendidas cuando su interlocutor parafraseaba y preguntaba que cuando solo daba consejos o elogios. Guy Itzchakov y Avraham Kluger (2017) vieron que, cuando alguien se siente bien escuchado, se pone menos a la defensiva y sus opiniones se vuelven menos extremas. Escuchar no es ceder: es lo que hace posible que el otro cambie."
+          ],
+          "protocol": [
+            "En tu próxima conversación, cuenta mentalmente cuánto hablas tú y cuánto el otro. Objetivo: que el otro hable al menos el doble.",
+            "Cambia tres preguntas cerradas («¿estás bien?») por abiertas con «cómo» o «qué» («¿cómo estás llevando esto?»).",
+            "Cada vez que alguien te cuente algo largo, haz un resumen con tus palabras y termina con «¿es así?». Fíjate si te responde «eso es» o te corrige.",
+            "Practica el silencio: tras una pregunta importante, cuenta hasta cuatro antes de volver a hablar. Anota qué te contaron en ese hueco.",
+            "Guarda el móvil fuera de la vista durante una conversación entera y no des ningún consejo hasta que la otra persona te lo pida."
+          ],
+          "drills": [
+            {
+              "scenario": "Tu amiga te cuenta: «Llevo semanas haciendo el trabajo de dos personas y mi jefe ni se entera».",
+              "question": "¿Qué respuesta es escucha activa?",
+              "options": [
+                "«O sea, que estás cargando con mucho más de lo que te toca y encima nadie lo reconoce.»",
+                "«Pues díselo a tu jefe mañana mismo.»",
+                "«A mí me pasó lo mismo el año pasado, fue horrible…»"
+              ],
+              "correct_index": 0,
+              "explanation": "Es un reflejo: devuelve el contenido y la emoción con otras palabras. El consejo inmediato y contar tu historia cortan la conversación."
+            },
+            {
+              "scenario": "Un cliente muy enfadado termina de quejarse y se queda callado. Tú tienes una solución preparada.",
+              "question": "¿Qué haces primero?",
+              "options": [
+                "Resumir su queja con tus palabras y comprobar que la has entendido antes de ofrecer la solución.",
+                "Dar la solución enseguida para no hacerle perder tiempo.",
+                "Explicar por qué la empresa no tiene la culpa."
+              ],
+              "correct_index": 0,
+              "explanation": "Hasta que no se siente escuchado no puede escuchar tu solución. El resumen le prepara para recibirla."
+            },
+            {
+              "scenario": "Le preguntas a tu hijo: «¿Por qué has suspendido?». Se encoge de hombros y no dice nada.",
+              "question": "¿Qué pregunta abriría mejor la conversación?",
+              "options": [
+                "«¿Qué fue lo más difícil de ese examen?»",
+                "«¿Por qué no estudiaste más?»",
+                "«¿Estudiaste o no?»"
+              ],
+              "correct_index": 0,
+              "explanation": "«Por qué» suena a acusación y obliga a justificarse. «Qué» y «cómo» invitan a contar."
+            },
+            {
+              "scenario": "Alguien te cuenta un problema y, al terminar, se hace un silencio incómodo.",
+              "question": "¿Qué conviene hacer?",
+              "options": [
+                "Aguantar unos segundos en silencio con una expresión tranquila: suele seguir contando lo más importante.",
+                "Llenar el silencio cambiando de tema.",
+                "Hacerle otra pregunta enseguida para que no se sienta incómodo."
+              ],
+              "correct_index": 0,
+              "explanation": "El silencio es una herramienta. Lo que aparece después de una pausa suele ser lo que costaba decir."
+            }
+          ],
+          "icon": "pe_active_listening",
+          "essence": "La persona que más influye en una conversación casi nunca es la que más habla, sino la que mejor escucha. Pregunta abierto, resume con tus palabras y deja silencios: el otro se abre, se calma y te da toda la información.",
+          "purpose": "Para que la otra persona se sienta comprendida, baje la guardia y te cuente lo que de verdad piensa. Es la base de todas las demás técnicas de este pilar: sin escucha, la persuasión suena a venta.",
+          "when": "En cualquier conversación importante: un conflicto con tu pareja, una negociación, una entrevista, un cliente enfadado o un amigo que lo está pasando mal. Sobre todo al principio, antes de dar tu opinión.",
+          "author": "Carl Rogers y Richard Farson («Active Listening», 1957); William Miller y Stephen Rollnick (entrevista motivacional, técnica OARS)",
+          "errors": [
+            "Escuchar mientras preparas tu respuesta: el otro nota que no le estás prestando atención.",
+            "Repetir palabra por palabra lo que dijo en vez de parafrasear: suena falso o a burla.",
+            "Saltar al consejo o a tu propia historia antes de que la persona termine y se sienta entendida."
+          ],
+          "sources": [
+            "Carl Rogers y Richard Farson (1957): «Active Listening», Universidad de Chicago",
+            "William Miller y Stephen Rollnick: «La entrevista motivacional» (técnica OARS: preguntas abiertas, afirmaciones, reflejos y resúmenes)",
+            "Harry Weger, Gina Castle Bell, Elizabeth Minei y Melissa Robinson (2014): la eficacia de la escucha activa en las primeras conversaciones",
+            "Guy Itzchakov, Avraham Kluger y Dotan Castro (2017): escuchar bien reduce la actitud defensiva y las opiniones extremas",
+            "Cerebro · sop-control-de-la-conversacion (el 80/20 de la escucha, parafrasear sin repetir y el silencio como herramienta)",
+            "Cerebro · nlm-afin-arte-persuasion-darkpsych-tanda1 (el arte de la escucha activa como forma de influencia)",
+            "Cerebro · nlm-afin-libro-poumpouras-02-parte2-lectura-de-personas (escuchar con todos los sentidos)"
+          ]
+        },
+        {
+          "id": "pe_voss_calibrated",
+          "title": "Chris Voss: preguntas calibradas y el poder del «no»",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/pe_voss_calibrated.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una mesa de negociación en penumbra con dos personas. Viñeta 1: una persona empuja un papel con una cifra enorme hacia la otra. Viñeta 2: la otra persona mira el papel con calma. Viñeta 3: apoya las manos abiertas sobre la mesa y habla despacio. Viñeta 4: aparece un signo de interrogación dorado flotando entre ambos. Viñeta 5: la primera persona se rasca la cabeza pensando. Viñeta 6: coge un lápiz y tacha la cifra. Viñeta 7: escribe una cifra más pequeña. Viñeta 8: las dos personas se inclinan sobre el papel juntas. Viñeta 9: se dan la mano sobre la mesa.",
+          "theory": [
+            "Chris Voss fue el principal negociador de secuestros internacionales del FBI. En «Rompe la barrera del no» (2016) cuenta que lo que funcionaba con secuestradores también funciona al pedir un aumento: no se trata de tener razón, sino de que el otro se sienta comprendido y piense en el problema contigo. Este módulo completa al de «Empatía que calma» (etiquetas, espejo y auditoría de acusaciones).",
+            "Preguntas calibradas: empiezan por «cómo» o «qué», nunca por «por qué» (suena a reproche). Ejemplos: «¿Cómo se supone que voy a hacer eso?», «¿Qué sería lo que necesitas para que esto funcione?», «¿Cómo quieres que siga adelante?». No tienen respuesta de «sí» o «no»: obligan al otro a ponerse en tu lugar y a buscar una solución. Es la forma más amable de decir «no» sin decirlo.",
+            "«¿Cómo se supone que voy a hacer eso?» es la pregunta estrella de Voss. Dicha con calma y sin ironía, hace que el otro tenga que explicarte cómo se podría hacer… y a menudo descubre que no se puede y rebaja su petición. Úsala pocas veces en la misma conversación; si la repites, suena a táctica.",
+            "Busca el «no», no el «sí». Mucha gente se pone a la defensiva cuando la empujan hacia un «sí». Decir «no» les hace sentirse seguros y con el control. Por eso Voss formula preguntas pensadas para un «no»: en vez de «¿tienes un minuto?», «¿es mal momento para hablar?»; en vez de «¿te interesa?», «¿te parecería mala idea…?». Un correo a alguien que no contesta: «¿Has abandonado este proyecto?» suele traer respuesta.",
+            "«Eso es» frente a «tienes razón». Cuando haces un buen resumen de lo que el otro piensa y siente, la respuesta que buscas es «eso es» o «exacto»: significa que se siente comprendido y ahí empieza el cambio. «Tienes razón» suele ser una forma educada de decir «déjame en paz»; no cambia nada. Un «sí» puede ser falso (para que te calles), de confirmación o de compromiso real: aprende a distinguirlos.",
+            "La voz y el ritmo. Voss habla de la «voz de locutor de radio nocturna»: grave, lenta, tranquila, con entonación que baja al final. Transmite calma y control y contagia. Para lo cotidiano, una voz alegre y relajada. Nunca la voz asertiva y cortante: genera resistencia. Y ve despacio: las prisas hacen que el otro se sienta presionado y se cierre."
+          ],
+          "protocol": [
+            "Escribe tres situaciones en las que sueles decir «no puedo». Prepara para cada una una pregunta calibrada que empiece por «cómo» o «qué».",
+            "La próxima vez que te pidan algo imposible, prueba con calma: «¿Cómo se supone que voy a hacer eso?». Anota qué responde el otro.",
+            "Convierte tres peticiones tuyas en preguntas orientadas al «no» («¿sería una locura si…?», «¿es mal momento…?»).",
+            "En una conversación difícil, haz un resumen de lo que siente y piensa el otro hasta conseguir un «eso es». Apunta cuántos intentos necesitaste.",
+            "Graba tu voz diciendo la misma frase con voz de radio nocturna y con voz cortante. Escucha la diferencia."
+          ],
+          "drills": [
+            {
+              "scenario": "Tu jefe te pide que termines un informe enorme para mañana, cosa imposible con lo que ya tienes encima.",
+              "question": "¿Qué respuesta sigue el método de Voss?",
+              "options": [
+                "Con calma: «¿Cómo se supone que voy a hacer eso con los otros dos proyectos que tengo para mañana?».",
+                "«No, es imposible, no puedo.»",
+                "«Vale, lo intentaré», y luego quedarte toda la noche."
+              ],
+              "correct_index": 0,
+              "explanation": "La pregunta calibrada no se enfrenta: obliga al jefe a ver el problema y a buscar una solución contigo."
+            },
+            {
+              "scenario": "Quieres proponer un cambio a un vecino que suele ponerse a la defensiva.",
+              "question": "¿Cómo empezarías según la idea del «no»?",
+              "options": [
+                "«¿Te parecería mala idea si habláramos de la basura del rellano?»",
+                "«¿A que estás de acuerdo en que hay que limpiar el rellano?»",
+                "«Tenemos que hablar ya de la basura.»"
+              ],
+              "correct_index": 0,
+              "explanation": "Decir «no» hace que el otro se sienta seguro y con el control; así se abre en vez de defenderse."
+            },
+            {
+              "scenario": "Tras explicarle a tu pareja cómo te sientes, te contesta con prisa: «Vale, vale, tienes razón».",
+              "question": "¿Qué significa probablemente?",
+              "options": [
+                "Que quiere cerrar la conversación, no que se sienta comprendido. Falta un resumen que le haga decir «eso es».",
+                "Que te ha entendido perfectamente y el tema está resuelto.",
+                "Que has ganado la discusión."
+              ],
+              "correct_index": 0,
+              "explanation": "«Tienes razón» suele ser para que te calles. El cambio llega cuando es el otro quien se siente entendido."
+            },
+            {
+              "scenario": "Un cliente lleva semanas sin contestar a tus correos sobre un presupuesto.",
+              "question": "¿Qué mensaje recomienda Voss?",
+              "options": [
+                "«¿Has abandonado este proyecto?»",
+                "«¿Hay alguna novedad? ¡Quedo atento!»",
+                "«Te escribo por quinta vez porque no me contestas.»"
+              ],
+              "correct_index": 0,
+              "explanation": "Una pregunta orientada al «no» invita a responder para aclarar; el recordatorio genérico se ignora con facilidad."
+            }
+          ],
+          "icon": "pe_voss_calibrated",
+          "essence": "En vez de decir «no» o pelear, haz que el otro piense en tu problema: «¿Cómo se supone que voy a hacer eso?». Y busca el «eso es» del otro, no su «tienes razón»: el primero significa que se siente comprendido; el segundo, que quiere que te calles.",
+          "purpose": "Para negociar sin enfrentarte: el otro resuelve tu problema creyendo que la idea es suya, y tú mantienes el control haciendo preguntas en lugar de imponer.",
+          "when": "Cuando te piden algo que no puedes dar, cuando el otro tiene más poder que tú (un jefe, un proveedor, un cliente), en conflictos familiares o cuando una conversación se ha atascado en «sí, pero…».",
+          "author": "Chris Voss, exnegociador jefe de secuestros internacionales del FBI («Rompe la barrera del no», 2016)",
+          "errors": [
+            "Preguntar «¿por qué…?»: suena a acusación y el otro se justifica en vez de pensar contigo.",
+            "Usar las preguntas calibradas con ironía o repetirlas como un truco: el otro lo detecta y se siente manipulado.",
+            "Conformarte con un «sí» o un «tienes razón»: puede ser falso. Busca el «eso es»."
+          ],
+          "sources": [
+            "Chris Voss y Tahl Raz (2016): «Rompe la barrera del no» (Never Split the Difference)",
+            "Programa de negociación de crisis del FBI: modelo de la escalera del cambio de comportamiento (Vecchi, Van Hasselt y Romano, 2005)",
+            "Cerebro · sop-negociacion-estilo-fbi (preguntas calibradas con cómo y qué, voz calmada y ralentizar)",
+            "Cerebro · sop-fbi-negotiation-techniques-explained-from-hostage-crises-to-everyday-life (la pregunta «¿cómo se supone que voy a hacer eso?»)",
+            "Cerebro · sop-control-de-la-conversacion (preguntas abiertas, nunca «por qué»)"
+          ]
+        },
+        {
+          "id": "pe_voss_bargain",
+          "title": "Regatear como el FBI: el método Ackerman y los cisnes negros",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/pe_voss_bargain.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una mesa en penumbra con un coche en miniatura en el centro y dos manos, una a cada lado. Viñeta 1: una mano deja una pila baja de monedas doradas. Viñeta 2: la mano del otro lado la rechaza con un gesto. Viñeta 3: la primera mano añade varias monedas. Viñeta 4: luego añade menos monedas. Viñeta 5: luego solo una moneda. Viñeta 6: la mano deja también una pequeña llave al lado de las monedas. Viñeta 7: la mano del otro lado duda, con los dedos sobre la mesa. Viñeta 8: empuja el coche en miniatura hacia la primera mano. Viñeta 9: las dos manos se estrechan sobre la mesa.",
+          "theory": [
+            "El método Ackerman, que Voss aprendió de un experto en rescates de secuestros: 1) fija tu precio objetivo; 2) tu primera oferta es el 65 % de ese objetivo; 3) sube después al 85 %, 4) al 95 % y 5) al 100 %. Los escalones cada vez más pequeños le dicen al otro que te estás quedando sin margen. Entre oferta y oferta, usa empatía y preguntas calibradas para que sea el otro quien ceda primero.",
+            "La cifra final, exacta y no redonda. Un precio redondo (5.000 €) parece inventado y negociable; uno exacto (4.865 €) parece calculado con cuidado y es más creíble. Malia Mason y colaboradores (2013) comprobaron que las ofertas precisas reciben contraofertas más cercanas. En la última oferta, Voss añade además algo que no es dinero y que a ti apenas te cuesta («y te dejo las ruedas de invierno»): demuestra que has llegado al límite.",
+            "El anclaje: la primera cifra que se dice arrastra todo lo demás. En 1974, Amos Tversky y Daniel Kahneman hicieron girar una ruleta trucada (salía 10 o 65) y luego preguntaron qué porcentaje de países de la ONU eran africanos: quien vio 65 respondía mucho más alto. Adam Galinsky y Thomas Mussweiler (2001) mostraron que en una negociación quien hace la primera oferta suele acabar con un acuerdo más cercano a ella. Si te anclan a ti, no discutas la cifra: vuelve a tu propia referencia.",
+            "Cuándo dejar que el otro hable primero. Voss advierte que, si no conoces bien el mercado, abrir tú puede salirte caro. Una salida es preguntar con calma «¿qué tenías en mente?» o dar un rango con tu objetivo en la parte baja (si quieres 3.000, pide «entre 3.200 y 3.600»). La gente tiende a fijarse en el extremo que le favorece, pero el rango ya les ha anclado arriba.",
+            "Los cisnes negros son datos ocultos que, si los descubres, cambian la negociación entera: el vendedor necesita vender antes del viernes, el jefe tiene un presupuesto que se pierde si no se gasta, el casero teme quedarse sin inquilino. Casi nunca te los dicen: se descubren escuchando, haciendo preguntas abiertas, con etiquetas y atendiendo a lo que parece raro o no encaja.",
+            "La regla de tres. Para comprobar si un «sí» es real, Voss intenta que el otro diga que sí tres veces de formas distintas: un «eso es», un resumen suyo y una pregunta calibrada del tipo «¿qué haremos si algo falla?». Es más difícil mentir tres veces seguidas. Y si el otro empieza a usar «yo» y «mío» más que «nosotros», probablemente decide otra persona: averigua quién."
+          ],
+          "protocol": [
+            "Elige algo que vayas a comprar o negociar. Investiga el precio de mercado y fija tu objetivo por escrito antes de hablar con nadie.",
+            "Calcula tus cuatro ofertas Ackerman (65 %, 85 %, 95 % y 100 %) y haz que la última sea una cifra exacta. Piensa qué extra no monetario puedes añadir.",
+            "Antes de negociar, escribe tres preguntas abiertas para descubrir cisnes negros: ¿qué prisa tiene el otro?, ¿qué le preocupa?, ¿quién más decide?",
+            "Practica con algo de poco valor (un mercadillo, una compra de segunda mano) y anota en qué escalón se cerró el trato.",
+            "Cuando alguien te dé una primera cifra, practica no responder a ella: vuelve a tu referencia de mercado y pregunta cómo ha llegado a ese número."
+          ],
+          "drills": [
+            {
+              "scenario": "Quieres comprar una moto de segunda mano. Has investigado y tu objetivo es pagar 2.000 €.",
+              "question": "Según Ackerman, ¿cuál sería tu primera oferta?",
+              "options": [
+                "Unos 1.300 € (el 65 % de tu objetivo), y luego subir a 1.700, 1.900 y al final 2.000 o una cifra exacta como 1.985.",
+                "2.000 € directamente, para no perder tiempo.",
+                "500 €, para ver si cuela."
+              ],
+              "correct_index": 0,
+              "explanation": "El 65 % deja margen para subir en escalones decrecientes que señalan que te quedas sin presupuesto. Una oferta ridícula rompe la confianza."
+            },
+            {
+              "scenario": "Estás en tu última oferta y quieres que el vendedor entienda que no hay más.",
+              "question": "¿Qué es lo más creíble?",
+              "options": [
+                "Una cifra exacta (1.985 €) y algo sin dinero: «y la recojo yo mismo hoy».",
+                "Una cifra redonda: 2.000 € y ni un euro más.",
+                "Amenazar con irte a otro vendedor."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo exacto parece calculado y el extra no monetario indica que ya no queda dinero que dar."
+            },
+            {
+              "scenario": "Un casero te pide 950 € por un piso que en la zona suele costar 800 €.",
+              "question": "¿Qué hace un buen negociador?",
+              "options": [
+                "No discutir los 950: volver a la referencia del mercado y preguntar con calma «¿cómo has llegado a esa cifra?».",
+                "Ofrecer 900 para encontrarse a medio camino.",
+                "Aceptar porque la primera cifra suele ser la justa."
+              ],
+              "correct_index": 0,
+              "explanation": "Discutir alrededor de 950 es quedarse atrapado en su ancla. La pregunta calibrada le obliga a justificarla."
+            },
+            {
+              "scenario": "Negociando un contrato, la otra persona dice varias veces «tengo que cerrarlo antes de fin de mes».",
+              "question": "¿Qué has encontrado?",
+              "options": [
+                "Un posible cisne negro: tiene una urgencia que te da margen. Conviene explorarla con preguntas abiertas.",
+                "Una frase sin importancia.",
+                "Una señal de que te está mintiendo."
+              ],
+              "correct_index": 0,
+              "explanation": "Los cisnes negros son datos que cambian la negociación. Las prisas del otro son información valiosa."
+            }
+          ],
+          "icon": "pe_voss_bargain",
+          "essence": "Prepara tu precio antes de sentarte, sube en escalones cada vez más pequeños (65 %, 85 %, 95 %, 100 %) y termina con una cifra exacta y algo que no sea dinero. Y busca los «cisnes negros»: la información oculta que lo cambia todo.",
+          "purpose": "Para conseguir un buen precio sin pelear ni quedar mal: comprar un coche, negociar un sueldo, alquilar un piso o cobrar a un cliente. También para darte cuenta cuando te lo aplican a ti.",
+          "when": "Cuando hay dinero o condiciones sobre la mesa y la otra parte puede ceder. No sirve si el precio es fijo o si la relación importa mucho más que el ahorro.",
+          "author": "Chris Voss, «Rompe la barrera del no» (2016), que lo aprendió de Mike Ackerman, consultor de secuestros; anclaje: Tversky y Kahneman (1974), Galinsky y Mussweiler (2001)",
+          "errors": [
+            "Abrir con una oferta ridícula: no ancla, ofende y rompe la relación.",
+            "Subir en escalones iguales o cada vez mayores: le dices al otro que aún queda mucho margen.",
+            "Ponerte a regatear sin haber investigado el precio real: te anclará la primera cifra que oigas."
+          ],
+          "sources": [
+            "Chris Voss y Tahl Raz (2016): «Rompe la barrera del no» (el modelo Ackerman, los cisnes negros y la regla de tres)",
+            "Amos Tversky y Daniel Kahneman (1974): el efecto de anclaje",
+            "Adam Galinsky y Thomas Mussweiler (2001): la primera oferta ancla el resultado de la negociación",
+            "Malia Mason, Alice Lee, Elizabeth Wiley y Daniel Ames (2013): las cifras precisas anclan más que las redondas",
+            "Cerebro · sop-negociacion-estilo-fbi (usar el anclaje de forma ética y la regla del 20-25 % de hablar)",
+            "Cerebro · sop-catalogo-de-tacticas-de-manipulacion-y-sesgos-cognitivos (el efecto de anclaje como palanca)"
+          ]
+        },
+        {
+          "id": "pe_conversational_hypnosis",
+          "title": "Hipnosis conversacional: el lenguaje de Milton Erickson",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/pe_conversational_hypnosis.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una persona sentada en un sillón en una sala oscura, con una lámpara cálida, y otra persona hablando a su lado. Viñeta 1: la persona del sillón está tensa, con los hombros subidos. Viñeta 2: quien habla señala el sillón con la mano abierta. Viñeta 3: la persona del sillón asiente. Viñeta 4: asiente otra vez. Viñeta 5: unas ondas doradas suaves salen de la boca de quien habla. Viñeta 6: los hombros de la persona del sillón bajan. Viñeta 7: apoya la espalda en el sillón. Viñeta 8: cierra los ojos un momento, tranquila. Viñeta 9: abre los ojos y sonríe con calma.",
+          "theory": [
+            "Milton Erickson fue un psiquiatra estadounidense famoso por hipnotizar sin rituales: hablando con normalidad, contando historias y usando un lenguaje vago a propósito. En 1975 Richard Bandler y John Grinder analizaron sus grabaciones y llamaron «modelo Milton» a sus patrones. La «hipnosis conversacional» es usar esos patrones en una charla normal, sin decir «vas a entrar en trance».",
+            "Acompasar y guiar. Primero dices 2 o 3 cosas que el otro puede comprobar que son ciertas («estás sentado», «llevas un rato escuchándome», «es tarde») y luego una sugerencia («…y puedes empezar a relajarte»). Cada «sí» interior hace más fácil aceptar el siguiente: se llama «serie de síes». Los vendedores lo usan igual: «Quieres que tu familia esté segura, ¿verdad? Y no quieres pagar de más, ¿verdad? Entonces te interesa…».",
+            "Órdenes escondidas (comandos incrustados). Dentro de una frase larga va una orden corta que tiene sentido sola: «No sé si vas a… relajarte… ahora o dentro de un rato». Según Chase Hughes, la orden debe poder sostenerse como frase completa y se marca con una pausa antes y después y un tono algo más bajo. Otras formas: «Algunas personas… se sienten mejor… cuando hablan de ello».",
+            "Dobles vínculos y lenguaje vago. «¿Prefieres relajarte poco a poco o de golpe?» da a elegir el CÓMO, pero no el SI. Las frases vagas («puedes notar una sensación… quizá en las manos, quizá en otro sitio») hacen que cada persona rellene el hueco con su experiencia y la sienta como propia. Las metáforas (contar la historia de otro que superó algo parecido) sugieren sin que el otro pueda discutir. Erickson además «utilizaba» todo lo que pasaba: si el paciente se resistía, le pedía que se resistiera.",
+            "Lo que dice la ciencia. La hipnosis existe y funciona como ayuda en el dolor y en terapia (Kirsch, Montgomery y Sapirstein, 1995; Montgomery y colaboradores, 2000), pero no es control mental. Ernest Hilgard y André Weitzenhoffer midieron la sugestionabilidad: solo un 10-15 % de la gente es muy hipnotizable y otro 10-15 % casi nada. Los estudios sobre la PNL (Witkowski, 2010) no encuentran pruebas sólidas de que sus patrones tengan un poder especial. Desconfía de quien promete «hipnotizar a cualquiera para que haga cualquier cosa»: es marketing.",
+            "Ética y defensa. Usado con permiso para calmar, motivar o ayudar a cambiar un hábito, es lenguaje amable. Usado para que alguien decida contra su interés (comprar, firmar, quedarse en un grupo), es manipulación. Defensa: si notas una serie de síes demasiado fácil, frases vagas que te hacen sentir cosas o te ofrecen elegir entre dos opciones que te comprometen igual, para, pregunta «¿y si no quiero ninguna de las dos?» y date tiempo para decidir."
+          ],
+          "protocol": [
+            "Escribe cinco frases de acompasar (cosas verificables de una situación cotidiana) seguidas de una sugerencia útil, por ejemplo para calmar a un amigo antes de un examen.",
+            "Escucha un anuncio, un discurso político o un vídeo de un «gurú» y apunta las series de síes, las frases vagas y los dobles vínculos que encuentres.",
+            "Practica una orden escondida amable («y puedes… tomártelo con calma… cuando quieras») con alguien de confianza que sepa lo que estás practicando, y luego pregúntale qué notó.",
+            "Prepara una metáfora corta: la historia de alguien que superó algo parecido a lo que le preocupa a un amigo. Cuéntala sin dar consejos directos.",
+            "Ensaya tu frase de defensa ante una elección trampa («¿y si no quiero ninguna de las dos?») y úsala la próxima vez que un vendedor te ofrezca solo dos opciones."
+          ],
+          "drills": [
+            {
+              "scenario": "Un vendedor te dice: «Estás aquí porque quieres ahorrar, ¿verdad? Y buscas algo que dure, ¿verdad? Y te gusta tomar decisiones inteligentes…».",
+              "question": "¿Qué técnica está usando?",
+              "options": [
+                "Una serie de síes: encadena afirmaciones obvias para que el «sí» final te salga solo.",
+                "Escucha activa.",
+                "Una pregunta calibrada de Chris Voss."
+              ],
+              "correct_index": 0,
+              "explanation": "Acompasar con verdades evidentes prepara el «sí» a la petición final. Detectarlo te permite separar la oferta de la inercia."
+            },
+            {
+              "scenario": "Alguien dice con una pausa marcada: «No te digo que tengas que… confiar en mí… ahora mismo».",
+              "question": "¿Qué hay escondido en la frase?",
+              "options": [
+                "Una orden incrustada («confía en mí») marcada con pausas, aunque la frase parezca decir lo contrario.",
+                "Una muestra de humildad sincera.",
+                "Una pregunta abierta."
+              ],
+              "correct_index": 0,
+              "explanation": "La orden debe poder sostenerse sola y se marca con pausas o un tono distinto. La negación delante no la anula."
+            },
+            {
+              "scenario": "En un seminario te preguntan: «¿Vas a apuntarte al curso completo hoy o prefieres hacerlo en tres plazos?».",
+              "question": "¿Qué es esto y cómo te defiendes?",
+              "options": [
+                "Un doble vínculo: las dos opciones dan por hecho que te apuntas. Defensa: «¿Y si no quiero ninguna de las dos?».",
+                "Una oferta generosa con dos formas de pago.",
+                "Escucha activa por parte del organizador."
+              ],
+              "correct_index": 0,
+              "explanation": "Te dejan elegir el cómo, no el si. Nombrar la tercera opción rompe el vínculo."
+            },
+            {
+              "scenario": "Un influencer asegura que con su método de hipnosis conversacional puedes hacer que cualquiera haga lo que quieras en minutos.",
+              "question": "¿Qué dice la evidencia?",
+              "options": [
+                "Es falso: la sugestionabilidad varía mucho entre personas y no hay pruebas de que estos patrones controlen la voluntad.",
+                "Es verdad, la hipnosis es control mental.",
+                "Es verdad, pero solo con personas poco inteligentes."
+              ],
+              "correct_index": 0,
+              "explanation": "Solo un 10-15 % de la gente es muy hipnotizable y ni siquiera eso equivale a obedecer contra su voluntad."
+            }
+          ],
+          "icon": "pe_conversational_hypnosis",
+          "essence": "Primero dices cosas que el otro comprueba que son ciertas («estás aquí sentado, escuchando…») y luego guías con suavidad. Frases vagas, órdenes escondidas, dobles vínculos y metáforas: herramientas útiles para calmar y motivar, que no controlan mentes y que conviene saber reconocer.",
+          "purpose": "Para calmar, motivar o ayudar a alguien a ver una salida con un lenguaje suave y sugerente, y sobre todo para reconocer cuándo alguien intenta guiarte así a ti.",
+          "when": "Para tranquilizar a alguien nervioso, contar una historia que inspire, dar ánimos o en terapia y coaching con consentimiento. Para defenderte: en ventas agresivas, seminarios de «gurús» o discursos manipuladores.",
+          "author": "Milton H. Erickson (1901-1980), psiquiatra; Richard Bandler y John Grinder sistematizaron sus patrones como «modelo Milton» (1975)",
+          "errors": [
+            "Creer que estos patrones son magia o control mental: son herramientas de sugestión de efecto modesto y variable.",
+            "Usarlos sin consentimiento para que alguien haga algo contra su interés: eso es manipulación.",
+            "Exagerar las pausas y el tono hasta sonar raro: el otro lo nota y desconfía."
+          ],
+          "sources": [
+            "Richard Bandler y John Grinder (1975): «Patterns of the Hypnotic Techniques of Milton H. Erickson» (el modelo Milton)",
+            "Ernest Hilgard y André Weitzenhoffer (1959): la escala de susceptibilidad hipnótica de Stanford",
+            "Irving Kirsch, Guy Montgomery y Guy Sapirstein (1995) y Guy Montgomery y colaboradores (2000): la hipnosis como ayuda en terapia y contra el dolor",
+            "Tomasz Witkowski (2010): revisión de la evidencia sobre la programación neurolingüística (PNL)",
+            "Cerebro · nlm-afin-arte-persuasion-espionaje-tanda2 (las frases de Milton y las reglas de los comandos incrustados según Chase Hughes)",
+            "Cerebro · nlm-afin-arte-persuasion-generico-tanda4 (la hipnosis no es control mental: atención enfocada y sugestión)",
+            "Cerebro · sop-tacticas-de-manipulacion-avanzadas (la familia del doble vínculo)"
+          ]
+        },
+        {
+          "id": "pe_compliance_sequences",
+          "title": "Secuencias del «sí»: pie en la puerta, bola baja y «pero eres libre»",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/pe_compliance_sequences.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una escalera de piedra oscura que sube hacia una puerta iluminada. Viñeta 1: una persona está al pie de la escalera. Viñeta 2: una mano le ofrece un papel pequeño y lo firma. Viñeta 3: sube un escalón. Viñeta 4: la mano le ofrece un papel algo más grande y lo firma. Viñeta 5: sube otro escalón. Viñeta 6: la mano le ofrece un papel enorme. Viñeta 7: la persona se detiene y mira hacia abajo, a todos los escalones que ya subió. Viñeta 8: mira el papel enorme pensativa. Viñeta 9: deja el papel enorme en el suelo y se cruza de brazos con calma.",
+          "theory": [
+            "Pie en la puerta. Jonathan Freedman y Scott Fraser (1966) pidieron a vecinos de California que pusieran un cartel enorme y feo de «conduce con cuidado» en su jardín. Solo aceptó el 17 %. Pero a quienes dos semanas antes habían aceptado poner una pegatina pequeña, aceptaron el 76 %. Al decir el primer «sí», la persona empieza a verse como «alguien que colabora en esto» y quiere ser coherente.",
+            "La bola baja. Robert Cialdini y colaboradores (1978) pidieron a estudiantes participar en un experimento. Si se les decía de entrada que era a las 7 de la mañana, aceptaba el 24 %. Si primero aceptaban y DESPUÉS se les decía la hora, el 56 % mantenía su palabra. Es el truco del concesionario: aceptas un precio y luego «el jefe no lo aprueba» o aparecen gastos. Ya te has comprometido y te cuesta echarte atrás.",
+            "«Pero eres libre». Nicolas Guéguen y Alexandre Pascual (2000) pidieron dinero para el autobús por la calle. Al añadir «pero eres libre de aceptar o no», las donaciones se multiplicaron. Christopher Carpenter (2013) revisó 42 estudios con más de 22.000 personas: recordar la libertad de decir que no duplica, de media, la probabilidad de que digan que sí. Es honesto y funciona porque quita la sensación de presión.",
+            "Y no es todo. Jerry Burger (1986) vendía pasteles en un puesto: si al preguntar el precio decían «75 céntimos… y además le damos dos galletas», vendían más que ofreciendo pastel y galletas juntos por 75 desde el principio. Añadir algo DESPUÉS de dar el precio parece una concesión. Lo ves en cada teletienda: «¡Y si llama ahora, le regalamos otro!».",
+            "Etiquetar y preguntar antes. Robert Kraut (1973) vio que a quienes se les decía «usted es una persona generosa» después de donar, donaban más la vez siguiente. Steven Sherman (1980) descubrió que preguntar a alguien «¿colaborarías tres horas como voluntario?» hacía que luego colaborara mucho más (efecto de la mera pregunta). Y en el «pie en la boca» (Daniel Howard, 1990) primero te preguntan «¿cómo estás hoy?»: si respondes «bien», cuesta más negarte a ayudar a quien no lo está.",
+            "Ética y defensa. Todas estas secuencias funcionan por nuestra necesidad de ser coherentes. Úsalas para lo que el otro también querría (empezar a hacer ejercicio con un paso pequeño, dar la libertad real de decir que no). Para defenderte: evalúa cada petición como si fuera la primera («¿aceptaría esto si me lo pidieran de golpe?») y, si las condiciones cambian después de tu «sí», tienes derecho a reconsiderarlo."
+          ],
+          "protocol": [
+            "Piensa en algo grande que quieras pedir a alguien. Diseña un primer paso pequeño y real que tenga sentido por sí mismo.",
+            "Añade «pero eres totalmente libre de decir que no» a tres peticiones esta semana y anota las respuestas.",
+            "Repasa tus últimas compras grandes: ¿hubo algún precio o condición que cambió después de que dijeras que sí? Escribe qué harías hoy.",
+            "Mira diez minutos de teletienda o anuncios de ofertas y apunta cuántas veces aparece el «¡y no es todo!».",
+            "Ensaya la pregunta de defensa: «¿Aceptaría esto si me lo pidieran así desde el principio?», y úsala antes de tu próxima firma o compra."
+          ],
+          "drills": [
+            {
+              "scenario": "En un concesionario aceptas un coche por 15.000 €. Al ir a firmar, el vendedor vuelve: «El jefe no aprueba el descuento, serán 15.900 €, pero ya está todo preparado».",
+              "question": "¿Qué técnica es?",
+              "options": [
+                "La bola baja: consiguen tu compromiso con un precio y luego lo empeoran, confiando en que no te eches atrás.",
+                "Pie en la puerta.",
+                "Una negociación justa."
+              ],
+              "correct_index": 0,
+              "explanation": "Las condiciones cambiaron después del «sí». Evalúa los 15.900 € como si fuera la primera oferta."
+            },
+            {
+              "scenario": "Una ONG te pide primero firmar una petición online. Una semana después te piden hacerte socio con una cuota mensual.",
+              "question": "¿Qué secuencia usan?",
+              "options": [
+                "Pie en la puerta: un primer «sí» pequeño hace que te veas como colaborador y aceptes uno mayor.",
+                "Puerta en la cara.",
+                "La bola baja."
+              ],
+              "correct_index": 0,
+              "explanation": "Freedman y Fraser: tras el primer compromiso, queremos ser coherentes con la imagen que tenemos de nosotros."
+            },
+            {
+              "scenario": "Quieres pedir a un compañero que te cubra un turno sin que se sienta presionado.",
+              "question": "¿Qué frase lo hace más probable y además es honesta?",
+              "options": [
+                "«¿Podrías cubrirme el sábado? Y de verdad, eres libre de decir que no si no te viene bien.»",
+                "«Tienes que cubrirme el sábado, me lo debes.»",
+                "«Seguro que no te importa cubrirme, ¿verdad?»"
+              ],
+              "correct_index": 0,
+              "explanation": "Recordar la libertad de negarse duplica de media los «sí» (Carpenter, 2013) y no presiona."
+            },
+            {
+              "scenario": "Por teléfono te preguntan: «¿Cómo se encuentra hoy?». Respondes «bien, gracias». Entonces: «Me alegro. Hay familias que hoy no pueden decir lo mismo…».",
+              "question": "¿Qué técnica es?",
+              "options": [
+                "El «pie en la boca»: tu respuesta positiva hace que te cueste más negarte a ayudar.",
+                "Escucha activa por parte del operador.",
+                "Una pregunta calibrada."
+              ],
+              "correct_index": 0,
+              "explanation": "Daniel Howard (1990): tras decir que estás bien, negarte a ayudar a quien no lo está parece incoherente."
+            }
+          ],
+          "icon": "pe_compliance_sequences",
+          "essence": "El orden de las peticiones importa tanto como la petición. Un «sí» pequeño prepara uno grande, un precio que sube después de aceptar casi siempre se acepta, y recordar «eres libre de decir que no» duplica las respuestas positivas.",
+          "purpose": "Para pedir favores, conseguir colaboración o vender de forma honesta, y para darte cuenta cuando alguien te lleva paso a paso hacia algo que no habrías aceptado de golpe.",
+          "when": "Al pedir ayuda, en ventas y recaudación, al motivar a alguien a empezar un hábito. Para defenderte: cuando te piden «solo un momento», cuando cambian las condiciones después de que dijiste que sí o cuando te hacen opinar sobre ti mismo antes de pedirte algo.",
+          "author": "Jonathan Freedman y Scott Fraser (1966); Robert Cialdini y colaboradores (1975 y 1978); Nicolas Guéguen y Alexandre Pascual (2000)",
+          "errors": [
+            "Usar el primer paso pequeño como trampa para algo que el otro nunca querría.",
+            "Decir «eres libre» y luego presionar: se convierte en una frase vacía y se nota.",
+            "Mantener un «sí» solo por coherencia cuando las condiciones han cambiado."
+          ],
+          "sources": [
+            "Jonathan Freedman y Scott Fraser (1966): el pie en la puerta",
+            "Robert Cialdini, John Cacioppo, Rodney Bassett y John Miller (1978): la técnica de la bola baja",
+            "Nicolas Guéguen y Alexandre Pascual (2000) y Christopher Carpenter (2013, metaanálisis de 42 estudios): «pero eres libre»",
+            "Jerry Burger (1986): la técnica «y no es todo»",
+            "Robert Kraut (1973), Steven Sherman (1980) y Daniel Howard (1990): etiquetar, la mera pregunta y el pie en la boca",
+            "Cerebro · nlm-afin-arte-persuasion-darkpsych-tanda1 (pie en la puerta y efecto del pie en la boca)",
+            "Cerebro · sop-catalogo-de-tacticas-de-manipulacion-y-sesgos-cognitivos (puerta en la cara, pie en la puerta y lowball)"
+          ]
+        },
+        {
+          "id": "pe_chase_hughes",
+          "title": "Chase Hughes: comodidad, autoridad y acuerdos de identidad",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/pe_chase_hughes.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una sala de reuniones en penumbra con una mesa larga. Viñeta 1: una persona entra con paso tranquilo y las manos a la vista. Viñeta 2: se sienta con los hombros relajados. Viñeta 3: alguien al otro lado de la mesa la mira con los brazos cruzados. Viñeta 4: la persona tranquila hace una pausa larga, sin moverse. Viñeta 5: el otro descruza los brazos. Viñeta 6: la persona tranquila habla señalando suavemente al otro con la palma abierta. Viñeta 7: el otro se lleva la mano al pecho, como diciendo «yo soy así». Viñeta 8: el otro asiente con orgullo. Viñeta 9: una pequeña insignia dorada brilla en la solapa del otro.",
+          "theory": [
+            "Chase Hughes sirvió 20 años en la Marina de EE. UU. y forma a militares, policías y empresas en análisis de comportamiento e influencia. Escribió «The Ellipsis Manual» (2017) y «Six-Minute X-Ray» (2020). Su primera regla: toda conversación debería tener un objetivo, aunque sea tan simple como «que esta persona salga sintiéndose genial». Sin objetivo no sabes si vas bien o mal.",
+            "Comodidad primero. Según Hughes, la mayor parte de lo que transmitimos al conocer a alguien es no verbal: postura relajada, manos visibles, ritmo pausado, no invadir su espacio. Una persona que se siente incómoda o amenazada no procesa nada de lo que le dices; solo quiere irse. Antes de influir, baja la tensión.",
+            "Autoridad sobre ti, no sobre el otro. Hughes insiste: «autoridad no sobre los demás, sino sobre uno mismo». Es la sensación de que estás en control de ti: no tienes prisa, no buscas aprobación, no te justificas de más, toleras el silencio. Él lo resume como ser «dominante sin ser dominador». Si un niño de ocho años te insulta no te afecta porque no tiene autoridad; si la tiene alguien que se muestra sereno, sus palabras pesan.",
+            "Acuerdos de identidad. En vez de convencer de una idea, consigue que el otro diga (o piense) «soy el tipo de persona que…». «Tú eres de los que leen la letra pequeña, ¿verdad?» hace que la persona actúe como alguien que la lee. Funciona también al revés, separando: «hay gente que se queja sin proponer nada; tú no eres así». Defendemos nuestra identidad mucho más que nuestras opiniones (es la misma coherencia que en el pie en la puerta).",
+            "Preparar el terreno (priming). La persuasión no empieza en el momento de pedir, sino antes. Si en la conversación aparecen palabras e ideas relacionadas con lo que vas a pedir (ayuda, equipo, confianza), la petición encaja mejor. Hughes añade la «expectativa»: la gente tiende a comportarse según lo que perciben que se espera de ella. Si tratas a alguien como capaz, suele estar a la altura (efecto Pigmalión, Rosenthal y Jacobson, 1968).",
+            "Con espíritu crítico. Hughes es muy conocido en internet y hace afirmaciones espectaculares (como que podría hipnotizar a alguien para cometer un crimen en 40 minutos) que no están publicadas ni comprobadas en estudios científicos. Lo útil son las ideas que coinciden con la psicología: la comodidad, la coherencia con la identidad, la expectativa. Quédate con eso, y úsalo para ayudar, no para dominar."
+          ],
+          "protocol": [
+            "Antes de tu próxima reunión o cita, escribe en una frase el objetivo de la conversación (por ejemplo: «que salga con ganas de probar el proyecto»).",
+            "Revisa tu comodidad no verbal: hombros bajos, manos a la vista, ritmo lento. Pídele a alguien que te observe en una conversación y te diga qué transmites.",
+            "Practica la autoridad sobre ti: en tres conversaciones, no te justifiques más de una vez y aguanta un silencio sin rellenarlo.",
+            "Prepara un acuerdo de identidad honesto para alguien que quieres motivar («tú eres de los que no dejan las cosas a medias») y fíjate cómo reacciona.",
+            "Busca en un discurso o anuncio una frase de identidad («la gente como tú…», «los que de verdad quieren a su familia…») y escribe qué intenta conseguir."
+          ],
+          "drills": [
+            {
+              "scenario": "Quieres que un compañero revise mejor su trabajo. Él suele presumir de ser muy profesional.",
+              "question": "¿Qué frase es un acuerdo de identidad?",
+              "options": [
+                "«Tú eres de los que no entregan nada sin revisarlo dos veces, ¿verdad?»",
+                "«Tienes que revisar mejor tu trabajo.»",
+                "«¿Por qué no revisas lo que entregas?»"
+              ],
+              "correct_index": 0,
+              "explanation": "La persona actúa para ser coherente con la identidad que acepta. La orden directa genera resistencia."
+            },
+            {
+              "scenario": "En una reunión, alguien interrumpe con un comentario cortante. El presentador hace una pausa, sonríe sin tensión y sigue al mismo ritmo.",
+              "question": "¿Qué está mostrando, según Hughes?",
+              "options": [
+                "Autoridad sobre sí mismo: no necesita aprobación ni defenderse, y eso le da más peso a lo que dice.",
+                "Debilidad, porque no responde.",
+                "Que no ha oído el comentario."
+              ],
+              "correct_index": 0,
+              "explanation": "Ser «dominante sin ser dominador»: el control de uno mismo transmite más autoridad que imponerse."
+            },
+            {
+              "scenario": "Un vendedor te dice: «Se nota que eres alguien que valora la calidad, no de los que compran lo más barato y luego se arrepienten».",
+              "question": "¿Qué técnica es y qué haces?",
+              "options": [
+                "Un acuerdo de identidad con separación: te ofrece una identidad halagadora para que compres lo caro. Decide por el producto, no por la etiqueta.",
+                "Un cumplido sin intención.",
+                "Escucha activa."
+              ],
+              "correct_index": 0,
+              "explanation": "Reconocer la etiqueta te permite separar tu identidad de la compra."
+            },
+            {
+              "scenario": "Un vídeo afirma que Chase Hughes puede hipnotizar a cualquiera para cometer un crimen en 40 minutos.",
+              "question": "¿Cómo lo valoras?",
+              "options": [
+                "Como una afirmación espectacular sin pruebas publicadas; la ciencia de la hipnosis no respalda el control de la voluntad.",
+                "Como un hecho demostrado, porque es un experto.",
+                "Como prueba de que la hipnosis es peligrosa para todos."
+              ],
+              "correct_index": 0,
+              "explanation": "La autoridad de una persona no sustituye a la evidencia. Separa lo comprobado de lo espectacular."
+            }
+          ],
+          "icon": "pe_chase_hughes",
+          "essence": "Toda conversación tiene un objetivo. Primero haz que el otro se sienta cómodo, luego muestra autoridad sobre ti mismo (no sobre él) y al final consigue que diga «soy el tipo de persona que…». La gente defiende lo que cree que es, mucho más que lo que le dicen.",
+          "purpose": "Para influir de forma tranquila en reuniones, ventas, equipos o la vida diaria: que te tomen en serio sin imponerte y que el otro actúe por coherencia con su propia identidad.",
+          "when": "En una presentación, al liderar un equipo, al pedir un cambio de hábito, en entrevistas y negociaciones. También para entender por qué ciertos líderes, vendedores o sectas consiguen tanto compromiso.",
+          "author": "Chase Hughes, exmilitar de la Marina de EE. UU. y formador en análisis de comportamiento («The Ellipsis Manual», 2017; «Six-Minute X-Ray», 2020)",
+          "errors": [
+            "Confundir autoridad con dominar o humillar al otro: genera resistencia y deja de ser influencia.",
+            "Usar etiquetas de identidad falsas o halagos vacíos: si no son verdad, el otro lo nota.",
+            "Creerse todas las afirmaciones espectaculares de los gurús de la influencia sin pedir pruebas."
+          ],
+          "sources": [
+            "Chase Hughes (2017): «The Ellipsis Manual» y (2020) «Six-Minute X-Ray»",
+            "Robert Rosenthal y Lenore Jacobson (1968): el efecto Pigmalión (las expectativas cambian el rendimiento)",
+            "Christopher Bryan y colaboradores (2011): pedir «ser votante» en vez de «votar» aumentó la participación (identidad frente a acción)",
+            "Cerebro · sop-control-de-la-conversacion (objetivo en cada conversación, acuerdos de identidad y priming)",
+            "Cerebro · sop-manipulation-expert-how-to-control-any-conversation-and-read-their-mind-instantly (autoridad sobre uno mismo, según Chase Hughes)"
+          ]
+        },
+        {
+          "id": "pe_needs_map",
+          "title": "El mapa de necesidades: qué busca cada persona al hablar",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/pe_needs_map.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una persona de pie en el centro de una sala oscura, con seis pequeños símbolos dorados flotando en círculo a su alrededor: una corona, un círculo de manos, un pulgar arriba, una bombilla, un corazón vendado y un brazo fuerte. Viñeta 1: la persona habla con un gesto orgulloso. Viñeta 2: la corona dorada brilla más que los demás símbolos. Viñeta 3: otra persona frente a ella escucha. Viñeta 4: la que escucha hace un gesto de aplauso suave. Viñeta 5: la corona brilla aún más y la primera persona sonríe. Viñeta 6: aparece una tercera persona que levanta un brazo presumiendo. Viñeta 7: la corona se apaga. Viñeta 8: la primera persona se da la vuelta, molesta. Viñeta 9: la que escuchaba mira la corona apagada con atención.",
+          "theory": [
+            "Chase Hughes propone que, en sociedad, cada persona tiende a buscar sobre todo una o dos necesidades. Las tres más comunes, según él, son: significancia (sentirse importante), aceptación (sentirse parte del grupo) y aprobación (que le digan que lo hace bien). En su manual añade otras tres: inteligencia (que le vean listo), compasión o lástima (que reconozcan lo que sufre) y fuerza o poder (que le vean capaz y resistente).",
+            "Cómo se detectan. Escucha de qué habla la persona y cómo. Significancia: cifras, logros, contactos importantes («el mes pasado facturamos…»). Aceptación: «nosotros», el grupo, encajar, miedo a quedar fuera. Aprobación: pide opinión, «¿lo hice bien?», se disculpa. Inteligencia: datos, matices, corrige a otros. Compasión: cuenta problemas, cansancio, injusticias. Fuerza: cuenta lo que aguantó, lo que superó solo.",
+            "No le robes la necesidad. El error más común: alguien cuenta con orgullo que ha vendido 10 millones y tú contestas que tú vendiste 15. Le acabas de quitar justo lo que buscaba (sentirse importante) y, según Hughes, esa persona se alejará de ti. Lo mismo si alguien busca compasión y le respondes «eso no es nada, a mí me pasó algo peor».",
+            "Dale lo que busca, con honestidad. A quien busca significancia, interés por sus logros («¿cómo lo conseguiste?»). A quien busca aceptación, incluirle («tú eres de los nuestros»). A quien busca aprobación, reconocimiento concreto. A quien busca inteligencia, pídele su opinión experta. A quien busca compasión, valida su dificultad. A quien busca fuerza, reconoce lo que ha superado. No es adular: es elegir qué parte verdadera destacar.",
+            "La base científica. La psicología confirma que pertenecer y ser valorado son necesidades humanas básicas: Roy Baumeister y Mark Leary (1995) mostraron que la «necesidad de pertenecer» influye en casi todo lo que hacemos, y Abraham Maslow (1943) ya situó la estima y la pertenencia como motores principales. La clasificación concreta de seis necesidades de Hughes es una herramienta práctica, no un test científico validado: úsala como hipótesis que compruebas escuchando.",
+            "Defensa. Los manipuladores, los estafadores y las sectas buscan exactamente esto: encuentran qué te falta (importancia, grupo, aprobación) y te lo dan en exceso para crear dependencia. Si alguien a quien conoces poco parece darte justo lo que más necesitas, en grandes cantidades, pregúntate qué pide a cambio."
+          ],
+          "protocol": [
+            "Piensa en cinco personas cercanas y escribe qué necesidad parece predominar en cada una y qué frases te lo hacen pensar.",
+            "En tu próxima conversación, escucha sin hablar de ti los primeros minutos y adivina la necesidad principal del otro.",
+            "Durante una semana, cada vez que alguien te cuente un logro o un problema, resiste la tentación de contar el tuyo. Haz una pregunta sobre lo suyo.",
+            "Elige a alguien difícil (un compañero, un familiar) y prepara una frase honesta que le dé lo que busca. Úsala y anota su reacción.",
+            "Repasa una relación que se enfrió: ¿le quitaste sin querer alguna necesidad (le corregiste en público, superaste su historia)?"
+          ],
+          "drills": [
+            {
+              "scenario": "Un compañero cuenta en la comida: «Este trimestre cerré el contrato más grande de la empresa, el director me llamó para felicitarme».",
+              "question": "¿Qué necesidad parece buscar y cómo respondes?",
+              "options": [
+                "Significancia: «¡Enhorabuena! ¿Cómo conseguiste cerrar algo así?».",
+                "Aceptación: «Tranquilo, aquí todos te queremos igual».",
+                "Le cuentas que tú cerraste uno más grande el año pasado."
+              ],
+              "correct_index": 0,
+              "explanation": "Habla de logros y reconocimiento de alguien importante. Superar su historia le quitaría justo lo que busca."
+            },
+            {
+              "scenario": "Tu tía siempre termina las conversaciones con «yo ya no puedo más, nadie sabe lo que aguanto».",
+              "question": "¿Qué necesidad aparece y qué respuesta la atiende?",
+              "options": [
+                "Compasión: «Debe de ser muy duro llevar todo eso tú sola».",
+                "Inteligencia: «¿Qué opinas tú de la situación económica?».",
+                "«Hay gente que está mucho peor.»"
+              ],
+              "correct_index": 0,
+              "explanation": "Validar su dificultad atiende la necesidad. Minimizarla la hace sentirse más sola y repetirá la queja."
+            },
+            {
+              "scenario": "Un nuevo miembro del equipo pregunta a menudo «¿lo he hecho bien?» y pide perdón por todo.",
+              "question": "¿Qué necesidad predomina?",
+              "options": [
+                "Aprobación: le ayuda un reconocimiento concreto y sincero de lo que hace bien.",
+                "Poder: quiere mandar en el equipo.",
+                "Significancia: quiere ser el más importante."
+              ],
+              "correct_index": 0,
+              "explanation": "Las preguntas de confirmación y las disculpas son señales típicas de búsqueda de aprobación."
+            },
+            {
+              "scenario": "Alguien a quien conociste hace dos semanas te dice constantemente que eres especial, que nadie te entiende como él y que su grupo es tu verdadera familia.",
+              "question": "¿Qué conviene pensar?",
+              "options": [
+                "Que puede estar explotando tus necesidades de aceptación y significancia; observa qué te pide a cambio.",
+                "Que por fin has encontrado a alguien que te entiende.",
+                "Que es una persona sin interés en nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Dar en exceso justo lo que alguien necesita es una técnica de captación clásica."
+            }
+          ],
+          "icon": "pe_needs_map",
+          "essence": "Detrás de lo que alguien cuenta casi siempre hay una necesidad: sentirse importante, aceptado, aprobado, inteligente, fuerte o comprendido en su dolor. Descúbrela y dásela con honestidad; si se la quitas, pierdes a esa persona.",
+          "purpose": "Para conectar rápido con cualquiera, saber qué tipo de reconocimiento valora y no cometer el error de quitarle justo lo que busca (por ejemplo, superar su historia con la tuya).",
+          "when": "Al conocer a alguien, con clientes, jefes, compañeros o familiares difíciles, y cuando una conversación se tuerce sin motivo aparente.",
+          "author": "Chase Hughes (mapa de necesidades de «The Ellipsis Manual», 2017); base científica: Roy Baumeister y Mark Leary (1995), Abraham Maslow (1943)",
+          "errors": [
+            "Superar la historia del otro con la tuya: le quitas la necesidad que buscaba satisfacer.",
+            "Adular con elogios falsos: eso no es dar lo que busca, es manipular, y se nota.",
+            "Tratar el mapa como un diagnóstico fijo: es una hipótesis que compruebas escuchando."
+          ],
+          "sources": [
+            "Chase Hughes (2017): «The Ellipsis Manual» (el mapa de seis necesidades)",
+            "Roy Baumeister y Mark Leary (1995): la necesidad de pertenecer como motivación humana fundamental",
+            "Abraham Maslow (1943): «Una teoría de la motivación humana»",
+            "Cerebro · sop-manipulation-expert-how-to-control-any-conversation-and-read-their-mind-instantly (significancia, aceptación y aprobación, y no quitarle al otro su necesidad)",
+            "Cerebro · sop-control-de-la-conversacion (objetivo de la conversación y que el otro se sienta bien)",
+            "Cerebro · sop-influencia-reclutamiento-y-lealtad (cómo se explotan las necesidades para captar)"
+          ]
+        },
+        {
+          "id": "pe_framing",
+          "title": "Encuadre y contraste: la misma verdad contada de otra forma",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/pe_framing.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Un mismo vaso de agua lleno hasta la mitad sobre una mesa oscura, con un marco de cuadro dorado delante. Viñeta 1: el vaso dentro de un marco dorado brillante y una mano que lo señala. Viñeta 2: una persona lo mira y sonríe. Viñeta 3: la mano cambia el marco por uno negro y roto. Viñeta 4: la misma persona mira el mismo vaso y frunce el ceño. Viñeta 5: la mano quita el marco por completo. Viñeta 6: la persona mira el vaso desnudo con atención. Viñeta 7: saca una regla y mide el agua. Viñeta 8: anota algo en una libreta. Viñeta 9: el vaso solo, iluminado, sin ningún marco.",
+          "theory": [
+            "El experimento clásico. Amos Tversky y Daniel Kahneman (1981) plantearon una epidemia que matará a 600 personas. Con el plan A «se salvan 200»; con el B hay un tercio de probabilidad de salvar a los 600. El 72 % eligió A. A otro grupo le dijeron lo mismo así: con el plan A «mueren 400». Solo el 22 % eligió A. Los números son idénticos: lo único que cambió fue hablar de vidas salvadas o de muertes.",
+            "Ganar o perder. Perder nos duele más o menos el doble de lo que nos alegra ganar lo mismo (aversión a la pérdida, Kahneman y Tversky, 1979). Por eso «si no aíslas tu casa, pierdes 300 € al año» convence más que «si aíslas tu casa, ahorras 300 € al año». Para que alguien haga algo preventivo, suele funcionar mejor señalar lo que pierde; para algo nuevo que dé miedo, lo que gana.",
+            "Atributos positivos o negativos. Irwin Levin y Gary Gaeth (1988) dieron a probar la misma carne picada: etiquetada «75 % magra», la gente la valoraba mejor (más sabrosa y menos grasienta) que etiquetada «25 % grasa». Un tratamiento con «90 % de éxito» se acepta más que uno con «10 % de fracaso», aunque sea el mismo.",
+            "El contraste y el señuelo. Juzgamos comparando. Después de ver un traje de 900 €, uno de 200 € parece barato. Joel Huber, John Payne y Christopher Puto (1982) descubrieron el efecto señuelo: añadir una opción peor que nadie elige hace que una de las otras parezca mejor. Dan Ariely lo mostró con una revista: suscripción web 59 $, papel 125 $, papel + web 125 $. El «papel solo» no lo quería nadie, pero hacía que «papel + web» pareciera un regalo.",
+            "Encuadre en las palabras. Llamar a algo «ajuste» o «recorte», «inversión» o «gasto», «daño colateral» o «víctimas civiles» cambia cómo nos sentimos antes de pensar. Hablar de «nosotros» frente a un problema común («¿cómo lo resolvemos?») en vez de «tú contra mí» convierte una discusión en colaboración. Elegir las palabras es elegir el marco.",
+            "Ética y defensa. Encuadrar es inevitable: toda frase tiene un marco. La línea ética está en no ocultar información relevante ni usar el marco para que alguien decida contra su interés. Defensa: dale la vuelta a cada cifra («si el 90 % sobrevive, ¿cuántos mueren?»), compara siempre con la opción de no hacer nada, quita mentalmente la opción señuelo y busca el número absoluto detrás del porcentaje."
+          ],
+          "protocol": [
+            "Busca tres titulares con cifras y reescríbelos con el marco contrario (de ganancia a pérdida o al revés). Fíjate en cómo cambia tu reacción.",
+            "Antes de tu próxima compra con varias opciones de precio, identifica si hay un señuelo: una opción que nadie elegiría y que solo sirve para que otra parezca mejor.",
+            "Prepara una propuesta para alguien en dos versiones (lo que gana si acepta y lo que pierde si no) y decide cuál es más honesta y útil para esa persona.",
+            "En tu próxima discusión, cambia una frase de «tú siempre…» por «¿cómo podemos resolver esto?» y observa qué pasa.",
+            "Durante una semana, cada vez que leas un porcentaje en un anuncio, calcula el número contrario y el número absoluto."
+          ],
+          "drills": [
+            {
+              "scenario": "Un médico te ofrece una operación con «un 90 % de supervivencia». Otro médico describe la misma operación como «un 10 % de mortalidad».",
+              "question": "¿Qué está pasando?",
+              "options": [
+                "Es el mismo dato con dos encuadres: el positivo suele hacer que más gente acepte, aunque el riesgo sea idéntico.",
+                "El primer médico ofrece una operación más segura.",
+                "El segundo médico miente."
+              ],
+              "correct_index": 0,
+              "explanation": "Tversky y Kahneman: cambiar el marco cambia la decisión aunque los números sean los mismos."
+            },
+            {
+              "scenario": "Un plan de suscripción: básico 10 €, premium 25 € y «premium sin soporte» 24 €.",
+              "question": "¿Para qué sirve probablemente la opción de 24 €?",
+              "options": [
+                "Es un señuelo: nadie la quiere, pero hace que el premium de 25 € parezca una ganga.",
+                "Para quien no necesita soporte.",
+                "Es un error de la empresa."
+              ],
+              "correct_index": 0,
+              "explanation": "El efecto señuelo (Huber, Payne y Puto, 1982): una opción peor cambia cómo vemos las demás."
+            },
+            {
+              "scenario": "Quieres convencer a tu padre de que se revise la tensión, algo que lleva meses aplazando.",
+              "question": "¿Qué encuadre suele funcionar mejor para algo preventivo?",
+              "options": [
+                "Lo que puede perder si no lo hace («si se te escapa a tiempo, te puedes ahorrar un susto serio»), dicho con cariño y sin exagerar.",
+                "Solo los beneficios más abstractos («es bueno para la salud»).",
+                "No mencionar nada y esperar."
+              ],
+              "correct_index": 0,
+              "explanation": "La aversión a la pérdida hace que lo que se pierde pese más. Debe ser verdad y no un susto inventado."
+            },
+            {
+              "scenario": "En una tienda ves primero un abrigo de 800 € y justo al lado uno de 250 € que, de pronto, te parece «baratísimo».",
+              "question": "¿Qué efecto has sufrido?",
+              "options": [
+                "El contraste: el precio alto anterior hace que el siguiente parezca bajo. Compáralo con lo que pensabas gastar.",
+                "Has encontrado una ganga de verdad.",
+                "El abrigo de 250 € es de mejor calidad."
+              ],
+              "correct_index": 0,
+              "explanation": "Juzgamos comparando. Tu referencia debería ser tu presupuesto, no el precio que te pusieron delante."
+            }
+          ],
+          "icon": "pe_framing",
+          "essence": "La forma de presentar un dato cambia la decisión aunque el dato sea idéntico: «90 % de supervivencia» no suena igual que «10 % de mortalidad». Elige el marco con honestidad y, cuando te lo hagan, dale la vuelta para ver el dato desnudo.",
+          "purpose": "Para comunicar ideas de forma que se entiendan y motiven, y para que no te cambien una decisión solo por cómo te pintan las cifras.",
+          "when": "Al presentar una propuesta, un precio, un riesgo médico o una mala noticia. Para defenderte: ante ofertas, titulares, encuestas, discursos políticos y cualquier cifra con adjetivos.",
+          "author": "Amos Tversky y Daniel Kahneman (1981, el problema de la enfermedad asiática); Irwin Levin y Gary Gaeth (1988); Joel Huber, John Payne y Christopher Puto (1982, el señuelo)",
+          "errors": [
+            "Creer que existe una forma «neutra» de contar algo: siempre hay un marco; elígelo con honestidad.",
+            "Usar el encuadre para esconder un dato importante: deja de ser comunicar y pasa a ser manipular.",
+            "Decidir con la cifra tal como te la presentan, sin darle la vuelta ni buscar el número absoluto."
+          ],
+          "sources": [
+            "Amos Tversky y Daniel Kahneman (1981): «The Framing of Decisions and the Psychology of Choice» (el problema de la enfermedad asiática)",
+            "Daniel Kahneman y Amos Tversky (1979): la teoría de las perspectivas y la aversión a la pérdida",
+            "Irwin Levin y Gary Gaeth (1988): «75 % magra» frente a «25 % grasa»",
+            "Joel Huber, John Payne y Christopher Puto (1982): el efecto señuelo; Dan Ariely (2008): «Las trampas del deseo»",
+            "Cerebro · sop-tacticas-de-manipulacion-avanzadas (el framing: el mismo hecho con palabras distintas produce reacciones opuestas)",
+            "Cerebro · sop-catalogo-de-tacticas-de-manipulacion-y-sesgos-cognitivos (el anclaje y los sesgos como palanca de persuasión)",
+            "Cerebro · nlm-afin-arte-persuasion-generico-tanda6 (hablar en «nosotros» para que el otro deje de defenderse)"
+          ]
+        },
+        {
+          "id": "pe_storytelling",
+          "title": "Persuadir con historias: una persona vale más que mil cifras",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/pe_storytelling.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una persona sentada junto a una pequeña hoguera en la noche contando algo a un grupo de oyentes en penumbra. Viñeta 1: la persona empieza a hablar con un gesto amplio. Viñeta 2: los oyentes la miran con los brazos cruzados. Viñeta 3: del humo de la hoguera surge la silueta dorada de un pequeño personaje caminando. Viñeta 4: la silueta tropieza con una roca enorme. Viñeta 5: los oyentes descruzan los brazos y se inclinan hacia delante. Viñeta 6: la silueta escala la roca con esfuerzo. Viñeta 7: llega a la cima y levanta los brazos. Viñeta 8: un oyente se lleva la mano al pecho, emocionado. Viñeta 9: el fuego ilumina todas las caras, atentas y unidas.",
+          "theory": [
+            "El transporte narrativo. Melanie Green y Timothy Brock (2000) comprobaron que, cuando una persona se mete de lleno en una historia (se imagina las escenas, siente lo que sienten los personajes), sus opiniones cambian hacia lo que cuenta la historia y deja de buscar fallos. Es como viajar a otro mundo: mientras estás dentro, bajas la guardia. Por eso un relato convence a gente que rechazaría el mismo argumento dicho en forma de lista.",
+            "Una persona, no una multitud. Deborah Small, George Loewenstein y Paul Slovic (2007) pidieron donaciones de dos formas: con la historia de Rokia, una niña de Malí de siete años con nombre y foto, o con cifras sobre millones de personas con hambre. Con Rokia, la gente donaba más del doble. Y lo más sorprendente: si junto a Rokia ponían las cifras, la donación bajaba. Paul Slovic lo resume: cuantos más son, menos sentimos.",
+            "Una estructura sencilla. Casi todas las historias que funcionan siguen el mismo esqueleto: alguien con quien te identificas, que quiere algo, se encuentra con un problema, lucha, y algo cambia. La «espina de la historia» que se usa en los estudios de animación lo resume: «Érase una vez… Cada día… Hasta que un día… Por eso… Por eso… Hasta que finalmente…». Si tu historia no tiene un problema, no es una historia: es un informe.",
+            "Detalles concretos de los sentidos. «Llegó tarde» no se ve; «entró empapado, con la corbata torcida y el móvil sin batería» sí. Los detalles concretos ayudan a imaginar, y lo que se imagina se siente y se recuerda. Un solo detalle bien elegido vale más que muchos adjetivos.",
+            "Las historias que nos contamos. La psicología de la identidad narrativa (Dan McAdams) muestra que cada persona entiende su vida como una historia, y que quienes cuentan su vida como una historia de superación suelen tener más bienestar. Para persuadir de verdad, conecta tu propuesta con la historia que el otro ya se cuenta de sí mismo («tú siempre has sido de los que…»). Los mitos de todas las culturas repiten los mismos personajes: el héroe, el guía, la sombra.",
+            "Ética y defensa. Las historias pueden explicar una verdad o tapar un dato. Las estafas, las sectas y la propaganda usan testimonios emocionantes para que no mires las cifras. Defensa: cuando una historia te emocione, pregúntate «¿esto es un caso o es lo habitual?», busca los datos de base y espera a que pase la emoción antes de decidir. Usarlas bien es ilustrar con un caso real lo que los datos ya dicen."
+          ],
+          "protocol": [
+            "Elige una idea que quieras transmitir esta semana y conviértela en una historia de un minuto con la espina: personaje, problema, lucha y cambio.",
+            "Reescribe una frase abstracta de tu trabajo o tus estudios con tres detalles concretos que se puedan ver, oír o tocar.",
+            "Mira un anuncio que te emocione y escribe la historia que cuenta y el dato que no te da.",
+            "Cuenta la misma propuesta a dos personas: a una con cifras y a otra con la historia de una persona concreta. Compara las reacciones.",
+            "Escribe en cinco líneas la historia que tú te cuentas de ti mismo. ¿Es de superación o de víctima? Prueba a reescribirla con lo que aprendiste."
+          ],
+          "drills": [
+            {
+              "scenario": "Una ONG prepara su campaña. Opción A: «8 millones de niños pasan hambre». Opción B: la historia de Aisha, de seis años, con su foto.",
+              "question": "¿Qué recauda más según la investigación?",
+              "options": [
+                "La historia de Aisha: una víctima identificable mueve más que una cifra enorme.",
+                "La cifra de 8 millones, porque muestra la gravedad.",
+                "Las dos juntas siempre recaudan más."
+              ],
+              "correct_index": 0,
+              "explanation": "Small, Loewenstein y Slovic (2007): añadir estadísticas a la historia incluso reducía las donaciones."
+            },
+            {
+              "scenario": "Tienes que presentar un proyecto y empiezas con: «El proyecto mejora la eficiencia operativa en un 12 %».",
+              "question": "¿Cómo lo harías más persuasivo?",
+              "options": [
+                "Contar el caso de una persona concreta del equipo que perdía dos horas al día y cómo le cambió, y después dar la cifra.",
+                "Añadir más porcentajes y gráficos.",
+                "Hablar más alto y con más seguridad."
+              ],
+              "correct_index": 0,
+              "explanation": "La historia hace imaginar y recordar; la cifra luego la confirma."
+            },
+            {
+              "scenario": "Ves un testimonio muy emotivo de alguien que se curó con un suplemento milagroso.",
+              "question": "¿Qué conviene preguntarse?",
+              "options": [
+                "«¿Es un caso aislado o lo habitual? ¿Qué dicen los datos de muchas personas?»",
+                "Nada: si la persona se curó, el suplemento funciona.",
+                "Si la persona parece sincera."
+              ],
+              "correct_index": 0,
+              "explanation": "Una historia emocionante puede tapar que no hay datos. Un caso no es una prueba."
+            },
+            {
+              "scenario": "Un amigo cuenta: «Llegué tarde a la entrevista». Otro cuenta: «Entré empapado por la lluvia, con la corbata torcida y el corazón a mil».",
+              "question": "¿Por qué el segundo relato se recuerda más?",
+              "options": [
+                "Por los detalles concretos de los sentidos: se puede imaginar la escena y se siente.",
+                "Porque es más largo.",
+                "Porque el segundo amigo exagera."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo que se imagina se siente y se recuerda. Un detalle concreto vale más que muchos adjetivos."
+            }
+          ],
+          "icon": "pe_storytelling",
+          "essence": "Las cifras informan, pero las historias mueven. Cuando alguien se mete en un relato, deja de buscar objeciones y siente lo que siente el personaje. Una persona concreta con nombre convence más que una estadística enorme.",
+          "purpose": "Para que tus ideas se recuerden y motiven: en presentaciones, ventas, clases, entrevistas de trabajo o al pedir ayuda. Y para darte cuenta cuando una historia emotiva está sustituyendo a los datos.",
+          "when": "Cuando quieres que alguien recuerde algo, cambie de opinión sin sentirse atacado o actúe. Para defenderte: ante anuncios, campañas, discursos políticos y testimonios que te emocionan antes de darte información.",
+          "author": "Melanie Green y Timothy Brock (2000, el transporte narrativo); Deborah Small, George Loewenstein y Paul Slovic (2007, la víctima identificable)",
+          "errors": [
+            "Contar una historia sin problema ni cambio: aburre y no mueve a nadie.",
+            "Usar historias para tapar datos que contradicen lo que quieres vender.",
+            "Dejarte llevar por un testimonio emotivo sin preguntar si es lo habitual."
+          ],
+          "sources": [
+            "Melanie Green y Timothy Brock (2000): el transporte narrativo y la persuasión",
+            "Deborah Small, George Loewenstein y Paul Slovic (2007): el efecto de la víctima identificable (el caso de Rokia)",
+            "Dan McAdams: la identidad narrativa",
+            "Emma Coats (2011): la espina de la historia de los guionistas de animación",
+            "Cerebro · nlm-afin-arte-persuasion-generico-tanda1 (la identidad como narrativa y los arquetipos que se repiten en las historias)",
+            "Cerebro · sop-tacticas-de-manipulacion-avanzadas (moldear la percepción con la narrativa)"
+          ]
+        }
+      ],
+      "icon": "pillar_persuasion",
+      "color": "#ff6b6b"
     }
   ]
 }

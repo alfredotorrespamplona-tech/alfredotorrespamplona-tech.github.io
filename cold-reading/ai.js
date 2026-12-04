@@ -168,11 +168,31 @@ const AI_PILLAR_PRACTICE = {
   l_method: { label: "Calcula conmigo las hipótesis", placeholder: "Plantea una situación con varias explicaciones posibles y les ponemos números." },
   verbal: { label: "Analiza esta frase o mensaje", placeholder: "Pega una frase, un mensaje o un correo y lo analizamos con esta técnica." },
   defense: { label: "¿Me están manipulando?", placeholder: "Cuenta la situación (qué te dijeron, qué te piden, cómo te sientes) y vemos si encaja con esta técnica." },
-  senses: { label: "Ponme un ejercicio a mi medida", placeholder: "Dime dónde estás y cuánto tiempo tienes, y te propongo un ejercicio de sentidos." }
+  senses: { label: "Ponme un ejercicio a mi medida", placeholder: "Dime dónde estás y cuánto tiempo tienes, y te propongo un ejercicio de sentidos." },
+  persuasion: { label: "Prepara conmigo esta conversación", placeholder: "Cuéntame con quién vas a hablar, qué quieres conseguir y qué te preocupa, y la preparamos con esta técnica.",
+    instruction: "Ayuda al usuario a preparar o revisar una conversación real aplicando SOLO la técnica actual: propón frases concretas que pueda decir tal cual, anticipa dos posibles respuestas del otro y cómo seguir, y señala un error típico a evitar. Siempre ético: nada que lleve al otro a decidir contra su interés; si el usuario lo pide, explícale la diferencia entre influir y manipular y ofrece la alternativa honesta." }
 };
 
 /* Atajos propios de algunas técnicas (mandan sobre el del pilar). */
 const AI_MODULE_PRACTICE = {
+  pe_active_listening: { label: "¿Cómo respondo escuchando?", placeholder: "Pega lo que te dijo alguien (un mensaje, una queja, una confidencia) y te propongo respuestas de escucha activa.",
+    instruction: "El usuario trae algo que le dijo otra persona. Propón tres respuestas de escucha activa (una pregunta abierta con cómo o qué, un reflejo que nombre el contenido y la emoción, y un resumen que busque un «eso es»), explica en una línea por qué cada una funciona y señala qué respuesta típica (consejo rápido, contar tu historia, «por qué») conviene evitar." },
+  pe_voss_calibrated: { label: "Conviértelo en pregunta calibrada", placeholder: "Escribe lo que quieres decir o pedir (o el «no» que quieres dar) y a quién.",
+    instruction: "Reescribe lo que quiere decir el usuario al estilo de Chris Voss: dos o tres preguntas calibradas con cómo o qué, una versión orientada al «no» («¿sería mala idea…?») y un resumen para conseguir un «eso es». Indica el tono de voz recomendado. Nada de ironía ni de presión." },
+  pe_voss_bargain: { label: "Calcula mis ofertas Ackerman", placeholder: "Dime qué quieres comprar o negociar, tu precio objetivo y lo que sabes del mercado.",
+    instruction: "Calcula con el usuario las cuatro ofertas del método Ackerman (65 %, 85 %, 95 % y 100 % del objetivo), con la última cifra exacta y no redonda, y propón un extra no monetario creíble. Añade dos preguntas calibradas para usar entre ofertas y tres preguntas para descubrir cisnes negros. Si el objetivo parece fuera de mercado, dilo con claridad." },
+  pe_conversational_hypnosis: { label: "Analiza este discurso", placeholder: "Pega un texto de un anuncio, un vendedor, un gurú o un discurso, o una frase que quieras suavizar para calmar a alguien.",
+    instruction: "Si el usuario pega un discurso o texto persuasivo: señala las series de síes, órdenes escondidas, dobles vínculos, frases vagas y metáforas que contenga, y da una frase de defensa para cada una. Si quiere calmar o animar a alguien: propón un texto breve con acompasar y guiar, honesto y con consentimiento. Recuerda siempre que no es control mental." },
+  pe_compliance_sequences: { label: "¿Qué secuencia me están aplicando?", placeholder: "Cuéntame paso a paso qué te pidieron primero, qué después y qué cambió tras decir que sí.",
+    instruction: "Identifica en la situación del usuario las secuencias de compromiso (pie en la puerta, bola baja, puerta en la cara, «y no es todo», pie en la boca, etiquetado, «pero eres libre») explicando en qué paso aparece cada una. Termina con la pregunta de defensa «¿aceptaría esto si me lo pidieran así desde el principio?» aplicada a su caso. Si quiere pedir algo él, propón una secuencia honesta." },
+  pe_chase_hughes: { label: "Prepara mi acuerdo de identidad", placeholder: "Dime a quién quieres motivar o convencer, qué quieres que haga y qué sabes de cómo se ve a sí mismo.",
+    instruction: "Ayuda al usuario con el método de Chase Hughes: define en una frase el objetivo de la conversación, sugiere cómo generar comodidad y mostrar autoridad sobre sí mismo (no sobre el otro) y propón dos acuerdos de identidad honestos y verdaderos para esa persona. Avisa si alguna etiqueta suena a halago falso." },
+  pe_needs_map: { label: "¿Qué necesita esta persona?", placeholder: "Describe a alguien: de qué habla, qué frases repite, cómo reacciona cuando le corrigen o le elogian.",
+    instruction: "Con el mapa de necesidades de Chase Hughes (significancia, aceptación, aprobación, inteligencia, compasión, fuerza), propón una o dos necesidades probables con un porcentaje prudente, cita las frases del usuario que lo indican, sugiere dos respuestas honestas que se la den y una cosa que NO hacer para no robársela. Recuerda que es una hipótesis que hay que comprobar escuchando." },
+  pe_framing: { label: "Dale la vuelta a esta cifra", placeholder: "Pega un anuncio, una oferta, un titular o una propuesta con cifras, o lo que tú quieres presentar.",
+    instruction: "Si el usuario trae un mensaje ajeno: muestra el encuadre que usa, reescríbelo con el marco contrario, calcula el dato desnudo (número absoluto, la cifra contraria) y señala señuelos o anclas. Si quiere presentar algo él: ofrece dos versiones (ganancia y pérdida) y recomienda la más honesta y útil para el oyente." },
+  pe_storytelling: { label: "Convierte esto en historia", placeholder: "Cuéntame la idea, el dato o la propuesta que quieres transmitir y a quién.",
+    instruction: "Convierte lo que quiere transmitir el usuario en una historia breve (máximo 120 palabras) con la espina de la historia: personaje concreto, deseo, problema, lucha y cambio, con dos o tres detalles sensoriales. Después coloca el dato real que la respalda. Si el usuario trae una historia ajena muy emotiva, ayúdale a separar el caso de los datos." },
   l_source_grading: { label: "Califica esta información", placeholder: "Pega o cuenta una noticia, un rumor o un mensaje que te ha llegado y quién te lo pasó.",
     instruction: "Separa lo que cuenta el usuario en hechos, interpretaciones, rumores y opiniones. Califica la fuente (A–F) y el dato (1–6) con el código del Almirantazgo explicando por qué, señala posibles ecos o confirmaciones circulares y propón cómo comprobarlo por un camino independiente (lectura horizontal, buscar el original). No afirmes si es verdad o mentira sin datos." },
   l_decision_threshold: { label: "Ayúdame a fijar el umbral", placeholder: "Cuéntame la decisión que tienes delante y qué te preocupa que salga mal.",
@@ -277,6 +297,128 @@ function aiBindSettings(root, onChange) {
   };
 }
 
+/* ---------- Mis claves API (solo para copiar y pegar) ----------
+   Un llavero sencillo para quien tiene varias cuentas. Se guarda SOLO en este aparato (crl.keys.v1),
+   no entra en el progreso, ni en el respaldo, ni en el servidor, y la app no usa estas claves para nada:
+   solo las muestra ocultas y las copia al portapapeles. */
+
+const KEYS_STORE = "crl.keys.v1";
+
+function keysLoad() {
+  try { const v = JSON.parse(localStorage.getItem(KEYS_STORE) || "[]"); return Array.isArray(v) ? v : []; }
+  catch { return []; }
+}
+function keysSave(list) { localStorage.setItem(KEYS_STORE, JSON.stringify(list)); }
+function keysMask(k) {
+  const t = String(k || "");
+  if (t.length <= 8) return "•".repeat(Math.max(t.length, 4));
+  return `${t.slice(0, 4)}${"•".repeat(8)}${t.slice(-4)}`;
+}
+async function keysCopy(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    ta.remove();
+    return ok;
+  }
+}
+
+function keysVaultHtml(open = false) {
+  const list = keysLoad();
+  return `
+    <details class="card keys-vault" ${open ? "open" : ""}>
+      <summary>${ico("lock")} Mis claves API <span class="muted small">— ${list.length ? `${list.length} guardada${list.length === 1 ? "" : "s"}` : "vacío"} · solo para copiar y pegar</span></summary>
+      <p class="muted small">Guarda aquí las claves de tus distintas cuentas (Groq, OpenAI, Google…) con un nombre para reconocerlas, y cópialas con un toque cuando las necesites. Se guardan <strong>solo en este aparato</strong>: no se suben a tu progreso, ni al respaldo, ni a ningún servidor, y la app no las usa por su cuenta.</p>
+      <div class="keys-list">
+        ${list.length ? list.map(k => `
+          <div class="keys-item" data-id="${esc(k.id)}">
+            <div class="keys-info">
+              <strong>${esc(k.name)}</strong>
+              <code class="keys-val" data-shown="0">${esc(keysMask(k.key))}</code>
+            </div>
+            <div class="keys-btns">
+              <button class="btn-primary btn-sm" data-k="copy">${ico("save")} Copiar</button>
+              <button class="btn-secondary btn-sm" data-k="show">${ico("eye")} Ver</button>
+              <button class="btn-secondary btn-sm" data-k="del">${ico("cross")} Borrar</button>
+            </div>
+          </div>`).join("") : `<p class="muted small">Todavía no has guardado ninguna clave.</p>`}
+      </div>
+      <form class="keys-form" autocomplete="off">
+        <input class="keys-name" maxlength="60" placeholder="Nombre (p. ej. Groq · cuenta del trabajo)" />
+        <input class="keys-key" type="password" spellcheck="false" autocomplete="off" placeholder="Pega aquí la clave" />
+        <button class="btn-secondary" type="submit">${ico("save")} Guardar clave</button>
+      </form>
+      <p class="muted small keys-out" aria-live="polite"></p>
+    </details>`;
+}
+
+function keysBindVault(root, onChange) {
+  const box = root.querySelector(".keys-vault");
+  if (!box) return;
+  const out = box.querySelector(".keys-out");
+  const rerender = () => { root.innerHTML = keysVaultHtml(true); keysBindVault(root, onChange); onChange && onChange(); };
+  box.querySelector(".keys-form").onsubmit = (e) => {
+    e.preventDefault();
+    const name = box.querySelector(".keys-name").value.trim();
+    const key = box.querySelector(".keys-key").value.trim();
+    if (!key) { out.textContent = "Pega primero la clave."; return; }
+    const list = keysLoad();
+    if (list.some(k => k.key === key)) { out.textContent = "Esa clave ya está guardada."; return; }
+    list.push({ id: `k${Date.now().toString(36)}`, name: name || `Clave ${list.length + 1}`, key, added: new Date().toISOString().slice(0, 10) });
+    keysSave(list);
+    sfx && sfx("click");
+    rerender();
+  };
+  box.querySelectorAll(".keys-item").forEach(row => {
+    const id = row.dataset.id;
+    const item = () => keysLoad().find(k => k.id === id);
+    row.querySelector('[data-k="copy"]').onclick = async () => {
+      const k = item(); if (!k) return;
+      const ok = await keysCopy(k.key);
+      out.textContent = ok ? `Copiada: ${k.name}. Ya puedes pegarla.` : "No se pudo copiar: pulsa «Ver» y cópiala a mano.";
+      if (ok && typeof toast === "function") toast("Clave copiada", k.name, "good", "lock");
+    };
+    row.querySelector('[data-k="show"]').onclick = (e) => {
+      const k = item(); if (!k) return;
+      const val = row.querySelector(".keys-val");
+      const shown = val.dataset.shown === "1";
+      val.textContent = shown ? keysMask(k.key) : k.key;
+      val.dataset.shown = shown ? "0" : "1";
+      e.currentTarget.lastChild.textContent = shown ? " Ver" : " Ocultar";
+    };
+    const del = row.querySelector('[data-k="del"]');
+    del.onclick = () => {
+      if (del.dataset.armed !== "1") {
+        del.dataset.armed = "1";
+        del.lastChild.textContent = " ¿Seguro? Pulsa otra vez";
+        setTimeout(() => { if (del.isConnected) { del.dataset.armed = "0"; del.lastChild.textContent = " Borrar"; } }, 4000);
+        return;
+      }
+      keysSave(keysLoad().filter(k => k.id !== id));
+      rerender();
+    };
+  });
+}
+
+function openKeysVault() {
+  const root = document.getElementById("modal-root");
+  if (!root) return;
+  root.innerHTML = `<div class="modal-backdrop keys-modal-bg"><div class="about-modal keys-modal" role="dialog" aria-modal="true" aria-label="Mis claves API" style="--pc:#a855f7">
+      <button class="about-close modal-x" aria-label="Cerrar">${ico("cross")}</button>
+      <div class="keys-host">${keysVaultHtml(true)}</div>
+    </div></div>`;
+  const close = () => { root.innerHTML = ""; document.removeEventListener("keydown", onKey); };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  root.querySelector(".modal-x").onclick = close;
+  root.querySelector(".keys-modal-bg").onclick = (e) => { if (e.target === e.currentTarget) close(); };
+  keysBindVault(root.querySelector(".keys-host"));
+}
+
 /* ---------- Conversación reutilizable ---------- */
 
 /* Crea un panel de chat dentro de `host`. system = texto de sistema; history se guarda en memoria (no en disco). */
@@ -376,9 +518,11 @@ function renderAiView(ws) {
       <p class="muted small" style="margin-top:6px;">Cuéntale lo que viste y la IA lo analiza como Sherlock y L: hechos, hipótesis con probabilidades y qué comprobar. También te explica significados y te da ejemplos.</p>
     </div>
     <div id="ai-settings-host">${aiSettingsHtml()}</div>
+    <div id="keys-host">${keysVaultHtml()}</div>
     <div class="ai-modes">${Object.entries(AI_MODES).map(([id, x]) => `<button class="chip ${id === mode ? "active" : ""}" data-mode="${id}">${ico(x.icon)} ${esc(x.label)}</button>`).join("")}</div>
     <div class="card" id="ai-chat"></div>`;
   aiBindSettings(ws.querySelector("#ai-settings-host"), () => renderAiView(ws));
+  keysBindVault(ws.querySelector("#keys-host"));
   ws.querySelectorAll("[data-mode]").forEach(b => { b.onclick = () => { state.aiMode = b.dataset.mode; renderAiView(ws); }; });
   aiMountChat(ws.querySelector("#ai-chat"), {
     system: `${AI_BASE_RULES}\n\nModo: ${m.label}. ${m.instruction}`,

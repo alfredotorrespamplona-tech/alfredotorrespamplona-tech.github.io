@@ -1128,5 +1128,113 @@
       "Enfrentarte al chico esta noche para ver cómo reacciona."
     ],
     "step3_correct": 0
+  },
+  {
+    "id": "case_33",
+    "title": "Caso 33 (Real · Negociación): Chris Voss y el secuestro en Haití",
+    "difficulty": "Nivel 3 — Preguntas calibradas",
+    "gif": "assets/gifs/pe_voss_calibrated.gif",
+    "clues": [
+      "Haití, principios de los años 2000. Los secuestros por dinero se han convertido en un negocio: bandas que se llevan a alguien y piden un rescate rápido. Una banda secuestra a una persona y exige 150.000 dólares a su familia.",
+      "Chris Voss, negociador del FBI, asesora a la familia. Observa que estas bandas quieren cobrar rápido y que el secuestrado solo les vale si está vivo: es su mercancía.",
+      "En vez de discutir la cifra o decir «no tenemos ese dinero», la familia responde con calma una y otra vez: «¿Cómo se supone que vamos a hacer eso?». Y pide pruebas de vida con preguntas como «¿cómo sabemos que está bien?».",
+      "Los secuestradores tienen que pensar en el problema de la familia. La cifra va bajando en cada llamada, mientras la familia ofrece cantidades exactas y cada vez con menos margen."
+    ],
+    "debrief": "Según cuenta Voss en «Rompe la barrera del no» (2016), la persona fue liberada sana y salva tras pagar unos 4.751 dólares, una pequeña parte de lo que pedían al principio. Funcionó por varias razones: la pregunta calibrada «¿cómo se supone que vamos a hacer eso?» trasladó el problema a los secuestradores sin desafiarlos; pedir pruebas de vida protegía a la víctima y les recordaba que su «negocio» dependía de ella; y las ofertas exactas y decrecientes (método Ackerman) señalaban que no quedaba más dinero. Es un relato del propio negociador, así que algunos detalles pueden estar simplificados, pero el patrón coincide con lo que enseña la negociación de crisis del FBI.",
+    "source": "Chris Voss y Tahl Raz (2016), «Rompe la barrera del no»; Cerebro · sop-negociacion-estilo-fbi y sop-fbi-negotiation-techniques-explained-from-hostage-crises-to-everyday-life",
+    "real": true,
+    "step1_question": "Paso 1: ¿Por qué no conviene decir simplemente «no tenemos 150.000 dólares»?",
+    "step1_options": [
+      "Porque un «no» frontal puede provocar una escalada; la pregunta calibrada transmite lo mismo y obliga al otro a pensar en una solución.",
+      "Porque hay que aceptar siempre la primera cifra para proteger a la víctima.",
+      "Porque es mejor amenazar con avisar a la policía."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué papel tiene pedir pruebas de vida con preguntas como «¿cómo sabemos que está bien?»",
+    "step2_options": [
+      "Protege a la víctima y recuerda a los secuestradores que solo cobran si sigue viva, sin desafiarlos.",
+      "Sirve para hacer perder el tiempo a los secuestradores.",
+      "Ninguno: solo es una formalidad."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Cómo debían ser las ofertas de la familia según el método de Voss?",
+    "step3_options": [
+      "Exactas y con subidas cada vez más pequeñas, para mostrar que se acercaban al límite real.",
+      "Redondas y crecientes, para mostrar buena voluntad.",
+      "Una sola cifra final desde el principio, sin moverse."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_34",
+    "title": "Caso 34 (Práctica · Persuasión): el seminario «Libertad financiera»",
+    "difficulty": "Nivel 3 — Detecta la secuencia",
+    "gif": "assets/gifs/pe_compliance_sequences.gif",
+    "clues": [
+      "Te invitan a un seminario gratuito sobre inversiones. Al entrar te piden solo tu nombre y tu correo «para enviarte las diapositivas». El ponente pregunta: «¿Quién de aquí quiere tener más tiempo para su familia? ¿Y quién está cansado de trabajar para otros?». Todo el mundo levanta la mano.",
+      "Durante la charla, el ponente baja la voz y hace pausas raras: «No os voy a decir que tengáis que… actuar hoy… porque cada uno tiene su momento». Cuenta la historia emocionante de una madre soltera que, gracias al método, dejó su trabajo.",
+      "Al final anuncia el curso completo: «Normalmente cuesta 3.000 €. Pero hoy, solo para los que estáis aquí, 1.497 €… ¡y además os regalo las sesiones de mentoría!». Pregunta: «¿Preferís pagarlo entero o en tres cómodos plazos?».",
+      "Un asistente a tu lado firma rápido. Cuando le dan el contrato, aparecen «gastos de plataforma» de 300 € que nadie había mencionado. Duda, pero firma igualmente: «Ya he dicho que sí»."
+    ],
+    "debrief": "El seminario encadena casi todas las técnicas del pilar: un primer «sí» pequeño (los datos de contacto) y una serie de síes con preguntas obvias a mano alzada; una orden escondida marcada con pausas («actuar hoy»); una historia emocionante que sustituye a los datos (¿cuánta gente gana dinero de verdad con el método?); anclaje con un precio inflado (3.000 €) y la técnica «y no es todo» (el regalo de la mentoría); un doble vínculo («entero o en plazos», sin la opción de no comprar); y, al final, una bola baja (los gastos que aparecen después del «sí»). La defensa: evaluar la oferta como si fuera la primera, pedir datos de resultados reales, nombrar la tercera opción («ninguna de las dos») y tomarse al menos 24 horas antes de pagar.",
+    "source": "Caso de práctica basado en las técnicas de Freedman y Fraser (1966), Cialdini y colaboradores (1978), Burger (1986) y el modelo Milton; Cerebro · nlm-afin-arte-persuasion-darkpsych-tanda1, nlm-afin-arte-persuasion-espionaje-tanda2 y sop-catalogo-de-tacticas-de-manipulacion-y-sesgos-cognitivos",
+    "real": false,
+    "step1_question": "Paso 1: ¿Qué técnicas aparecen al principio de la charla?",
+    "step1_options": [
+      "Un pie en la puerta (pedir solo los datos) y una serie de síes con preguntas obvias a mano alzada.",
+      "Escucha activa y preguntas calibradas.",
+      "Ninguna: es una presentación normal."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué hay en la frase «¿Preferís pagarlo entero o en tres cómodos plazos?»",
+    "step2_options": [
+      "Un doble vínculo: las dos opciones dan por hecho que compras. Falta la tercera: no comprar.",
+      "Una muestra de flexibilidad para ayudar a quien tiene menos dinero.",
+      "Una pregunta calibrada de Chris Voss."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué debería hacer el asistente cuando aparecen los 300 € extra?",
+    "step3_options": [
+      "Reconocer la bola baja y evaluar el precio total como si fuera una oferta nueva; tiene derecho a echarse atrás.",
+      "Firmar, porque ya se comprometió y cambiar de opinión queda mal.",
+      "Pedir que le regalen otra sesión de mentoría a cambio."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_35",
+    "title": "Caso 35 (Práctica · Escucha): la compañera que se siente invisible",
+    "difficulty": "Nivel 2 — Escucha y necesidades",
+    "gif": "assets/gifs/pe_needs_map.gif",
+    "clues": [
+      "Marta lleva ocho años en el departamento. Desde que llegó un jefe nuevo, se muestra seca en las reuniones, contesta con monosílabos y ha dejado de proponer ideas.",
+      "En la máquina de café, comenta a quien quiera oírla: «Total, para qué voy a decir nada. Yo monté el sistema de pedidos desde cero, pero eso aquí ya no cuenta».",
+      "En la última reunión, el jefe presentó una mejora del sistema de pedidos como idea de un compañero recién llegado, sin mencionar a Marta. Ella miró a la mesa y apretó los labios.",
+      "Te piden a ti, que te llevas bien con todos, que hables con Marta porque «está afectando al ambiente del equipo»."
+    ],
+    "debrief": "Marta muestra sobre todo una necesidad de significancia y de reconocimiento (aprobación): habla de lo que construyó y de que «ya no cuenta». La reunión le quitó justo lo que buscaba. Lo peor que puedes hacer es abrir con consejos («no te lo tomes así») o con tu propia historia. Lo que funciona: escucha activa con preguntas abiertas («¿cómo estás viviendo los cambios?»), un reflejo de lo que siente («parece que lo que construiste ha quedado en segundo plano») y silencio para que cuente más. Cuando diga «eso es», podéis buscar juntas una salida con una pregunta calibrada («¿qué haría falta para que tu trabajo se viera?»), por ejemplo hablar con el jefe para que reconozca su papel.",
+    "source": "Caso de práctica basado en Rogers y Farson (1957), la entrevista motivacional (OARS) y el mapa de necesidades de Chase Hughes; Cerebro · sop-control-de-la-conversacion y sop-manipulation-expert-how-to-control-any-conversation-and-read-their-mind-instantly",
+    "real": false,
+    "step1_question": "Paso 1: ¿Qué necesidad parece predominar en Marta?",
+    "step1_options": [
+      "Significancia y reconocimiento: habla de lo que construyó y siente que ya no cuenta.",
+      "Compasión: quiere que le tengan lástima por su salud.",
+      "Poder: quiere ser la jefa del departamento."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Cómo empezarías la conversación con ella?",
+    "step2_options": [
+      "Con una pregunta abierta y un reflejo: «¿Cómo estás viviendo los cambios? Parece que lo que construiste ha quedado en segundo plano».",
+      "«Tienes que cambiar de actitud, estás afectando al equipo.»",
+      "«A mí también me ignoraron una vez y lo superé.»"
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: Marta responde «¡Eso es, exactamente!». ¿Qué haces ahora?",
+    "step3_options": [
+      "Buscar juntas una salida con una pregunta calibrada: «¿Qué haría falta para que tu trabajo se viera?».",
+      "Darle la razón y cambiar de tema para no alargarlo.",
+      "Explicarle por qué el jefe tenía motivos para hacerlo así."
+    ],
+    "step3_correct": 0
   }
 ]
