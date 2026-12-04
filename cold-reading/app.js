@@ -231,6 +231,10 @@ function bindShellActions() {
     state.sidebarFilter = e.target.value.toLowerCase().trim();
     renderSidebar();
   };
+  // Enter en el filtro lateral abre el buscador completo con esa búsqueda.
+  document.getElementById("sidebar-filter").onkeydown = (e) => {
+    if (e.key === "Enter" && e.target.value.trim()) go("search", { searchQuery: e.target.value.trim() });
+  };
 
   document.getElementById("btn-export-anki").onclick = async () => {
     const statusEl = document.getElementById("export-status");
@@ -755,8 +759,8 @@ function sfx(kind) {
 
 function moduleMatches(mod, q) {
   if (!q) return true;
-  const hay = [mod.title, mod.level, mod.essence, ...(mod.theory || []), ...(mod.protocol || []), ...(mod.sources || [])].join(" ").toLowerCase();
-  return hay.includes(q);
+  const hay = srchNorm([mod.title, mod.level, mod.essence, ...(mod.theory || []), ...(mod.protocol || []), ...(mod.errors || []), ...(mod.sources || [])].join(" "));
+  return srchNorm(q).split(/\s+/).filter(Boolean).every(t => hay.includes(t));
 }
 
 function renderSidebar() {
@@ -831,6 +835,7 @@ const VIEWS = {
   memory: renderMemoryView,
   senses: renderSensesView,
   calib: renderCalibView,
+  search: renderSearchView,
   silent: renderSilentLabView,
   simulator: renderSimulatorView,
   verbal: renderVerbalLabView,
@@ -917,6 +922,10 @@ function renderHomeView(ws) {
       <button class="play-tile" style="--tc:#ff9f1c" data-go="challenges">
         <span class="t-ico">${ico("swords")}</span>
         <span><span class="t-name">Arena 60s</span><br><span class="t-sub">5 preguntas · 3 vidas</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#38c6ff" data-go="search">
+        <span class="t-ico">${ico("search")}</span>
+        <span><span class="t-name">Buscador</span><br><span class="t-sub">¿No sabes dónde está una técnica? Búscala (también con IA)</span></span>
       </button>
       <button class="play-tile" style="--tc:#a855f7" data-go="ai">
         <span class="t-ico">${ico("ai_lab")}</span>
