@@ -1,10 +1,11 @@
-const CACHE_NAME = "cold-reading-lab-v10";
+const CACHE_NAME = "cold-reading-lab-v11";
 const CORE_ASSETS = [
   "./",
   "index.html",
   "styles.css",
   "app.js",
   "memory.js",
+  "senses.js",
   "manifest.json",
   "data/curriculum.json",
   "data/forensic_cards.json",
@@ -27,7 +28,7 @@ self.addEventListener("activate", (event) => {
 });
 
 // Red primero para código y datos (así ves siempre la versión nueva); caché como respaldo offline.
-// Caché primero para imágenes/GIFs pesados.
+// Caché primero para imágenes/GIFs pesados. Solo se guardan respuestas correctas (nunca un 404).
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET" || req.url.includes("/api/")) return;
@@ -36,8 +37,10 @@ self.addEventListener("fetch", (event) => {
   if (isMedia) {
     event.respondWith(
       caches.match(req).then((cached) => cached || fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
         return res;
       }))
     );
@@ -47,8 +50,10 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(req)
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
         return res;
       })
       .catch(() => caches.match(req))

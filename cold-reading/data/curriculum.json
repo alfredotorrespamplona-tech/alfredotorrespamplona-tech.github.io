@@ -3681,8 +3681,8 @@
           "id": "pv_trap_phrases",
           "title": "Frases para esquivar una pregunta",
           "level": "Nivel 2 — Practicando",
-          "gif": "assets/gifs/pj_vocal_syntax.gif",
-          "gif_prompt": "GIF en bucle, fondo oscuro, sin texto: una persona responde a una pregunta encogiéndose de hombros, abre las palmas hacia arriba y gira la cabeza, desviando la conversación.",
+          "gif": "assets/gifs/pv_trap_phrases.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una sala de interrogatorio con una mesa: a la izquierda un detective con libreta, a la derecha un sospechoso. Los bocadillos de diálogo no tienen letras, sólo pequeños dibujos. Viñeta 1: el detective pregunta (bocadillo con un signo de interrogación). Viñeta 2: el sospechoso se encoge de hombros y su bocadillo devuelve el mismo signo de interrogación, como un espejo. Viñeta 3: se lleva la mano al pecho como jurando, bocadillo con una mano levantada. Viñeta 4: mira hacia un lado y su bocadillo muestra una nube vaga. Viñetas 5-7: cada gesto de esquivar (hombros, mano al pecho, mirada al lado) se ilumina con un contorno dorado, uno tras otro. Viñeta 8: el detective hace tres marcas en su libreta. Viñeta 9: el detective repite la pregunta con calma, inclinado hacia delante.",
           "theory": [
             "Hay frases típicas para esquivar: hacerte sentir tonto («eso ya te lo dije»), responder con otra pregunta («¿me lo preguntas a mí?»), quitarle importancia («¿tan grave es?») o «no me acuerdo».",
             "No responder lo que se preguntó: le preguntas por un día concreto y te contesta con una costumbre («normalmente llego a las 6»).",
@@ -3747,8 +3747,8 @@
           "id": "pv_linguistic_markers",
           "title": "Palabras que delatan distancia",
           "level": "Nivel 3 — Avanzado",
-          "gif": "assets/gifs/l_timeline_contradiction.gif",
-          "gif_prompt": "GIF en bucle, fondo oscuro, sin texto: una línea de tiempo con fotografías de un viaje donde una de las imágenes aparece difuminada y cambia de posición, como si se estuviera construyendo en el momento.",
+          "gif": "assets/gifs/pv_linguistic_markers.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una mujer cuenta una historia sentada frente a quien la escucha. Sobre su cabeza, un bocadillo sin letras con una pequeña escena dibujada de lo que cuenta. Viñetas 1-3: el bocadillo muestra una escena nítida y detallada en la que ella misma aparece en primer plano, con colores claros. Viñeta 4: ella aparta la mirada y se toca la cara. Viñetas 5-6: la escena del bocadillo se vuelve borrosa y gris, y la figura de ella desaparece de la escena; sólo quedan objetos. Viñeta 7: el oído de quien escucha se ilumina con un contorno dorado. Viñeta 8: un contorno dorado rodea el bocadillo borroso. Viñeta 9: los dos bocadillos, el nítido y el borroso, aparecen uno junto al otro para compararlos.",
           "theory": [
             "Los recuerdos reales se cuentan en pasado. Un policía que fingía haber ido a Egipto se delató al decir «la columna estaría aquí» en vez de «estaba aquí»: estaba imaginando, no recordando.",
             "Hablar sin responsable aleja a la persona del hecho: «el dinero no fue tomado por mí» en lugar de «no tomé el dinero».",
@@ -3812,8 +3812,8 @@
           "id": "pv_lie_types_redflags",
           "title": "Tipos de mentira y señales de alerta",
           "level": "Nivel 3 — Avanzado",
-          "gif": "assets/gifs/pj_fade_period_cluster.gif",
-          "gif_prompt": "GIF en bucle, fondo oscuro, sin texto: cuatro iconos de bandera roja aparecen uno a uno alrededor de una silueta y solo cuando están las cuatro se ilumina un foco sobre ella.",
+          "gif": "assets/gifs/pv_lie_types_redflags.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Un hombre sentado en una silla en una sala de entrevistas oscura, visto de frente; una pequeña lámpara apagada cuelga sobre él. Viñeta 1: está tranquilo. Viñeta 2: se toca el cuello y aparece una pequeña bandera roja flotando a su lado. Viñeta 3: su bocadillo sin letras queda a medias, con puntos suspensivos dibujados, y aparece una segunda bandera roja. Viñeta 4: mira hacia la puerta y aparece una tercera bandera roja. Viñeta 5: su bocadillo muestra dos dibujos distintos de la misma escena que no coinciden, y aparece una cuarta bandera roja. Viñeta 6: las cuatro banderas flotan alrededor de él. Viñetas 7-8: las banderas se unen formando un círculo. Viñeta 9: sólo ahora se enciende un foco dorado sobre él.",
           "theory": [
             "Hay 3 tipos de mentira: inventarlo todo, mezclar verdad con mentira (la más difícil de pillar) y callarse una parte (la más común).",
             "La verdad viene con detalles y ganas de ayudar. La mentira es corta y ensayada, porque inventar y recordar cuesta.",
@@ -3877,8 +3877,8 @@
           "id": "pv_repeat_joint",
           "title": "Repetir la pregunta y entrevistar a dos juntos",
           "level": "Nivel 4 — Experto",
-          "gif": "assets/gifs/pj_group_dynamics.gif",
-          "gif_prompt": "GIF en bucle, fondo oscuro, sin texto: dos personas sentadas lado a lado frente a un entrevistador; una habla, se detiene a media frase y la otra duda visiblemente antes de continuar.",
+          "gif": "assets/gifs/pv_repeat_joint.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Dos personas sentadas lado a lado en un sofá frente a un entrevistador de espaldas en primer plano. Los bocadillos no tienen letras, sólo pequeños dibujos. Viñeta 1: el entrevistador pregunta. Viñeta 2: la persona de la izquierda responde con seguridad; su bocadillo muestra un dibujo de un restaurante. Viñeta 3: el entrevistador repite la misma pregunta. Viñeta 4: la de la izquierda duda y su bocadillo ahora muestra un dibujo de un cine. Viñeta 5: la de la derecha la mira de reojo, sorprendida. Viñeta 6: la de la derecha habla y su bocadillo muestra un dibujo de un parque. Viñeta 7: las dos se miran, incómodas. Viñeta 8: los tres bocadillos distintos aparecen juntos con un contorno dorado. Viñeta 9: el entrevistador apoya la libreta en la rodilla, tranquilo.",
           "theory": [
             "Repetir la pregunta funciona: un candidato dijo «no» a si lo habían arrestado y miró al suelo. Al repetirle «¿nunca te han arrestado?» respondió: «yo no, pero mi padre sí». Una señal indica que hay más información, no que sea culpable.",
             "Vuelve al tema horas o días después desde otro lado: lo inventado cambia de detalles; lo real se mantiene.",
@@ -3943,8 +3943,8 @@
           "id": "pv_tactical_empathy",
           "title": "Empatía que calma (método del FBI)",
           "level": "Nivel 3 — Avanzado",
-          "gif": "assets/gifs/pj_anchoring_silence.gif",
-          "gif_prompt": "GIF en bucle, fondo oscuro, sin texto: un negociador con postura tranquila y voz baja habla con una persona tensa cuyos hombros se relajan poco a poco.",
+          "gif": "assets/gifs/pv_tactical_empathy.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. El mostrador de recepción de un hotel. A la izquierda un cliente enfadado con un papel en la mano; a la derecha una recepcionista tranquila. Los bocadillos no tienen letras, sólo pequeños dibujos. Viñeta 1: el cliente golpea el mostrador con el papel, cara roja y tensa. Viñeta 2: la recepcionista se inclina un poco, mirada atenta y palmas visibles. Viñeta 3: su bocadillo muestra una carita frustrada, como si pusiera nombre a lo que él siente. Viñeta 4: el cliente se queda quieto y asiente. Viñeta 5: el bocadillo de él muestra un reloj roto; el de ella repite el mismo reloj roto, como un eco. Viñeta 6: los hombros del cliente bajan y suelta el papel. Viñeta 7: él apoya los codos en el mostrador, más calmado. Viñeta 8: ella le muestra una solución en una tableta. Viñeta 9: los dos sonríen un poco, con una luz cálida dorada.",
           "theory": [
             "Alguien muy alterado no escucha razones. Nada de lo que digas entra hasta que se siente comprendido.",
             "Pon nombre a lo que siente: «parece que…», «suena a que…». No pidas respuesta: solo nombrarlo ya lo calma.",
@@ -4010,8 +4010,8 @@
           "id": "pv_ted_questions",
           "title": "Preguntas que abren: Cuéntame, Explícame, Descríbeme",
           "level": "Nivel 2 — Practicando",
-          "gif": "assets/gifs/pj_elicitation.gif",
-          "gif_prompt": "GIF en bucle, fondo oscuro, sin texto: un foco de luz ilumina distintas partes de una escena según cambia la pregunta, dejando el resto en sombra.",
+          "gif": "assets/gifs/pv_ted_questions.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Un entrevistador y una testigo sentados frente a frente; detrás de la testigo, una pared oscura. Los bocadillos no tienen letras, sólo pequeños dibujos. Viñeta 1: el entrevistador hace una pregunta cerrada; su bocadillo muestra sólo un visto y una cruz. Viñeta 2: la testigo responde con un bocadillo diminuto con un solo punto. Viñeta 3: el entrevistador frunce el ceño. Viñeta 4: el entrevistador abre las manos hacia ella, invitándola a contar; su bocadillo muestra un libro abierto. Viñeta 5: el bocadillo de la testigo crece y muestra una calle. Viñeta 6: el bocadillo sigue creciendo y muestra una calle con un coche, una farola y una persona. Viñetas 7-8: un foco dorado se ensancha detrás de ella e ilumina más y más detalles de la escena. Viñeta 9: el bocadillo es enorme y lleno de detalles, y el entrevistador escucha con calma.",
           "theory": [
             "Empieza con «Cuéntame…», «Explícame…» o «Descríbeme…». Así salen detalles que ni sabías que tenías que preguntar.",
             "Primero preguntas abiertas; al final, preguntas cortas para fijar horas, nombres y cifras.",
@@ -4076,8 +4076,8 @@
           "id": "pv_scharff",
           "title": "Conseguir información con amabilidad (método Scharff)",
           "level": "Nivel 4 — Experto",
-          "gif": "assets/gifs/l_information_trap.gif",
-          "gif_prompt": "GIF en bucle, fondo oscuro, sin texto: dos personas caminan tranquilamente por un parque con tazas de té; una habla con aire relajado mientras la otra asiente y empieza a explicar algo con las manos.",
+          "gif": "assets/gifs/pv_scharff.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Dos hombres pasean despacio por un parque al atardecer con tazas de té: un señor mayor amable con abrigo y un joven. Sobre ellos flota un mapa dibujado, sin letras. Viñeta 1: pasean charlando, relajados. Viñeta 2: el señor mayor habla con naturalidad; en el mapa aparecen tres chinchetas doradas, como si él ya lo supiera todo. Viñeta 3: el joven sonríe y niega con la cabeza. Viñeta 4: el joven señala y en el mapa una chincheta se mueve a otro sitio. Viñeta 5: el señor mayor asiente sin cara de sorpresa, sorbiendo su té. Viñeta 6: el joven sigue hablando con las manos; aparecen dos chinchetas nuevas. Viñetas 7-8: siguen paseando y aparecen más chinchetas. Viñeta 9: el mapa está lleno de chinchetas brillantes mientras los dos se sientan en un banco.",
           "theory": [
             "Hanns Scharff consiguió información de más de 500 pilotos en la Segunda Guerra Mundial sin presión: con paseos, té y charla tranquila.",
             "Sus 5 claves: ser amable, nunca presionar por el dato, hablar como quien ya lo sabe todo, decir algo un poco mal para que lo corrijan y no mostrar sorpresa con lo nuevo.",
@@ -4141,8 +4141,8 @@
           "id": "pv_paralinguistics",
           "title": "Cómo suena la voz",
           "level": "Nivel 3 — Avanzado",
-          "gif": "assets/gifs/pj_vocal_syntax.gif",
-          "gif_prompt": "GIF en bucle, fondo oscuro, sin texto: una onda de audio que pasa de picos rápidos y agudos a un ritmo pausado y grave mientras la persona endereza la postura.",
+          "gif": "assets/gifs/pv_paralinguistics.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Un hombre de pie habla ante una mesa de reunión con tres personas sentadas. Sobre su cabeza flota una onda de sonido luminosa. Viñetas 1-2: está encorvado, mueve las manos nerviosas y la onda tiene picos rápidos, altos y desordenados de color rojo. Viñeta 3: los oyentes miran sus teléfonos. Viñeta 4: él para y respira hondo, con los ojos cerrados; la onda se queda plana. Viñeta 5: endereza la espalda y apoya las manos en la mesa. Viñeta 6: la onda se vuelve lenta, suave y grave, de color azul. Viñeta 7: los oyentes levantan la vista. Viñeta 8: todos lo miran con atención. Viñeta 9: la onda tranquila brilla en dorado y él habla con calma.",
           "theory": [
             "A Evy Poumpouras la rechazaron en una entrevista de televisión porque su voz sonaba tímida. Lo tomó como una pista y entrenó su voz.",
             "Hablar rápido suena a nervios; hablar más despacio suena a seguridad y te da tiempo para pensar.",
@@ -4610,6 +4610,435 @@
       ],
       "icon": "pillar_defense",
       "color": "#7dff6b"
+    },
+    {
+      "id": "senses",
+      "name": "Pilar VII: Afina tus sentidos",
+      "description": "Entrena la vista, el oído, el olfato, el gusto y el tacto con ejercicios de nivel básico, medio y avanzado, como Sherlock, Jane y L.",
+      "icon": "pillar_senses",
+      "color": "#ffc83d",
+      "modules": [
+        {
+          "id": "se_sight",
+          "title": "Afina la vista: ver más en menos tiempo",
+          "level": "Nivel 1 — Lo básico",
+          "essence": "La vista no se agudiza mirando más, sino mirando con una pregunta: ¿qué color exacto?, ¿cuántos?, ¿qué es distinto?",
+          "theory": [
+            "Tus ojos captan mucho más de lo que tu cerebro guarda. El cerebro tira casi todo y rellena el resto con lo que espera ver. Por eso dos personas miran la misma calle y ven cosas distintas.",
+            "La buena noticia: el cerebro aprende a quedarse con más. Se llama aprendizaje perceptivo y funciona igual que un músculo: ratos cortos, todos los días, sabiendo al momento si acertaste y subiendo la dificultad poco a poco.",
+            "Hay tres cosas que se entrenan por separado: distinguir matices (dos colores casi iguales), captar cantidades de un vistazo (cuántas personas hay sin contarlas una a una) y encontrar lo que es distinto entre muchas cosas parecidas.",
+            "Sherlock no mira más tiempo que Watson: mira con preguntas. «¿Qué tiene de raro esta manga?» es una pregunta que obliga al ojo a buscar. «Voy a mirar bien» no obliga a nada.",
+            "Regla de oro: primero describe con palabras exactas (no «rojo», sino «rojo ladrillo apagado»). Lo que puedes nombrar con precisión, lo puedes ver mejor la próxima vez."
+          ],
+          "protocol": [
+            "BÁSICO · Inventario de 60 segundos: mira una habitación durante 1 minuto, cierra los ojos y di en voz alta 15 cosas que había. Abre los ojos y comprueba qué se te pasó.",
+            "BÁSICO · El color del día: elige un color al salir de casa y cuenta todo lo que veas de ese color en tu trayecto. Al llegar, anota el número.",
+            "MEDIO · Tres matices: busca tres objetos del «mismo» color (tres azules, tres blancos) y describe con palabras en qué se diferencian.",
+            "MEDIO · Contar sin contar: al entrar en una sala, mira 2 segundos y di cuántas personas hay. Luego cuéntalas de verdad. Apunta tu error.",
+            "AVANZADO · La persona en 10 segundos: mira a alguien 10 segundos (manos, zapatos, ropa, objetos) y escribe 5 detalles concretos sin volver a mirar. Después comprueba.",
+            "AVANZADO · Mismo sitio, otro día: haz una foto mental de un lugar que visitas a diario (una esquina, una oficina) y cada día busca 3 cosas que cambiaron."
+          ],
+          "drills": [
+            {
+              "scenario": "Quieres mejorar tu vista para los detalles y tienes 10 minutos al día.",
+              "question": "¿Qué plan funciona mejor?",
+              "options": [
+                "Ejercicios cortos todos los días, comprobando al momento si acertaste y subiendo poco a poco la dificultad.",
+                "Una sesión larga de una hora el domingo.",
+                "Mirar con mucha fuerza todo lo que te rodea, sin comprobar nada."
+              ],
+              "correct_index": 0,
+              "explanation": "El aprendizaje perceptivo necesita repetición diaria, respuesta inmediata (saber si acertaste) y dificultad creciente. Sin comprobar, el cerebro no sabe qué corregir."
+            },
+            {
+              "scenario": "Vas a describir a un sospechoso que viste un momento. Escribes: «Chaqueta oscura».",
+              "question": "¿Cómo lo mejorarías?",
+              "options": [
+                "«Chaqueta azul marino de algodón, gastada en los codos, con el cuello subido».",
+                "«Chaqueta oscura, normal».",
+                "«Una chaqueta que me dio mala espina»."
+              ],
+              "correct_index": 0,
+              "explanation": "Nombrar con precisión (color exacto, material, desgaste) obliga al ojo a fijarse y hace la descripción útil. «Normal» y «mala espina» no dicen nada que se pueda comprobar."
+            },
+            {
+              "scenario": "Entras en una sala con mucha gente y quieres saber cuántos son sin que se note que cuentas.",
+              "question": "¿Qué técnica entrenada te sirve?",
+              "options": [
+                "Mirar 2 segundos, agrupar en bloques (grupos de 3 o 4) y estimar; con práctica el error baja mucho.",
+                "Contar a cada persona señalando con el dedo.",
+                "No hace falta: el número exacto nunca importa."
+              ],
+              "correct_index": 0,
+              "explanation": "Captar cantidades de un vistazo se entrena: el ojo agrupa en bloques pequeños y suma. Contar uno a uno es lento y llama la atención."
+            }
+          ],
+          "errors": [
+            "Mirar «mucho rato» sin una pregunta concreta.",
+            "No comprobar después: sin saber si acertaste, no mejoras.",
+            "Usar palabras vagas («oscuro», «normal», «raro») en vez de describir con precisión."
+          ],
+          "sources": [
+            "Cerebro · sop-how-spies-see-what-others-can-t-master-observation-stay-safe (la observación se entrena, no se nace con ella)",
+            "Cerebro · sop-49-real-life-glitches-that-prove-your-brain-is-lying-to-you (el cerebro rellena lo que no percibe)",
+            "Aprendizaje perceptivo: los sentidos mejoran con práctica corta, diaria, con respuesta inmediata y dificultad que sube poco a poco (E. J. Gibson, 1969; Fahle y Poggio, «Perceptual Learning», 2002)",
+            "Arthur Conan Doyle, «Escándalo en Bohemia» («Tú ves, pero no observas»)"
+          ],
+          "icon": "se_sight",
+          "gif": "assets/gifs/se_sight.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Primer plano de unos ojos y, delante, una mesa con nueve muestras de pintura casi iguales en tonos azules. Viñetas 1-2: los ojos recorren las muestras con calma. Viñeta 3: una lupa dorada pasa por encima. Viñeta 4: una de las muestras, apenas más clara, empieza a brillar suavemente. Viñeta 5: la escena cambia a una sala con varias personas vistas un instante. Viñeta 6: las personas se agrupan con suaves círculos dorados de 3 en 3. Viñeta 7: la escena cambia a una manga de chaqueta gastada en el codo. Viñeta 8: el desgaste se ilumina con un contorno dorado. Viñeta 9: los ojos de nuevo, tranquilos y atentos, con un brillo dorado en el iris."
+        },
+        {
+          "id": "se_hearing",
+          "title": "Afina el oído: escuchar lo que otros no oyen",
+          "level": "Nivel 1 — Lo básico",
+          "essence": "El oído entrenado separa capas: primero el ruido de fondo, luego cada sonido, su dirección, su distancia y lo que cambia.",
+          "theory": [
+            "Oír es automático; escuchar se entrena. Casi todo lo que suena a tu alrededor tu cerebro lo apaga para no cansarte. Escuchar bien es volver a encender lo que importa.",
+            "El oído se entrena en cuatro cosas: separar capas (cuántos sonidos hay a la vez), saber de dónde vienen, notar diferencias pequeñas de tono o ritmo, y seguir una sola voz entre el ruido (el «efecto cóctel»).",
+            "Patrick Jane escucha la voz igual que mira la cara: primero cómo habla alguien normalmente (su base) y luego los cambios: más rápido, más agudo, pausas nuevas, muletillas que antes no había.",
+            "Los espías detectan que alguien los sigue también por el oído: los mismos pasos detrás, el mismo motor que reaparece, una puerta que se cierra a destiempo. Lo que se repite sin motivo es una señal.",
+            "Cerrar los ojos ayuda al principio: quitas la vista y el cerebro presta más atención al sonido. Con práctica lo harás con los ojos abiertos y en plena conversación."
+          ],
+          "protocol": [
+            "BÁSICO · Capas de sonido: cierra los ojos 2 minutos y cuenta cuántos sonidos distintos hay, del más cercano al más lejano. Meta: 8 o más.",
+            "BÁSICO · Nombra la fuente: con los ojos cerrados, por cada sonido di qué lo produce (nevera, coche, pájaro, ordenador).",
+            "MEDIO · Dirección y distancia: con los ojos cerrados, señala con la mano de dónde viene cada sonido y di a cuántos metros crees que está. Luego compruébalo.",
+            "MEDIO · La voz de base: escucha 1 minuto a alguien que conoces y anota su velocidad, tono y muletillas. Otro día, nota qué cambia cuando habla de algo que le preocupa.",
+            "AVANZADO · Efecto cóctel: en un café con ruido, sigue durante 1 minuto una sola conversación de otra mesa sin mirar. Resume de qué hablaban.",
+            "AVANZADO · Leer los pasos: sin mirar, adivina quién viene por el pasillo (calzado, peso, prisa, ritmo). Comprueba al verlo."
+          ],
+          "drills": [
+            {
+              "scenario": "Llevas una semana con el ejercicio de capas de sonido y siempre cuentas 4 o 5 sonidos.",
+              "question": "¿Qué te ayuda a subir de nivel?",
+              "options": [
+                "Recorrer el espacio por distancias: primero lo que está a 1 metro, luego en la habitación, luego fuera, luego lejos.",
+                "Subir el volumen de la música para oír más.",
+                "Dejarlo: hay personas que simplemente oyen poco."
+              ],
+              "correct_index": 0,
+              "explanation": "Escuchar por anillos de distancia da un orden al cerebro y descubre sonidos que antes tapaba. La música tapa todo lo demás, y la escucha atenta sí se entrena."
+            },
+            {
+              "scenario": "Un compañero siempre habla tranquilo. Hoy, al preguntarle por un informe, habla más rápido, con voz más aguda y dice «o sea» muchas veces.",
+              "question": "¿Qué haces con lo que oyes?",
+              "options": [
+                "Lo anotas como un cambio respecto a su forma normal de hablar y preguntas con calma por el informe para saber más.",
+                "Concluyes que miente sobre el informe.",
+                "No significa nada: la voz no da información."
+              ],
+              "correct_index": 0,
+              "explanation": "Un cambio en la voz frente a su base indica que ese tema le activa, pero no dice por qué (prisa, nervios, culpa…). Se usa para preguntar mejor, no para acusar."
+            },
+            {
+              "scenario": "Al volver a casa oyes los mismos pasos detrás de ti en tres calles distintas, aunque has cambiado de acera.",
+              "question": "¿Qué te enseñan los métodos de los espías?",
+              "options": [
+                "Que lo que se repite sin motivo es una señal: cambia de ritmo o entra en un comercio y observa si los pasos se adaptan.",
+                "Que es imposible saber nada sin darte la vuelta y mirar fijamente.",
+                "Que los pasos nunca dicen nada."
+              ],
+              "correct_index": 0,
+              "explanation": "La detección de vigilancia se basa en notar repeticiones y probarlas con un cambio tuyo. Si los pasos se adaptan a tu ritmo, la sospecha sube; si no, se descarta."
+            }
+          ],
+          "errors": [
+            "Practicar siempre con música o auriculares puestos.",
+            "Sacar conclusiones de un solo cambio en la voz.",
+            "No comprobar tus estimaciones de dirección y distancia."
+          ],
+          "sources": [
+            "Cerebro · sop-how-spies-know-they-are-being-followed-without-seeing-anyone-real-spy-methods-to-detect-surveillance (notar lo que se repite: sonidos, pasos, patrones)",
+            "Cerebro · sop-how-to-protect-your-attention-in-a-distracted-world-spy-insight (atención elegida, no robada)",
+            "Aprendizaje perceptivo: los sentidos mejoran con práctica corta, diaria, con respuesta inmediata y dificultad que sube poco a poco (E. J. Gibson, 1969; Fahle y Poggio, «Perceptual Learning», 2002)",
+            "E. C. Cherry (1953): el «efecto cóctel», seguir una voz entre muchas",
+            "Serie «The Mentalist» (Patrick Jane y la voz de base)"
+          ],
+          "icon": "se_hearing",
+          "gif": "assets/gifs/se_hearing.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una mujer con los ojos cerrados sentada en un banco de una plaza al atardecer. Alrededor de su oreja aparecen ondas de sonido doradas. Viñeta 1: plano general tranquilo. Viñeta 2: aparece una onda cerca: una fuente con agua. Viñeta 3: otra onda a media distancia: un perro que ladra. Viñeta 4: otra onda lejana: un autobús. Viñeta 5: las tres ondas a la vez, cada una de un tamaño distinto según la distancia. Viñeta 6: ella levanta la mano y señala hacia el perro sin abrir los ojos. Viñeta 7: abre los ojos y mira: el perro está justo donde señalaba. Viñeta 8: un contorno dorado une su mano con el perro. Viñeta 9: ella sonríe con calma y las ondas se apagan suavemente."
+        },
+        {
+          "id": "se_smell",
+          "title": "Afina el olfato: el sentido que nadie entrena",
+          "level": "Nivel 2 — Practicando",
+          "essence": "El olfato mejora oliendo con atención unos pocos olores cada día y poniéndoles nombre. Un olor sin nombre se olvida.",
+          "theory": [
+            "El olfato es el sentido que menos usamos con atención, y por eso es el que más se puede mejorar. El problema casi nunca es la nariz: es que no tenemos palabras para lo que olemos.",
+            "Hay un entrenamiento olfativo estudiado: oler cuatro olores muy distintos (floral, cítrico, especiado y resinoso, por ejemplo rosa, limón, clavo y eucalipto) unos 20 segundos cada uno, dos veces al día, durante semanas. Se usa incluso para recuperar el olfato perdido.",
+            "Sherlock decía que un buen investigador debe distinguir decenas de perfumes. Un olor cuenta dónde ha estado alguien: tabaco, gasolina, hospital, cocina, humedad, perro, suavizante.",
+            "El olfato se cansa rápido: tras unos segundos con el mismo olor, dejas de notarlo. Por eso huele en tandas cortas, respira aire limpio entre medias (o huele tu propia muñeca) y anota la primera impresión.",
+            "Cuidado con el olfato y las personas: un olor da una pista, nunca una conclusión. «Huele a tabaco» puede ser que fuma, que vive con un fumador o que estuvo en un bar."
+          ],
+          "protocol": [
+            "BÁSICO · Los cuatro frascos: prepara cuatro olores (rosa o perfume floral, limón, clavo, eucalipto o menta). Huele cada uno 20 segundos pensando en su nombre y en un recuerdo. Mañana y noche.",
+            "BÁSICO · La cocina a ciegas: pide a alguien que te dé a oler especias o alimentos con los ojos cerrados (café, canela, ajo, vainilla, comino). Di cuál es.",
+            "MEDIO · Huella de una sala: al entrar en un lugar, en los primeros 5 segundos nombra 3 olores (por ejemplo: café, lejía, humedad). Después ya no los notarás.",
+            "MEDIO · Mezclas: pide que te mezclen dos especias. Intenta reconocer las dos por separado.",
+            "AVANZADO · El umbral: prepara vasos de agua con vinagre cada vez más diluido. Desde el más débil, ¿en cuál empiezas a notarlo? Repite cada semana y anota si bajas de vaso.",
+            "AVANZADO · Lo que cuenta un olor: al saludar a alguien, nota un olor (suavizante, tabaco, aceite, hospital, caballo) y piensa 3 explicaciones posibles, no una."
+          ],
+          "drills": [
+            {
+              "scenario": "Quieres mejorar tu olfato y tienes cuatro frascos: rosa, limón, clavo y eucalipto.",
+              "question": "¿Cómo los usas?",
+              "options": [
+                "Hueles cada uno unos 20 segundos con atención, pensando en su nombre, mañana y noche, durante semanas.",
+                "Los hueles todos a la vez muy fuerte una sola vez.",
+                "Los dejas abiertos en la habitación para que el olor te entrene solo."
+              ],
+              "correct_index": 0,
+              "explanation": "Es el entrenamiento olfativo estudiado: pocos olores, atención plena, nombre y constancia. Olerlos a la vez los mezcla, y dejarlos abiertos te acostumbra hasta que dejas de notarlos."
+            },
+            {
+              "scenario": "Llevas diez minutos en una tienda y ya no notas el olor que te llamó la atención al entrar.",
+              "question": "¿Qué ha pasado?",
+              "options": [
+                "El olfato se acostumbra en poco tiempo; por eso hay que nombrar los olores en los primeros segundos.",
+                "El olor ha desaparecido de la tienda.",
+                "Tu olfato está estropeado."
+              ],
+              "correct_index": 0,
+              "explanation": "Es la adaptación olfativa: tras un rato, el cerebro deja de avisar de un olor constante. La primera impresión es la que vale."
+            },
+            {
+              "scenario": "Un cliente nuevo huele mucho a tabaco.",
+              "question": "¿Qué conclusión es correcta?",
+              "options": [
+                "Es una pista con varias explicaciones: fuma, vive con alguien que fuma o viene de un sitio con humo. Busca otra señal antes de decidir.",
+                "Seguro que fuma un paquete al día.",
+                "Es una persona descuidada."
+              ],
+              "correct_index": 0,
+              "explanation": "Un olor es una pista, no una conclusión. Como L, guarda varias explicaciones y busca algo que las separe (dedos amarillos, mechero, si sale a fumar)."
+            }
+          ],
+          "errors": [
+            "Oler demasiado tiempo seguido: el olfato se cansa y deja de notar.",
+            "No poner nombre a los olores: sin palabra, no hay recuerdo.",
+            "Sacar conclusiones sobre una persona por un solo olor."
+          ],
+          "sources": [
+            "T. Hummel y otros (2009): entrenamiento olfativo con rosa, limón, clavo y eucalipto, dos veces al día durante semanas",
+            "Arthur Conan Doyle, «El sabueso de los Baskerville» (Sherlock y los perfumes que un investigador debe distinguir)",
+            "Cerebro · sop-how-spies-see-what-others-can-t-master-observation-stay-safe (la observación se entrena, no se nace con ella)",
+            "Aprendizaje perceptivo: los sentidos mejoran con práctica corta, diaria, con respuesta inmediata y dificultad que sube poco a poco (E. J. Gibson, 1969; Fahle y Poggio, «Perceptual Learning», 2002)"
+          ],
+          "icon": "se_smell",
+          "gif": "assets/gifs/se_smell.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una mesa de madera oscura con cuatro frascos pequeños de cristal: uno con pétalos de rosa, uno con limón, uno con clavos de olor y uno con hojas de eucalipto. Un hombre con los ojos cerrados. Viñeta 1: acerca el frasco de rosa a la nariz y sale un hilo de aroma rosado. Viñeta 2: lo aparta y respira hondo. Viñeta 3: huele el frasco de limón, hilo de aroma amarillo. Viñeta 4: huele el clavo, hilo de aroma marrón. Viñeta 5: huele el eucalipto, hilo de aroma verde. Viñeta 6: los cuatro hilos de colores flotan sobre la mesa. Viñeta 7: abre los ojos y señala cada frasco seguro. Viñeta 8: cada frasco se ilumina con un contorno dorado. Viñeta 9: los cuatro aromas forman un remolino dorado suave."
+        },
+        {
+          "id": "se_taste",
+          "title": "Afina el gusto: comer como un catador",
+          "level": "Nivel 2 — Practicando",
+          "essence": "Saborear es separar: dulce, salado, ácido, amargo y umami, más textura, temperatura y olor. El catador va despacio y compara.",
+          "theory": [
+            "El gusto de la lengua solo distingue cinco sabores: dulce, salado, ácido, amargo y umami (el sabor «a caldo», de tomate maduro o queso curado). Casi todo lo demás que llamas «sabor» es olor que sube por detrás de la nariz.",
+            "Haz la prueba: tápate la nariz y come un trozo de manzana y otro de cebolla cruda. Se parecen mucho más de lo que crees. Por eso entrenar el gusto también entrena el olfato.",
+            "Los catadores profesionales no tienen una lengua mágica: tienen método. Comen despacio, comparan dos cosas a la vez, limpian la boca con agua entre prueba y prueba y ponen nombre a lo que notan.",
+            "Una prueba clásica de los catadores es el triángulo: tres vasos, dos iguales y uno distinto. ¿Cuál es el diferente? Si aciertas a menudo con diferencias pequeñas, tu gusto está afinado.",
+            "Comer despacio y con atención es también un ejercicio de observación: te obliga a notar cambios pequeños, igual que en una cara o en una voz."
+          ],
+          "protocol": [
+            "BÁSICO · Los cinco sabores: prueba azúcar (dulce), sal (salado), limón (ácido), café solo o pomelo (amargo) y tomate maduro o queso curado (umami). Agua entre cada uno. Nota en qué parte de la boca y cuánto dura.",
+            "BÁSICO · Un bocado en 30 segundos: mastica despacio un solo bocado y describe textura, temperatura y cómo cambia el sabor del principio al final.",
+            "MEDIO · La nariz tapada: con la nariz tapada, prueba trozos pequeños de manzana, pera y patata cruda. Luego destápala. Nota cuánto sabor aporta el olfato.",
+            "MEDIO · A ciegas: pide que te sirvan tres marcas de algo (agua, chocolate, café). Pruébalas sin saber cuál es cuál y ordénalas o reconócelas.",
+            "AVANZADO · El triángulo: que te preparen tres vasos, dos iguales y uno con una diferencia pequeña (un poco más de azúcar). Encuentra el distinto. Cada semana, diferencias más pequeñas.",
+            "AVANZADO · Ingredientes ocultos: en un plato que no cocinaste tú, intenta descubrir 3 ingredientes o especias. Pregunta después y comprueba."
+          ],
+          "drills": [
+            {
+              "scenario": "Te tapas la nariz y una manzana y una cebolla te saben casi igual.",
+              "question": "¿Por qué ocurre?",
+              "options": [
+                "Porque gran parte de lo que llamamos sabor es olor que llega por detrás de la nariz.",
+                "Porque la lengua se ha dormido.",
+                "Porque la manzana y la cebolla tienen el mismo sabor."
+              ],
+              "correct_index": 0,
+              "explanation": "La lengua solo detecta cinco sabores básicos; el resto lo pone el olfato. Por eso un resfriado deja la comida «sin sabor»."
+            },
+            {
+              "scenario": "Quieres comprobar si de verdad notas la diferencia entre dos marcas de café.",
+              "question": "¿Qué prueba es más fiable?",
+              "options": [
+                "La prueba del triángulo: tres tazas, dos iguales y una distinta, sin saber cuál es cuál.",
+                "Probar las dos sabiendo cuál es cuál y decir cuál te gusta más.",
+                "Leer las etiquetas y comparar los ingredientes."
+              ],
+              "correct_index": 0,
+              "explanation": "Si sabes la marca, tu expectativa decide por ti. A ciegas y con el triángulo, solo aciertas si de verdad notas la diferencia."
+            },
+            {
+              "scenario": "Comes con prisa y solo sabes decir que el plato «está bueno».",
+              "question": "¿Qué ejercicio afina tu gusto?",
+              "options": [
+                "Comer un bocado despacio y nombrar sabor, textura, temperatura y cómo cambia del principio al final.",
+                "Echar más sal para notar más sabor.",
+                "Comer más rápido para probar más cosas."
+              ],
+              "correct_index": 0,
+              "explanation": "La atención lenta y con palabras precisas es lo que entrena cualquier sentido. Más sal solo tapa el resto de sabores."
+            }
+          ],
+          "errors": [
+            "Probar sabiendo qué es: tu expectativa cambia lo que notas.",
+            "No limpiar la boca con agua entre pruebas.",
+            "Quedarse en «bueno» o «malo» en vez de describir."
+          ],
+          "sources": [
+            "Análisis sensorial: prueba del triángulo usada por catadores (norma ISO 4120)",
+            "El olfato por vía retronasal aporta la mayor parte del «sabor» (fisiología del gusto)",
+            "Aprendizaje perceptivo: los sentidos mejoran con práctica corta, diaria, con respuesta inmediata y dificultad que sube poco a poco (E. J. Gibson, 1969; Fahle y Poggio, «Perceptual Learning», 2002)",
+            "Cerebro · sop-how-to-protect-your-attention-in-a-distracted-world-spy-insight (atención elegida, no robada)"
+          ],
+          "icon": "se_taste",
+          "gif": "assets/gifs/se_taste.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una mesa con tres vasos de cristal iguales con un líquido ámbar, un vaso de agua y una persona con los ojos vendados con un pañuelo oscuro. Viñeta 1: la persona prueba el primer vaso. Viñeta 2: bebe un sorbo de agua. Viñeta 3: prueba el segundo vaso. Viñeta 4: bebe agua. Viñeta 5: prueba el tercero y frunce un poco el ceño, concentrada. Viñeta 6: señala el tercer vaso con seguridad. Viñeta 7: se quita la venda. Viñeta 8: el tercer vaso se ilumina con un contorno dorado: era el distinto. Viñeta 9: sonríe y los tres vasos brillan suavemente."
+        },
+        {
+          "id": "se_touch",
+          "title": "Afina el tacto: leer con las manos",
+          "level": "Nivel 2 — Practicando",
+          "essence": "Las yemas de los dedos son tan precisas como la vista si les das atención: textura, temperatura, peso, vibración y tensión.",
+          "theory": [
+            "Las yemas de los dedos tienen muchísimos sensores. Por eso distinguen diferencias de textura que los ojos no ven. Pero casi nunca les prestamos atención: tocamos sin sentir.",
+            "Hay una prueba sencilla, la de los dos puntos: con dos palillos juntos, ¿notas uno o dos? En la yema distingues puntos muy cercanos; en la espalda necesitas que estén mucho más separados. La atención y la práctica mejoran esa finura.",
+            "El tacto también capta temperatura, peso y vibración. Un vaso que está más frío de lo normal, una mano que tiembla un poco al saludar o un brazo que se tensa son datos.",
+            "Patrick Jane usa el tacto en la «lectura muscular»: al tomar suavemente la muñeca de alguien, nota pequeños tirones hacia el lugar en el que piensa. No es magia: el cuerpo se mueve sin querer hacia lo que la mente imagina.",
+            "Cierra los ojos para entrenar: sin vista, el cerebro dedica más atención a las manos. Mueve los dedos despacio y con poca presión: apretar fuerte borra los detalles."
+          ],
+          "protocol": [
+            "BÁSICO · La bolsa misteriosa: que alguien meta 8 objetos pequeños en una bolsa de tela. Identifícalos solo con la mano, sin mirar.",
+            "BÁSICO · Monedas a ciegas: con los ojos cerrados, distingue las monedas por tamaño, peso y borde.",
+            "MEDIO · Texturas finas: con los ojos cerrados, ordena 5 tipos de papel o tela del más liso al más áspero. Comprueba.",
+            "MEDIO · ¿Cuál está más frío?: toca tres objetos (metal, madera, plástico) a la misma temperatura y ordénalos por cuál parece más frío. Descubre por qué el metal engaña.",
+            "AVANZADO · Uno o dos puntos: que alguien te toque con uno o dos palillos (cada vez más juntos) en la yema, la palma y el antebrazo. Di «uno» o «dos». Anota la distancia mínima que aciertas.",
+            "AVANZADO · Lectura muscular: un amigo esconde un objeto en la sala; tú tomas su muñeca con suavidad y le pides que piense en el lugar. Sigue los pequeños tirones (ver la técnica de Jane «Leer los músculos»)."
+          ],
+          "drills": [
+            {
+              "scenario": "Intentas distinguir dos telas con los ojos cerrados y aprietas con fuerza.",
+              "question": "¿Qué cambiarías?",
+              "options": [
+                "Tocar con poca presión y mover las yemas despacio: apretar fuerte borra los detalles.",
+                "Apretar todavía más fuerte.",
+                "Abrir los ojos: el tacto no sirve para esto."
+              ],
+              "correct_index": 0,
+              "explanation": "Los sensores de las yemas captan mejor la textura con movimiento lento y presión ligera, como al leer braille."
+            },
+            {
+              "scenario": "Tocas una barra de metal y una tabla de madera que llevan horas en la misma habitación. El metal parece mucho más frío.",
+              "question": "¿Qué está pasando?",
+              "options": [
+                "Están a la misma temperatura, pero el metal se lleva el calor de tu mano más rápido y por eso lo notas más frío.",
+                "El metal está a menos grados que la madera.",
+                "Tu mano está enferma."
+              ],
+              "correct_index": 0,
+              "explanation": "El tacto mide lo rápido que pierdes calor, no la temperatura real. Saber cómo te engaña un sentido es parte de afinarlo."
+            },
+            {
+              "scenario": "En la prueba de los dos palillos, en la espalda dices «uno» aunque te tocan con dos separados 3 cm.",
+              "question": "¿Qué significa?",
+              "options": [
+                "Es normal: la espalda tiene muchos menos sensores que la yema de los dedos.",
+                "Que tienes un problema grave de tacto.",
+                "Que la prueba no funciona."
+              ],
+              "correct_index": 0,
+              "explanation": "La finura del tacto cambia según la zona: las yemas distinguen puntos muy juntos y la espalda no. Por eso se entrena con las manos."
+            }
+          ],
+          "errors": [
+            "Apretar fuerte en vez de explorar con suavidad.",
+            "Entrenar siempre con los ojos abiertos: la vista manda y el tacto no aprende.",
+            "Tocar a otras personas sin su permiso para «practicar»."
+          ],
+          "sources": [
+            "S. Weinstein (1968): prueba de discriminación de dos puntos",
+            "Lectura muscular (muscle reading): técnica clásica de mentalistas; ver la técnica «Leer los músculos» de esta app",
+            "Aprendizaje perceptivo: los sentidos mejoran con práctica corta, diaria, con respuesta inmediata y dificultad que sube poco a poco (E. J. Gibson, 1969; Fahle y Poggio, «Perceptual Learning», 2002)",
+            "Cerebro · sop-how-spies-see-what-others-can-t-master-observation-stay-safe (la observación se entrena, no se nace con ella)"
+          ],
+          "icon": "se_touch",
+          "gif": "assets/gifs/se_touch.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Primer plano de unas manos sobre una mesa oscura, con una bolsa de tela abierta y varios objetos pequeños al lado. Viñeta 1: las manos entran en la bolsa. Viñeta 2: dentro de la bolsa, como si fuera transparente, se ve una llave entre los dedos. Viñeta 3: las yemas recorren despacio los dientes de la llave con pequeñas chispas doradas. Viñeta 4: la mano saca la llave. Viñeta 5: ahora las yemas tocan dos telas, una lisa y otra áspera, con chispas en la áspera. Viñeta 6: la yema del índice se ve muy de cerca, con sus huellas iluminadas. Viñeta 7: dos palillos tocan la yema y aparecen dos puntos dorados. Viñeta 8: la mano se abre relajada. Viñeta 9: todos los objetos que tocó brillan con un contorno dorado."
+        },
+        {
+          "id": "se_training_plan",
+          "title": "Tu plan de sentidos: de básico a avanzado",
+          "level": "Nivel 3 — Avanzado",
+          "essence": "Los sentidos suben de nivel con 10 minutos diarios, un sentido cada vez, comprobando y subiendo la dificultad cuando aciertas el 80 %.",
+          "theory": [
+            "Sherlock, Jane y L no tienen sentidos especiales: tienen años de práctica. Lo que parece un don es entrenamiento repetido, con atención y con respuesta inmediata.",
+            "Las reglas del aprendizaje perceptivo son pocas: practicar poco y a menudo (10 minutos al día valen más que una hora el domingo), saber al momento si acertaste, y subir la dificultad solo cuando aciertas 8 de cada 10.",
+            "Un sentido cada vez: al principio aísla el sentido (ojos cerrados para el oído, el olfato y el tacto). Cuando ya es fácil, practícalo en la vida real, con ruido, prisa y gente.",
+            "El último paso es combinar: entrar en un lugar y tomar un dato de cada sentido en pocos segundos, como en la técnica de Sherlock «Observar con los 5 sentidos». Y después pensar como L: ¿qué explicaciones hay para lo que noté?",
+            "Lleva un diario: qué ejercicio, qué nivel, cuánto acertaste. Ver tu progreso escrito te mantiene constante, y la constancia es lo único que no se puede saltar."
+          ],
+          "protocol": [
+            "SEMANAS 1-2 (BÁSICO): cada día un sentido distinto, 10 minutos, con los ejercicios básicos. Juega también a los juegos de vista y oído del Gimnasio de los sentidos.",
+            "SEMANAS 3-4 (MEDIO): pasa a los ejercicios medios del sentido que te resulte más fácil y sigue en básico con los demás. Sube un juego de nivel solo con el 80 % de aciertos.",
+            "SEMANAS 5-8 (AVANZADO): ejercicios avanzados en la vida real (café con ruido, la calle, una comida). Dos días a la semana, haz el escaneo de 5 sentidos al entrar en un lugar nuevo.",
+            "CADA SEMANA: anota en el diario tu mejor nivel en cada juego y un ejemplo real en el que un sentido te dio una pista.",
+            "SI TE ESTANCAS: baja un nivel dos días y vuelve a subir. El estancamiento es normal; abandonar es lo que te para."
+          ],
+          "drills": [
+            {
+              "scenario": "Tienes 70 minutos a la semana para entrenar los sentidos.",
+              "question": "¿Cómo los repartes?",
+              "options": [
+                "10 minutos cada día, un sentido cada vez.",
+                "70 minutos seguidos el domingo, todos los sentidos a la vez.",
+                "35 minutos dos días, siempre el mismo ejercicio fácil."
+              ],
+              "correct_index": 0,
+              "explanation": "La práctica corta y frecuente fija mejor lo aprendido. Repetir siempre lo fácil no sube el nivel, y mezclar todo en una sesión larga cansa la atención."
+            },
+            {
+              "scenario": "En el juego de matices aciertas 6 de cada 10 en el nivel 4.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Sigues en el nivel 4 hasta acertar 8 de cada 10; si fallas varias veces seguidas, bajas uno para afianzar.",
+                "Saltas al nivel 8 para ir más rápido.",
+                "Lo dejas porque no tienes buen ojo."
+              ],
+              "correct_index": 0,
+              "explanation": "La dificultad debe subir solo cuando dominas la anterior (80 %). Así estás siempre en tu punto justo: ni aburrido ni perdido."
+            },
+            {
+              "scenario": "Ya distingues muy bien los olores en casa con los ojos cerrados.",
+              "question": "¿Cuál es el siguiente paso?",
+              "options": [
+                "Practicar en la vida real: nombrar los olores de un lugar nuevo en los primeros 5 segundos, con gente y ruido.",
+                "Repetir los mismos frascos en casa para siempre.",
+                "Dejar de entrenar: ya lo tienes."
+              ],
+              "correct_index": 0,
+              "explanation": "Primero se aísla el sentido y luego se lleva a situaciones reales, que es donde Sherlock lo usa."
+            }
+          ],
+          "errors": [
+            "Querer entrenar todos los sentidos a la vez desde el primer día.",
+            "Subir de nivel sin dominar el anterior.",
+            "No anotar nada: sin registro no ves tu progreso y lo dejas."
+          ],
+          "sources": [
+            "Aprendizaje perceptivo: los sentidos mejoran con práctica corta, diaria, con respuesta inmediata y dificultad que sube poco a poco (E. J. Gibson, 1969; Fahle y Poggio, «Perceptual Learning», 2002)",
+            "Cerebro · sop-how-spies-see-what-others-can-t-master-observation-stay-safe (la observación se entrena, no se nace con ella)",
+            "Cerebro · sop-how-to-protect-your-attention-in-a-distracted-world-spy-insight (atención elegida, no robada)",
+            "Arthur Conan Doyle, «El signo de los cuatro» (Sherlock estudió más de un centenar de tipos de ceniza de tabaco)"
+          ],
+          "icon": "se_training_plan",
+          "gif": "assets/gifs/sh_five_senses.gif",
+          "gif_prompt": ""
+        }
+      ]
     }
   ]
 }

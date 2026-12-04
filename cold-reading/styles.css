@@ -809,3 +809,54 @@ button.mem-cell { cursor: pointer; }
   .mem-objs { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
   .mem-result { flex-direction: column; }
 }
+
+/* ---------- Gimnasio de los sentidos ---------- */
+.sen-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 6px 0 14px; }
+.sen-tab { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 16px; cursor: pointer; font-family: inherit; color: var(--text); background: var(--surface); border: 2px solid var(--border); font-weight: 800; transition: transform 0.08s; }
+.sen-tab .ico { width: 42px; height: 42px; }
+.sen-tab small { color: var(--text-dim); font-size: 11px; font-weight: 700; }
+.sen-tab:active { transform: scale(0.96); }
+.sen-tab.active { border-color: var(--tc); background: color-mix(in srgb, var(--tc) 18%, var(--surface)); box-shadow: 0 0 18px color-mix(in srgb, var(--tc) 35%, transparent); }
+.sen-intro { display: flex; gap: 16px; align-items: center; border-color: color-mix(in srgb, var(--pc) 50%, var(--border)); }
+.sen-intro-ico .ico { width: 72px; height: 72px; }
+.sen-intro h3 { margin-bottom: 4px; }
+.sen-intro .muted { margin-bottom: 8px; }
+.sen-nogame { margin-bottom: 8px; }
+.sen-tier { border-color: color-mix(in srgb, var(--pc) 40%, var(--border)); margin-bottom: 12px; }
+.sen-tier.locked { opacity: 0.8; border-style: dashed; }
+.sen-tier-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.sen-tier-name { font-weight: 900; font-size: 16px; color: var(--pc); text-transform: uppercase; letter-spacing: 0.06em; }
+.sen-ex { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; padding: 10px 0; border-top: 1px dashed var(--border); }
+.sen-ex:first-of-type { border-top: none; }
+.sen-ex-text p { margin: 3px 0; font-size: 13.5px; }
+.sen-ex-text b .ico { width: 1.1em; height: 1.1em; }
+.sen-ex.done .sen-ex-text b { color: var(--ok); }
+.sen-ex-actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.sen-ex-actions .running { border-color: var(--pc); color: var(--pc); font-family: var(--mono); }
+.sen-ex-note { grid-column: 1 / -1; display: flex; gap: 8px; align-items: flex-start; }
+.sen-ex-note:empty { display: none; }
+.sen-ex-note textarea { flex: 1; margin: 0; resize: vertical; }
+.sen-hue, .sen-odd { display: grid; gap: 6px; max-width: 440px; margin: 8px auto 4px; }
+.sen-hue-cell { aspect-ratio: 1; border-radius: 10px; border: 2px solid transparent; cursor: pointer; }
+.sen-hue-cell:disabled { cursor: default; }
+.sen-hue-cell.target, .sen-odd-cell.target { border-color: var(--ok); box-shadow: 0 0 0 3px var(--ok); }
+.sen-hue-cell.miss, .sen-odd-cell.miss { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn); }
+.sen-odd-cell { aspect-ratio: 1; border-radius: 8px; background: var(--surface-2); border: 2px solid transparent; color: var(--text); cursor: pointer; padding: 3px; }
+.sen-odd-cell svg { width: 100%; height: 100%; display: block; }
+.sen-dots { position: relative; height: 260px; max-width: 520px; margin: 8px auto; background: #07051a; border-radius: 16px; border: 1px solid var(--border); }
+.sen-dots i { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 8px var(--pc); }
+.sen-fix { position: absolute; inset: 0; display: grid; place-items: center; font-size: 28px; font-weight: 900; color: var(--text-dim); }
+.sen-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); }
+.sen-row .option-btn { text-align: center; font-size: 13px; }
+.sen-pat { display: inline-flex; gap: 8px; align-items: center; }
+.sen-pat i { display: inline-block; height: 12px; border-radius: 999px; background: currentColor; }
+.sen-pat i.s { width: 12px; }
+.sen-pat i.l { width: 40px; }
+@media (max-width: 700px) {
+  .sen-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .sen-tab { padding: 8px 2px; font-size: 11.5px; }
+  .sen-tab .ico { width: 32px; height: 32px; }
+  .sen-ex { grid-template-columns: 1fr; }
+  .sen-ex-actions { flex-direction: row; }
+  .sen-dots { height: 220px; }
+}

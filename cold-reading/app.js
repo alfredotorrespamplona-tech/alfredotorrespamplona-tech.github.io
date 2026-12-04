@@ -425,7 +425,8 @@ const QUEST_POOL = [
   { id: "log", icon: "notebook", text: "Registra una observación real", target: 1, xp: 60 },
   { id: "flash", icon: "bolt", text: "Acierta 3 flash de microseñales", target: 3, xp: 30 },
   { id: "mission", icon: "map", text: "Completa la misión de campo de una técnica", target: 1, xp: 40 },
-  { id: "memory", icon: "sh_mind_palace", text: "Supera 2 juegos del Gimnasio de memoria", target: 2, xp: 40 }
+  { id: "memory", icon: "sh_mind_palace", text: "Supera 2 juegos del Gimnasio de memoria", target: 2, xp: 40 },
+  { id: "senses", icon: "pillar_senses", text: "Haz 2 ejercicios o juegos de los sentidos", target: 2, xp: 40 }
 ];
 const CHEST_XP = 100;
 
@@ -484,7 +485,9 @@ const ACHIEVEMENTS = [
   { id: "flash5", icon: "eye", name: "Ojo de halcón", desc: "5 flash acertados", test: p => ((p.flash_stats || {}).correct || 0) >= 5 },
   { id: "surprise10", icon: "dice", name: "Sin red", desc: "10 retos sorpresa", test: p => (p.game.surprise_wins || 0) >= 10 },
   { id: "mem_palace", icon: "sh_mind_palace", name: "Palacio mental", desc: "Nivel 5 en el Palacio de la memoria", test: p => ((p.memory?.games?.palace?.level) || 1) >= 5 },
-  { id: "mem_all", icon: "brain", name: "Memoria entrenada", desc: "Supera los 9 juegos de memoria", test: p => MEM_GAMES.every(g => ((p.memory?.games?.[g.id]?.wins) || 0) >= 1) }
+  { id: "mem_all", icon: "brain", name: "Memoria entrenada", desc: "Supera los 9 juegos de memoria", test: p => MEM_GAMES.every(g => ((p.memory?.games?.[g.id]?.wins) || 0) >= 1) },
+  { id: "sen_all", icon: "pillar_senses", name: "Cinco sentidos", desc: "Un ejercicio práctico de cada sentido", test: p => SEN_SENSES.every(s => Object.entries(p.senses?.field || {}).some(([k, v]) => k.startsWith(`${s.id}_`) && v.done > 0)) },
+  { id: "sen_sharp", icon: "se_sight", name: "Sentidos afilados", desc: "Nivel avanzado (8) en un juego de los sentidos", test: p => Object.values(p.senses?.games || {}).some(g => (g.level || 1) >= 8) }
 ];
 const ACHIEVEMENT_XP = 50;
 
@@ -753,6 +756,7 @@ const VIEWS = {
   routine: renderRoutineView,
   flash: renderFlashTestView,
   memory: renderMemoryView,
+  senses: renderSensesView,
   silent: renderSilentLabView,
   simulator: renderSimulatorView,
   verbal: renderVerbalLabView,
@@ -852,6 +856,11 @@ function renderHomeView(ws) {
         <span class="t-badge">9 juegos</span>
         <span class="t-ico">${ico("sh_mind_palace")}</span>
         <span><span class="t-name">Memoria</span><br><span class="t-sub">Palacio mental, Kim, caras y números</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#e0a800" data-go="senses">
+        <span class="t-badge">5 sentidos</span>
+        <span class="t-ico">${ico("pillar_senses")}</span>
+        <span><span class="t-name">Sentidos</span><br><span class="t-sub">Vista, oído, olfato, gusto y tacto</span></span>
       </button>
       <button class="play-tile" style="--tc:#d18a00" data-go="flash">
         <span class="t-ico">${ico("bolt")}</span>
@@ -1084,6 +1093,7 @@ function stageHook(body, mod, pillar, ws) {
             <button class="btn-secondary" id="cta-cards">${ico("cards")} Ver las ${mod.theory.length} cartas</button>
             <button class="btn-secondary" id="cta-mission">${ico("map")} Misión de campo</button>
             ${memGameForModule(mod.id) ? `<button class="btn-secondary" id="cta-memory">${ico(memGameForModule(mod.id).icon)} Entrénalo: ${esc(memGameForModule(mod.id).name)}</button>` : ""}
+            ${senForModule(mod.id) ? `<button class="btn-secondary" id="cta-senses">${ico("pillar_senses")} Entrénalo: Gimnasio de los sentidos</button>` : ""}
           </div>
         </div>
       </div>
@@ -1100,6 +1110,8 @@ function stageHook(body, mod, pillar, ws) {
   document.getElementById("cta-mission").onclick = () => setStage(mod, "mission", ws);
   const memBtn = document.getElementById("cta-memory");
   if (memBtn) memBtn.onclick = () => { sfx("click"); go("memory", { memGameId: memGameForModule(mod.id).id, memCircuit: null }); };
+  const senBtn = document.getElementById("cta-senses");
+  if (senBtn) senBtn.onclick = () => { sfx("click"); go("senses", { senFocus: senForModule(mod.id) }); };
 }
 
 function stageDrill(body, mod, pillar, ws) {
