@@ -860,3 +860,10 @@ button.mem-cell { cursor: pointer; }
   .sen-ex-actions { flex-direction: row; }
   .sen-dots { height: 220px; }
 }
+
+/* Respiración táctica guiada */
+.breath .breath-stage { position: relative; width: 170px; height: 170px; margin: 18px auto 6px; display: grid; place-items: center; }
+.breath .breath-orb { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 40% 35%, rgba(255, 210, 63, 0.95), rgba(255, 159, 28, 0.55) 55%, rgba(255, 159, 28, 0.08) 72%); box-shadow: 0 0 40px rgba(255, 210, 63, 0.35); }
+.breath .breath-count { position: relative; font-size: 38px; font-weight: 900; color: #1a1540; }
+.breath h3 { min-height: 2.6em; }
+@media (prefers-reduced-motion: reduce) { .breath .breath-orb { transition: none !important; } }

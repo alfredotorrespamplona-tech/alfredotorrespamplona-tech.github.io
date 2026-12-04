@@ -400,6 +400,72 @@
           "essence": "Holmes no adivina: une 3 o más pistas independientes que apuntan a la misma causa."
         },
         {
+          "id": "sh_plain_sight",
+          "title": "Une las piezas sueltas: lo que está a plena vista",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/sh_plain_sight.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una mesa oscura vista desde arriba con cuatro objetos separados: una foto impresa, un recibo, un mapa pequeño y una tarjeta. Viñetas 1-2: una lupa dorada pasa por cada objeto sin detenerse. Viñetas 3-5: una mano acerca los objetos uno a uno al centro. Viñetas 6-7: aparecen hilos dorados finos que unen los cuatro objetos. Viñeta 8: los hilos forman una flecha que señala un punto del mapa. Viñeta 9: ese punto del mapa brilla con un círculo dorado.",
+          "theory": [
+            "Información no es lo mismo que conclusión. Información es lo que hay: una foto, un recibo, un comentario. La conclusión sale de un trabajo en cuatro pasos: reunir, comprobar si es fiable, conectar y entender.",
+            "Los analistas de inteligencia descubren cosas importantes juntando piezas públicas y aburridas: una foto con algo al fondo, un anuncio de trabajo raro, un envío, una imagen de satélite. Ninguna por sí sola significa nada.",
+            "Lo difícil hoy no es encontrar datos, sino filtrar. Hay tanto ruido que lo importante se pierde entre lo que parece igual de importante.",
+            "Sherlock hace lo mismo con una persona: el moreno de una sola mano, el desgaste de un zapato y una palabra que se le escapa. Separadas no dicen nada; juntas apuntan a una vida.",
+            "Úsalo también para protegerte: lo que tú publicas (fotos, horarios, el fondo de tus fotos) se puede unir igual. Revisa qué cuentan tus piezas juntas antes de compartirlas."
+          ],
+          "protocol": [
+            "Elige una foto tuya ya publicada. Haz una lista de todo lo que se ve al fondo y de lo que alguien podría deducir (barrio, horario, trabajo, rutina).",
+            "En una conversación, apunta mentalmente 3 datos sueltos que la persona suelta sin darle importancia. Al final, únelos: ¿qué historia cuentan juntos?",
+            "Antes de dar por buena una pieza, pregúntate: ¿de dónde sale?, ¿es fiable?, ¿la confirma algo más?",
+            "Apunta en la Bitácora una conclusión a la que llegaste uniendo al menos 3 piezas, y cómo comprobaste si era cierta."
+          ],
+          "drills": [
+            {
+              "scenario": "Un compañero nuevo comenta que «ha madrugado mucho», lleva arena en los bajos del pantalón y tiene una marca de gafas de natación alrededor de los ojos.",
+              "question": "¿Qué conclusión es la más razonable?",
+              "options": [
+                "Probablemente nada o hace deporte en el mar o la piscina temprano; lo confirmaría con una pregunta casual.",
+                "Ha dormido en la playa porque no tiene casa.",
+                "No se puede decir nada: hay que ignorar los detalles pequeños."
+              ],
+              "correct_index": 0,
+              "explanation": "Tres piezas corrientes apuntan en la misma dirección. Aun así es una explicación, no un hecho: se comprueba."
+            },
+            {
+              "scenario": "Vas a publicar una foto en tu balcón. Al fondo se ve el nombre de una farmacia y el reloj marca la hora; ya has publicado otras fotos del mismo sitio a la misma hora.",
+              "question": "¿Qué riesgo ves al unir las piezas?",
+              "options": [
+                "Juntas dicen dónde vives y a qué hora sueles estar: mejor recortar el fondo o no repetir el patrón.",
+                "Ninguno: una sola foto no revela nada.",
+                "Solo importa si la foto sale borrosa."
+              ],
+              "correct_index": 0,
+              "explanation": "Una pieza sola es inocente; varias juntas revelan rutina y lugar. Eso es justo lo que hace un analista."
+            },
+            {
+              "scenario": "Tienes muchos datos sobre una situación y todos te parecen igual de importantes.",
+              "question": "¿Qué te ayuda más?",
+              "options": [
+                "Comprobar cuáles son fiables y quedarte solo con los que se confirman entre sí.",
+                "Buscar todavía más datos hasta que algo destaque solo.",
+                "Quedarte con el primer dato que encontraste."
+              ],
+              "correct_index": 0,
+              "explanation": "Más datos no es más claridad. El trabajo está en filtrar, comprobar y conectar."
+            }
+          ],
+          "icon": "sh_plain_sight",
+          "essence": "Un dato suelto no dice nada; cuatro datos corrientes puestos juntos cuentan una historia. El secreto casi nunca está escondido: está repartido.",
+          "errors": [
+            "Unir piezas que no están confirmadas: una cadena es tan fuerte como su pieza más floja.",
+            "Usarlo para investigar a alguien sin su permiso: practícalo contigo, con casos o con lo que la gente te cuenta a la cara."
+          ],
+          "sources": [
+            "Cerebro · sop-how-spies-find-secrets-hiding-in-plain-sight (información frente a inteligencia: reunir, evaluar, conectar, interpretar)",
+            "Cerebro · sop-proteccion-de-identidad-y-privacidad-digital (lo que revelan tus publicaciones)",
+            "Conan Doyle, «Estudio en escarlata» (deducción a partir de detalles corrientes)"
+          ]
+        },
+        {
           "id": "sh_mind_palace",
           "title": "Palacio mental: guarda lo que ves",
           "level": "Nivel 2 — Practicando",
@@ -722,6 +788,72 @@
           ],
           "icon": "sh_room_reading",
           "essence": "Un espacio miente menos que su dueño: nadie maquilla cada centímetro de su entorno."
+        },
+        {
+          "id": "sh_missing",
+          "title": "Lo que falta: el perro que no ladró",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/sh_missing.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Un pasillo de noche frente a una casa, con una caseta de perro y un perro tumbado tranquilo. Viñetas 1-2: una figura en sombra se acerca a la puerta. Viñetas 3-4: el perro levanta la cabeza, mira a la figura y vuelve a tumbarse sin ladrar. Viñetas 5-6: la figura entra en la casa. Viñeta 7: a la mañana siguiente, un detective con gorra de cazador mira al perro dormido. Viñeta 8: un signo de interrogación dorado aparece sobre el perro. Viñeta 9: un contorno dorado une al perro con la puerta.",
+          "theory": [
+            "En un cuento de Conan Doyle, Sherlock resuelve el caso por un detalle extraño: el perro no ladró esa noche. Si no ladró, el ladrón era alguien a quien el perro conocía.",
+            "El cerebro se fija en lo que aparece, no en lo que falta. Por eso casi nadie nota una ausencia: el saludo que no llegó, la foto que ya no está, la pregunta que nadie hizo.",
+            "Para ver lo que falta necesitas saber qué es lo normal. Primero aprende el orden esperado (quién llega, qué se dice, qué hay en una mesa) y luego busca el hueco.",
+            "Los espías buscan el cambio, no el objeto: una furgoneta que antes no estaba, una rutina que se rompe, alguien que ya no viene. Lo que rompe la secuencia es la pista.",
+            "Pregunta clave: «Si todo fuera normal, ¿qué debería estar viendo aquí que no veo?»."
+          ],
+          "protocol": [
+            "En un sitio que conoces bien (tu calle, tu oficina), busca hoy 2 cosas que faltan o que ya no están donde solían.",
+            "En una conversación, fíjate en el tema que la persona evita o en la pregunta obvia que no hace.",
+            "Antes de entrar a una reunión, piensa qué es lo normal en ella (quién habla, quién llega primero). Después, apunta lo que no pasó.",
+            "Juega a «¿Qué falta?» en el Gimnasio de memoria y anota en la Bitácora una ausencia real que te dio una pista."
+          ],
+          "drills": [
+            {
+              "scenario": "Un amigo te cuenta con todo detalle su fin de semana: el viernes, el domingo… pero del sábado no dice nada, y cuando sale el tema cambia de conversación.",
+              "question": "¿Qué es lo más interesante aquí?",
+              "options": [
+                "El hueco del sábado: lo que se evita con cuidado suele ser lo importante. Puedes preguntar con suavidad, sin acusar.",
+                "Los detalles del viernes, porque son los más largos.",
+                "Nada: la gente no tiene por qué contarlo todo."
+              ],
+              "correct_index": 0,
+              "explanation": "Puede ser algo privado e inocente, pero el silencio rodeado de detalles es una señal que vale la pena notar."
+            },
+            {
+              "scenario": "Tu compañera de trabajo siempre te saluda al llegar. Hoy entra, no saluda a nadie y se sienta directamente.",
+              "question": "¿Qué te dice la ausencia del saludo?",
+              "options": [
+                "Que algo cambió en su día: es un buen momento para preguntar con calma si está bien.",
+                "Que está enfadada contigo, seguro.",
+                "Nada, solo los gestos que hace cuentan."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo que falta respecto a su normal es información. Pero no salta a una sola explicación: pregunta."
+            },
+            {
+              "scenario": "Revisas la escena de un caso: hay una cartera con dinero, pero falta el móvil de la víctima.",
+              "question": "¿Qué sugiere esa ausencia?",
+              "options": [
+                "Que a quien se lo llevó le interesaba lo que había en el móvil, no el dinero.",
+                "Que fue un robo normal por dinero.",
+                "Que el móvil no importa porque el dinero sigue ahí."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo que se llevaron (y lo que dejaron) dice qué buscaban. Lo que falta habla tanto como lo que hay."
+            }
+          ],
+          "icon": "sh_missing",
+          "essence": "A veces la pista más fuerte no es lo que pasó, sino lo que debería haber pasado y no pasó.",
+          "errors": [
+            "Buscar ausencias sin saber qué es lo normal: sin línea base, todo parece que falta.",
+            "Convertir un silencio en una acusación: lo que falta abre una pregunta, no la cierra."
+          ],
+          "sources": [
+            "Conan Doyle, «Estrella de plata» (Silver Blaze, 1892): el perro que no ladró",
+            "Cerebro · sop-conciencia-situacional-y-paso-desapercibido (detecta el cambio, no el objeto; líneas de tiempo que rompen la secuencia)",
+            "Cerebro · sop-the-spy-technique-of-asking-better-questions-how-intelligence-professionals-reveal-what-other-miss (busca lo que no encaja)"
+          ]
         },
         {
           "id": "sh_microdetails_time",
@@ -1163,6 +1295,72 @@
           ]
         },
         {
+          "id": "pj_grey_man",
+          "title": "Pasar desapercibido: el hombre gris",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/pj_grey_man.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una estación de tren con gente caminando, vista desde arriba en ángulo. Entre la multitud, una persona con ropa corriente gris. Viñetas 1-2: la persona camina al mismo ritmo que los demás. Viñeta 3: otra persona con ropa llamativa se para de golpe y mira hacia atrás; un contorno rojo la marca. Viñetas 4-5: la persona gris sigue caminando con calma, mira de reojo un instante. Viñetas 6-7: la persona gris se sienta en un banco con un periódico, mismo ritmo que el resto. Viñeta 8: sus ojos observan la sala por encima del periódico. Viñeta 9: una línea dorada muy suave marca todo lo que ha visto, mientras nadie la mira.",
+          "theory": [
+            "El cerebro no puede analizar a todas las personas, así que solo se fija en lo que se sale de lo normal del lugar. Si encajas en ese normal, eres invisible.",
+            "Cada sitio tiene su normal: en un hospital, pasos rápidos y voces bajas; en un mercado, calma y ropa informal. Léelo en los primeros segundos y ajústate.",
+            "Los extremos llaman la atención: ir demasiado arreglado, ser demasiado educado o parecer demasiado preparado se nota tanto como ir desaliñado.",
+            "Muévete con propósito: pararse de golpe, volver sobre tus pasos o dudar en una puerta son las señales que más notamos. Camina como alguien que sabe adónde va.",
+            "La mirada, a medio camino: un vistazo breve y natural, como el de cualquier desconocido. Mirar demasiado te hace memorable; no mirar nada te hace sospechoso."
+          ],
+          "protocol": [
+            "Al entrar en un sitio nuevo, en 3 segundos responde: ¿cómo viste la gente?, ¿a qué ritmo se mueve?, ¿el ambiente es tenso o tranquilo?",
+            "Siéntate 10 minutos en un café a observar. Tu reto: que nadie te mire dos veces. Usa la visión periférica y vistazos cortos.",
+            "Ten preparada una razón sencilla y aburrida para estar donde estás (esperas a alguien, lees algo).",
+            "Al salir, apunta qué observaste y si alguien se fijó en ti. ¿Qué hiciste que llamó la atención?"
+          ],
+          "drills": [
+            {
+              "scenario": "Vas a observar el ambiente de una reunión de barrio. Todos llevan ropa informal.",
+              "question": "¿Qué ropa te hace pasar más desapercibido?",
+              "options": [
+                "Ropa informal corriente, parecida a la de la mayoría.",
+                "Traje elegante para dar buena impresión.",
+                "Ropa oscura, gafas de sol y gorra."
+              ],
+              "correct_index": 0,
+              "explanation": "Destacar por ir mejor vestido también te hace visible. Y «vestir de espía» es lo que más se nota."
+            },
+            {
+              "scenario": "Estás en una estación esperando a alguien y no quieres llamar la atención.",
+              "question": "¿Qué conducta delata más?",
+              "options": [
+                "Mirar por encima del hombro una y otra vez y cambiar de sitio sin razón.",
+                "Mirar el panel de horarios de vez en cuando.",
+                "Leer algo en el móvil mientras esperas."
+              ],
+              "correct_index": 0,
+              "explanation": "El movimiento errático es la señal que más capta el cerebro. Lo que encaja con el lugar no se ve."
+            },
+            {
+              "scenario": "Cruzas la mirada con un desconocido en una sala.",
+              "question": "¿Qué respuesta es la más «gris»?",
+              "options": [
+                "Un vistazo breve y natural y seguir con lo tuyo.",
+                "Sostener la mirada para demostrar seguridad.",
+                "Apartar la vista de golpe hacia el suelo."
+              ],
+              "correct_index": 0,
+              "explanation": "Ni retarlo ni huir: el vistazo corriente es el que no se recuerda."
+            }
+          ],
+          "icon": "pj_grey_man",
+          "essence": "Para observar sin que te observen, no llames la atención por ningún extremo: ni el más arreglado, ni el más raro, ni el más nervioso.",
+          "errors": [
+            "Creer que pasar desapercibido es disfrazarse: es justo lo contrario, parecer corriente.",
+            "Ser siempre igual de previsible (misma ruta, misma hora): la rutina fija también te hace fácil de leer."
+          ],
+          "sources": [
+            "Cerebro · sop-the-grey-man-the-spy-skill-that-makes-you-invisible (línea base del lugar, punto medio, movimiento con propósito, mirada)",
+            "Cerebro · sop-conciencia-situacional-y-paso-desapercibido (sección A: el hombre gris)",
+            "Cerebro · sop-how-spies-make-people-forget-them-psychological-trick-revealed"
+          ]
+        },
+        {
           "id": "pj_misdirection",
           "title": "Dónde mira la gente: el truco del mago",
           "level": "Nivel 2 — Practicando",
@@ -1292,6 +1490,72 @@
           ],
           "icon": "pj_microexpressions",
           "essence": "Una microexpresión dura 40–200 ms: es la emoción real que se escapa antes de la máscara."
+        },
+        {
+          "id": "pj_poker_face",
+          "title": "Cara de póker: que no te lean a ti",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/pj_poker_face.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Primer plano de una persona en una mesa de póker con dos cartas boca abajo. Viñeta 1: cara tranquila. Viñeta 2: mira sus cartas. Viñeta 3: una chispa de sorpresa: cejas un poco subidas y ojos más abiertos. Viñeta 4: suelta el aire despacio; un hilo dorado sale de su boca. Viñetas 5-6: la cara vuelve a la expresión tranquila del principio. Viñetas 7-8: la persona de enfrente la mira con atención, sin descubrir nada. Viñeta 9: la cara tranquila con un contorno dorado suave.",
+          "theory": [
+            "Las microexpresiones duran menos de medio segundo y salen antes de que lo decidas. Nadie las elimina del todo; lo que se entrena es que sean pequeñas y que vuelvas rápido a tu cara normal.",
+            "La cara obedece al cuerpo. Antes del gesto llegan el corazón acelerado, la respiración corta y la mandíbula tensa. Si calmas eso, la cara se calma sola.",
+            "Truco base: alarga la salida del aire. Exhalar más largo de lo que inhalas baja la alarma del cuerpo en segundos.",
+            "Ten una «cara base» relajada: frente suelta, cejas quietas, boca sin apretar. Una cara congelada también llama la atención; la meta es que tu cara no cambie de golpe.",
+            "La mirada, ni fija ni huidiza: abrir mucho los ojos, parpadear muy rápido o apartar la vista de golpe delata sorpresa o tensión."
+          ],
+          "protocol": [
+            "Grábate con el móvil mientras un amigo te hace 5 preguntas incómodas o te da una noticia inesperada (inventada). Mira el vídeo a cámara lenta: ¿qué se movió primero?",
+            "Antes de una conversación tensa, haz 3 respiraciones con la salida del aire el doble de larga que la entrada.",
+            "Cuando notes un gesto escapado, no lo tapes con otro: vuelve con calma a tu cara base. Cuenta cuánto tardas.",
+            "Practica en un juego de cartas: intenta que tu cara sea la misma con una buena mano y con una mala."
+          ],
+          "drills": [
+            {
+              "scenario": "En una negociación te dicen una cifra mucho mejor de lo que esperabas.",
+              "question": "¿Qué te conviene hacer?",
+              "options": [
+                "Soltar el aire despacio, mantener tu cara normal y tomarte unos segundos antes de responder.",
+                "Sonreír mucho para mostrar que estás de acuerdo.",
+                "Poner una cara totalmente seria y rígida de golpe."
+              ],
+              "correct_index": 0,
+              "explanation": "Un cambio brusco, alegre o rígido, delata. Lo que no delata es la continuidad: respirar y seguir igual."
+            },
+            {
+              "scenario": "Practicas con un vídeo y ves que, ante una pregunta difícil, aprietas los labios una fracción de segundo.",
+              "question": "¿Qué entrenamiento es el correcto?",
+              "options": [
+                "Trabajar la respiración y la vuelta rápida a tu cara base; es normal que el gesto salga, importa cuánto dura.",
+                "Intentar no mover nunca ningún músculo de la cara.",
+                "Taparte la boca con la mano cada vez que te pregunten algo."
+              ],
+              "correct_index": 0,
+              "explanation": "La meta no es la perfección, es la velocidad de recuperación. Taparte la boca es otra señal."
+            },
+            {
+              "scenario": "Alguien te está observando mucho para ver cómo reaccionas a una noticia.",
+              "question": "¿Qué mirada transmite calma?",
+              "options": [
+                "Contacto visual normal: ni clavado, ni huyendo, con parpadeo tranquilo.",
+                "Mirarle fijamente sin parpadear para mostrar control.",
+                "Mirar al suelo hasta que termine."
+              ],
+              "correct_index": 0,
+              "explanation": "Los extremos llaman la atención. La mirada natural y estable es la que menos dice."
+            }
+          ],
+          "icon": "pj_poker_face",
+          "essence": "No se trata de congelar la cara, sino de calmar el cuerpo primero y volver rápido a tu expresión normal.",
+          "errors": [
+            "Congelar la cara: una cara inmóvil es tan llamativa como una muy expresiva.",
+            "Usarlo para engañar a alguien que confía en ti: el objetivo es no regalar información bajo presión, no manipular."
+          ],
+          "sources": [
+            "Cerebro · sop-how-spies-control-their-faces-so-nobody-can-read-them-a-skill-you-can-use-too (cara base estable, ejercicios grabados, control del estrés)",
+            "Cerebro · sop-control-emocional-bajo-presion (sección D: control del rostro y microexpresiones)",
+            "Paul Ekman, microexpresiones (duran entre 1/25 y 1/2 segundo)"
+          ]
         },
         {
           "id": "pj_eyes_blink",
@@ -2786,6 +3050,72 @@
           "essence": "Nunca una sola explicación: asigna probabilidades y actualízalas con cada dato."
         },
         {
+          "id": "l_confidence",
+          "title": "¿Cuánto de seguro estás? Ponle un número",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/l_confidence.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Un detective joven, despeinado, sentado de cuclillas en una silla, frente a una pantalla con una barra de porcentaje. Viñeta 1: la barra marca 50 %. Viñeta 2: aparece una carta con un dato; la barra sube a 65 %. Viñeta 3: otra carta; la barra sube a 80 %. Viñeta 4: una carta con un dato que contradice; la barra baja a 55 %. Viñetas 5-6: el detective se lleva el pulgar a los labios pensando. Viñeta 7: una carta nueva; la barra sube despacio a 70 %. Viñeta 8: el detective escribe el número en una libreta. Viñeta 9: la barra brilla con un contorno dorado.",
+          "theory": [
+            "Palabras como «seguramente» o «es posible» significan cosas muy distintas para cada persona. Para unos «probable» es 60 %; para otros, 90 %.",
+            "Los analistas de inteligencia usan escalas fijas: casi seguro (más del 90 %), probable (60–80 %), tan probable como no (50 %), poco probable (20–40 %), casi imposible (menos del 10 %).",
+            "Bajo presión el cerebro busca una respuesta rápida para quitarse la incomodidad de no saber. Ponerle un número te recuerda que todavía no sabes del todo.",
+            "Estar bien calibrado significa que, de todas las veces que dices «80 %», aciertas más o menos 8 de cada 10. Eso se entrena apuntando y revisando.",
+            "Cada dato nuevo mueve el número un poco, no de 0 a 100 de golpe. Así cambias de idea sin vergüenza: no te equivocaste, actualizaste."
+          ],
+          "protocol": [
+            "Durante una semana, cada vez que leas a alguien (está nervioso, miente, le gustas), apunta tu conclusión con un número: «70 %».",
+            "Cuando sepas la verdad, marca si acertaste. Al final de la semana agrupa: ¿tus «90 %» aciertan 9 de cada 10?",
+            "Si tus «90 %» aciertan mucho menos, eres demasiado seguro: baja tus números. Si aciertan siempre, súbelos.",
+            "Ante un dato nuevo, di en voz alta cuánto cambia tu número y por qué."
+          ],
+          "drills": [
+            {
+              "scenario": "Un compañero llega tarde, evita tu mirada y responde corto. Crees que está molesto contigo.",
+              "question": "¿Cuál es la forma más útil de decirlo?",
+              "options": [
+                "«Diría que un 40 %: también puede estar cansado o tener un problema. Lo comprobaré».",
+                "«Está molesto conmigo, segurísimo».",
+                "«No se puede saber nada, así que no pienso nada»."
+              ],
+              "correct_index": 0,
+              "explanation": "Ni certeza ni rendirse: un número honesto deja espacio a otras explicaciones y te empuja a comprobar."
+            },
+            {
+              "scenario": "Revisas tu cuaderno: de las 10 veces que dijiste «estoy al 90 %», acertaste 6.",
+              "question": "¿Qué significa?",
+              "options": [
+                "Que eres demasiado seguro: deberías usar números más bajos en casos así.",
+                "Que tienes buena intuición.",
+                "Que el cuaderno no sirve para nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Estar calibrado es que tu número coincida con tus aciertos. 6 de 10 con «90 %» es exceso de confianza."
+            },
+            {
+              "scenario": "Crees al 70 % que un vendedor te oculta un defecto del coche. Él te enseña el informe del taller y está todo bien.",
+              "question": "¿Qué haces con tu número?",
+              "options": [
+                "Bajarlo bastante, pero no a cero: el informe es un dato fuerte, aunque puedes pedir una revisión propia.",
+                "Dejarlo en 70 %: tu primera impresión era buena.",
+                "Pasar a 0 % y no comprobar nada más."
+              ],
+              "correct_index": 0,
+              "explanation": "Cada prueba mueve el número según lo fuerte que sea. Actualizar no es rendirse."
+            }
+          ],
+          "icon": "l_confidence",
+          "essence": "L nunca dice «es él»: dice «hay un 5 % de probabilidad». Poner un número a tu seguridad te obliga a pensar mejor y a cambiar de idea a tiempo.",
+          "errors": [
+            "Usar siempre 50 % para no mojarte: eso no es prudencia, es no pensar.",
+            "No apuntar los aciertos: sin revisar, nunca sabrás si tu «80 %» vale algo."
+          ],
+          "sources": [
+            "Cerebro · sop-how-intelligence-agencies-think-under-uncertainty-how-to-think-clearly-when-nothing-is-certain (la urgencia busca atajos, filtra y prioriza)",
+            "Sherman Kent (CIA, 1964), «Palabras de probabilidad estimativa»",
+            "Philip Tetlock, «Superpronosticadores» (2015): calibración y actualización"
+          ]
+        },
+        {
           "id": "l_base_rates",
           "title": "Primero lo más común",
           "level": "Nivel 2 — Practicando",
@@ -2911,6 +3241,72 @@
           "sources": [
             "Cerebro · sop-how-the-world-s-top-intelligence-agencies-train-their-analysts (hipótesis enfrentadas y equipo rojo)",
             "Richards J. Heuer, Psychology of Intelligence Analysis (CIA, 1999)"
+          ]
+        },
+        {
+          "id": "l_red_team",
+          "title": "El equipo rojo: alguien que intente demostrar que te equivocas",
+          "level": "Nivel 4 — Experto",
+          "gif": "assets/gifs/l_red_team.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una mesa con un tablero de pruebas: fotos unidas por hilos azules que llevan a una foto central marcada. Viñetas 1-2: un analista de azul señala la foto central, seguro. Viñeta 3: entra una segunda analista con chaqueta roja y mira el tablero desde el otro lado. Viñetas 4-5: la analista roja levanta una foto que estaba caída debajo de la mesa. Viñeta 6: la coloca en el tablero; aparece un hilo rojo que va a otra foto. Viñeta 7: el analista azul se inclina a mirar, pensativo. Viñeta 8: los dos miran el tablero juntos. Viñeta 9: la foto nueva brilla con un contorno dorado.",
+          "theory": [
+            "La CIA creó «equipos rojos»: analistas cuyo único trabajo es construir el mejor argumento posible de que la conclusión principal está mal.",
+            "Lo sorprendente: el equipo rojo sabía menos del tema, pero seguía encontrando cosas que el equipo principal había pasado por alto. No eran más listos: miraban en la otra dirección.",
+            "Cuando llevas tiempo con una idea, tu cabeza clasifica como «sin importancia» lo que no encaja, antes de que te des cuenta. No lo escondes: simplemente deja de verse.",
+            "El equipo rojo funciona si es de verdad distinto: alguien con otra formación y que no gane nada si tienes razón. Un amigo que piensa igual que tú no sirve.",
+            "Versión casera: escribe tu conclusión, cámbiate de sombrero y escribe el mejor argumento en contra, como si tu trabajo dependiera de ganar esa discusión."
+          ],
+          "protocol": [
+            "Elige una conclusión tuya sobre alguien o algo importante. Escríbela en una línea.",
+            "Pide a una persona que piense distinto que te dé el mejor argumento en contra. Tú solo escuchas y apuntas; prohibido defenderte.",
+            "Si no tienes a nadie, hazlo tú: 10 minutos escribiendo «por qué estoy equivocado» con la mayor fuerza posible.",
+            "Apunta en la Bitácora qué encontró el equipo rojo que tú no habías visto y si cambió tu número de seguridad."
+          ],
+          "drills": [
+            {
+              "scenario": "Llevas un mes convencido de que un socio te está engañando y has reunido muchas pruebas.",
+              "question": "¿Quién es el mejor «equipo rojo»?",
+              "options": [
+                "Alguien de fuera, sin interés en el resultado, al que pides que intente demostrar que el socio es inocente.",
+                "Tu mejor amigo, que siempre te da la razón.",
+                "Tú mismo, repasando las mismas pruebas otra vez."
+              ],
+              "correct_index": 0,
+              "explanation": "El equipo rojo sirve si mira en la otra dirección y no gana nada dándote la razón."
+            },
+            {
+              "scenario": "Tu equipo rojo encuentra un dato que no encaja con tu conclusión, pero no la tumba del todo.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Ajustar tu seguridad y averiguar qué explica ese dato.",
+                "Ignorarlo: si no tumba la conclusión, no importa.",
+                "Abandonar la conclusión por completo."
+              ],
+              "correct_index": 0,
+              "explanation": "Casi siempre el equipo rojo no derriba la idea, pero muestra que estabas más seguro de lo que las pruebas permitían."
+            },
+            {
+              "scenario": "Durante el ejercicio, alguien critica tu conclusión y sientes ganas de interrumpir para defenderte.",
+              "question": "¿Qué es lo más útil?",
+              "options": [
+                "Escuchar hasta el final y apuntar; defenderte ahora cierra la puerta a lo que no viste.",
+                "Interrumpir para corregir sus errores enseguida.",
+                "Cambiar de tema para evitar la discusión."
+              ],
+              "correct_index": 0,
+              "explanation": "La reacción natural es proteger tu idea. El ejercicio solo funciona si dejas que la ataquen."
+            }
+          ],
+          "icon": "l_red_team",
+          "essence": "Cuando llevas tiempo pensando en una dirección, dejas de ver lo que hay en la otra. Pide a alguien (o a ti mismo con otro sombrero) que ataque tu conclusión.",
+          "errors": [
+            "Hacer un equipo rojo «de mentira» con gente que piensa como tú: solo confirma lo que ya crees.",
+            "Tomarlo como algo personal: atacan la idea, no a ti."
+          ],
+          "sources": [
+            "Cerebro · sop-the-secret-intelligence-method-that-challenges-everything (equipos rojos de la CIA, independencia y mirar en la otra dirección)",
+            "Cerebro · sop-how-intelligence-analysts-avoid-these-7-thinking-traps-the-intelligence-files",
+            "Richards Heuer, «Psychology of Intelligence Analysis» (CIA, 1999)"
           ]
         },
         {
@@ -3236,6 +3632,72 @@
             "Cerebro · sop-the-reverse-thinking-method-the-spy-technique-used-against-mistakes",
             "Cerebro · sop-100-most-powerful-mental-models-to-fall-asleep-to (inversión)",
             "Death Note (L se pone en el lugar de Kira)"
+          ]
+        },
+        {
+          "id": "l_must_go_right",
+          "title": "¿Qué tiene que salir bien? Los puntos débiles ocultos",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/l_must_go_right.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Un puente de madera sobre un río oscuro, sostenido por varios pilares, visto de lado. Viñetas 1-2: una lupa dorada recorre los pilares; todos parecen firmes. Viñeta 3: la lupa se detiene en un pilar central con una grieta fina. Viñeta 4: la grieta brilla en rojo. Viñetas 5-6: unas líneas punteadas muestran cómo, si ese pilar cae, el tramo se inclina y arrastra al siguiente. Viñeta 7: aparece un pilar nuevo de refuerzo junto al agrietado. Viñeta 8: el puente vuelve a estar firme. Viñeta 9: el pilar de refuerzo brilla con un contorno dorado.",
+          "theory": [
+            "Los analistas no preguntan solo «¿saldrá bien?», sino «¿qué tiene que salir bien para que esto funcione?». De golpe, un plan deja de ser una cosa y se ve como una cadena.",
+            "Cada eslabón es un riesgo escondido: un negocio depende de clientes, proveedores, dinero y tecnología; una relación depende de confianza y comunicación.",
+            "Punto único de fallo: si todo depende de una sola persona, un solo cliente o una sola prueba, el conjunto es frágil aunque funcione bien durante años.",
+            "Efectos de segundo orden: un cambio nunca se queda solo. Pierdes un cliente → menos dinero → proyectos retrasados → estrés → gente que se va. Pregunta «¿y después qué?» dos veces.",
+            "Aplicado a leer personas: si tu conclusión depende de una sola señal (un gesto, una frase), es un punto único de fallo. Busca que se apoye en varias."
+          ],
+          "protocol": [
+            "Elige un plan tuyo (un viaje, un proyecto). Escribe 5 cosas que tienen que salir bien para que funcione.",
+            "Marca la que, si falla, lo tumba todo. Piensa un plan B solo para esa.",
+            "Para un problema actual, escribe la cadena: «si pasa esto → luego esto → luego esto». Llega al menos al tercer paso.",
+            "Revisa una lectura reciente de una persona: ¿se apoyaba en una sola señal? Busca dos más que la confirmen o la tumben."
+          ],
+          "drills": [
+            {
+              "scenario": "Tu conclusión de que alguien miente se basa solo en que se tocó la nariz.",
+              "question": "¿Qué problema tiene tu lectura?",
+              "options": [
+                "Depende de una sola señal: es un punto único de fallo. Necesitas varias señales juntas.",
+                "Ninguno: tocarse la nariz es prueba de mentira.",
+                "Que deberías haberte fijado en la boca, no en la nariz."
+              ],
+              "correct_index": 0,
+              "explanation": "Una conclusión que cuelga de un solo dato se cae si ese dato tiene otra explicación (le picaba)."
+            },
+            {
+              "scenario": "Una pequeña empresa tiene un solo cliente que le da el 80 % de sus ingresos. Todo va bien desde hace años.",
+              "question": "¿Cuál es el riesgo oculto?",
+              "options": [
+                "Que todo depende de ese cliente: si se va, caen el dinero, los proyectos y el equipo detrás.",
+                "Ninguno, porque lleva años funcionando.",
+                "Que tiene demasiados clientes pequeños."
+              ],
+              "correct_index": 0,
+              "explanation": "Funcionar bien durante años no quita la fragilidad. Concentrar la dependencia en un punto la crea."
+            },
+            {
+              "scenario": "Te despides de tu trabajo para empezar un negocio. Ya pensaste en el primer efecto: tendrás menos ingresos unos meses.",
+              "question": "¿Qué pregunta te protege más?",
+              "options": [
+                "«¿Y después qué?»: menos ingresos → tiro de ahorros → presión por vender rápido → decisiones apresuradas.",
+                "«¿Cuánto ganaré el primer año?».",
+                "«¿Qué opinan mis amigos?»."
+              ],
+              "correct_index": 0,
+              "explanation": "Los efectos de segundo y tercer orden suelen pesar más que el primero."
+            }
+          ],
+          "icon": "l_must_go_right",
+          "essence": "Todo éxito es una cadena de cosas que tienen que salir bien. Busca el eslabón del que depende todo y lo que pasa después de que falle.",
+          "errors": [
+            "Pensar solo en el primer efecto: los problemas grandes suelen venir en el segundo o tercer paso.",
+            "Paralizarte buscando riesgos infinitos: busca los 2 o 3 eslabones de los que más depende todo."
+          ],
+          "sources": [
+            "Cerebro · sop-the-spy-technique-for-seeing-problems-nobody-notices (qué tiene que salir bien, efectos de segundo orden, punto único de fallo)",
+            "Cerebro · sop-how-intelligence-analysts-prepare-for-the-unexpected",
+            "Cerebro · sop-100-most-powerful-mental-models-to-fall-asleep-to (pensamiento de segundo orden)"
           ]
         },
         {
@@ -4007,6 +4469,72 @@
           "essence": "Etiqueta la emoción, refleja palabras clave y adelántate a su peor pensamiento."
         },
         {
+          "id": "pv_provocation",
+          "title": "Cuando te provocan: no muerdas el anzuelo",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/pv_provocation.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Dos personas sentadas frente a frente en una mesa. La de la izquierda sostiene una caña de pescar pequeña con un anzuelo dorado brillante que cuelga delante de la otra. Viñetas 1-2: el anzuelo se balancea cerca de la persona de la derecha. Viñeta 3: la persona de la derecha frunce un poco el ceño. Viñeta 4: suelta el aire despacio; los hombros bajan. Viñetas 5-6: la persona de la derecha se echa un poco atrás, tranquila, con las manos abiertas sobre la mesa. Viñeta 7: el anzuelo sigue colgando sin que nadie lo muerda. Viñeta 8: la persona de la izquierda baja la caña, confundida. Viñeta 9: la persona tranquila con un contorno dorado suave.",
+          "theory": [
+            "Muchas provocaciones atacan tu identidad (tu capacidad, tu credibilidad, tus valores) porque lo personal es lo que más hace saltar.",
+            "Separa el hecho de ti: en vez de «me está atacando», piensa «está intentando provocarme una reacción». Ese pequeño cambio te deja observar en lugar de defenderte.",
+            "No aceptes el marco. Ante «¿Por qué te pones tan a la defensiva?», explicarte confirma la trampa. Mejor: «¿Qué te hace decir eso?». La presión cambia de lado.",
+            "Señales de que buscan escalar: empujan una y otra vez, suben el tono cuando tú estás en calma, parecen disfrutar de tu incomodidad.",
+            "Baja la energía en vez de igualarla: habla más despacio, más bajo y más corto. El silencio tranquilo incomoda a quien esperaba una explosión."
+          ],
+          "protocol": [
+            "Cuando algo te pique, nota primero el cuerpo: «se me aceleró la respiración, quiero contestar ya». Solo notarlo te da unos segundos.",
+            "Ten preparada una frase para devolver la pregunta: «¿Qué te hace decir eso?» o «¿A qué te refieres exactamente?».",
+            "Si la otra persona sube el tono, baja el tuyo a propósito y acorta tus respuestas.",
+            "Después, apunta en la Bitácora qué intentaba provocarte y qué pasó cuando no reaccionaste."
+          ],
+          "drills": [
+            {
+              "scenario": "En una reunión alguien te dice delante de todos: «¿Por qué te pones tan a la defensiva?».",
+              "question": "¿Qué respuesta saca la presión de ti?",
+              "options": [
+                "«¿Qué te hace decir eso?», con voz tranquila.",
+                "«¡No estoy a la defensiva! Solo estaba explicando que…».",
+                "«Tú siempre haces lo mismo»."
+              ],
+              "correct_index": 0,
+              "explanation": "Negarlo con energía confirma lo que te acusan. Una pregunta tranquila devuelve la carga a quien la puso."
+            },
+            {
+              "scenario": "Cuanto más calmado estás, más sube el tono la otra persona y más sonríe cuando te incomoda.",
+              "question": "¿Qué te dice eso?",
+              "options": [
+                "Que su objetivo es la escalada, no resolver nada: conviene bajar la energía y acortar.",
+                "Que tienes que subir el tono para ponerte a su altura.",
+                "Que tiene razón y deberías ceder."
+              ],
+              "correct_index": 0,
+              "explanation": "Disfrutar de tu incomodidad y subir cuando tú bajas son señales de que buscan una reacción."
+            },
+            {
+              "scenario": "Un comentario toca algo que te duele: «Claro, como tú nunca terminas nada…».",
+              "question": "¿Qué pensamiento te protege mejor?",
+              "options": [
+                "«Está intentando provocarme una reacción»; observo en vez de defenderme.",
+                "«Tengo que demostrarle ahora mismo que se equivoca».",
+                "«Seguro que tiene razón»."
+              ],
+              "correct_index": 0,
+              "explanation": "Separar el ataque de tu identidad convierte la situación en algo que estudias, no algo que sufres."
+            }
+          ],
+          "icon": "pv_provocation",
+          "essence": "Quien te provoca no busca información: busca tu reacción. Si no se la das, la presión vuelve a él.",
+          "errors": [
+            "Confundir no reaccionar con tragarte todo: puedes poner un límite después, con calma y en tu momento.",
+            "Usar el silencio para humillar o castigar: la idea es no perder el control, no ganar una guerra."
+          ],
+          "sources": [
+            "Cerebro · sop-how-spies-know-when-someone-wants-a-reaction (separar el evento de tu identidad, rechazar el marco, bajar la energía)",
+            "Cerebro · sop-the-mirror-trap-how-intelligence-officers-control-aggressive-personalities",
+            "Cerebro · sop-control-emocional-bajo-presion (nunca reacciones primero)"
+          ]
+        },
+        {
           "id": "pv_ted_questions",
           "title": "Preguntas que abren: Cuéntame, Explícame, Descríbeme",
           "level": "Nivel 2 — Practicando",
@@ -4071,6 +4599,72 @@
           ],
           "icon": "pv_ted_questions",
           "essence": "Cuéntame · Explícame · Descríbeme. Nunca preguntas que sugieran la respuesta."
+        },
+        {
+          "id": "pv_better_questions",
+          "title": "La pregunta que nadie hace",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/pv_better_questions.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una mesa de reunión vista de frente con cuatro personas y una pizarra con un esquema que parece terminado. Viñetas 1-2: todos asienten mirando la pizarra. Viñeta 3: una persona al fondo levanta la mano. Viñeta 4: sobre su cabeza aparece un signo de interrogación dorado. Viñetas 5-6: todos se giran a mirarla; uno deja de asentir. Viñeta 7: en la pizarra aparece un hueco vacío en el esquema que antes nadie veía. Viñeta 8: alguien señala el hueco. Viñeta 9: el hueco brilla con un contorno dorado.",
+          "theory": [
+            "La primera explicación es la más peligrosa: no porque esté mal, sino porque se siente bien y hace que dejes de buscar.",
+            "Los profesionales de inteligencia se hacen preguntas que rompen su propia idea: «¿Qué dato haría imposible esta explicación?», «¿Qué estoy ignorando?», «¿Qué no encaja?».",
+            "«¿Qué no estoy viendo?» no tiene respuesta inmediata, pero mantiene la curiosidad viva justo cuando la seguridad empieza a gustarte.",
+            "Busca la excepción, no el patrón: el detalle raro, el dato que sobra, suele ser lo más valioso.",
+            "Con personas: además de lo que te cuentan, pregunta por lo que pasó justo antes y justo después, y por lo que otra persona diría de la misma historia."
+          ],
+          "protocol": [
+            "Ante cualquier conclusión hoy, hazte las 3 preguntas: ¿qué la haría imposible?, ¿qué estoy ignorando?, ¿qué no encaja?",
+            "En una conversación, cuando alguien te cuente algo, pregunta: «¿Y qué pasó justo antes?». Fíjate en si la historia cambia.",
+            "Al terminar una reunión, escribe la pregunta que nadie hizo. ¿Por qué nadie la hizo?",
+            "Apunta en la Bitácora una vez que una pregunta distinta te mostró algo que se te había escapado."
+          ],
+          "drills": [
+            {
+              "scenario": "Todo apunta a que un empleado se llevó dinero de la caja: estaba solo, tiene deudas y se puso nervioso al preguntarle.",
+              "question": "¿Qué pregunta es la más valiosa ahora?",
+              "options": [
+                "«¿Qué dato haría imposible que fuera él?» (por ejemplo, si la caja ya estaba descuadrada antes de su turno).",
+                "«¿Cuánto debe exactamente?».",
+                "«¿Por qué se puso tan nervioso?»."
+              ],
+              "correct_index": 0,
+              "explanation": "Cuando todo encaja demasiado rápido, la pregunta que más protege es la que intenta romper la explicación."
+            },
+            {
+              "scenario": "Un cliente explica con detalle por qué no pagó a tiempo.",
+              "question": "¿Qué pregunta suele revelar más?",
+              "options": [
+                "«¿Y qué pasó justo antes de eso?».",
+                "«¿Me lo puedes repetir?».",
+                "«¿Estás seguro de lo que dices?»."
+              ],
+              "correct_index": 0,
+              "explanation": "Preguntar por los bordes de la historia (antes y después) saca lo que no estaba preparado."
+            },
+            {
+              "scenario": "Tienes una explicación que te encanta porque lo ordena todo.",
+              "question": "¿Cuál es el riesgo?",
+              "options": [
+                "Que, al sentirla tan buena, dejes de buscar lo que no encaja.",
+                "Ninguno: si lo explica todo, es correcta.",
+                "Que es demasiado complicada."
+              ],
+              "correct_index": 0,
+              "explanation": "Una explicación que se siente perfecta apaga la curiosidad. Ahí conviene preguntar «¿qué no estoy viendo?»."
+            }
+          ],
+          "icon": "pv_better_questions",
+          "essence": "Los grandes errores no empiezan con una mala respuesta, sino con la pregunta que nadie pensó en hacer.",
+          "errors": [
+            "Hacer preguntas solo para confirmar lo que ya crees.",
+            "Convertir las preguntas en un interrogatorio: el tono importa tanto como la pregunta."
+          ],
+          "sources": [
+            "Cerebro · sop-the-spy-technique-of-asking-better-questions-how-intelligence-professionals-reveal-what-other-miss (qué haría imposible la explicación, qué no encaja, qué no estoy viendo)",
+            "Cerebro · sop-how-spies-avoid-being-misled-real-intelligence-method",
+            "Cerebro · sop-negociacion-estilo-fbi (preguntas abiertas)"
+          ]
         },
         {
           "id": "pv_scharff",
@@ -4345,6 +4939,73 @@
           "essence": "El 'vidente' dispara frases vagas y lee tus reacciones: cuenta sus fallos."
         },
         {
+          "id": "cl_manipulation_tactics",
+          "title": "Reconoce las tácticas de manipulación",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/cl_manipulation_tactics.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una persona sentada en un sofá; a su lado, la silueta de otra persona. Viñetas 1-2: corazones dorados caen sobre la persona del sofá en cantidad exagerada. Viñetas 3-4: los corazones se apagan y aparece una niebla gris alrededor de su cabeza. Viñeta 5: dentro de la niebla, la persona mira una libreta con notas. Viñeta 6: la libreta brilla y la niebla empieza a abrirse. Viñetas 7-8: unas rejas finas que la rodeaban se desvanecen. Viñeta 9: la persona de pie, tranquila, con un contorno dorado.",
+          "theory": [
+            "El anzuelo: una oleada de cariño y atención demasiado pronto («nunca me había sentido así»), prisas por avanzar y un futuro precioso que nunca llega. Lo bueno de verdad crece despacio.",
+            "La niebla: hacerte dudar de lo que viste. «Eso nunca pasó», «estás exagerando», «siempre lo recuerdas todo mal». Si te pasa a menudo, apunta las cosas con fecha.",
+            "DARVO: con la prueba delante, primero niega, luego ataca tu tono o tu credibilidad y al final se presenta como la víctima. De repente eres tú quien pide perdón.",
+            "Mover la meta: cada cosa que cumples deja de valer y aparece una exigencia nueva. Nunca es suficiente.",
+            "La jaula: aislarte poco a poco (cada visita a tus amigos «cuesta» algo), sembrar dudas sobre otros y controlar tu dinero o tu teléfono «por confianza»."
+          ],
+          "protocol": [
+            "Elige una relación o situación que te incomode. Escribe 3 hechos concretos con fecha, sin interpretarlos.",
+            "Compara esos hechos con las tácticas de esta técnica. ¿Alguna se repite? Un hecho solo no es un patrón; tres sí.",
+            "Cuando alguien te diga «eso nunca pasó», no discutas tu memoria: consulta tus notas o a otra persona que estuviera.",
+            "Habla con alguien de confianza fuera de la situación. Si algo grave se repite, busca ayuda profesional."
+          ],
+          "drills": [
+            {
+              "scenario": "Sabes que tu pareja dijo algo hiriente delante de tus amigos. Cuando se lo comentas, responde con calma total: «Yo nunca dije eso. Siempre recuerdas todo mal».",
+              "question": "¿Qué táctica es y cómo te proteges?",
+              "options": [
+                "Negación de la realidad (gaslighting): apunta los hechos con fecha y contrasta con quienes estaban presentes.",
+                "Es un despiste normal; deberías dudar de tu memoria.",
+                "Es una broma; mejor no darle importancia."
+              ],
+              "correct_index": 0,
+              "explanation": "La calma total al negar algo que ambos vivisteis es la marca de esta táctica. Las notas y los testigos te devuelven la realidad."
+            },
+            {
+              "scenario": "Muestras a alguien un mensaje que prueba que te mintió. Responde: «¿Ahora me espías? Siempre igual contigo. Eres tú quien me hace daño».",
+              "question": "¿Qué patrón es?",
+              "options": [
+                "DARVO: niega, ataca y se pone de víctima para que tú acabes disculpándote.",
+                "Una reacción sincera porque se siente herido.",
+                "Una forma de pedir perdón."
+              ],
+              "correct_index": 0,
+              "explanation": "El orden negar → atacar → invertir los papeles es el sello del DARVO. Vuelve al hecho: el mensaje."
+            },
+            {
+              "scenario": "Conoces a alguien hace dos semanas. Te escribe todo el día, dice que eres la persona de su vida y ya habla de vivir juntos.",
+              "question": "¿Qué es lo más sensato?",
+              "options": [
+                "Ir despacio: la intensidad muy temprana es una señal de alerta (bombardeo de amor). Lo real aguanta el ritmo lento.",
+                "Aceptar: tanta intensidad prueba que es amor verdadero.",
+                "Cortar todo contacto de inmediato sin hablar."
+              ],
+              "correct_index": 0,
+              "explanation": "No es prueba de mala fe, pero sí una señal para frenar y observar si el cariño sigue cuando pones límites."
+            }
+          ],
+          "icon": "cl_manipulation_tactics",
+          "essence": "La manipulación casi nunca se ve en un gesto suelto: se ve en el patrón. Ponle nombre a la táctica y pierde la mitad de su fuerza.",
+          "errors": [
+            "Ver manipulación en cualquier discusión: todos negamos o exageramos alguna vez. Busca el patrón que se repite.",
+            "Usar estas tácticas tú: conocerlas es para defenderte, no para aplicarlas."
+          ],
+          "sources": [
+            "Cerebro · sop-tacticas-de-manipulacion-narcisista (anzuelo, niebla y jaula: love bombing, gaslighting, DARVO, mover la meta, aislamiento)",
+            "Cerebro · sop-defensa-contra-manipulacion-y-engano",
+            "Cerebro · sop-catalogo-de-tacticas-de-manipulacion-y-sesgos-cognitivos",
+            "Jennifer Freyd (1997), DARVO"
+          ]
+        },
+        {
           "id": "cl_your_signal",
           "title": "Lo que tú transmites",
           "level": "Nivel 2 — Practicando",
@@ -4474,6 +5135,139 @@
           ],
           "icon": "cl_controlled_errors",
           "essence": "Si te sueltan un dato erróneo sobre ti, piensa antes de corregirlo."
+        },
+        {
+          "id": "cl_calm_pressure",
+          "title": "Calma bajo presión: respira, nombra y da el siguiente paso",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/cl_calm_pressure.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Primer plano de una persona sentada, con un círculo de luz dorada delante del pecho que crece y se encoge como guía de respiración. Viñeta 1: hombros tensos, ceño fruncido, puños cerrados. Viñetas 2-3: el círculo crece mientras toma aire. Viñeta 4: el círculo se queda quieto. Viñetas 5-6: el círculo se encoge despacio mientras suelta el aire; los hombros bajan. Viñeta 7: las manos se abren sobre las rodillas. Viñeta 8: la cara se relaja. Viñeta 9: la persona tranquila con un contorno dorado suave.",
+          "theory": [
+            "El miedo responde al cuerpo, no a la lógica. Soltar el aire más despacio de lo que lo tomas es la forma más rápida de bajar la alarma.",
+            "Respiración táctica: toma aire contando 4, aguanta 4 y suéltalo contando 6. Tres o cuatro rondas bastan.",
+            "La ira inunda el cuerpo durante unos 90 segundos. Si no le echas más leña (repasando la ofensa), baja sola. No contestes dentro de esa ventana.",
+            "Reduce el horizonte: en pleno miedo, no pienses en todo el problema; pregunta solo «¿cuál es mi siguiente paso?». Un procedimiento sencillo funciona aunque estés asustado.",
+            "Ponle nombre: «esto es miedo», «esto es ira». Nombrar la emoción le quita fuerza y te devuelve al modo observador, el de Sherlock."
+          ],
+          "protocol": [
+            "Practica hoy 4 rondas de respiración 4-4-6 en un momento tranquilo, para que salga sola cuando la necesites.",
+            "La próxima vez que algo te enfade, cuenta 90 segundos antes de responder (o no respondas el mensaje hasta más tarde).",
+            "En una situación de estrés, di en voz baja qué sientes («esto es nervio») y cuál es tu siguiente paso.",
+            "Después, haz un repaso en frío en la Bitácora: ¿qué noté primero?, ¿qué hice bien?, ¿qué cambio la próxima vez?"
+          ],
+          "drills": [
+            {
+              "scenario": "Te llega un mensaje injusto de tu jefe y sientes que te arde la cara.",
+              "question": "¿Qué es lo más inteligente?",
+              "options": [
+                "Esperar al menos 90 segundos (mejor más) y responder cuando el cuerpo se haya calmado.",
+                "Contestar enseguida para dejar las cosas claras.",
+                "Reenviarlo a tus compañeros para que vean lo injusto que es."
+              ],
+              "correct_index": 0,
+              "explanation": "En los primeros segundos la química de la ira manda. Retrasar la respuesta no es callarte: es contestar con la cabeza."
+            },
+            {
+              "scenario": "Antes de una entrevista importante te tiemblan las manos y respiras rápido.",
+              "question": "¿Qué técnica te ayuda más?",
+              "options": [
+                "Respiración 4-4-6: la salida larga del aire calma el cuerpo.",
+                "Respirar muy hondo y rápido varias veces.",
+                "Repetirte «no estés nervioso» sin parar."
+              ],
+              "correct_index": 0,
+              "explanation": "Respirar rápido aumenta la alarma; ordenarte no sentir no funciona. La exhalación larga sí."
+            },
+            {
+              "scenario": "En medio de un problema grande sientes que todo se te viene encima.",
+              "question": "¿Qué pregunta te devuelve el control?",
+              "options": [
+                "«¿Cuál es mi siguiente paso?».",
+                "«¿Cómo voy a resolver todo esto ahora mismo?».",
+                "«¿Por qué siempre me pasa esto a mí?»."
+              ],
+              "correct_index": 0,
+              "explanation": "Pensar en todo a la vez abruma. Un solo paso concreto es manejable incluso con miedo."
+            }
+          ],
+          "icon": "cl_calm_pressure",
+          "essence": "El miedo y la ira no se apagan con razones, se calman con el cuerpo: alarga la salida del aire, espera 90 segundos y piensa solo en el siguiente paso.",
+          "errors": [
+            "Tragarte la emoción: suprimirla la acumula. La idea es retrasar la respuesta, no fingir que no sientes nada.",
+            "Practicar la respiración solo cuando ya estás desbordado: entrénala en calma para que salga sola."
+          ],
+          "sources": [
+            "Cerebro · sop-control-emocional-bajo-presion (secciones A y B: exhalación larga, regla de los 90 segundos, el siguiente movimiento)",
+            "Cerebro · sop-the-spy-method-to-defeat-panic",
+            "Cerebro · sop-how-spies-control-anger-secrets-to-stay-calm-under-pressure",
+            "Cerebro · sop-conciencia-situacional-y-paso-desapercibido (respiración táctica 4-4-6)"
+          ]
+        },
+        {
+          "id": "cl_situational",
+          "title": "Atento sin miedo: conciencia situacional",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/cl_situational.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una persona entra por la puerta de una cafetería, vista desde dentro. Viñeta 1: la persona en la puerta. Viñetas 2-3: sus ojos recorren la sala; aparecen dos flechas doradas sobre las salidas. Viñeta 4: un contorno dorado suave sobre la gente sentada tranquila. Viñeta 5: en una esquina, un hombre con chaqueta marrón que también aparecía en la calle; una marca roja pequeña sobre él. Viñetas 6-7: la persona se sienta de cara a la puerta, tranquila. Viñeta 8: mira de reojo al hombre de la chaqueta. Viñeta 9: el mapa de salidas brilla en dorado.",
+          "theory": [
+            "Ejercicio de los 3 segundos: al entrar en cualquier sitio, responde en silencio: ¿dónde están las salidas?, ¿qué es lo normal aquí?, ¿hay algo que no encaja?",
+            "Busca repetición, no coincidencia: ver a la misma persona una vez es casualidad; verla en tres sitios distintos es un patrón.",
+            "Si sospechas que te siguen: cambia de dirección de forma natural, entra en una tienda, para a mirar un escaparate. Fíjate en quién repite tus cambios.",
+            "La prisa es una alarma, no una razón para correr. En la calle y en internet, quien te presiona para decidir ya suele querer que no pienses.",
+            "No transmitas vulnerabilidad: caminar con propósito, cabeza alta y sin ir pegado al móvil en un sitio solitario hace que te elijan menos como objetivo."
+          ],
+          "protocol": [
+            "Hoy, en cada sitio al que entres (café, tienda, autobús), haz el ejercicio de los 3 segundos: salidas, lo normal y lo que no encaja.",
+            "Antes de salir, memoriza tu ruta para no ir mirando el móvil en la calle.",
+            "Durante una semana, fíjate en caras o coches que se repitan en tu día. ¿Es tu rutina o es un patrón raro?",
+            "Si algo te incomoda, haz un repaso en frío después: ¿qué noté primero?, ¿qué hice?, ¿qué haría distinto?"
+          ],
+          "drills": [
+            {
+              "scenario": "Ves a la misma persona en el metro por la mañana, luego en la cafetería y por la tarde cerca de tu casa, en una zona donde nunca la habías visto.",
+              "question": "¿Qué es lo más sensato?",
+              "options": [
+                "Tomarlo como un patrón a vigilar: cambia tu ruta de forma natural y fíjate si se repite.",
+                "Ignorarlo: seguro que es casualidad.",
+                "Encararla en la calle y preguntarle si te sigue."
+              ],
+              "correct_index": 0,
+              "explanation": "Tres veces en sitios distintos ya no es casualidad. Lo prudente es comprobar sin provocar."
+            },
+            {
+              "scenario": "Entras en un restaurante que no conoces.",
+              "question": "¿Qué haces en los primeros 3 segundos?",
+              "options": [
+                "Localizas las salidas, ves cómo es el ambiente normal y si algo no encaja.",
+                "Buscas la mesa con mejor vista para hacer fotos.",
+                "Miras el móvil mientras te atienden."
+              ],
+              "correct_index": 0,
+              "explanation": "No es miedo, es costumbre: tres segundos de atención te dan un mapa por si algo pasa."
+            },
+            {
+              "scenario": "Te llama alguien diciendo ser de tu banco: «Tu cuenta está en peligro, tienes que actuar en los próximos 5 minutos».",
+              "question": "¿Qué señal es la más importante?",
+              "options": [
+                "La urgencia: cuanto más te meten prisa, más despacio debes ir. Cuelga y llama tú al número oficial.",
+                "Que conocen tu nombre, así que es de verdad.",
+                "Que suena muy profesional."
+              ],
+              "correct_index": 0,
+              "explanation": "La prisa fabricada sirve para que no pienses. Es una alarma, no una razón."
+            }
+          ],
+          "icon": "cl_situational",
+          "essence": "No preguntes «¿esto es peligroso?», sino «¿qué podría salir mal y qué tan pronto lo notaría?». Tres segundos al entrar bastan.",
+          "errors": [
+            "Confundir atención con paranoia: se trata de notar, no de sospechar de todo el mundo.",
+            "Ir mirando el móvil en sitios solitarios: es el momento en que menos ves y más vulnerable pareces."
+          ],
+          "sources": [
+            "Cerebro · sop-conciencia-situacional-y-paso-desapercibido (sección B: tres segundos, repetición frente a coincidencia, salidas, la urgencia como alarma)",
+            "Cerebro · sop-how-spies-know-they-are-being-followed-without-seeing-anyone-real-spy-methods-to-detect-surveillance",
+            "Cerebro · sop-inside-moscow-rules-spycraft-that-could-save-your-life"
+          ]
         },
         {
           "id": "cl_reader_biases",

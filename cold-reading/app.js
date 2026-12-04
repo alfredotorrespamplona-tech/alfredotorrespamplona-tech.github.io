@@ -571,6 +571,77 @@ function levelUp(level) {
   document.getElementById("lu-ok").focus();
 }
 
+/* ---------- Respiración táctica guiada (4-4-6) ---------- */
+const BREATH_MODS = ["cl_calm_pressure", "pj_poker_face", "pv_provocation"];
+const BREATH_PHASES = [
+  { label: "Toma aire", secs: 4, scale: 1 },
+  { label: "Aguanta", secs: 4, scale: 1 },
+  { label: "Suelta el aire despacio", secs: 6, scale: 0.45 },
+];
+const BREATH_ROUNDS = 4;
+
+function openBreathing() {
+  const root = document.getElementById("modal-root");
+  root.innerHTML = `
+    <div class="modal-backdrop" id="br-backdrop">
+      <div class="levelup breath" role="dialog" aria-label="Respiración táctica">
+        <div class="lu-kicker">${ico("cl_calm_pressure")} Respiración táctica 4-4-6</div>
+        <div class="breath-stage"><div class="breath-orb" id="br-orb"></div><div class="breath-count" id="br-count"></div></div>
+        <h3 id="br-label">Ponte cómodo y suelta los hombros</h3>
+        <p id="br-round">${BREATH_ROUNDS} rondas · menos de un minuto</p>
+        <div class="row-actions" style="justify-content:center">
+          <button class="btn-primary" id="br-go">Empezar</button>
+          <button class="btn-secondary" id="br-close">Cerrar</button>
+        </div>
+      </div>
+    </div>`;
+  let timer = null, alive = true;
+  const close = () => { alive = false; clearTimeout(timer); root.innerHTML = ""; };
+  document.getElementById("br-close").onclick = close;
+  document.getElementById("br-backdrop").onclick = (e) => { if (e.target.id === "br-backdrop") close(); };
+  const orb = document.getElementById("br-orb");
+  const label = document.getElementById("br-label");
+  const count = document.getElementById("br-count");
+  const roundEl = document.getElementById("br-round");
+  orb.style.transform = "scale(0.45)";
+  const run = (round, phase, left) => {
+    if (!alive) return;
+    if (round >= BREATH_ROUNDS) return finish();
+    const ph = BREATH_PHASES[phase];
+    if (left === ph.secs) {
+      label.textContent = ph.label;
+      roundEl.textContent = `Ronda ${round + 1} de ${BREATH_ROUNDS}`;
+      orb.style.transition = `transform ${ph.secs}s ${phase === 1 ? "linear" : "ease-in-out"}`;
+      orb.style.transform = `scale(${ph.scale})`;
+    }
+    count.textContent = left;
+    timer = setTimeout(() => {
+      if (left > 1) run(round, phase, left - 1);
+      else if (phase < BREATH_PHASES.length - 1) run(round, phase + 1, BREATH_PHASES[phase + 1].secs);
+      else run(round + 1, 0, BREATH_PHASES[0].secs);
+    }, 1000);
+  };
+  const finish = async () => {
+    count.textContent = "";
+    label.textContent = "Hecho. Nota cómo están ahora tus hombros y tu mandíbula.";
+    roundEl.textContent = "Úsalo antes de una conversación difícil o cuando algo te provoque.";
+    const btn = document.getElementById("br-go");
+    btn.textContent = "Listo"; btn.disabled = false; btn.style.display = ""; btn.onclick = close;
+    const g = state.progress.game;
+    track("breath");
+    if (g.breath_day !== today()) {
+      g.breath_day = today();
+      reward(true, btn, { base: 15 });
+      await persistProgress();
+    }
+  };
+  document.getElementById("br-go").onclick = (e) => {
+    e.currentTarget.disabled = true;
+    e.currentTarget.style.display = "none";
+    run(0, 0, BREATH_PHASES[0].secs);
+  };
+}
+
 const CONFETTI_COLORS = ["#ffd23f", "#ff4fa3", "#9b6bff", "#38c6ff", "#3ef08a", "#ff9f1c"];
 let confettiParts = [];
 let confettiRunning = false;
@@ -1094,6 +1165,7 @@ function stageHook(body, mod, pillar, ws) {
             <button class="btn-secondary" id="cta-mission">${ico("map")} Misión de campo</button>
             ${memGameForModule(mod.id) ? `<button class="btn-secondary" id="cta-memory">${ico(memGameForModule(mod.id).icon)} Entrénalo: ${esc(memGameForModule(mod.id).name)}</button>` : ""}
             ${senForModule(mod.id) ? `<button class="btn-secondary" id="cta-senses">${ico("pillar_senses")} Entrénalo: Gimnasio de los sentidos</button>` : ""}
+            ${BREATH_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-breath">${ico("cl_calm_pressure")} Respira conmigo (4-4-6)</button>` : ""}
           </div>
         </div>
       </div>
@@ -1112,6 +1184,8 @@ function stageHook(body, mod, pillar, ws) {
   if (memBtn) memBtn.onclick = () => { sfx("click"); go("memory", { memGameId: memGameForModule(mod.id).id, memCircuit: null }); };
   const senBtn = document.getElementById("cta-senses");
   if (senBtn) senBtn.onclick = () => { sfx("click"); go("senses", { senFocus: senForModule(mod.id) }); };
+  const breathBtn = document.getElementById("cta-breath");
+  if (breathBtn) breathBtn.onclick = () => { sfx("click"); openBreathing(); };
 }
 
 function stageDrill(body, mod, pillar, ws) {
@@ -2244,7 +2318,15 @@ const FLASH_ITEMS = [
   { gif: "assets/gifs/sh_five_senses.gif", cue: "Llaves que suenan, olor a tabaco, mano con callos y abrigo que gotea", answer: "Las pistas también se oyen, se huelen y se tocan", options: ["Las pistas también se oyen, se huelen y se tocan", "Solo importa lo que se ve", "Son detalles sin valor"] },
   { gif: "assets/gifs/fp_staging.gif", cue: "Cristales caídos hacia fuera, suelo limpio, joyero intacto y papeles en fila", answer: "El robo está preparado: alguien montó la escena", options: ["El robo está preparado: alguien montó la escena", "Fue un robo normal", "Fue el viento"] },
   { gif: "assets/gifs/cl_your_signal.gif", cue: "Aparta la carpeta, descruza los brazos y enseña las palmas", answer: "Se quita barreras y transmite confianza", options: ["Se quita barreras y transmite confianza", "Se prepara para irse", "Está enfadado"] },
-  { gif: "assets/gifs/l_routine_patterns.gif", cue: "Siempre pasa a las 8:00 con café; un día llega a las 9:40, sin café y corriendo", answer: "Un cambio brusco en su rutina: algo le está pasando", options: ["Un cambio brusco en su rutina: algo le está pasando", "Es un día normal", "Es otra persona"] }
+  { gif: "assets/gifs/l_routine_patterns.gif", cue: "Siempre pasa a las 8:00 con café; un día llega a las 9:40, sin café y corriendo", answer: "Un cambio brusco en su rutina: algo le está pasando", options: ["Un cambio brusco en su rutina: algo le está pasando", "Es un día normal", "Es otra persona"] },
+  { gif: "assets/gifs/sh_plain_sight.gif", cue: "Cuatro objetos corrientes en una mesa; una mano los junta y unos hilos los unen", answer: "Datos sueltos sin valor que juntos cuentan una historia", options: ["Datos sueltos sin valor que juntos cuentan una historia", "Cada objeto es una prueba definitiva", "Desorden sin importancia"] },
+  { gif: "assets/gifs/sh_missing.gif", cue: "Alguien entra de noche y el perro de la casa lo mira y no ladra", answer: "El perro conocía a quien entró: la ausencia es la pista", options: ["El perro conocía a quien entró: la ausencia es la pista", "El perro estaba dormido y no importa", "Nadie entró en la casa"] },
+  { gif: "assets/gifs/pj_poker_face.gif", cue: "Una chispa de sorpresa al ver las cartas y, tras soltar el aire despacio, la cara vuelve a su expresión de siempre", answer: "Control: el gesto se escapa, pero vuelve rápido a la cara base", options: ["Control: el gesto se escapa, pero vuelve rápido a la cara base", "Tiene una mano mala y se rinde", "Está aburrido"] },
+  { gif: "assets/gifs/pj_grey_man.gif", cue: "En una estación, una persona con ropa corriente camina al ritmo de todos y observa de reojo; otra se para de golpe y mira atrás", answer: "La primera pasa desapercibida; la segunda llama la atención por su movimiento errático", options: ["La primera pasa desapercibida; la segunda llama la atención por su movimiento errático", "Las dos pasan igual de desapercibidas", "La primera es la más sospechosa"] },
+  { gif: "assets/gifs/pv_provocation.gif", cue: "Le lanzan una pulla delante de todos; suelta el aire, baja los hombros y responde con una pregunta tranquila", answer: "No muerde el anzuelo: devuelve la presión sin reaccionar", options: ["No muerde el anzuelo: devuelve la presión sin reaccionar", "Está a punto de explotar", "Se rinde y da la razón"] },
+  { gif: "assets/gifs/cl_manipulation_tactics.gif", cue: "Ante una prueba, niega, ataca tu tono y acaba diciendo que la víctima es él", answer: "DARVO: negar, atacar e invertir víctima y culpable", options: ["DARVO: negar, atacar e invertir víctima y culpable", "Una disculpa sincera", "Un malentendido sin importancia"] },
+  { gif: "assets/gifs/cl_calm_pressure.gif", cue: "Hombros tensos y puños cerrados; respira con la salida del aire más larga y los hombros bajan", answer: "Respiración táctica: el cuerpo se calma y vuelve a pensar con claridad", options: ["Respiración táctica: el cuerpo se calma y vuelve a pensar con claridad", "Se está quedando dormido", "Se prepara para discutir"] },
+  { gif: "assets/gifs/cl_situational.gif", cue: "Al entrar, mira las salidas, el ambiente y se sienta de cara a la puerta", answer: "Conciencia situacional: tres segundos para tener un mapa", options: ["Conciencia situacional: tres segundos para tener un mapa", "Está buscando a un amigo", "Está nervioso sin motivo"] },
 ];
 
 function renderFlashTestView(ws) {
