@@ -1236,5 +1236,113 @@
       "Explicarle por qué el jefe tenía motivos para hacerlo así."
     ],
     "step3_correct": 0
+  },
+  {
+    "id": "case_36",
+    "title": "Caso 36 (Real · Negociación): Camp David y la península del Sinaí",
+    "difficulty": "Nivel 3 — Intereses, no posiciones",
+    "gif": "assets/gifs/pe_harvard_interests.gif",
+    "clues": [
+      "Septiembre de 1978. El presidente egipcio Anwar el-Sadat y el primer ministro israelí Menachem Begin se reúnen durante 13 días en Camp David (Estados Unidos), con el presidente Jimmy Carter como mediador. Israel ocupa la península del Sinaí desde la guerra de 1967.",
+      "Las posiciones parecen imposibles de unir: Egipto exige que le devuelvan todo el Sinaí; Israel quiere conservar una parte. Cada mapa que se dibuja dividiendo la península lo rechaza alguna de las dos partes.",
+      "Los mediadores preguntan qué hay detrás de cada posición. Para Israel, el Sinaí es una cuestión de seguridad: no quiere tanques egipcios junto a su frontera. Para Egipto, es una cuestión de soberanía y de honor: esa tierra ha sido egipcia desde los faraones y no puede ceder ni un trozo.",
+      "Carter no deja que cada parte defienda su propuesta: prepara un único borrador que todos critican y que se va corrigiendo, más de veinte veces, hasta que nadie puede mejorarlo."
+    ],
+    "debrief": "La solución, que Roger Fisher y William Ury cuentan en «Obtenga el sí», fue devolver el Sinaí entero a Egipto (su interés de soberanía) y desmilitarizar grandes zonas, con la bandera egipcia ondeando pero sin tanques cerca de Israel (su interés de seguridad). Los acuerdos de Camp David llevaron al tratado de paz de 1979 y la península se devolvió por completo en 1982. Es el ejemplo clásico de negociación por intereses: dos posiciones incompatibles (todo o parte) escondían intereses compatibles (soberanía y seguridad). El «texto único» que Carter corregía una y otra vez también aplica otro principio de Harvard: separar el momento de crear opciones del de decidir.",
+    "source": "Roger Fisher, William Ury y Bruce Patton (1981), «Obtenga el sí»; Jimmy Carter (1982), «Keeping Faith»; acuerdos de Camp David (1978); Cerebro · sop-49-psychological-mind-tricks-that-feel-illegal-to-know y nlm-afin-arte-persuasion-darkpsych-tanda1",
+    "real": true,
+    "step1_question": "Paso 1: ¿Por qué fracasaban todos los mapas que dividían el Sinaí?",
+    "step1_options": [
+      "Porque negociaban posiciones (cuánto territorio), y cualquier reparto dejaba sin cubrir el interés de soberanía de Egipto o el de seguridad de Israel.",
+      "Porque los mapas estaban mal dibujados.",
+      "Porque una de las partes no quería la paz."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué intereses había detrás de cada posición?",
+    "step2_options": [
+      "Egipto: soberanía y honor sobre su tierra. Israel: seguridad, que no hubiera tanques junto a su frontera.",
+      "Los dos querían el petróleo del Sinaí.",
+      "Los dos querían ganar prestigio ante Estados Unidos."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué opción satisfacía a los dos?",
+    "step3_options": [
+      "Devolver todo el Sinaí a Egipto y desmilitarizar grandes zonas: soberanía para uno y seguridad para el otro.",
+      "Partir el Sinaí por la mitad.",
+      "Que Estados Unidos se quedara con el Sinaí."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_37",
+    "title": "Caso 37 (Real · Influencia): los carteles del Bosque Petrificado",
+    "difficulty": "Nivel 2 — Prueba social mal usada",
+    "gif": "assets/gifs/pe_cialdini_social_proof.gif",
+    "clues": [
+      "El Parque Nacional del Bosque Petrificado, en Arizona, tiene troncos fosilizados de más de 200 millones de años. Muchos visitantes se llevan pequeños trozos como recuerdo, y el parque pierde toneladas cada año.",
+      "En la entrada había un cartel muy sincero: «Su patrimonio está siendo dañado cada día por las pérdidas de madera petrificada de 14 toneladas al año, la mayoría en trozos pequeños». Robert Cialdini sospechó que ese cartel podía estar empeorando el problema.",
+      "Con su equipo colocó trozos de madera marcados en los senderos y probó dos carteles. Uno decía que muchos visitantes anteriores se habían llevado madera, con un dibujo de varias personas haciéndolo. El otro pedía simplemente «por favor, no se lleve madera petrificada del parque», con el dibujo de una sola persona cogiendo un trozo, tachada.",
+      "Midieron qué porcentaje de los trozos marcados desaparecía con cada cartel y sin ningún cartel."
+    ],
+    "debrief": "Con el cartel que decía que muchos se llevaban madera, desapareció el 7,92 % de los trozos marcados: casi el triple que sin ningún cartel (2,92 %). Con el cartel que solo lo desaprobaba y mostraba a una persona aislada, desapareció el 1,67 %. El primer cartel, con buena intención, convertía el robo en «lo normal»: es la prueba social funcionando al revés. La lección de Cialdini (2003): no anuncies cuánta gente hace lo que quieres evitar; destaca lo que hace bien la mayoría o desaprueba la conducta sin decir que es frecuente.",
+    "source": "Robert Cialdini (2003), «Crafting normative messages to protect the environment»; Robert Cialdini y colaboradores (2006), Social Influence; Cerebro · nlm-afin-arte-persuasion-darkpsych-tanda1 y sop-49-psychological-mind-tricks-that-feel-illegal-to-know",
+    "real": true,
+    "step1_question": "Paso 1: ¿Qué problema tenía el cartel original de las «14 toneladas al año»?",
+    "step1_options": [
+      "Que transmitía que llevarse madera es lo que hace mucha gente, y la prueba social empuja a copiarlo.",
+      "Que la cifra era falsa.",
+      "Ninguno: informar del problema siempre ayuda."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué cartel crees que redujo más los robos?",
+    "step2_options": [
+      "El que desaprobaba la conducta y mostraba a una sola persona haciéndolo, sin decir que fuera frecuente.",
+      "El que decía que muchos visitantes se llevaban madera.",
+      "Los dos funcionaron igual."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué mensaje recomendarías para que la gente no tire basura en una playa?",
+    "step3_options": [
+      "«La gran mayoría de los visitantes de esta playa se lleva su basura. Gracias por hacer lo mismo.»",
+      "«Cada verano miles de personas dejan basura en esta playa.»",
+      "«Esta playa está llena de basura por culpa de los visitantes.»"
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_38",
+    "title": "Caso 38 (Práctica · Negociación): la oferta de trabajo de Lucía",
+    "difficulty": "Nivel 3 — MAAN, intereses y criterios",
+    "gif": "assets/gifs/pe_harvard_batna.gif",
+    "clues": [
+      "Lucía, diseñadora con cinco años de experiencia, gana 27.000 € al año en una empresa donde está cómoda pero sin futuro. Una empresa nueva le ofrece un puesto mejor por 30.000 €.",
+      "Ha mirado portales de empleo y encuestas salariales: puestos como ese pagan entre 32.000 y 36.000 € en su ciudad. Otra empresa la ha llamado para una entrevista la semana que viene.",
+      "En la llamada, la responsable de personal le dice: «30.000 es nuestro tope para este puesto, lo siento. Pero queremos que empieces cuanto antes: el proyecto arranca en dos semanas».",
+      "A Lucía le importa el dinero, pero también poder trabajar desde casa dos días (vive lejos) y formarse en diseño de producto."
+    ],
+    "debrief": "La MAAN de Lucía es quedarse en su trabajo actual con 27.000 € (o la entrevista de la semana que viene, si sale bien), así que puede negociar con calma; su punto de reserva podría estar en torno a 30.000 € con buenas condiciones. Tiene un criterio objetivo (el mercado paga 32.000-36.000 €) y ha descubierto un posible cisne negro: la empresa tiene prisa por el proyecto. Si el sueldo base no se mueve, puede negociar en paquete lo que a ella le vale mucho y a la empresa le cuesta poco: teletrabajo dos días, un presupuesto de formación y una revisión de sueldo a los seis meses ligada a objetivos. Una propuesta posible: «Me encaja empezar en dos semanas. Según las encuestas salariales, el mercado está entre 32 y 36. Si el base es fijo, ¿cómo veis dos días de teletrabajo, formación en diseño de producto y revisar el sueldo a los seis meses?».",
+    "source": "Caso de práctica basado en Fisher y Ury (1981), Raiffa (1982) y Malhotra y Bazerman (2007); Cerebro · sop-negociacion-estilo-fbi y sop-49-psychological-mind-tricks-that-feel-illegal-to-know",
+    "real": false,
+    "step1_question": "Paso 1: ¿Cuál es la MAAN de Lucía?",
+    "step1_options": [
+      "Seguir en su trabajo actual con 27.000 €, más la posible entrevista de la semana que viene.",
+      "No tiene ninguna alternativa.",
+      "Pedir 40.000 € a la empresa nueva."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué criterio objetivo puede usar para el sueldo?",
+    "step2_options": [
+      "Los datos de mercado: puestos similares en su ciudad pagan entre 32.000 y 36.000 €.",
+      "Lo que necesita para pagar su alquiler.",
+      "Lo que gana una amiga suya en otra profesión."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: Si el sueldo base de verdad no se mueve, ¿qué hace?",
+    "step3_options": [
+      "Negociar en paquete: teletrabajo, formación y una revisión de sueldo a los seis meses, aprovechando que tienen prisa.",
+      "Aceptar sin más, porque el sueldo es fijo.",
+      "Rechazar la oferta inmediatamente."
+    ],
+    "step3_correct": 0
   }
 ]

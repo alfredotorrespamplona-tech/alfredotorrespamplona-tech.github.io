@@ -9321,7 +9321,7 @@
     {
       "id": "persuasion",
       "name": "Pilar VIII: Persuasión e influencia",
-      "description": "Escucha de verdad, negocia como el FBI, usa el lenguaje que sugiere y entiende qué necesita cada persona (Chris Voss, Chase Hughes, Milton Erickson y la psicología de la persuasión), siempre con ética.",
+      "description": "Escucha de verdad, negocia como el FBI y como Harvard, usa los atajos del «sí» de Cialdini y el lenguaje que sugiere, y entiende qué necesita cada persona (Chris Voss, Chase Hughes, Milton Erickson, Robert Cialdini, Fisher y Ury), siempre con ética.",
       "modules": [
         {
           "id": "pe_active_listening",
@@ -10097,6 +10097,784 @@
             "Emma Coats (2011): la espina de la historia de los guionistas de animación",
             "Cerebro · nlm-afin-arte-persuasion-generico-tanda1 (la identidad como narrativa y los arquetipos que se repiten en las historias)",
             "Cerebro · sop-tacticas-de-manipulacion-avanzadas (moldear la percepción con la narrativa)"
+          ]
+        },
+        {
+          "id": "pe_cialdini_reciprocity",
+          "title": "Cialdini I: reciprocidad y concesiones",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/pe_cialdini_reciprocity.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una mesa de restaurante en penumbra con una cuenta sobre un platito. Viñeta 1: la mano de un camarero deja la cuenta con un caramelo dorado. Viñeta 2: el camarero se aleja. Viñeta 3: el camarero se detiene y se da la vuelta. Viñeta 4: vuelve y deja un segundo caramelo con una sonrisa. Viñeta 5: el cliente sonríe sorprendido. Viñeta 6: el cliente abre la cartera. Viñeta 7: saca más billetes de los que pensaba. Viñeta 8: los deja en el platito. Viñeta 9: el camarero y el cliente se saludan con un gesto amable.",
+          "theory": [
+            "Robert Cialdini, psicólogo de la Universidad Estatal de Arizona, pasó años infiltrado como aprendiz en ventas, captación de fondos y publicidad para ver qué funcionaba de verdad. En «Influencia» (1984) describió seis atajos universales del «sí», y en 2016 añadió un séptimo. El primero y más antiguo es la reciprocidad: todas las sociedades conocidas enseñan que hay que devolver lo que se recibe. Este módulo profundiza en lo que el resumen de «Los 7 atajos del sí» solo presenta.",
+            "Funciona aunque no lo pidieras y aunque no te caiga bien quien da. Dennis Regan (1971) hizo que un ayudante invitara a un refresco a algunos participantes. Después les pedía que le compraran boletos de una rifa: quienes habían recibido el refresco compraban el doble, y daba igual que el ayudante les cayera bien o mal. Los Hare Krishna lo usaron en los aeropuertos de los años 70: primero te ponían una flor en la mano («es un regalo») y después pedían un donativo.",
+            "Lo que hace más fuerte un regalo: que sea significativo, inesperado y personalizado. David Strohmetz y colaboradores (2002) estudiaron las propinas en un restaurante. Dejar un caramelo con la cuenta subía las propinas un 3 %; dos caramelos, un 14 %. Pero si el camarero dejaba uno, se iba, volvía y decía «para ustedes, otro más», las propinas subían un 23 %. Lo mismo, dado de forma personal y sorpresa, vale mucho más.",
+            "Las concesiones también se devuelven. Si alguien te pide algo grande, se lo niegas y luego te pide algo menor, sientes que ha cedido y que te toca ceder a ti. Cialdini y colaboradores (1975) pidieron a estudiantes que acompañaran a jóvenes de un centro de menores al zoo: aceptó el 17 %. Si antes les pedían ser mentores dos horas a la semana durante dos años (todos dijeron que no), el 50 % aceptaba lo del zoo. Es la «puerta en la cara» o «rechazo y retirada».",
+            "Usarla bien. Da primero algo que de verdad sirva al otro (información útil, ayuda, un contacto) sin pedir nada en el mismo momento. Cuando alguien te dé las gracias, en lugar de «no fue nada» prueba con «ya sé que tú harías lo mismo por mí»: recuerda el intercambio sin presionar. En una negociación, si cedes en algo, nómbralo («he bajado esto por ti»): una concesión que el otro no ve no genera nada.",
+            "Defensa. Acepta con gusto los regalos y favores sinceros. Pero si detectas que el «regalo» es una táctica (la muestra gratis que precede a la venta, la cena «sin compromiso» antes de la presentación de inversión), redefínelo en tu cabeza como lo que es: una técnica de venta. Ante una técnica no hay deuda. Cialdini lo resume así: devuelve favores con favores, no trucos con obediencia."
+          ],
+          "protocol": [
+            "Esta semana, haz tres favores pequeños, útiles y personalizados a personas distintas sin pedir nada. Anota cómo cambia la relación en las semanas siguientes.",
+            "Cuando alguien te dé las gracias, responde «ya sé que tú harías lo mismo por mí» en vez de «no fue nada». Observa la reacción.",
+            "Repasa tus últimas compras: ¿alguna empezó con un regalo, una muestra o una invitación? Escribe si habrías comprado igual sin ese regalo.",
+            "En tu próxima negociación, cuando cedas algo, dilo en voz alta y pide algo a cambio en el mismo momento.",
+            "Prepara una frase de defensa para la próxima vez que te regalen algo antes de venderte: «Gracias, pero lo voy a pensar con calma»."
+          ],
+          "drills": [
+            {
+              "scenario": "En el supermercado te dan a probar un queso. La dependienta es muy amable y te mira esperando a ver si compras.",
+              "question": "¿Qué atajo se activa y cómo lo manejas?",
+              "options": [
+                "La reciprocidad: sientes que «le debes» una compra. Puedes agradecerlo y comprar solo si el queso te gusta y lo necesitas.",
+                "La escasez: hay poco queso.",
+                "Ninguno: probar no influye en nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Una muestra gratis es un pequeño regalo que crea sensación de deuda. Reconocerlo te deja decidir por el producto."
+            },
+            {
+              "scenario": "Un camarero deja la cuenta con un caramelo, se aleja, vuelve y dice: «Para ustedes, que han sido muy simpáticos, otro más».",
+              "question": "¿Por qué este gesto funciona mejor que dejar dos caramelos a la vez?",
+              "options": [
+                "Porque parece personal e inesperado: Strohmetz (2002) vio que así las propinas subían un 23 %, frente al 14 % de dar dos de golpe.",
+                "Porque dos caramelos por separado son más caramelos.",
+                "No funciona mejor: es lo mismo."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo significativo, inesperado y personalizado multiplica la fuerza del regalo."
+            },
+            {
+              "scenario": "Un amigo te pide que le ayudes una semana entera con su mudanza. Le dices que no puedes. Entonces te pide: «Vale, ¿y solo el sábado por la mañana?».",
+              "question": "¿Qué técnica es (quizá sin querer)?",
+              "options": [
+                "Puerta en la cara: tras rechazar lo grande, sientes que él ha cedido y te cuesta negarte a lo pequeño.",
+                "Pie en la puerta.",
+                "Una pregunta calibrada."
+              ],
+              "correct_index": 0,
+              "explanation": "Las concesiones se devuelven. Pregúntate si habrías aceptado el sábado si te lo hubiera pedido directamente."
+            },
+            {
+              "scenario": "Una empresa de inversiones te invita a una cena de lujo gratuita. Al final hay una «breve presentación» y un contrato.",
+              "question": "¿Cuál es la mejor defensa?",
+              "options": [
+                "Redefinir la cena como una táctica de venta: ante una técnica no hay deuda; decides solo por la inversión.",
+                "Firmar algo pequeño para no quedar mal tras la cena.",
+                "No ir nunca a ninguna cena."
+              ],
+              "correct_index": 0,
+              "explanation": "Cialdini: devuelve favores con favores, no trucos con obediencia."
+            }
+          ],
+          "icon": "pe_cialdini_reciprocity",
+          "essence": "Nos sentimos obligados a devolver lo que nos dan, aunque no lo pidiéramos. Un regalo significativo, inesperado y personal crea una deuda muy fuerte, y una concesión invita a otra. Da primero de verdad, y aprende a reconocer el regalo que es un anzuelo.",
+          "purpose": "Para generar buena voluntad y colaboración dando primero, y para no sentirte obligado a devolver un «regalo» que en realidad era una táctica de venta.",
+          "when": "Al empezar una relación de trabajo o una negociación, al pedir favores, en ventas y atención al cliente. Para defenderte: muestras gratis, invitaciones, «descuentos especiales» y cualquier favor que no pediste antes de una petición.",
+          "author": "Robert Cialdini, «Influencia» (1984, edición ampliada 2021); Dennis Regan (1971); David Strohmetz y colaboradores (2002)",
+          "errors": [
+            "Dar esperando algo inmediato o recordar el favor constantemente: se nota y destruye el efecto.",
+            "Hacer concesiones sin nombrarlas ni pedir nada a cambio: el otro no las registra.",
+            "Sentirse en deuda con un regalo que era una técnica de venta."
+          ],
+          "sources": [
+            "Robert Cialdini (1984; edición ampliada 2021): «Influencia: la psicología de la persuasión»",
+            "Dennis Regan (1971): el experimento del refresco y la rifa",
+            "David Strohmetz, Bruce Rind, Reed Fisher y Michael Lynn (2002): los caramelos y las propinas",
+            "Robert Cialdini y colaboradores (1975): la técnica de rechazo y retirada (puerta en la cara)",
+            "Cerebro · nlm-afin-arte-persuasion-darkpsych-tanda1 (la reciprocidad: el instinto de devolver lo que nos dan, y su uso manipulador)",
+            "Cerebro · sop-catalogo-de-tacticas-de-manipulacion-y-sesgos-cognitivos (puerta en la cara y reciprocidad hacia quien cedió primero)"
+          ]
+        },
+        {
+          "id": "pe_cialdini_social_proof",
+          "title": "Cialdini II: prueba social y unidad («los nuestros»)",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/pe_cialdini_social_proof.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una acera de ciudad de noche con farolas. Viñeta 1: una persona se detiene y mira hacia arriba. Viñeta 2: los transeúntes pasan sin mirar. Viñeta 3: una segunda persona se para y también mira arriba. Viñeta 4: se paran tres más mirando arriba. Viñeta 5: un grupo grande mira al cielo. Viñeta 6: alguien que pasaba se para y levanta la vista. Viñeta 7: casi toda la acera mira hacia arriba. Viñeta 8: el cielo vacío con una sola estrella dorada. Viñeta 9: una persona del grupo se encoge de hombros y sigue mirando.",
+          "theory": [
+            "La prueba social. Stanley Milgram, Leonard Bickman y Lawrence Berkowitz (1969) pusieron a gente en una acera de Nueva York mirando al cielo. Con una persona mirando, se paró un 4 % de los transeúntes; con quince, se paró el 40 %. Lo hacemos porque, casi siempre, si mucha gente hace algo es por una buena razón. Funciona más cuando hay incertidumbre (no sé qué hacer) y cuando los demás se parecen a mí.",
+            "Las toallas del hotel. Noah Goldstein, Robert Cialdini y Vladas Griskevicius (2008) probaron carteles para que los huéspedes reutilizaran las toallas. «Ayude a proteger el medio ambiente»: 35 %. «La mayoría de los huéspedes reutiliza sus toallas»: 44 %. «La mayoría de los huéspedes que se alojaron en ESTA habitación reutilizó sus toallas»: 49 %. Cuanto más parecidos a ti son «los demás», más pesa lo que hacen.",
+            "El error más común: anunciar lo que hace la mayoría equivocada. «Cada año miles de personas no pagan sus impuestos» o «muchos visitantes se llevan piedras del parque» le dicen al público que eso es lo normal, y lo aumentan. Es mejor destacar lo que la mayoría hace bien («9 de cada 10 vecinos ya pagan a tiempo») o, si la mayoría lo hace mal, desaprobarlo sin decir cuántos lo hacen.",
+            "El lado oscuro: el efecto espectador. John Darley y Bibb Latané (1968) simularon que alguien sufría un ataque. Si el participante creía estar solo, ayudaba el 85 %; si creía que había otras cuatro personas, solo el 31 %. Cada uno mira a los demás, nadie actúa y la inacción parece lo correcto. Si necesitas ayuda en público, señala a UNA persona concreta: «Usted, el de la chaqueta azul, llame a una ambulancia».",
+            "Unidad, el séptimo principio. En «Pre-suasión» (2016), Cialdini añadió la unidad: no es «se parece a mí», sino «es de los míos» (familia, lugar, equipo, identidad compartida). Decimos que sí mucho más a quien sentimos parte de nuestro «nosotros». Por eso funcionan «como madre, te entiendo» o «entre colegas de profesión». Pedir el consejo de alguien (en vez de su opinión) también crea unidad: le pone a tu lado del problema.",
+            "Defensa. Pregúntate: ¿la «multitud» es real (reseñas compradas, seguidores falsos, risas enlatadas)?, ¿se parece de verdad a mí y a mi situación?, ¿estoy copiando porque no sé qué hacer? Y cuando un grupo use «los nuestros no hacen eso» para que calles o cedas, separa la pertenencia de la decisión: puedes ser del grupo y pensar distinto."
+          ],
+          "protocol": [
+            "Busca un cartel o mensaje que anuncie lo que hace la mayoría equivocada y reescríbelo destacando lo que hace bien la mayoría.",
+            "La próxima vez que quieras animar a alguien a algo, menciona a una persona parecida a él que ya lo hizo, si es verdad.",
+            "Revisa tus tres últimas compras online: ¿cuánto pesaron las reseñas y cuántas de esas reseñas podrían ser falsas?",
+            "Practica mentalmente la petición de ayuda concreta: señalar a una persona y decirle exactamente qué hacer.",
+            "Antes de pedir algo a un compañero, busca algo real que os una (equipo, ciudad, experiencia) y nómbralo al principio."
+          ],
+          "drills": [
+            {
+              "scenario": "Quieres que los vecinos separen mejor la basura. Escribes un cartel para el portal.",
+              "question": "¿Qué cartel funcionaría mejor según la investigación?",
+              "options": [
+                "«La mayoría de los vecinos de este edificio ya separa el plástico. ¡Gracias por sumarte!»",
+                "«¡Demasiados vecinos no separan la basura! Es una vergüenza.»",
+                "«Separar la basura es bueno para el planeta.»"
+              ],
+              "correct_index": 0,
+              "explanation": "La norma de la mayoría parecida a ti (este edificio) funciona mejor. Anunciar que muchos lo hacen mal lo normaliza."
+            },
+            {
+              "scenario": "Alguien se desmaya en una calle llena de gente y todos miran sin hacer nada.",
+              "question": "¿Qué es lo más eficaz que puedes hacer?",
+              "options": [
+                "Señalar a una persona concreta y darle una tarea: «Usted, la de la bufanda roja, llame al 112».",
+                "Gritar «¡que alguien llame a una ambulancia!».",
+                "Esperar a que alguien con más experiencia actúe."
+              ],
+              "correct_index": 0,
+              "explanation": "El efecto espectador diluye la responsabilidad. Una petición concreta a una persona la rompe."
+            },
+            {
+              "scenario": "Una tienda online muestra «500 personas están viendo este producto ahora» y 4.000 reseñas de cinco estrellas casi idénticas.",
+              "question": "¿Qué te deberías preguntar?",
+              "options": [
+                "Si esa multitud es real y se parece a mí: las reseñas idénticas y los contadores pueden ser falsos.",
+                "Nada: si tanta gente lo compra, será bueno.",
+                "Si el producto es caro."
+              ],
+              "correct_index": 0,
+              "explanation": "La prueba social se puede fabricar. Comprueba que la «multitud» exista y sea comparable a ti."
+            },
+            {
+              "scenario": "Antes de pedirle un favor a un compañero de otra área, le dices: «Los dos empezamos aquí el mismo año, somos de la misma quinta».",
+              "question": "¿Qué principio estás usando?",
+              "options": [
+                "La unidad: subrayas un «nosotros» real que aumenta la disposición a ayudar.",
+                "La escasez.",
+                "La autoridad."
+              ],
+              "correct_index": 0,
+              "explanation": "Cialdini (2016): sentirse «de los nuestros» pesa más que la simple simpatía. Debe ser verdad."
+            }
+          ],
+          "icon": "pe_cialdini_social_proof",
+          "essence": "Cuando no sabemos qué hacer, copiamos a los demás, sobre todo a los que se parecen a nosotros. Y decimos «sí» con más facilidad a quien sentimos «de los nuestros». Úsalo mostrando lo que de verdad hace la mayoría, nunca lo que hace la minoría que quieres evitar.",
+          "purpose": "Para animar a la gente a hacer algo bueno mostrando que otros como ellos ya lo hacen, y para no dejarte arrastrar por multitudes, reseñas o «todo el mundo lo hace».",
+          "when": "En campañas, normas de un grupo, ventas y equipos. Para defenderte: reseñas, «el más vendido», colas, seguidores, emergencias en las que nadie actúa y grupos que te dicen «uno de los nuestros no haría eso».",
+          "author": "Robert Cialdini, «Influencia» (1984) y «Pre-suasión» (2016, principio de unidad); Noah Goldstein, Robert Cialdini y Vladas Griskevicius (2008)",
+          "errors": [
+            "Anunciar cuánta gente hace lo que quieres evitar: lo conviertes en la norma.",
+            "Inventar o inflar la prueba social (reseñas, cifras de clientes): es fraude y destruye la confianza.",
+            "Esperar a que otro actúe en una emergencia porque nadie lo hace."
+          ],
+          "sources": [
+            "Robert Cialdini (1984): «Influencia» (prueba social) y (2016): «Pre-suasión» (unidad)",
+            "Stanley Milgram, Leonard Bickman y Lawrence Berkowitz (1969): mirar al cielo en una acera",
+            "Noah Goldstein, Robert Cialdini y Vladas Griskevicius (2008): las toallas del hotel",
+            "John Darley y Bibb Latané (1968): el efecto espectador",
+            "Cerebro · nlm-afin-arte-persuasion-darkpsych-tanda1 (la prueba social y el experimento de las toallas)",
+            "Cerebro · sop-49-psychological-mind-tricks-that-feel-illegal-to-know (usar la prueba social y la recomendación de alguien parecido)"
+          ]
+        },
+        {
+          "id": "pe_cialdini_authority_scarcity",
+          "title": "Cialdini III: autoridad y escasez",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/pe_cialdini_authority_scarcity.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una mesa oscura con dos tarros de cristal iguales llenos de galletas doradas. Viñeta 1: los dos tarros llenos, uno al lado del otro. Viñeta 2: una mano saca galletas de un tarro, que va quedando casi vacío. Viñeta 3: el tarro casi vacío tiene solo dos galletas. Viñeta 4: una persona mira los dos tarros. Viñeta 5: sus ojos se fijan en el tarro casi vacío. Viñeta 6: alarga la mano hacia el tarro casi vacío. Viñeta 7: se detiene a medio camino. Viñeta 8: mira el tarro lleno, pensativa. Viñeta 9: coge una galleta del tarro lleno con calma.",
+          "theory": [
+            "La fuerza de la autoridad. En los experimentos de Stanley Milgram (1963), el 65 % de los participantes siguió dando lo que creían descargas eléctricas peligrosas porque un investigador con bata les decía que continuaran. Charles Hofling (1966) hizo que un desconocido que decía ser médico llamara a enfermeras para que dieran una dosis peligrosa de un fármaco no autorizado: 21 de 22 se dispusieron a hacerlo antes de que las detuvieran.",
+            "Basta con los símbolos. Títulos («doctor»), ropa (traje, uniforme, bata) y adornos (coches, despachos) activan la obediencia. Monroe Lefkowitz y colaboradores (1955) vieron que, cuando un hombre cruzaba con el semáforo en rojo, le seguían 3,5 veces más peatones si iba de traje que si iba vestido de trabajo. Los estafadores lo saben: se presentan como policías, técnicos de un banco o «el departamento de seguridad».",
+            "Ser autoridad de forma honesta. Cialdini recomienda dejar clara tu experiencia real antes de que empiece la conversación (que te presente otra persona, mostrar tu formación en la pared), porque si la dices tú mismo suena a presumir. Y un truco de credibilidad: admitir primero un punto débil («no somos los más baratos») antes de tu mejor argumento («…pero somos los únicos que lo hacen en 24 horas»). Quien reconoce una debilidad parece sincero en lo demás.",
+            "La escasez. Stephen Worchel, Jerry Lee y Akanbi Adewole (1975) ofrecieron las mismas galletas en un tarro con diez o con dos. Las del tarro casi vacío se valoraron como más deseables, y aún más si el tarro pasaba de diez a dos ante sus ojos o si se habían acabado «porque las pedía mucha gente». Perder nos duele más que ganar, y cuando nos quitan una opción la queremos más (reactancia psicológica, Jack Brehm, 1966).",
+            "Escasez de información. Amram Knishinsky (1982) estudió a compradores de carne de vacuno: los clientes a los que se avisaba de una próxima escasez de carne importada compraban el doble; si además se les decía que esa información era exclusiva y no se había publicado, compraban seis veces más. Para comunicar con honestidad, di lo único que tiene tu propuesta y lo que se pierde si no se actúa, siempre que sea verdad.",
+            "Defensa. Ante la autoridad, haz dos preguntas: «¿Es de verdad experto en ESTO, en concreto?» y «¿Qué gana si le hago caso?». Ante una llamada de un «banco» o «policía», cuelga y llama tú al número oficial. Ante la escasez, nota la subida de emoción y pregúntate: «¿Lo quiero para usarlo o solo para no perderlo?». Si una oferta solo es buena porque se acaba hoy, no es tan buena."
+          ],
+          "protocol": [
+            "Antes de tu próxima presentación, pide a alguien que te presente mencionando tu experiencia real, en lugar de decirla tú.",
+            "Prepara tu propuesta empezando con un punto débil sincero y seguido de tu mejor argumento. Compárala con la versión sin admitir nada.",
+            "Escribe qué es realmente único de lo que ofreces y qué se pierde si no se actúa. Si no hay nada real, no uses la escasez.",
+            "Guarda en el móvil los números oficiales de tu banco y de la policía y decide ahora: si me llaman, cuelgo y llamo yo.",
+            "Durante una semana, cada vez que veas «últimas unidades» o una cuenta atrás, espera 24 horas antes de comprar y anota si lo seguías queriendo."
+          ],
+          "drills": [
+            {
+              "scenario": "Te llama alguien que dice ser «del departamento de seguridad de tu banco» y te pide que confirmes un código que te acaba de llegar por SMS, con urgencia.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Colgar y llamar tú al número oficial del banco: la autoridad y la urgencia son las armas típicas de la estafa.",
+                "Darle el código, porque es del banco.",
+                "Pedirle su nombre y, si suena profesional, darle el código."
+              ],
+              "correct_index": 0,
+              "explanation": "Los símbolos de autoridad son fáciles de fingir. Ningún banco pide códigos por teléfono."
+            },
+            {
+              "scenario": "Un famoso futbolista anuncia en televisión un seguro de salud y explica por qué es el mejor.",
+              "question": "¿Cómo deberías valorar su opinión?",
+              "options": [
+                "Es autoridad en fútbol, no en seguros, y le pagan por anunciarlo: su opinión no prueba nada sobre el seguro.",
+                "Si lo dice alguien tan conocido, será bueno.",
+                "Los famosos solo anuncian lo que usan."
+              ],
+              "correct_index": 0,
+              "explanation": "Pregunta si es experto en ESTO y qué gana. Aquí, ni lo uno ni lo otro."
+            },
+            {
+              "scenario": "Presentas un servicio a un cliente. Tu servicio es más caro que la competencia, pero mucho más rápido.",
+              "question": "¿Qué orden genera más credibilidad?",
+              "options": [
+                "«No somos los más baratos… pero somos los únicos que lo entregan en 24 horas.»",
+                "Hablar solo de la rapidez y evitar mencionar el precio.",
+                "Decir que sois los mejores en todo."
+              ],
+              "correct_index": 0,
+              "explanation": "Admitir un punto débil antes del fuerte hace creíble el argumento principal."
+            },
+            {
+              "scenario": "Una web de hoteles te muestra «¡Solo queda 1 habitación a este precio! 12 personas están mirando».",
+              "question": "¿Qué atajo intentan activar y qué haces?",
+              "options": [
+                "La escasez (y prueba social): nota la prisa, compara precios en otro sitio y decide si la quieres por usarla, no por no perderla.",
+                "Reservar ya para no quedarte sin ella.",
+                "Ninguno: es información objetiva."
+              ],
+              "correct_index": 0,
+              "explanation": "La escasez sube el deseo y baja la reflexión. Muchas veces estos avisos son exagerados."
+            }
+          ],
+          "icon": "pe_cialdini_authority_scarcity",
+          "essence": "Obedecemos a los símbolos de autoridad (títulos, uniformes, seguridad) y deseamos más lo que se acaba. Muestra tu autoridad real antes de pedir, admite primero un punto débil para ganar credibilidad, y di lo único que se pierde si no se actúa. Ante la presión de «quedan dos», para.",
+          "purpose": "Para que te tomen en serio cuando sabes de algo y para comunicar lo que de verdad es único o urgente. Y, sobre todo, para no obedecer a un uniforme ni comprar por miedo a quedarte sin algo.",
+          "when": "En presentaciones, ventas, reuniones y propuestas. Para defenderte: llamadas de «bancos» o «policías», expertos que hablan fuera de su campo, cuentas atrás, «últimas unidades» y ofertas que «caducan hoy».",
+          "author": "Robert Cialdini, «Influencia» (1984); Stanley Milgram (1963); Charles Hofling (1966); Stephen Worchel (1975); Jack Brehm (1966, reactancia)",
+          "errors": [
+            "Presumir de tu autoridad tú mismo: suena a arrogancia; mejor que otro la presente o que se vea.",
+            "Inventar escasez o urgencia: cuando se descubre, pierdes toda la confianza.",
+            "Obedecer a un título o uniforme sin preguntar si es experto en eso y qué gana."
+          ],
+          "sources": [
+            "Robert Cialdini (1984; 2021): «Influencia» (autoridad y escasez)",
+            "Stanley Milgram (1963): estudio de la obediencia; Charles Hofling y colaboradores (1966): el experimento de las enfermeras",
+            "Monroe Lefkowitz, Robert Blake y Jane Mouton (1955): el peatón con traje",
+            "Stephen Worchel, Jerry Lee y Akanbi Adewole (1975): las galletas del tarro; Amram Knishinsky (1982): escasez de información",
+            "Jack Brehm (1966): la teoría de la reactancia psicológica",
+            "Cerebro · nlm-afin-arte-persuasion-darkpsych-tanda1 (el principio de escasez: «quedan solo dos»)",
+            "Cerebro · sop-defensa-contra-manipulacion-y-engano (el sesgo de autoridad: separa quién lo dice de qué evidencia lo respalda)",
+            "Cerebro · sop-poumpouras-tacticas-de-influencia (sé la autoridad real del tema, no la representes)"
+          ]
+        },
+        {
+          "id": "pe_cialdini_liking",
+          "title": "Cialdini IV: simpatía, el «sí» a quien nos cae bien",
+          "level": "Nivel 1 — Lo básico",
+          "gif": "assets/gifs/pe_cialdini_liking.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Dos personas de pie frente a frente en un salón con luz cálida. Viñeta 1: se miran con cierta distancia y los brazos rígidos. Viñeta 2: una señala la chaqueta del otro con una sonrisa. Viñeta 3: el otro sonríe y se mira la chaqueta. Viñeta 4: los dos sacan del bolsillo una misma insignia dorada. Viñeta 5: ríen al ver que son iguales. Viñeta 6: se acercan un paso. Viñeta 7: juntos sujetan una pieza de puzle dorada. Viñeta 8: encajan la pieza en un puzle sobre la mesa. Viñeta 9: se dan un apretón de manos cálido.",
+          "theory": [
+            "Joe Girard entró en el libro Guinness como el mejor vendedor de coches del mundo (vendió más de cinco coches al día durante años). Su secreto, según Cialdini: caer bien. Cada mes enviaba a sus más de 13.000 clientes una tarjeta que decía simplemente «Me caes bien». Las reuniones de venta en casa de una amiga (estilo táper) funcionan igual: compras por la anfitriona tanto como por el producto.",
+            "Nos gusta quien se parece a nosotros. Jerry Burger y colaboradores (2004) pidieron a estudiantes que revisaran un ensayo. Si les decían que compartían fecha de cumpleaños con quien lo pedía, aceptaba el 62 %; si no, el 34 %. Randy Garner (2005) envió encuestas por correo firmadas por alguien con un nombre parecido al del destinatario («Cindy Johnson» a «Cynthia Johnston»): casi se duplicaron las respuestas. Basta una semejanza pequeña si es real.",
+            "Nos gustan los elogios, incluso cuando sospechamos de ellos. Daniel Drachman y colaboradores (1978) comprobaron que las personas sentían simpatía por quien las elogiaba aunque supieran que esa persona quería algo de ellas. Por eso el halago es tan usado, y por eso funciona mejor cuando es concreto y verdadero: «me ha ayudado mucho cómo has ordenado el informe» vale más que «eres genial».",
+            "Nos gusta quien colabora con nosotros. Elliot Aronson (1971) creó en escuelas de Texas el «aula rompecabezas»: cada alumno tenía una pieza de la lección y el grupo solo aprobaba si todos aportaban. Bajaron los prejuicios y subió la simpatía entre alumnos de distintos grupos. Por eso los buenos vendedores se ponen «de tu lado» frente al jefe o al precio: «déjame que hable con mi gerente a ver si te lo consigo».",
+            "El efecto halo. Una cualidad atractiva (belleza, simpatía, éxito) hace que veamos a la persona mejor en todo lo demás. Michael Efran y E. W. J. Patterson (1974) vieron que en unas elecciones federales canadienses los candidatos atractivos recibieron más de dos veces y media los votos de los poco atractivos, y los votantes negaban que el aspecto les hubiera influido. La simpatía se cuela sin que nos demos cuenta.",
+            "Defensa. Cialdini propone no vigilar cada técnica (semejanza, elogio, colaboración), sino notar el resultado: si alguien te cae sorprendentemente bien en poco tiempo, especialmente si te va a pedir algo, para y separa a la persona de la oferta. Pregúntate: «Si esta misma propuesta me la hiciera alguien que no me cae ni bien ni mal, ¿la aceptaría?»."
+          ],
+          "protocol": [
+            "En tus próximas tres conversaciones con alguien nuevo, busca dos semejanzas reales (lugar, afición, experiencia) y nómbralas.",
+            "Haz cada día un elogio concreto y sincero sobre algo que alguien hizo (no sobre cómo es). Apunta las reacciones.",
+            "Plantea un pequeño problema común con un compañero difícil y resolvedlo juntos. Observa si cambia vuestra relación.",
+            "Repasa una compra o decisión reciente influida por lo bien que te caía alguien. Escribe si la tomarías igual con otra persona.",
+            "Ensaya la pregunta de defensa: «¿Aceptaría esto si me lo propusiera alguien que no me cae ni bien ni mal?»."
+          ],
+          "drills": [
+            {
+              "scenario": "Un vendedor descubre en cinco minutos que es de tu pueblo, que le gusta tu mismo equipo y que su hija estudia lo mismo que tú.",
+              "question": "¿Qué conviene hacer antes de comprar?",
+              "options": [
+                "Notar que te cae muy bien muy rápido y separar a la persona de la oferta: decide como si te la hiciera alguien neutral.",
+                "Comprar: es una persona de confianza, como tú.",
+                "Acusarle de mentir."
+              ],
+              "correct_index": 0,
+              "explanation": "Las semejanzas (reales o inventadas) aumentan la simpatía. La defensa es separar persona y producto."
+            },
+            {
+              "scenario": "Quieres caer bien a un nuevo jefe de forma honesta.",
+              "question": "¿Qué elogio funciona mejor?",
+              "options": [
+                "Uno concreto y verdadero: «La reunión de ayer me sirvió mucho para entender las prioridades».",
+                "«Es usted el mejor jefe que he tenido.»",
+                "No decirle nada bueno nunca para no parecer pelota."
+              ],
+              "correct_index": 0,
+              "explanation": "El elogio concreto y sincero genera simpatía sin sonar a adulación."
+            },
+            {
+              "scenario": "En un concesionario, el vendedor te dice: «Voy a pelearme con mi gerente para conseguirte este precio, ¡estoy de tu parte!».",
+              "question": "¿Qué técnica de simpatía usa?",
+              "options": [
+                "La colaboración: se coloca de tu lado frente a un «enemigo» común (el gerente) para que confíes en él.",
+                "La escasez.",
+                "La autoridad."
+              ],
+              "correct_index": 0,
+              "explanation": "Aronson: colaborar crea simpatía. Recuerda que el vendedor y el gerente trabajan para la misma empresa."
+            },
+            {
+              "scenario": "Un candidato muy atractivo y simpático da una entrevista de trabajo floja en contenido, y aun así todo el comité le valora muy bien.",
+              "question": "¿Qué sesgo puede estar actuando?",
+              "options": [
+                "El efecto halo: una cualidad atractiva tiñe la valoración de todo lo demás.",
+                "La reciprocidad.",
+                "Ninguno: la simpatía es una competencia."
+              ],
+              "correct_index": 0,
+              "explanation": "Efran y Patterson: el atractivo influye sin que lo notemos. Puntuar cada criterio por separado ayuda."
+            }
+          ],
+          "icon": "pe_cialdini_liking",
+          "essence": "Decimos que sí a quien nos gusta, y nos gusta quien se parece a nosotros, nos elogia con sinceridad y colabora con nosotros. Busca semejanzas reales y halagos verdaderos; y cuando alguien te caiga demasiado bien demasiado rápido, separa a la persona de la oferta.",
+          "purpose": "Para crear relaciones de confianza en el trabajo, las ventas o la vida diaria, y para no comprar o aceptar algo solo porque la persona que lo ofrece te encanta.",
+          "when": "Al conocer a alguien, en entrevistas, ventas, equipos nuevos y negociaciones. Para defenderte: vendedores encantadores, reuniones de venta entre amigos y personas que descubren muchas «casualidades» contigo de golpe.",
+          "author": "Robert Cialdini, «Influencia» (1984); Jerry Burger (2004); Elliot Aronson (1971, el aula rompecabezas)",
+          "errors": [
+            "Inventar semejanzas o elogios falsos: cuando se descubre, la simpatía se convierte en desconfianza.",
+            "Halagar sin concretar: «eres genial» suena a adulación.",
+            "Aceptar una propuesta solo porque te encanta quien la hace."
+          ],
+          "sources": [
+            "Robert Cialdini (1984): «Influencia» (simpatía; el caso de Joe Girard)",
+            "Jerry Burger y colaboradores (2004): el mismo cumpleaños; Randy Garner (2005): nombres parecidos",
+            "Daniel Drachman, André deCarufel y Chester Insko (1978): el elogio funciona aunque sospechemos",
+            "Elliot Aronson (1971): el aula rompecabezas; Michael Efran y E. W. J. Patterson (1974): el atractivo y los votos",
+            "Cerebro · sop-poumpouras-tacticas-de-influencia (construir terreno común cuando no existe de forma natural)",
+            "Cerebro · sop-poumpouras-rapport-atencion-y-respeto (atención total y el nombre de la persona)",
+            "Cerebro · nlm-afin-libro-poumpouras-03-parte3-influencia (la simpatía como palanca de influencia)"
+          ]
+        },
+        {
+          "id": "pe_presuasion",
+          "title": "Pre-suasión: lo que pasa justo antes de pedir",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/pe_presuasion.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una mesa en una sala en penumbra con una carpeta cerrada en el centro. Viñeta 1: una persona se sienta frente a otra. Viñeta 2: la primera persona hace un gesto amable, como preguntando algo. Viñeta 3: la otra persona sonríe y se lleva la mano al pecho, orgullosa. Viñeta 4: sobre la mesa se enciende una pequeña luz dorada junto a la carpeta. Viñeta 5: la luz ilumina suavemente la carpeta. Viñeta 6: la primera persona abre la carpeta. Viñeta 7: la otra persona se inclina hacia delante con interés. Viñeta 8: asiente mirando el contenido. Viñeta 9: coge un bolígrafo con decisión.",
+          "theory": [
+            "En «Pre-suasión» (2016), Robert Cialdini explica que los mejores persuasores dedican más tiempo a preparar el momento que al mensaje. Lo llama «momentos privilegiados»: cuando la atención de alguien está puesta en una idea, todo lo que se relaciona con ella le parece más importante y más verdadero. Si la persona está pensando en ayudar, en seguridad o en aventura, recibe distinto la misma propuesta.",
+            "Lo que está en el foco parece importante y causal. Shelley Taylor y Susan Fiske (1975) pusieron a observadores frente a una conversación entre dos personas. Cada observador veía de frente a una de ellas, y juzgaba que esa persona había dirigido la conversación, aunque era la misma charla. Por eso dirigir la atención («fíjate en este dato») ya es persuadir: lo que miras te parece lo que importa.",
+            "Una pregunta antes de pedir. Christopher Bolkan y Peter Andersen (2009) pedían a desconocidos su correo electrónico para probar un refresco nuevo: aceptaba el 33 %. Si antes les preguntaban «¿te consideras una persona aventurera, que prueba cosas nuevas?», casi todos decían que sí, y luego daba el correo el 76 %. La pregunta les hacía verse como aventureros justo antes de la petición (es un acuerdo de identidad, como en Chase Hughes).",
+            "El ambiente también pre-suade. Naomi Mandel y Eric Johnson (2002) cambiaron el fondo de una tienda de muebles online: con nubes suaves, la gente se fijaba más en la comodidad y elegía sofás más cómodos y caros; con monedas, se fijaba en el precio. Adrian North y colaboradores (1999) pusieron música francesa o alemana en un supermercado: con música francesa, el 77 % del vino vendido era francés; con alemana, la mayoría era alemán. Los compradores negaban que la música les influyera.",
+            "Cómo usarla con ética. Antes de pedir ayuda, habla de un momento en que alguien ayudó. Antes de proponer algo nuevo, pregunta por una vez en que el otro se atrevió con algo. Antes de dar una mala noticia, recuerda los objetivos comunes. Cialdini insiste en una condición: la asociación debe ser verdadera y relevante. Preparar el terreno con algo falso es manipulación, y además se desmorona cuando el otro lo descubre.",
+            "Defensa. Si alguien empieza con una pregunta sobre cómo eres («¿te consideras generoso?», «¿te gusta tomar buenas decisiones?») justo antes de pedirte algo, sospecha. Fíjate en el ambiente (música, olores, fondos de la web) cuando vayas a gastar dinero. Y ante una decisión importante, cambia de contexto: sal de la tienda, cierra la web y decide al día siguiente, lejos del «momento privilegiado» que otro preparó."
+          ],
+          "protocol": [
+            "Antes de tu próxima petición importante, escribe una pregunta de apertura verdadera que lleve al otro a pensar en algo que encaje con lo que vas a pedir.",
+            "Observa una tienda por dentro (música, olores, colores, orden de los productos) y anota qué intenta hacerte pensar.",
+            "Elige el momento: no pidas algo importante cuando el otro está pensando en un problema distinto. Espera a que su atención esté libre.",
+            "Durante una semana, cuando una encuesta o un vendedor empiece preguntándote cómo eres, anota qué te pidió después.",
+            "Antes de cualquier compra grande, cambia de contexto: sal del sitio y decide al día siguiente."
+          ],
+          "drills": [
+            {
+              "scenario": "Un voluntario te para en la calle: «¿Te consideras una persona que se preocupa por el medio ambiente?». Dices que sí. «Genial, ¿firmarías esta petición y nos ayudarías con 10 € al mes?»",
+              "question": "¿Qué técnica se usa?",
+              "options": [
+                "Pre-suasión con una pregunta de identidad: te hace verte como alguien comprometido justo antes de la petición.",
+                "Escasez.",
+                "Escucha activa."
+              ],
+              "correct_index": 0,
+              "explanation": "Bolkan y Andersen (2009): una pregunta sobre cómo eres justo antes de pedir dobla los «sí»."
+            },
+            {
+              "scenario": "Vas a pedir a tu equipo que se quede una tarde extra para ayudar a otro departamento.",
+              "question": "¿Cómo podrías preparar el momento de forma ética?",
+              "options": [
+                "Empezar recordando, con datos reales, la vez que ese departamento os ayudó a vosotros cuando lo necesitabais.",
+                "Decir que el director se enfadará si no se quedan.",
+                "Pedirlo de golpe al final de una reunión tensa."
+              ],
+              "correct_index": 0,
+              "explanation": "Pre-suadir con algo verdadero y relevante (aquí, reciprocidad) prepara la mente sin engañar."
+            },
+            {
+              "scenario": "En una tienda de vinos suena música italiana y te descubres comprando un vino italiano sin pensarlo mucho.",
+              "question": "¿Qué ha podido pasar?",
+              "options": [
+                "El ambiente ha activado ideas relacionadas con Italia y ha inclinado tu elección, como en el estudio de North (1999).",
+                "Nada: siempre te ha gustado el vino italiano.",
+                "Que el vino italiano estaba en oferta."
+              ],
+              "correct_index": 0,
+              "explanation": "El contexto pre-suade sin que lo notemos: los compradores negaban que la música influyera."
+            },
+            {
+              "scenario": "Quieres que tu socio se fije en la calidad de una propuesta y no solo en el precio.",
+              "question": "¿Qué recomienda la pre-suasión?",
+              "options": [
+                "Llevar primero su atención a lo que valora de la calidad (un problema que tuvisteis por ahorrar) y después presentar la propuesta.",
+                "Ocultarle el precio hasta el final.",
+                "Hablar muy rápido para que no se fije en el precio."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo que está en el foco parece lo importante. Dirige la atención con un hecho verdadero."
+            }
+          ],
+          "icon": "pe_presuasion",
+          "essence": "La persuasión se decide en gran parte antes del mensaje: aquello en lo que la persona está pensando justo antes de oírlo cambia cómo lo recibe. Prepara el momento con una pregunta, un tema o un ambiente que encaje con lo que vas a pedir, y que sea verdad.",
+          "purpose": "Para elegir el mejor momento y el mejor «arranque» de una conversación importante, y para darte cuenta cuando el ambiente, la música o una pregunta inocente te están preparando para decir que sí.",
+          "when": "Antes de una presentación, una petición, una entrevista o una venta. Para defenderte: encuestas que empiezan con preguntas sobre ti, tiendas con música y olores pensados, webs de compra y cualquier «pregunta rápida» antes de una oferta.",
+          "author": "Robert Cialdini, «Pre-suasión» (2016); Shelley Taylor y Susan Fiske (1975); Naomi Mandel y Eric Johnson (2002)",
+          "errors": [
+            "Preparar el momento con una asociación falsa: es manipulación y se desmorona al descubrirse.",
+            "Pedir algo importante cuando la atención del otro está en otro problema.",
+            "Decidir compras grandes dentro del ambiente que preparó el vendedor."
+          ],
+          "sources": [
+            "Robert Cialdini (2016): «Pre-suasión: un método revolucionario para influir y persuadir»",
+            "Shelley Taylor y Susan Fiske (1975): lo que está en el foco parece causal",
+            "Christopher Bolkan y Peter Andersen (2009): la pregunta «¿te consideras aventurero?»",
+            "Naomi Mandel y Eric Johnson (2002): fondos de una web; Adrian North, David Hargreaves y Jennifer McKendrick (1999): música y vino",
+            "Cerebro · sop-control-de-la-conversacion (el priming: sembrar la idea antes de necesitarla)",
+            "Cerebro · sop-poumpouras-tacticas-de-influencia (el priming ambiental y verbal: la taza de café caliente)"
+          ]
+        },
+        {
+          "id": "pe_harvard_interests",
+          "title": "Harvard I: negocia por intereses, no por posiciones",
+          "level": "Nivel 2 — Practicando",
+          "gif": "assets/gifs/pe_harvard_interests.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Dos personas a ambos lados de una mesa en penumbra, con una sola naranja dorada en el centro. Viñeta 1: las dos alargan la mano hacia la naranja a la vez. Viñeta 2: tiran de ella, enfrentadas. Viñeta 3: una tercera mano se apoya en la mesa entre ellas. Viñeta 4: las dos personas se miran y dejan de tirar. Viñeta 5: una señala la cáscara y hace un gesto de pastel. Viñeta 6: la otra señala el interior y hace un gesto de beber. Viñeta 7: pelan la naranja juntas. Viñeta 8: una se queda con la cáscara y la otra con la pulpa. Viñeta 9: las dos sonríen, cada una con lo que necesitaba.",
+          "theory": [
+            "En 1981, Roger Fisher y William Ury, del Proyecto de Negociación de Harvard, publicaron «Obtenga el sí» (Getting to Yes), uno de los libros de negociación más vendidos de la historia. Proponen la «negociación por principios»: ni blanda (ceder para conservar la amistad) ni dura (ganar a costa del otro), sino firme en el problema y amable con las personas. Se resume en cuatro ideas.",
+            "1) Separa a las personas del problema. Todo negociador es primero una persona con emociones, orgullo y miedo a quedar mal. Si atacas a la persona, se defiende y deja de pensar. Siéntate «del mismo lado de la mesa» frente al problema: «¿cómo resolvemos esto?», en vez de «tú siempre…». Trata las emociones aparte: reconócelas, deja que el otro se desahogue y no respondas a los ataques.",
+            "2) Céntrate en los intereses, no en las posiciones. El ejemplo clásico: dos personas en una biblioteca discuten si abrir la ventana o cerrarla (posiciones). La bibliotecaria pregunta por qué: uno quiere aire fresco, el otro no quiere corriente. Abre la ventana de la sala de al lado: aire sin corriente. Pregunta «¿para qué lo necesitas?», «¿qué te preocupa?», y fíjate en las necesidades básicas: seguridad, reconocimiento, control, pertenencia, dinero.",
+            "3) Inventa opciones de beneficio mutuo antes de decidir. El error típico es buscar «la» solución demasiado pronto. Separa el momento de crear opciones del de elegir: lluvia de ideas sin criticar, varias versiones de cada idea. Busca cosas que valgan poco para ti y mucho para el otro (y al revés): por ejemplo, el vendedor de una casa quiere cobrar antes y el comprador quiere entrar más tarde; adelantar el pago a cambio de un descuento beneficia a los dos.",
+            "4) Usa criterios objetivos. Cuando los intereses chocan de verdad, no decidáis por quién aguanta más, sino por un estándar independiente: precio de mercado, tasación, lo que diría un experto, la costumbre, la ley, lo que se hizo en un caso parecido. Pregunta «¿en qué te basas para esa cifra?». Es más fácil aceptar un criterio justo que ceder ante el otro.",
+            "Lo que dice la práctica. Los métodos de Harvard se usaron en los acuerdos de Camp David entre Egipto e Israel (1978) y se enseñan en escuelas de negocio y de derecho de todo el mundo. Los estudios sobre negociación integradora (Leigh Thompson, Max Bazerman) muestran que la mayoría de la gente cree que el otro quiere justo lo contrario que ella (el «sesgo del pastel fijo») y por eso deja valor sobre la mesa. Preguntar por intereses es lo que destapa ese valor oculto."
+          ],
+          "protocol": [
+            "Elige un desacuerdo actual. Escribe la posición de cada parte y debajo, para cada una, al menos dos intereses (el «para qué»).",
+            "En tu próxima discusión, pregunta «¿para qué es importante eso para ti?» antes de defender tu postura.",
+            "Haz una lluvia de al menos cinco opciones para ese desacuerdo sin descartar ninguna durante cinco minutos.",
+            "Busca un criterio objetivo (precio de mercado, norma, caso parecido) que podáis aceptar los dos y propónlo.",
+            "Siéntate físicamente al mismo lado de la mesa que la otra persona, con el problema delante (papel, pantalla), y observa si cambia el tono."
+          ],
+          "drills": [
+            {
+              "scenario": "Tu pareja quiere ir de vacaciones a la playa y tú a la montaña. Lleváis una hora discutiendo.",
+              "question": "¿Qué paso de Harvard ayudaría primero?",
+              "options": [
+                "Preguntar por los intereses: «¿qué buscas en estas vacaciones?» (descansar, el mar, caminar…) para encontrar opciones que cubran los dos.",
+                "Echarlo a suertes con una moneda.",
+                "Ceder para que no se enfade."
+              ],
+              "correct_index": 0,
+              "explanation": "Las posiciones (playa o montaña) chocan; los intereses (descansar, naturaleza, agua) suelen ser compatibles."
+            },
+            {
+              "scenario": "Un comprador dice que tu coche usado «no vale más de 4.000 €» y tú pides 6.000 €.",
+              "question": "¿Qué recomienda la negociación por principios?",
+              "options": [
+                "Proponer un criterio objetivo: la tasación o el precio de coches parecidos en portales de venta.",
+                "Repetir 6.000 € con más firmeza hasta que ceda.",
+                "Partir la diferencia en 5.000 € sin más."
+              ],
+              "correct_index": 0,
+              "explanation": "Un estándar independiente es más fácil de aceptar que ceder ante la presión del otro."
+            },
+            {
+              "scenario": "En una reunión, un compañero te dice enfadado: «Siempre te quedas con los mejores clientes».",
+              "question": "¿Cómo separas a la persona del problema?",
+              "options": [
+                "Reconocer su enfado y llevarlo al problema común: «Veo que te molesta cómo se reparten; ¿cómo podríamos repartirlos de forma justa?».",
+                "Defenderte: «Eso es mentira, yo trabajo más que tú».",
+                "Ignorar el comentario."
+              ],
+              "correct_index": 0,
+              "explanation": "Atacar a la persona genera defensa. Trasladar la conversación al problema compartido abre la negociación."
+            },
+            {
+              "scenario": "Vendes tu piso. El comprador necesita mudarse dentro de tres meses; tú necesitas el dinero ya para otra compra.",
+              "question": "¿Qué opción de beneficio mutuo podría existir?",
+              "options": [
+                "Cobrar una parte importante ahora, como arras, y dejarle entrar en tres meses, quizá con un pequeño ajuste de precio.",
+                "Exigir que entre ya o no hay trato.",
+                "Esperar a otro comprador."
+              ],
+              "correct_index": 0,
+              "explanation": "Busca lo que vale poco para ti y mucho para el otro: los tiempos de cada uno son distintos y combinables."
+            }
+          ],
+          "icon": "pe_harvard_interests",
+          "essence": "La posición es lo que alguien pide; el interés es POR QUÉ lo pide. Dos posiciones opuestas suelen esconder intereses compatibles. Separa a las personas del problema, pregunta «¿para qué?», inventa varias opciones y decide con criterios objetivos.",
+          "purpose": "Para llegar a acuerdos en los que ganan las dos partes, sin romper la relación: con tu pareja, tu familia, tu jefe, un cliente o un vecino.",
+          "when": "En cualquier desacuerdo en el que ambos tengáis que seguir tratándoos: repartos, horarios, contratos, conflictos de equipo, compras importantes o separaciones.",
+          "author": "Roger Fisher, William Ury y Bruce Patton, Proyecto de Negociación de Harvard («Obtenga el sí», 1981)",
+          "errors": [
+            "Discutir posiciones durante horas sin preguntar nunca «¿para qué?».",
+            "Mezclar a la persona con el problema: atacar en lugar de resolver juntos.",
+            "Buscar una única solución demasiado pronto, sin generar opciones."
+          ],
+          "sources": [
+            "Roger Fisher, William Ury y Bruce Patton (1981; 1991): «Obtenga el sí: el arte de negociar sin ceder»",
+            "Programa de Negociación de la Facultad de Derecho de Harvard (Program on Negotiation)",
+            "Leigh Thompson y Reid Hastie (1990) y Max Bazerman: el sesgo del pastel fijo en la negociación",
+            "Mary Parker Follett (1925): el ejemplo de la ventana de la biblioteca y la integración de intereses",
+            "Cerebro · sop-49-psychological-mind-tricks-that-feel-illegal-to-know (los buenos negociadores se centran en intereses, no en posiciones)",
+            "Cerebro · nlm-afin-arte-persuasion-darkpsych-tanda1 (posiciones opuestas, intereses compatibles)",
+            "Cerebro · nlm-afin-arte-persuasion-generico-tanda6 (hablar en «nosotros» para que el otro deje de defenderse)"
+          ]
+        },
+        {
+          "id": "pe_harvard_batna",
+          "title": "Harvard II: tu MAAN, tu límite y la zona de acuerdo",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/pe_harvard_batna.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una mesa larga en penumbra con una línea dorada pintada a lo largo. Viñeta 1: una persona sentada a un lado mira un papel. Viñeta 2: detrás de ella se ilumina una puerta abierta con luz cálida. Viñeta 3: la persona mira la puerta y se relaja. Viñeta 4: al otro lado de la mesa, otra persona desliza un papel. Viñeta 5: sobre la línea dorada aparecen dos marcas, una a cada lado. Viñeta 6: entre las marcas se ilumina una franja verde suave. Viñeta 7: las dos personas señalan un punto dentro de la franja. Viñeta 8: se dan la mano sobre la franja. Viñeta 9: la puerta iluminada sigue abierta al fondo.",
+          "theory": [
+            "MAAN (en inglés, BATNA) significa «mejor alternativa a un acuerdo negociado»: lo que harás si te levantas de la mesa sin trato. Fisher y Ury la presentaron en «Obtenga el sí» (1981) como la verdadera fuente de poder: no quien grita más, sino quien tiene una buena alternativa. Si tienes otra oferta de trabajo, puedes negociar tranquilo; si no tienes nada, cualquier oferta te parecerá aceptable.",
+            "Mejora tu MAAN ANTES de negociar. Busca otras ofertas, otros compradores, otros proveedores, o calcula lo que harías tú solo. Una buena alternativa vale más que cualquier táctica. Y piensa también en la MAAN del otro: ¿qué hará si no llega a un acuerdo contigo? Si su alternativa es mala (no tiene otro candidato, necesita vender ya), tienes más margen del que crees.",
+            "El punto de reserva y la ZOPA. Tu punto de reserva es la peor cifra que aceptarías; sale de tu MAAN. Howard Raiffa (1982) llamó ZOPA (zona de posible acuerdo) al espacio entre el punto de reserva de cada parte. Si el vendedor no baja de 180.000 € y el comprador no paga más de 200.000 €, la ZOPA va de 180.000 a 200.000. Si el máximo del comprador es 170.000, no hay ZOPA: no hay acuerdo posible y está bien levantarse.",
+            "Fija tu límite por escrito antes de empezar. En plena negociación, el cansancio, la emoción y lo que ya has invertido mueven tu límite hacia donde no debe (es la misma «escalada del compromiso» del módulo de umbrales). Escribir tu punto de reserva y tu MAAN te protege de aceptar algo peor que tu alternativa solo por cerrar. Y no reveles tu punto de reserva: ancla a tu objetivo, no a tu límite.",
+            "Negocia varias cosas a la vez. Deepak Malhotra y Max Bazerman (2007) recomiendan no negociar los temas uno a uno, sino en paquete (sueldo, días libres, teletrabajo, fecha de inicio, formación), porque así se pueden intercambiar cosas que valen distinto para cada parte. Una variante: presentar dos o tres ofertas distintas que para ti valen lo mismo y preguntar cuál prefiere el otro; su elección te revela sus prioridades.",
+            "Ética y realidad. No inventes alternativas que no tienes («tengo otra oferta mejor»): si el otro te pide pruebas o te dice «pues acéptala», te quedas sin nada y sin credibilidad. Basta con mostrar con honestidad que tienes opciones o que sabes lo que vale tu trabajo. Y recuerda que una MAAN no es solo dinero: el tiempo, la tranquilidad y la relación también cuentan."
+          ],
+          "protocol": [
+            "Antes de tu próxima negociación, escribe tu MAAN concreta (qué harás si no hay acuerdo) y una forma de mejorarla esta semana.",
+            "Calcula tu punto de reserva a partir de tu MAAN y escríbelo. Decide de antemano que no bajarás de ahí.",
+            "Estima la MAAN y el punto de reserva del otro: ¿qué alternativas tiene?, ¿qué prisa?",
+            "Dibuja la ZOPA en una línea con las cifras de ambos. Si no hay zona común, prepara cómo levantarte con educación.",
+            "Haz una lista de todos los temas negociables (no solo el precio) y prepara dos ofertas en paquete que para ti valgan lo mismo."
+          ],
+          "drills": [
+            {
+              "scenario": "Te ofrecen un trabajo con un sueldo de 30.000 €. No tienes otras ofertas, pero tu trabajo actual te paga 28.000 € y estás a gusto.",
+              "question": "¿Cuál es tu MAAN?",
+              "options": [
+                "Quedarte en tu trabajo actual con 28.000 € y a gusto: es lo que harás si no hay acuerdo.",
+                "No tener ninguna alternativa.",
+                "Pedir 40.000 € y ver qué pasa."
+              ],
+              "correct_index": 0,
+              "explanation": "La MAAN es tu mejor opción real si no hay acuerdo. Aquí es bastante buena, lo que te da tranquilidad para negociar."
+            },
+            {
+              "scenario": "Quieres comprar un piso. El vendedor no baja de 210.000 €. Tu banco solo te presta lo necesario para pagar como máximo 195.000 €.",
+              "question": "¿Hay zona de posible acuerdo?",
+              "options": [
+                "No: el mínimo del vendedor está por encima de tu máximo. Lo sensato es levantarse o buscar otra forma de financiación.",
+                "Sí, si insistes lo suficiente.",
+                "Sí, en 202.500 €, a medio camino."
+              ],
+              "correct_index": 0,
+              "explanation": "Sin ZOPA no hay acuerdo posible. Forzarlo solo lleva a aceptar algo peor que tu alternativa."
+            },
+            {
+              "scenario": "Tras tres horas negociando el precio de una furgoneta para tu negocio, estás cansado y a punto de aceptar 2.000 € más de tu límite «para acabar ya».",
+              "question": "¿Qué te habría protegido?",
+              "options": [
+                "Haber escrito antes tu punto de reserva y tu MAAN, y revisarlos ahora antes de aceptar.",
+                "Negociar más rápido.",
+                "No tener ningún límite fijo para ser flexible."
+              ],
+              "correct_index": 0,
+              "explanation": "El cansancio y lo invertido mueven el límite. Un límite escrito en frío te protege."
+            },
+            {
+              "scenario": "Negocias una oferta de trabajo. La empresa no puede subir el sueldo.",
+              "question": "¿Qué recomiendan Malhotra y Bazerman?",
+              "options": [
+                "Negociar en paquete otros temas: teletrabajo, días libres, formación, fecha de revisión del sueldo.",
+                "Rechazar la oferta inmediatamente.",
+                "Aceptar sin más porque el sueldo no se mueve."
+              ],
+              "correct_index": 0,
+              "explanation": "Cuando un tema está bloqueado, otros que valen distinto para cada parte pueden crear valor."
+            }
+          ],
+          "icon": "pe_harvard_batna",
+          "essence": "Tu poder en una negociación depende de lo que harás si no hay acuerdo: tu MAAN (mejor alternativa a un acuerdo negociado). Conócela, mejórala antes de sentarte, fija tu límite por escrito y estima la del otro. Si no hay zona en la que los dos ganéis algo, levantarse es una buena decisión.",
+          "purpose": "Para no aceptar un mal acuerdo por miedo ni rechazar uno bueno por orgullo, y para negociar con calma sabiendo cuál es tu límite real.",
+          "when": "Antes de cualquier negociación con dinero o condiciones: ofertas de trabajo, subidas de sueldo, compraventas, alquileres, contratos con clientes o proveedores.",
+          "author": "Roger Fisher y William Ury («Obtenga el sí», 1981); Howard Raiffa («The Art and Science of Negotiation», 1982); Deepak Malhotra y Max Bazerman («Negotiation Genius», 2007)",
+          "errors": [
+            "Negociar sin saber qué harás si no hay acuerdo: aceptarás cualquier cosa por miedo.",
+            "Revelar tu punto de reserva o anclar a tu límite en vez de a tu objetivo.",
+            "Inventar alternativas que no tienes: si te piden pruebas, pierdes toda la credibilidad."
+          ],
+          "sources": [
+            "Roger Fisher y William Ury (1981): «Obtenga el sí» (la MAAN o BATNA)",
+            "Howard Raiffa (1982): «The Art and Science of Negotiation» (punto de reserva y zona de posible acuerdo)",
+            "Deepak Malhotra y Max Bazerman (2007): «Negotiation Genius», Escuela de Negocios de Harvard",
+            "Victoria Medvec y Adam Galinsky (2005): ofertas múltiples equivalentes simultáneas",
+            "Cerebro · sop-negociacion-estilo-fbi (aplicar el marco a una negociación salarial y anclar con un objetivo ambicioso)",
+            "Cerebro · sop-49-psychological-mind-tricks-that-feel-illegal-to-know (entender los dos lados para encontrar soluciones creativas)"
+          ]
+        },
+        {
+          "id": "pe_ury_past_no",
+          "title": "Harvard III: supera el no con gente difícil (William Ury)",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/pe_ury_past_no.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Un patio en penumbra con un balcón de piedra encima. Viñeta 1: dos personas discuten en el patio, una con el dedo levantado. Viñeta 2: la persona señalada respira hondo con los ojos cerrados. Viñeta 3: la misma persona aparece en el balcón mirando la escena desde arriba con calma. Viñeta 4: vuelve abajo y escucha con las manos abiertas. Viñeta 5: la otra persona baja el dedo. Viñeta 6: entre las dos aparece un pequeño río oscuro. Viñeta 7: sobre el río se forma un puente dorado. Viñeta 8: la otra persona cruza el puente. Viñeta 9: las dos se dan la mano en el mismo lado.",
+          "theory": [
+            "William Ury, cofundador del Proyecto de Negociación de Harvard, escribió «Supere el no» (Getting Past No, 1991) para la pregunta que más le hacían: «Todo eso de Harvard está muy bien, pero ¿qué hago si el otro no quiere colaborar?». Su respuesta es una «estrategia de penetración» en cinco pasos, pensada para cuando el otro ataca, se cierra o usa trucos.",
+            "1) No reacciones: sube al balcón. Ante un ataque, lo natural es contraatacar, ceder o romper. Las tres cosas le dan el control al otro. Imagina que subes a un balcón desde el que ves la negociación desde arriba: haz una pausa, ponle nombre al juego del otro («ahora intenta meterme prisa»), pide tiempo («déjame pensarlo»), ve al baño. Las emociones intensas bajan en un par de minutos si no las alimentas.",
+            "2) Desarma al otro: ponte de su lado. Lo último que espera alguien enfadado es que le escuches. Escucha activamente, resume su punto de vista, reconoce sus sentimientos y dale la razón en todo lo que puedas («en eso tienes razón»). Usa el «sí, y…» en vez del «sí, pero…». Y expresa tu punto de vista sin provocar: habla de «yo siento» o «yo necesito», no de «tú siempre».",
+            "3) No rechaces: replantea. Cuando el otro diga algo cerrado, no lo ataques: conviértelo en un problema que resolver con preguntas: «¿Por qué es importante para ti?», «¿Qué harías tú en mi lugar?», «¿Qué pasaría si…?». Si ataca a tu persona, replantéalo como un ataque al problema («entiendo que estás muy preocupado por los plazos»). Si usa trucos, nómbralos con calma y negocia las reglas del juego.",
+            "4) Tiende un puente de oro. La gente no dice que no solo por el contenido, sino porque la idea no es suya, porque teme perder la cara o porque es demasiado de golpe. Inclúyele en la solución (pide su idea y constrúyela con él), satisface sus intereses no cubiertos, ayúdale a salvar la cara («con la información que tenías, era lógico») y avanza paso a paso. El nombre viene de Sun Tzu: deja al enemigo un camino para retirarse.",
+            "5) Usa el poder para educar, no para derrotar. Si aun así sigue diciendo que no, hazle ver las consecuencias de no llegar a un acuerdo con preguntas («¿qué crees que pasará si no lo resolvemos?»), muestra tu MAAN sin amenazar y, si tienes que usarla, déjale siempre el puente abierto. Ury añadió en «El poder de un no positivo» (2007) la fórmula «sí-no-sí»: sí a lo que me importa, no a esta petición, sí a otra propuesta."
+          ],
+          "protocol": [
+            "Piensa en la persona más difícil con la que tratas. Escribe qué juego suele usar (gritar, cerrarse, meter prisa) y qué harás para subir al balcón la próxima vez.",
+            "En tu próxima discusión, antes de responder, haz un resumen de su punto de vista y busca algo en lo que puedas darle la razón.",
+            "Cambia tres «sí, pero…» por «sí, y…» esta semana.",
+            "Prepara una pregunta de replanteo para la frase cerrada que más te repiten («eso es imposible» → «¿qué haría falta para que fuera posible?»).",
+            "Practica un «no positivo»: di sí a lo que te importa, no a la petición y sí a una alternativa concreta."
+          ],
+          "drills": [
+            {
+              "scenario": "Tu jefe te grita en una reunión: «¡Esto es un desastre, siempre lo haces todo mal!».",
+              "question": "¿Cuál es el primer paso de Ury?",
+              "options": [
+                "Subir al balcón: no reaccionar, respirar, hacer una pausa y, si hace falta, pedir unos minutos.",
+                "Contraatacar defendiendo tu trabajo en voz alta.",
+                "Pedir perdón por todo para que se calme."
+              ],
+              "correct_index": 0,
+              "explanation": "Contraatacar, ceder o romper le dan el control al otro. La pausa te devuelve el tuyo."
+            },
+            {
+              "scenario": "Un cliente enfadado dice: «Vuestro servicio es lamentable y no pienso pagar».",
+              "question": "¿Qué respuesta le pone «de su lado»?",
+              "options": [
+                "«Entiendo que estás muy molesto: esperabas otra cosa y te hemos fallado en los plazos. Cuéntame qué pasó exactamente.»",
+                "«Si no pagas, te denunciamos.»",
+                "«Nuestro servicio es excelente, el problema es tuyo.»"
+              ],
+              "correct_index": 0,
+              "explanation": "Escuchar y reconocer lo que es cierto desarma; luego podéis buscar una solución."
+            },
+            {
+              "scenario": "Tu socio dice: «Esa idea es imposible, ni la voy a considerar».",
+              "question": "¿Cómo replanteas sin rechazar?",
+              "options": [
+                "«¿Qué tendría que cambiar para que te pareciera posible?»",
+                "«Pues entonces no hay nada que hablar.»",
+                "«Eres un cerrado.»"
+              ],
+              "correct_index": 0,
+              "explanation": "Una pregunta convierte el «no» en un problema que resolver juntos."
+            },
+            {
+              "scenario": "Tu hermano se niega a aceptar un reparto que es justo porque la idea fue tuya y él había dicho públicamente que no lo aceptaría.",
+              "question": "¿Qué le falta según Ury?",
+              "options": [
+                "Un puente de oro: participar en la solución y poder aceptar sin perder la cara (por ejemplo, ajustar un detalle que él proponga).",
+                "Más presión hasta que ceda.",
+                "Que le demuestres que estaba equivocado delante de todos."
+              ],
+              "correct_index": 0,
+              "explanation": "A menudo el «no» es por la cara y no por el contenido. Ayúdale a decir que sí sin perderla."
+            }
+          ],
+          "icon": "pe_ury_past_no",
+          "essence": "Con alguien que ataca o se cierra, no reacciones: sube al balcón. Ponte de su lado escuchando, replantea su ataque como un problema que resolver y tiéndele un puente de oro para que pueda decir que sí sin quedar mal. Usa tu poder solo para que vea las consecuencias, no para humillarle.",
+          "purpose": "Para negociar con personas enfadadas, cerradas o que juegan sucio sin entrar en su juego, y conseguir acuerdos que no dejen enemigos.",
+          "when": "Con un jefe autoritario, un cliente agresivo, un familiar que se cierra en banda, un vecino conflictivo o una negociación que se ha vuelto una pelea.",
+          "author": "William Ury, Proyecto de Negociación de Harvard («Supere el no», 1991; «El poder de un no positivo», 2007)",
+          "errors": [
+            "Reaccionar al ataque (contraatacar, ceder o romper): el otro toma el control.",
+            "Ganar humillando al otro: el acuerdo dura poco y deja un enemigo.",
+            "Rechazar frontalmente lo que dice en lugar de convertirlo en una pregunta."
+          ],
+          "sources": [
+            "William Ury (1991): «Supere el no: cómo negociar con personas que adoptan posiciones obstinadas»",
+            "William Ury (2007): «El poder de un no positivo»",
+            "Roger Fisher y William Ury (1981): «Obtenga el sí»",
+            "Sun Tzu: «El arte de la guerra» (el puente de oro para el enemigo que se retira)",
+            "Cerebro · sop-control-emocional-bajo-presion (la regla de los 90 segundos y retrasar la respuesta sin suprimirla)",
+            "Cerebro · sop-negociacion-estilo-fbi (en un conflicto enquistado, recibir primero la versión del otro)",
+            "Cerebro · sop-control-de-la-conversacion (ralentizar cuando sube la tensión)"
+          ]
+        },
+        {
+          "id": "pe_difficult_conversations",
+          "title": "Harvard IV: conversaciones difíciles",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/pe_difficult_conversations.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Dos personas sentadas en un sofá en un salón en penumbra, separadas por un cojín. Viñeta 1: las dos miran hacia lados opuestos, tensas. Viñeta 2: sobre cada una flota una nube gris pequeña. Viñeta 3: una persona se gira y habla con la mano en el pecho. Viñeta 4: la otra escucha y su nube se aclara un poco. Viñeta 5: la segunda persona habla con las manos abiertas. Viñeta 6: la primera asiente y su nube se aclara. Viñeta 7: aparece entre ellas una tercera nube dorada más grande. Viñeta 8: las dos miran juntas la nube dorada. Viñeta 9: apartan el cojín y se sientan más cerca.",
+          "theory": [
+            "Douglas Stone, Bruce Patton y Sheila Heen, del Proyecto de Negociación de Harvard, escribieron «Conversaciones difíciles» (1999) a partir de miles de casos reales. Su descubrimiento: en cada conversación difícil hay en realidad tres conversaciones a la vez. La del «qué pasó», la de los sentimientos y la de la identidad. Si solo atiendes a la primera, las otras dos la sabotean.",
+            "La conversación del «qué pasó». Tres trampas: 1) creer que la verdad es solo tuya (cada uno tiene información distinta e interpreta distinto: explora su historia en vez de corregirla); 2) suponer las intenciones del otro por el impacto que te causó («me dejaste en ridículo a propósito»); 3) buscar culpables. Sustituye la culpa por la contribución: «¿qué hicimos cada uno para que esto pasara?». Reconocer tu parte invita al otro a reconocer la suya.",
+            "Intención frente a impacto. Separa lo que sabes (cómo te afectó) de lo que supones (qué quería el otro): «Cuando dijiste eso delante del cliente, me sentí desautorizado. No sé si era tu intención». Y cuando seas tú quien hizo daño, no te escudes en tu buena intención («no era mi intención»): primero reconoce el impacto («entiendo que te hice daño»), después explica.",
+            "La conversación de los sentimientos. Los sentimientos no expresados se filtran en el tono, en los silencios y en los ataques. Nómbralos con precisión («me sentí ignorado», no «eres un egoísta»), sin juzgarlos ni convertirlos en acusaciones. Y reconoce los del otro antes de resolver nada.",
+            "La conversación de la identidad. Lo que hace difícil una conversación suele ser lo que amenaza a cómo nos vemos: «¿soy competente?, ¿soy buena persona?, ¿merezco que me quieran?». Una crítica a tu trabajo se vive como «no valgo». Prepárate aceptando que cometerás errores, que tus intenciones son mezcladas y que has contribuido al problema; así una crítica deja de ser un terremoto.",
+            "Cómo empezar: la tercera historia. En vez de empezar con tu versión («el problema es que tú…»), empieza con la que contaría un observador neutral: «Parece que vemos de forma distinta cómo repartir las tareas de casa, y me gustaría entender cómo lo ves tú y contarte cómo lo vivo yo». Luego adopta la postura del «y»: tu historia Y la suya pueden ser verdad a la vez. Heen y Stone ampliaron después el método para recibir críticas en «Gracias por la crítica» (2014)."
+          ],
+          "protocol": [
+            "Elige una conversación que llevas tiempo evitando. Escribe las tres conversaciones: qué pasó según tú y según el otro, qué sientes y qué parte de tu identidad está en juego.",
+            "Escribe tu contribución al problema (aunque sea pequeña) y prepárate para decirla.",
+            "Prepara la frase de apertura con la tercera historia, la que contaría un observador neutral.",
+            "Cuando alguien te cuente cómo le afectó algo tuyo, reconoce primero el impacto antes de explicar tu intención.",
+            "Después de la conversación, escribe qué historia del otro no conocías y qué cambió en la tuya."
+          ],
+          "drills": [
+            {
+              "scenario": "Tu compañera presentó tu idea en la reunión sin mencionarte. Estás furioso y piensas que lo hizo a propósito.",
+              "question": "¿Cómo empiezas la conversación según Harvard?",
+              "options": [
+                "Separando impacto e intención: «Cuando presentaste la idea sin mencionarme, me sentí apartado. No sé si lo hiciste a propósito y me gustaría entenderlo».",
+                "«Me has robado la idea y lo sabes.»",
+                "No decir nada y dejar de colaborar con ella."
+              ],
+              "correct_index": 0,
+              "explanation": "Sabes cómo te afectó; no sabes su intención. Decirlo así abre la conversación en vez de cerrarla."
+            },
+            {
+              "scenario": "Tu pareja te dice que le dolió que olvidaras su cumpleaños. Tú tenías una semana horrible de trabajo.",
+              "question": "¿Qué respuesta sigue el método?",
+              "options": [
+                "«Entiendo que te dolió mucho y lo siento de verdad. Ha sido una semana horrible, pero eso no quita que te hiciera daño.»",
+                "«No era mi intención, tenía mucho trabajo, no es para tanto.»",
+                "«Tú también te olvidaste de lo mío el año pasado.»"
+              ],
+              "correct_index": 0,
+              "explanation": "Primero el impacto, luego la explicación. Escudarse en la intención hace sentir al otro no escuchado."
+            },
+            {
+              "scenario": "Tu hermano y tú discutís por quién cuida más a vuestra madre. Cada uno culpa al otro.",
+              "question": "¿Qué cambio propone «Conversaciones difíciles»?",
+              "options": [
+                "Pasar de la culpa a la contribución: «¿qué ha hecho cada uno para que estemos así?», empezando por reconocer la tuya.",
+                "Hacer una lista de todo lo que él no hace.",
+                "Que decida un tercero quién tiene la culpa."
+              ],
+              "correct_index": 0,
+              "explanation": "Buscar culpables mira al pasado y genera defensa. La contribución mira a cómo cambiarlo."
+            },
+            {
+              "scenario": "Tu jefe te critica un informe y sientes que «no vales para este trabajo».",
+              "question": "¿Qué conversación se ha activado?",
+              "options": [
+                "La de la identidad: una crítica concreta se ha convertido en una duda sobre quién eres. Sepárala: es un informe, no tu valía.",
+                "La del «qué pasó».",
+                "Ninguna: es una reacción normal sin importancia."
+              ],
+              "correct_index": 0,
+              "explanation": "Reconocer que se toca tu identidad te permite escuchar la crítica sin que sea un terremoto."
+            }
+          ],
+          "icon": "pe_difficult_conversations",
+          "essence": "Toda conversación difícil son tres a la vez: qué pasó, qué sentimos y qué dice esto de quiénes somos. Separa tu intención del impacto que causaste, cambia la culpa por la contribución de cada uno y empieza por la «tercera historia», la que contaría un observador neutral.",
+          "purpose": "Para hablar de lo que cuesta (una queja, una crítica, un error, un tema familiar delicado) sin que termine en pelea ni en silencio, y para recibir críticas sin hundirte.",
+          "when": "Al dar o recibir una crítica, pedir disculpas, hablar de dinero o de un reparto injusto, poner un límite, una ruptura o cualquier tema que llevas tiempo evitando.",
+          "author": "Douglas Stone, Bruce Patton y Sheila Heen, Proyecto de Negociación de Harvard («Conversaciones difíciles», 1999)",
+          "errors": [
+            "Discutir solo los hechos y dejar fuera los sentimientos y la identidad, que acaban saboteando la conversación.",
+            "Suponer la intención del otro a partir del daño que te hizo.",
+            "Escudarte en tu buena intención cuando hiciste daño, sin reconocer el impacto."
+          ],
+          "sources": [
+            "Douglas Stone, Bruce Patton y Sheila Heen (1999): «Conversaciones difíciles», Proyecto de Negociación de Harvard",
+            "Douglas Stone y Sheila Heen (2014): «Gracias por la crítica»",
+            "Cerebro · sop-negociacion-estilo-fbi (en un conflicto personal enquistado, recibe la versión del otro antes de defender la tuya)",
+            "Cerebro · nlm-afin-arte-persuasion-generico-tanda6 (frases en «nosotros» que bajan la tensión: «no lo manejamos bien»)",
+            "Cerebro · sop-control-de-la-conversacion (etiquetar y ralentizar en conversaciones tensas)"
           ]
         }
       ],
