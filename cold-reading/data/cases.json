@@ -1020,5 +1020,113 @@
       "Firmar ya para no perder la relación."
     ],
     "step3_correct": 0
+  },
+  {
+    "id": "case_30",
+    "title": "Caso 30 (Real · Inteligencia): «Curveball» y los laboratorios móviles",
+    "difficulty": "Nivel 4 — Calidad de las fuentes",
+    "gif": "assets/gifs/l_source_grading.gif",
+    "clues": [
+      "1999. Un ingeniero químico iraquí pide asilo en Alemania. Le cuenta al servicio de inteligencia alemán (BND) que Irak fabrica armas biológicas en laboratorios montados en camiones. Le ponen el nombre en clave «Curveball».",
+      "Los alemanes no dejan que los estadounidenses le entrevisten directamente. Sus informes llegan a Washington traducidos y resumidos, de segunda mano. Un funcionario que sí le vio advierte que parecía tener problemas de alcohol y no era de fiar.",
+      "Otros informes parecen confirmarlo, pero uno viene de una fuente ya marcada como inventora, y otros dependen en parte de lo mismo que contaba Curveball. Además, sus antiguos compañeros dicen que fue despedido antes de las fechas que describe.",
+      "El 5 de febrero de 2003, el secretario de Estado Colin Powell presenta los laboratorios móviles ante la ONU como una prueba sólida. Tras la invasión de Irak no aparece ningún laboratorio. En 2011, el propio Curveball admite que se lo inventó todo."
+    ],
+    "debrief": "La Comisión Robb-Silberman (2005) concluyó que el caso de las armas biológicas descansaba casi por completo en una sola fuente a la que nunca se interrogó directamente, cuyo acceso no se comprobó y cuyas dudas no llegaron a quienes decidían. Es un fallo de higiene de la información de manual: la fuente tenía motivo (obtener asilo y protección), no tenía el acceso que decía tener, nadie la calificó por separado de su dato, y las supuestas confirmaciones eran débiles o circulares. Cuanto más grave es la decisión (aquí, una guerra), más alto debe estar el listón de las fuentes.",
+    "source": "Comisión Robb-Silberman sobre las capacidades de inteligencia de EE. UU. (2005); entrevista a Rafid Ahmed Alwan al-Janabi en The Guardian (2011); Cerebro · sop-how-spies-avoid-being-misled-real-intelligence-method y sop-the-hidden-skills-every-intelligence-officer-learns-the-intelligence-mindset-explained",
+    "real": true,
+    "step1_question": "Paso 1: ¿Cómo calificarías a Curveball como fuente antes de 2003?",
+    "step1_options": [
+      "No se puede juzgar o poco fiable (F o E): nadie le entrevistó directamente, tenía motivos para exagerar y había avisos sobre su credibilidad.",
+      "Totalmente fiable (A): era ingeniero y conocía Irak.",
+      "Fiable porque los alemanes la protegían tanto."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué fallo hubo con las «confirmaciones»?",
+    "step2_options": [
+      "No eran independientes ni sólidas: una venía de un inventor conocido y otras dependían de la misma información. Era eco, no confirmación.",
+      "Ninguno: varias fuentes decían lo mismo.",
+      "Que hubo demasiadas fuentes y eso confundió a los analistas."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué debería haber exigido una decisión tan grave?",
+    "step3_options": [
+      "Acceso directo a la fuente, comprobar su acceso real y al menos una confirmación independiente, y comunicar las dudas a quienes decidían.",
+      "Actuar rápido, porque esperar era peligroso.",
+      "Confiar en la intuición de los analistas más veteranos."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_31",
+    "title": "Caso 31 (Real · Lectura de personas): Lindy Chamberlain y el dingo",
+    "difficulty": "Nivel 3 — La expresión no es culpa",
+    "gif": "assets/gifs/pj_duping_delight.gif",
+    "clues": [
+      "17 de agosto de 1980, Uluru (Australia). Lindy Chamberlain grita que un dingo se ha llevado a su bebé de nueve semanas, Azaria, de la tienda de campaña. Varios campistas oyeron un gruñido y vieron huellas de dingo.",
+      "En televisión, Lindy aparece serena, habla con frialdad y no llora en público. Muchos australianos la ven «demasiado tranquila» y corren rumores falsos sobre su religión y el nombre de la niña.",
+      "En el juicio de 1982, un análisis dice que hay «sangre fetal» en el coche de la familia. Lindy es condenada a cadena perpetua por asesinato.",
+      "En 1986, buscando a un escalador caído, la policía encuentra la chaquetita de Azaria junto a una guarida de dingos. Se revisan las pruebas: la «sangre» del coche era un material insonorizante que daba un falso positivo."
+    ],
+    "debrief": "Lindy fue liberada en 1986, su condena se anuló en 1988 y la investigación judicial de 2012 concluyó oficialmente que un dingo se llevó a Azaria. El caso muestra el error inverso al placer de engañar: juzgar la culpa por la expresión emocional. No hay una forma «correcta» de reaccionar ante una tragedia; el shock puede parecer frialdad. A eso se sumaron un rumor repetido (verdad ilusoria) y una prueba técnica mal interpretada. La lectura de personas sirve para saber dónde preguntar; las conclusiones las deciden los hechos.",
+    "source": "Comisión Real Morling (1987); Tribunal Penal de Apelación del Territorio del Norte (1988); investigación judicial de 2012; Cerebro · sop-how-to-read-anyone-instantly-the-science-of-reading-people y nlm-afin-arte-persuasion-espionaje-tanda1",
+    "real": true,
+    "step1_question": "Paso 1: ¿Qué valor tenía la calma de Lindy como prueba?",
+    "step1_options": [
+      "Ninguno por sí sola: el shock y la personalidad cambian mucho cómo se muestra el dolor, y no había línea base de ella.",
+      "Mucho: una madre inocente habría llorado sin parar.",
+      "Era una prueba clara de placer de engañar."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué falló en la valoración de las pruebas?",
+    "step2_options": [
+      "Se aceptó un análisis técnico sin comprobarlo bien y los rumores repetidos se tomaron como hechos.",
+      "Nada: el jurado hizo lo correcto con lo que tenía.",
+      "Se escuchó demasiado a los testigos que oyeron al dingo."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Qué lección te llevas para leer a las personas?",
+    "step3_options": [
+      "La expresión sirve para decidir dónde preguntar, nunca para condenar: la conclusión la deciden hechos comprobados por caminos independientes.",
+      "Hay que fiarse siempre de la primera impresión.",
+      "Las expresiones no sirven para nada."
+    ],
+    "step3_correct": 0
+  },
+  {
+    "id": "case_32",
+    "title": "Caso 32 (Práctica · Decisiones): El olor a gas y el vecino sospechoso",
+    "difficulty": "Nivel 2 — Umbral de decisión",
+    "gif": "assets/gifs/l_decision_threshold.gif",
+    "clues": [
+      "Son las 23:00. Al entrar en tu edificio notas un olor leve a gas en el rellano del segundo piso. Puede ser la cocina de alguien, pero no estás seguro.",
+      "La vecina del segundo te dice que lleva días con el mismo olor y que seguramente no es nada. Calculas que hay quizá un 10 % de que sea una fuga.",
+      "Esa misma semana alguien ha robado varias bicicletas del portal. La vecina está convencida de que fue el chico nuevo del cuarto: «Llegó hace un mes y siempre va con capucha».",
+      "Tienes una cámara en tu puerta y otra persona del edificio dice haber visto a un desconocido sacando una bici un martes por la tarde."
+    ],
+    "debrief": "Son dos decisiones con umbrales opuestos. Con el gas, salir y llamar a emergencias cuesta muy poco y el daño que evitas es enorme: el umbral es casi cero y un 10 % basta para actuar (sin tocar interruptores ni timbres y llamando desde la calle). Con las bicis, acusar al chico nuevo de robar puede destrozar la reputación de un inocente: el umbral es alto. Que sea nuevo y lleve capucha no es un hecho que le relacione con el robo; es un prejuicio repetido. Lo que toca es reunir hechos (la cámara, el testigo) y llevarlos a la comunidad o a la policía sin señalar a nadie.",
+    "source": "Práctica basada en la teoría de detección de señales (Green y Swets, 1966) y Cerebro · sop-pensamiento-estrategico-y-anticipacion y nlm-afin-arte-persuasion-espionaje-tanda5",
+    "real": false,
+    "step1_question": "Paso 1: Con un 10 % de probabilidad de fuga de gas, ¿qué haces?",
+    "step1_options": [
+      "Salir del edificio sin tocar interruptores ni timbres y llamar a emergencias desde la calle: actuar cuesta poco y el daño posible es enorme.",
+      "Esperar a mañana para ver si sigue oliendo.",
+      "Encender la luz del rellano para buscar de dónde viene."
+    ],
+    "step1_correct": 0,
+    "step2_question": "Paso 2: ¿Qué tienes contra el chico nuevo del cuarto?",
+    "step2_options": [
+      "Nada que le relacione con el robo: ser nuevo y llevar capucha es un prejuicio, no un hecho.",
+      "Bastante: los nuevos suelen ser los sospechosos.",
+      "Una prueba, porque la vecina está muy segura."
+    ],
+    "step2_correct": 0,
+    "step3_question": "Paso 3: ¿Cuál es el siguiente paso con el robo?",
+    "step3_options": [
+      "Revisar la grabación de la cámara, hablar con el testigo y entregar los hechos a la comunidad o a la policía sin acusar a nadie.",
+      "Avisar a todo el edificio de que fue el chico del cuarto.",
+      "Enfrentarte al chico esta noche para ver cómo reacciona."
+    ],
+    "step3_correct": 0
   }
 ]

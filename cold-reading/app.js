@@ -487,6 +487,8 @@ const ACHIEVEMENTS = [
   { id: "mem_palace", icon: "sh_mind_palace", name: "Palacio mental", desc: "Nivel 5 en el Palacio de la memoria", test: p => ((p.memory?.games?.palace?.level) || 1) >= 5 },
   { id: "mem_all", icon: "brain", name: "Memoria entrenada", desc: "Supera los 9 juegos de memoria", test: p => MEM_GAMES.every(g => ((p.memory?.games?.[g.id]?.wins) || 0) >= 1) },
   { id: "sen_all", icon: "pillar_senses", name: "Cinco sentidos", desc: "Un ejercicio práctico de cada sentido", test: p => SEN_SENSES.every(s => Object.entries(p.senses?.field || {}).some(([k, v]) => k.startsWith(`${s.id}_`) && v.done > 0)) },
+  { id: "calib5", icon: "cal_game", name: "Bien calibrado", desc: "Completa 5 rondas de calibración", test: p => (p.calib?.rounds || 0) >= 5 },
+  { id: "calib_sharp", icon: "l_confidence", name: "Superpronosticador", desc: "Brier por debajo de 0,12 en una ronda", test: p => p.calib?.best_brier !== null && p.calib?.best_brier !== undefined && p.calib.best_brier < 0.12 },
   { id: "sen_sharp", icon: "se_sight", name: "Sentidos afilados", desc: "Nivel avanzado (8) en un juego de los sentidos", test: p => Object.values(p.senses?.games || {}).some(g => (g.level || 1) >= 8) }
 ];
 const ACHIEVEMENT_XP = 50;
@@ -828,6 +830,7 @@ const VIEWS = {
   flash: renderFlashTestView,
   memory: renderMemoryView,
   senses: renderSensesView,
+  calib: renderCalibView,
   silent: renderSilentLabView,
   simulator: renderSimulatorView,
   verbal: renderVerbalLabView,
@@ -937,6 +940,11 @@ function renderHomeView(ws) {
         <span class="t-badge">5 sentidos</span>
         <span class="t-ico">${ico("pillar_senses")}</span>
         <span><span class="t-name">Sentidos</span><br><span class="t-sub">Vista, oído, olfato, gusto y tacto</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#9b6bff" data-go="calib">
+        <span class="t-badge">${(state.progress.calib?.rounds || 0)} rondas</span>
+        <span class="t-ico">${ico("cal_game")}</span>
+        <span><span class="t-name">Calibración</span><br><span class="t-sub">¿Cuánto de seguro estás? Demuéstralo</span></span>
       </button>
       <button class="play-tile" style="--tc:#d18a00" data-go="flash">
         <span class="t-ico">${ico("bolt")}</span>
@@ -1172,6 +1180,7 @@ function stageHook(body, mod, pillar, ws) {
             ${memGameForModule(mod.id) ? `<button class="btn-secondary" id="cta-memory">${ico(memGameForModule(mod.id).icon)} Entrénalo: ${esc(memGameForModule(mod.id).name)}</button>` : ""}
             ${senForModule(mod.id) ? `<button class="btn-secondary" id="cta-senses">${ico("pillar_senses")} Entrénalo: Gimnasio de los sentidos</button>` : ""}
             <button class="btn-secondary" id="cta-ai">${ico("ai_lab")} Pregúntale a la IA</button>
+            ${CAL_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-calib">${ico("cal_game")} Entrénalo: Juego de calibración</button>` : ""}
             ${BREATH_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-breath">${ico("cl_calm_pressure")} Respira conmigo (4-4-6)</button>` : ""}
           </div>
         </div>
@@ -1192,6 +1201,8 @@ function stageHook(body, mod, pillar, ws) {
   if (memBtn) memBtn.onclick = () => { sfx("click"); go("memory", { memGameId: memGameForModule(mod.id).id, memCircuit: null }); };
   const senBtn = document.getElementById("cta-senses");
   if (senBtn) senBtn.onclick = () => { sfx("click"); go("senses", { senFocus: senForModule(mod.id) }); };
+  const calBtn = document.getElementById("cta-calib");
+  if (calBtn) calBtn.onclick = () => { sfx("click"); go("calib"); };
   const breathBtn = document.getElementById("cta-breath");
   if (breathBtn) breathBtn.onclick = () => { sfx("click"); openBreathing(); };
 }
@@ -2359,6 +2370,10 @@ const FLASH_ITEMS = [
   { gif: "assets/gifs/cl_dark_personalities.gif", cue: "Una persona encantadora ofrece una flor, pero desprecia a un camarero y su sombra en la pared es angulosa y enorme; cuando le dicen «alto», finge tristeza", answer: "Personalidades oscuras: el patrón se ve en cómo tratan a quien no les sirve y en su reacción al «no»", options: ["Personalidades oscuras: el patrón se ve en cómo tratan a quien no les sirve y en su reacción al «no»", "Una persona tímida que se pone nerviosa", "Un actor ensayando un papel"] },
   { gif: "assets/gifs/l_pattern_recognition.gif", cue: "Sobre un tablero de ajedrez las piezas se agrupan en bloques dorados; en un tablero al azar no se forma ninguno, y una pieza que rompe el patrón brilla en rojo", answer: "Reconocer patrones: el experto ve bloques conocidos y nota lo que no encaja", options: ["Reconocer patrones: el experto ve bloques conocidos y nota lo que no encaja", "Memorizar todas las piezas una a una", "Mover las piezas al azar"] },
   { gif: "assets/gifs/l_strategy.gif", cue: "En un mapa, una ficha dorada con un círculo de cuatro flechas espera junto a un río mientras la gris se atasca, y cruza cuando se ilumina el puente", answer: "Estrategia: objetivo claro, ciclo observar-orientarse-decidir-actuar y elegir el momento", options: ["Estrategia: objetivo claro, ciclo observar-orientarse-decidir-actuar y elegir el momento", "Un juego de mesa de carreras", "Ir siempre por el camino más corto"] },
+  { gif: "assets/gifs/l_source_grading.gif", cue: "Cinco hojas iguales llegan a la mesa; sus hilos dorados se juntan en una sola hoja sin firma y el analista solo sella la que viene por otro camino", answer: "Higiene de la información: separar la fuente del dato y no confundir eco con confirmación", options: ["Higiene de la información: separar la fuente del dato y no confundir eco con confirmación", "Ordenar papeles por fecha", "Fotocopiar un documento importante"] },
+  { gif: "assets/gifs/l_decision_threshold.gif", cue: "Una balanza: con una casa en juego la línea dorada está casi en el suelo y la persona sale corriendo; con una persona en juego, la línea está muy arriba y espera con una lupa", answer: "Umbrales de decisión: actuar según lo que cuesta cada error", options: ["Umbrales de decisión: actuar según lo que cuesta cada error", "Pesar objetos para venderlos", "Equilibrar la dieta"] },
+  { gif: "assets/gifs/l_game_theory.gif", cue: "Dos figuras frente a un tablero dorado; una mueve un saco de monedas y la otra sigue el saco con su pieza; detrás de una, un barco se hunde y la otra retrocede", answer: "Teoría de juegos: incentivos, compromiso creíble y la jugada del otro", options: ["Teoría de juegos: incentivos, compromiso creíble y la jugada del otro", "Una partida de ajedrez normal", "Un naufragio"] },
+  { gif: "assets/gifs/pj_duping_delight.gif", cue: "Al ver que le aceptan la explicación, a alguien se le escapa una sonrisa y aprieta los labios para taparla; el otro vuelve a coger los papeles", answer: "El placer de engañar: una sonrisa que no encaja y se intenta tapar", options: ["El placer de engañar: una sonrisa que no encaja y se intenta tapar", "Una sonrisa de alegría sincera", "Nervios normales de cualquier entrevista"] },
 ];
 
 function renderFlashTestView(ws) {

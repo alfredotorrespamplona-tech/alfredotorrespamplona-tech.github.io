@@ -1656,6 +1656,90 @@
           "essence": "Una microexpresión dura 40–200 ms: es la emoción real que se escapa antes de la máscara."
         },
         {
+          "id": "pj_duping_delight",
+          "title": "El placer de engañar: la sonrisa que no encaja",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/pj_duping_delight.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Primer plano de una persona sentada frente a una mesa, iluminada desde un lado en una sala oscura. Viñeta 1: la persona habla con expresión seria. Viñeta 2: una mano al otro lado de la mesa asiente y aparta unos papeles. Viñeta 3: las comisuras de la boca de la persona suben un instante. Viñeta 4: la persona aprieta los labios para esconder la sonrisa. Viñeta 5: se toca la boca con los dedos. Viñeta 6: la mano del otro lado vuelve a coger los papeles. Viñeta 7: la persona se pone seria de golpe. Viñeta 8: una lupa dorada se acerca a sus labios. Viñeta 9: la mano señala una línea concreta de un papel.",
+          "theory": [
+            "Paul Ekman («Cómo detectar mentiras», 1985) llamó «placer de engañar» (duping delight) a la emoción de satisfacción que puede sentir quien miente cuando nota que el engaño funciona. Igual que el miedo o la culpa, esa emoción intenta salir a la cara. Aparece como una sonrisa pequeña y rápida que la persona intenta tapar: aprieta los labios, se muerde el labio, se toca la boca o baja la cabeza, justo cuando cree que ha superado una pregunta difícil.",
+            "Cuándo aparece más, según Ekman: cuando el engañado tiene fama de ser difícil de engañar (es un reto), cuando hay público que sabe lo que pasa (amigos o cómplices que miran), y en personas que disfrutan del poder sobre otros. Por eso aparece en interrogatorios, entrevistas en televisión y bromas pesadas. Los libros del cerebro lo describen como una «sonrisa burlona» que asoma justo antes o justo después de la mentira, sobre todo si la persona cree que se está saliendo con la suya.",
+            "Lo que cuenta es el momento, no la sonrisa. Una sonrisa al saludar o al recordar algo bonito es normal. Lo que llama la atención es la sonrisa que NO encaja con el contenido: alguien que habla de su pareja desaparecida y sonríe al ver que no le preguntan más, o un empleado al que le preguntas por el dinero que falta y sonríe un instante al ver que aceptas su explicación. Leanne ten Brinke y Stephen Porter (2012) analizaron vídeos de familiares que pedían ayuda en televisión para encontrar a un ser querido: quienes resultaron ser los culpables mostraban más activación de los músculos de la sonrisa y menos de los músculos de la pena en la frente.",
+            "Distínguela de otras expresiones. El desprecio sube una sola comisura del labio y suele quedarse. La sonrisa real (de Duchenne) arruga los ojos y aparece y se va despacio. El placer de engañar suele ser rápido, a veces asimétrico, y viene seguido de un intento de taparlo, como si la persona se pillara a sí misma. Si ves la sonrisa sin el intento de taparla, probablemente no sea esto.",
+            "El gran peligro: la sonrisa nerviosa. Muchas personas inocentes sonríen cuando están tensas, avergonzadas o acusadas injustamente; es una forma de calmar la tensión. Algunas culturas sonríen por educación ante una situación incómoda. Y al revés: la serenidad o la falta de lágrimas no significan culpa. Lindy Chamberlain fue condenada en Australia en 1982 en parte porque la gente la veía «demasiado tranquila» tras la desaparición de su bebé; años después se demostró que un dingo se lo había llevado.",
+            "Úsalo como un detective y no como un juez. Compara con la línea base de la persona (¿sonríe así siempre?), busca un grupo de señales que coincidan (sonrisa que no encaja más contradicciones en el relato o más detalles inventados) y fíjate en el momento exacto en que aparece. Cuando la veas, no acuses: haz una pregunta más concreta justo sobre ese tema y observa si la historia se sostiene."
+          ],
+          "protocol": [
+            "Mira entrevistas o juegos de engaño (como concursos de faroles) y apunta el segundo exacto en que alguien sonríe de forma que no encaja con lo que dice.",
+            "Practica en el espejo tres sonrisas: real (de Duchenne), desprecio (una comisura) y sonrisa tapada (sonríes y aprietas los labios enseguida). Aprende a distinguirlas en tu cara.",
+            "Con amigos, jugad a «dos verdades y una mentira». Fíjate en quién sonríe justo después de que el grupo acepte su mentira y quién sonríe por nervios desde el principio.",
+            "Cuando veas una sonrisa fuera de lugar en una conversación real, no comentes nada: haz una pregunta más concreta sobre ese mismo punto y observa si cambia el relato.",
+            "Apunta durante una semana cada vez que juzgues a alguien por su expresión. Revisa después cuántas veces confirmaste esa impresión con hechos."
+          ],
+          "drills": [
+            {
+              "scenario": "Preguntas a un empleado por un pedido que nadie encuentra. Da una explicación larga; cuando asientes y dices «vale, entiendo», asoma una sonrisa rápida que tapa enseguida apretando los labios.",
+              "question": "¿Qué haces con esa señal?",
+              "options": [
+                "Tomarla como un punto caliente: volver al tema con preguntas concretas (horas, nombres, papeles) y ver si el relato se sostiene.",
+                "Acusarle de robar: esa sonrisa es una confesión.",
+                "Ignorarla: las caras no dicen nada."
+              ],
+              "correct_index": 0,
+              "explanation": "El placer de engañar sugiere dónde preguntar; no prueba nada por sí solo."
+            },
+            {
+              "scenario": "Un joven, acusado delante de toda la clase de copiar en un examen, sonríe todo el rato, se pone rojo y no sabe dónde mirar.",
+              "question": "¿Qué es lo más probable?",
+              "options": [
+                "Una sonrisa nerviosa o de vergüenza: es constante, viene con rubor y no aparece en un momento concreto del relato.",
+                "Placer de engañar: está disfrutando de la mentira.",
+                "Desprecio hacia el profesor."
+              ],
+              "correct_index": 0,
+              "explanation": "Muchos inocentes sonríen por tensión. El placer de engañar es breve, en el momento en que el engaño parece funcionar, y se intenta tapar."
+            },
+            {
+              "scenario": "En un vídeo, alguien habla de su socio desaparecido con voz triste. Su frente está lisa y, cuando el periodista cambia de tema, sonríe un instante y se toca la boca.",
+              "question": "¿Qué combinación de señales ves?",
+              "options": [
+                "Falta de los músculos de la pena en la frente y una sonrisa tapada en el momento en que el tema se cierra: merece más investigación, no una conclusión.",
+                "Una persona emocionalmente sana que intenta animarse.",
+                "Una prueba de culpabilidad."
+              ],
+              "correct_index": 0,
+              "explanation": "Es el patrón que encontraron ten Brinke y Porter en súplicas falsas, pero solo vale como pista combinada con otros datos."
+            },
+            {
+              "scenario": "Ves a alguien que sube una comisura de la boca y la mantiene mientras su compañero habla, con la cabeza ligeramente echada hacia atrás.",
+              "question": "¿Qué expresión es más probable?",
+              "options": [
+                "Desprecio: una sola comisura que se mantiene, con un aire de superioridad.",
+                "Placer de engañar.",
+                "Una sonrisa real de alegría."
+              ],
+              "correct_index": 0,
+              "explanation": "El placer de engañar es rápido y se intenta tapar; el desprecio es unilateral y suele quedarse."
+            }
+          ],
+          "icon": "pj_duping_delight",
+          "essence": "Algunos mentirosos disfrutan cuando creen que se están saliendo con la suya, y ese disfrute se les escapa en una sonrisa breve que no encaja con lo que están contando. Es una pista para preguntar más, nunca una prueba: los inocentes también sonríen por nervios.",
+          "errors": [
+            "Tomar una sonrisa como prueba de culpa: es una pista para preguntar mejor.",
+            "Confundir la sonrisa nerviosa o de vergüenza (constante, con rubor) con el placer de engañar (breve, en el momento justo, tapada).",
+            "Juzgar al revés: pensar que alguien es culpable porque no llora o parece demasiado tranquilo."
+          ],
+          "sources": [
+            "Paul Ekman, «Cómo detectar mentiras» («Telling Lies», 1985): el placer de engañar",
+            "Leanne ten Brinke y Stephen Porter (2012), «Cry me a river», Law and Human Behavior: expresiones en súplicas públicas engañosas",
+            "Guillaume Duchenne (1862) y Paul Ekman: la sonrisa real frente a la social",
+            "Comisión Real Morling (1987) e investigación judicial de 2012 sobre la muerte de Azaria Chamberlain",
+            "Cerebro · nlm-afin-arte-persuasion-espionaje-tanda1 (la sonrisa burlona antes de mentir cuando creen que se salen con la suya)",
+            "Cerebro · nlm-afin-libro-poumpouras-02-parte2-lectura-de-personas (la sonrisa desafiante que no encaja con el relato)",
+            "Cerebro · sop-how-to-read-anyone-instantly-the-science-of-reading-people (línea base y grupos de señales)"
+          ]
+        },
+        {
           "id": "pj_poker_face",
           "title": "Cara de póker: que no te lean a ti",
           "level": "Nivel 3 — Avanzado",
@@ -4023,6 +4107,91 @@
           ]
         },
         {
+          "id": "l_decision_threshold",
+          "title": "¿Cuándo es suficiente? Umbrales para decidir",
+          "level": "Nivel 4 — Experto",
+          "gif": "assets/gifs/l_decision_threshold.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Una balanza dorada grande en una sala oscura y una persona delante. Viñeta 1: en un platillo cae una pluma pequeña marcada con una llama. Viñeta 2: en el otro platillo cae una piedra enorme con forma de casa. Viñeta 3: la balanza se inclina con fuerza hacia la casa. Viñeta 4: una línea horizontal dorada aparece muy abajo, casi en el suelo. Viñeta 5: una pequeña aguja sube y cruza la línea enseguida. Viñeta 6: la persona sale rápido por una puerta. Viñeta 7: cambio de escena: la balanza con una persona dibujada en un platillo y la línea dorada muy arriba. Viñeta 8: la aguja sube despacio y se queda por debajo de la línea. Viñeta 9: la persona espera, con una lupa en la mano, sin actuar.",
+          "theory": [
+            "Dos maneras de equivocarse. La teoría de detección de señales (David Green y John Swets, 1966) nació con los operadores de radar: si avisas de un avión que no existe, es una falsa alarma; si no avisas de uno que sí existe, es un fallo. No puedes eliminar los dos errores a la vez: si bajas el listón tendrás más falsas alarmas; si lo subes, más fallos. La pregunta clave no es «¿estoy seguro?», sino «¿cuál de los dos errores me sale más caro aquí?».",
+            "La regla del umbral. Actúa cuando la probabilidad de que algo sea cierto supere este número: lo que cuesta actuar si al final no hacía falta, dividido entre ese coste más el daño que evitas si sí hacía falta. Ejemplo: salir de casa por un olor a gas te cuesta 1 (una molestia) y te puede evitar un daño de 1.000. El umbral es 1/1.001: casi cero. Aunque creas que hay un 5 % de fuga, sal. Al revés, acusar a alguien de robar tiene un coste enorme si es inocente: ahí el umbral debe estar muy alto.",
+            "Listón bajo para protegerte, listón alto para acusar. El derecho lo sabe desde hace siglos: «más vale que escapen diez culpables que sufra un inocente» (William Blackstone, 1769). Para precauciones baratas y reversibles (cambiar una contraseña, no subir a un coche, avisar a alguien de que llegas tarde) basta con sospechar. Para acciones que dañan a otros o no se pueden deshacer (denunciar, romper una relación, despedir) exige pruebas sólidas y varias fuentes.",
+            "¿Se puede deshacer? Jeff Bezos distingue las decisiones de «puerta de doble sentido» (puedes volver atrás si te equivocas) de las de «puerta de un solo sentido» (no hay vuelta). Las primeras deben tomarse rápido, con alrededor del 70 % de la información que te gustaría tener: esperar al 90 % suele ser lento y caro. Colin Powell daba una regla parecida: no decidas con menos del 40 % de la información, pero no esperes a tener más del 70 %. Las de un solo sentido merecen ir despacio.",
+            "El valor de la información. Antes de buscar un dato más, pregúntate: «¿Hay algún resultado posible de esta búsqueda que me haría cambiar de decisión?». Si la respuesta es no, ese dato no vale nada para decidir, por interesante que sea. Seguir investigando cuando ya nada cambiaría tu decisión es una forma elegante de no decidir. Los analistas lo llaman «parálisis por análisis».",
+            "Fija los umbrales ANTES, en frío. En el Everest en 1996, varias expediciones tenían una hora límite para darse la vuelta y no la respetaron porque la cumbre estaba «tan cerca»; muchos murieron en el descenso. Annie Duke («Quit», 2022) recomienda decidir de antemano los «cables trampa»: «si a las 14:00 no estoy en la cumbre, me doy la vuelta»; «si en tres meses no hay ventas, cierro». Con la presión, el cansancio y lo que ya has invertido, el umbral que pones en caliente siempre se mueve hacia donde no debe."
+          ],
+          "protocol": [
+            "Escoge una decisión que tengas pendiente y escribe sus dos errores posibles: ¿qué pasa si actúas y no hacía falta?, ¿qué pasa si no actúas y sí hacía falta? Ponles un coste del 1 al 100.",
+            "Calcula el umbral: coste de actuar sin necesidad / (ese coste + daño evitado). Compáralo con la probabilidad que le das. ¿Actúas o esperas?",
+            "Clasifica tus decisiones de la semana en «puerta de doble sentido» y «puerta de un solo sentido». Decide las primeras en menos de un día.",
+            "Antes de buscar más información, escribe qué resultado te haría cambiar de idea. Si no hay ninguno, decide ya.",
+            "Para un proyecto o una relación que te preocupe, escribe hoy un cable trampa con fecha y criterio concreto. Guárdalo y respétalo cuando llegue el día."
+          ],
+          "drills": [
+            {
+              "scenario": "Llegas a casa y notas un ligero olor a gas en la escalera. Crees que probablemente sea otra cosa, quizá un 10 % de que sea una fuga.",
+              "question": "¿Qué indica la regla del umbral?",
+              "options": [
+                "Actuar: salir sin tocar interruptores y llamar desde fuera. Salir cuesta poco y el daño que evitas es enorme, así que el umbral es casi cero.",
+                "Esperar a estar más seguro antes de molestar a nadie.",
+                "Encender la luz para ver mejor de dónde viene."
+              ],
+              "correct_index": 0,
+              "explanation": "Con un coste de actuar mínimo y un daño potencial catastrófico, incluso una probabilidad baja supera el umbral."
+            },
+            {
+              "scenario": "En tu empresa falta dinero de la caja. Tienes un 60 % de sospecha de que fue un compañero concreto porque estaba solo esa tarde.",
+              "question": "¿Es suficiente para acusarle delante de todos?",
+              "options": [
+                "No: acusar a un inocente causa un daño grave y difícil de deshacer, así que el umbral debe ser muy alto. Toca reunir pruebas por caminos independientes.",
+                "Sí: 60 % es más de la mitad.",
+                "Sí, porque si no fue él ya lo demostrará."
+              ],
+              "correct_index": 0,
+              "explanation": "Listón alto para acusar. Mientras tanto, puedes tomar medidas baratas y reversibles, como cambiar quién maneja la caja."
+            },
+            {
+              "scenario": "Dudas entre dos colores para el logotipo de tu pequeño negocio. Llevas tres semanas pidiendo opiniones y puedes cambiarlo cuando quieras.",
+              "question": "¿Qué tipo de decisión es y cómo deberías tomarla?",
+              "options": [
+                "De doble sentido: es reversible, así que decide ya con la información que tienes y ajusta si hace falta.",
+                "De un solo sentido: merece seguir investigando meses.",
+                "Ninguna: lo mejor es no decidir."
+              ],
+              "correct_index": 0,
+              "explanation": "Esperar en decisiones reversibles cuesta más que equivocarse y corregir."
+            },
+            {
+              "scenario": "Te planteas buscar una cuarta opinión sobre un piso que ya has decidido comprar. Admites que, diga lo que diga, lo comprarías igual.",
+              "question": "¿Qué valor tiene esa información para la decisión?",
+              "options": [
+                "Ninguno para decidir: si ningún resultado te haría cambiar, buscarla solo retrasa la decisión.",
+                "Mucho: siempre es mejor tener más información.",
+                "Te obliga a cambiar de idea."
+              ],
+              "correct_index": 0,
+              "explanation": "El valor de la información depende de que pueda cambiar lo que vas a hacer."
+            }
+          ],
+          "icon": "l_decision_threshold",
+          "essence": "No necesitas estar seguro para actuar: necesitas que la probabilidad supere el umbral que marca lo que cuesta equivocarse. Si fallar sale carísimo y protegerse sale barato, actúa con poca certeza; si acusar puede destrozar a un inocente, exige mucha.",
+          "errors": [
+            "Esperar a estar «seguro» para todo: en las precauciones baratas, ese retraso es el error más caro.",
+            "Usar el mismo listón para protegerte que para acusar: los costes de equivocarse son muy distintos.",
+            "Mover los umbrales en caliente («ya que estoy tan cerca…») en lugar de fijarlos antes y respetarlos."
+          ],
+          "sources": [
+            "David Green y John Swets, «Signal Detection Theory and Psychophysics» (1966)",
+            "William Blackstone, «Commentaries on the Laws of England» (1769): el coste de condenar a un inocente",
+            "Jeff Bezos, cartas a los accionistas de Amazon (2015 y 2016): decisiones de una y de doble dirección y la regla del 70 %",
+            "Colin Powell: la regla del 40-70 sobre la información necesaria para decidir",
+            "Annie Duke, «Quit» (2022): criterios para abandonar fijados de antemano; Jon Krakauer, «Mal de altura» (Everest 1996)",
+            "Cerebro · nlm-afin-arte-persuasion-espionaje-tanda5 (decidir con información incompleta)",
+            "Cerebro · sop-pensamiento-estrategico-y-anticipacion (anticipar el coste de cada error)",
+            "Cerebro · sop-the-psychology-behind-history-s-hardest-decisions (cómo se decide bajo incertidumbre)"
+          ]
+        },
+        {
           "id": "l_base_rates",
           "title": "Primero lo más común",
           "level": "Nivel 2 — Practicando",
@@ -4148,6 +4317,90 @@
           "sources": [
             "Cerebro · sop-how-the-world-s-top-intelligence-agencies-train-their-analysts (hipótesis enfrentadas y equipo rojo)",
             "Richards J. Heuer, Psychology of Intelligence Analysis (CIA, 1999)"
+          ]
+        },
+        {
+          "id": "l_source_grading",
+          "title": "Higiene de la información: califica la fuente y el dato",
+          "level": "Nivel 3 — Avanzado",
+          "gif": "assets/gifs/l_source_grading.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Un analista en un escritorio oscuro con varias hojas de papel delante. Viñeta 1: llegan cinco hojas casi iguales deslizándose sobre la mesa. Viñeta 2: el analista las coloca en fila. Viñeta 3: tira de un hilo dorado de cada hoja. Viñeta 4: los cinco hilos se juntan en un solo punto. Viñeta 5: el punto es una única hoja arrugada y sin firma. Viñeta 6: el analista aparta las cinco hojas. Viñeta 7: aparece una sexta hoja, distinta, con un hilo dorado que viene de otro lado. Viñeta 8: el analista compara las dos hojas con una lupa. Viñeta 9: coloca un sello dorado solo sobre la hoja confirmada.",
+          "theory": [
+            "Clasifica cada cosa que oyes en cuatro cajas: HECHO (algo comprobable: «la puerta estaba abierta a las 9»), INTERPRETACIÓN (lo que alguien deduce de un hecho: «alguien entró a robar»), RUMOR (lo que se cuenta sin saber de dónde viene: «dicen que fue el vecino») y OPINIÓN (lo que alguien piensa o siente: «ese vecino me da mala espina»). Los analistas de inteligencia aprenden esta separación antes que nada, porque una mezcla de las cuatro suena siempre como un hecho.",
+            "El código del Almirantazgo (lo usan la OTAN y muchas policías) califica dos cosas POR SEPARADO. La fuente, de A a F: A = totalmente fiable, B = normalmente fiable, C = bastante fiable, D = normalmente no fiable, E = no fiable, F = no se puede juzgar. Y el dato, de 1 a 6: 1 = confirmado por otras fuentes, 2 = probablemente cierto, 3 = posiblemente cierto, 4 = dudoso, 5 = improbable, 6 = no se puede juzgar. Un amigo siempre sincero (A) puede contarte algo que solo oyó en el bar (4). Una persona poco fiable (D) puede traer un dato que se confirma (1). Calificar las dos cosas evita que la simpatía de la fuente contagie al dato.",
+            "Pregunta siempre por el ACCESO: ¿cómo puede saber eso? ¿Lo vio, lo oyó de quien lo vio, o lo deduce? Cada eslabón de «me han dicho que…» pierde precisión y añade intenciones. Una fuente fiable sin acceso directo vale poco en ese tema concreto. Y pregunta por el MOTIVO: ¿qué gana si me lo creo? Las fuentes que venden algo, buscan venganza o quieren ser importantes no mienten siempre, pero empujan el relato hacia su lado.",
+            "La falsa confirmación (en inteligencia, «información circular»): tres periódicos dicen lo mismo, pero los tres copiaron la misma nota; cinco amigos te avisan de lo mismo, pero todos lo leyeron en el mismo grupo de WhatsApp. Eso no son cinco fuentes: es una sola con eco. Confirmar de verdad es encontrar a alguien que llegó al mismo dato por OTRO camino. Los espías lo saben: el enemigo puede fabricar varias «fuentes» que parecen independientes y beben del mismo pozo.",
+            "Lee en horizontal. Sam Wineburg y Sarah McGrew (Universidad de Stanford, 2017) compararon a historiadores, estudiantes y verificadores profesionales evaluando webs. Los verificadores eran los mejores y los más rápidos porque apenas leían la página: abrían otras pestañas para ver qué decían OTROS sobre esa web y su autor. El método SIFT de Mike Caulfield lo resume: Para (Stop), Investiga la fuente, Busca otra cobertura mejor y Rastrea la afirmación hasta su origen.",
+            "Cuidado con la repetición. El «efecto de verdad ilusoria» (Hasher y colaboradores, 1977; Fazio y colaboradores, 2015) muestra que una frase que hemos oído varias veces nos parece más cierta, incluso cuando sabíamos que era falsa. Los manipuladores y la propaganda lo usan a propósito: repetir es más barato que demostrar. Si algo te suena «muy sabido», pregúntate si lo has comprobado o solo lo has oído mucho."
+          ],
+          "protocol": [
+            "Toma una noticia o un chisme de esta semana y separa en cuatro columnas: hechos, interpretaciones, rumores y opiniones. Cuenta cuántos hechos de verdad quedan.",
+            "Pon a esa información su código del Almirantazgo: una letra para la fuente (A–F) y un número para el dato (1–6). Escribe por qué.",
+            "Haz el árbol de procedencia: ¿de dónde lo sacó quien te lo contó? Sigue la cadena hasta el origen o hasta donde se pierda. Marca dónde podría haber eco.",
+            "Antes de compartir algo en redes, aplica SIFT: para, busca quién es el autor en otra pestaña, busca otra fuente independiente y localiza el original (foto, documento o vídeo completo).",
+            "Durante una semana, apunta cada vez que te descubras creyendo algo solo porque lo has oído muchas veces. Compruébalo y anota si era cierto."
+          ],
+          "drills": [
+            {
+              "scenario": "Tu mejor amiga, muy sincera, te cuenta que han despedido a un compañero tuyo. Le preguntas cómo lo sabe y dice: «Me lo dijo alguien en el gimnasio».",
+              "question": "¿Cómo lo calificarías con el código del Almirantazgo?",
+              "options": [
+                "Fuente fiable (A o B), pero dato dudoso (4): ella no tiene acceso directo y lo repite de segunda mano.",
+                "A1: si ella lo dice, es verdad.",
+                "E5: no hay que creer nada de lo que dice tu amiga."
+              ],
+              "correct_index": 0,
+              "explanation": "Fuente y dato se califican por separado. Una persona sincera puede repetir con total sinceridad un rumor."
+            },
+            {
+              "scenario": "Lees en cinco webs distintas que un famoso ha muerto. Miras con atención y las cinco citan el mismo tuit de una cuenta anónima.",
+              "question": "¿Cuántas fuentes independientes tienes?",
+              "options": [
+                "Una sola, y anónima: las cinco webs son eco de la misma cuenta. Hay que esperar una confirmación por otro camino.",
+                "Cinco: si cinco medios lo dicen, está confirmado.",
+                "Ninguna: internet siempre miente."
+              ],
+              "correct_index": 0,
+              "explanation": "Es información circular. La cantidad de repeticiones no es cantidad de fuentes."
+            },
+            {
+              "scenario": "Te llega una web muy profesional con estudios y gráficos que dice que un suplemento cura la ansiedad. No conoces la organización que la publica.",
+              "question": "¿Qué harían los verificadores profesionales?",
+              "options": [
+                "Salir de la web y buscar en otras pestañas quién está detrás de esa organización y qué dicen fuentes independientes sobre ella.",
+                "Leer la web entera con atención para ver si sus argumentos son lógicos.",
+                "Fiarse porque tiene gráficos y citas científicas."
+              ],
+              "correct_index": 0,
+              "explanation": "Leer en horizontal: lo que dicen otros de una fuente te dice más que lo que la fuente dice de sí misma."
+            },
+            {
+              "scenario": "Un vecino te asegura: «El del tercero es un ladrón, lo sabe todo el barrio». Le preguntas quién lo vio y nadie sabe decirlo.",
+              "question": "¿Qué tienes en realidad?",
+              "options": [
+                "Un rumor repetido muchas veces, sin un hecho ni un testigo en el origen.",
+                "Un hecho, porque lo sabe todo el barrio.",
+                "Una prueba suficiente para denunciarlo."
+              ],
+              "correct_index": 0,
+              "explanation": "La repetición hace que suene cierto (verdad ilusoria), pero sin acceso directo de nadie no hay hecho."
+            }
+          ],
+          "icon": "l_source_grading",
+          "essence": "Antes de creerte algo, haz dos preguntas por separado: ¿quién lo dice y cómo lo sabe?, y ¿lo confirma alguien que no dependa de esa misma fuente? Diez personas repitiendo lo mismo pueden ser una sola fuente.",
+          "errors": [
+            "Dejar que lo fiable que es una persona decida lo cierto que es lo que cuenta: se califican por separado.",
+            "Contar repeticiones como si fueran fuentes: el eco no confirma nada.",
+            "Quedarse leyendo dentro de la web o del mensaje que quieres verificar, en vez de salir a ver qué dicen otros."
+          ],
+          "sources": [
+            "Código del Almirantazgo (sistema de calificación de fuentes de la OTAN, STANAG 2511 y doctrina AJP-2)",
+            "Sam Wineburg y Sarah McGrew (2017): lectura horizontal de verificadores profesionales, Universidad de Stanford",
+            "Mike Caulfield: el método SIFT para verificar información en línea",
+            "Lynn Hasher, David Goldstein y Thomas Toppino (1977) y Lisa Fazio y colaboradores (2015): el efecto de verdad ilusoria",
+            "Cerebro · sop-the-hidden-skills-every-intelligence-officer-learns-the-intelligence-mindset-explained (hecho, interpretación, rumor y opinión)",
+            "Cerebro · sop-how-spies-avoid-being-misled-real-intelligence-method (confirmar por caminos independientes)",
+            "Cerebro · sop-defensa-contra-manipulacion-y-engano (la repetición como táctica de manipulación)"
           ]
         },
         {
@@ -5222,6 +5475,90 @@
             "Cerebro · sop-how-spies-wait-for-the-perfect-moment-and-you-can-too-the-hidden-skill-that-can-change-your-life (la ventaja del momento justo)",
             "Cerebro · sop-the-entire-game-theory-explained-to-fall-asleep-to (dilema del prisionero, ojo por ojo, puntos focales)",
             "Cerebro · ref-tacticas-historicas-y-vinculo-de-alta-intensidad (Sun Tzu y la paciencia para que se forme el patrón)"
+          ]
+        },
+        {
+          "id": "l_game_theory",
+          "title": "Teoría de juegos: lee los incentivos del otro",
+          "level": "Nivel 4 — Experto",
+          "gif": "assets/gifs/l_game_theory.gif",
+          "gif_prompt": "Genera una sola imagen: un storyboard en cuadrícula de 3x3 viñetas del MISMO tamaño, sin bordes, sin separación y sin texto, que se lean como 9 fotogramas seguidos de una animación en bucle (de izquierda a derecha y de arriba abajo). Estilo ilustración realista forense sobre fondo oscuro limpio, mismo encuadre y mismos personajes en todas las viñetas, cambios pequeños entre una y otra. Un tablero de ajedrez dorado gigante en una sala oscura, con dos figuras humanas a cada lado. Viñeta 1: las dos figuras se miran a través del tablero. Viñeta 2: sobre una de ellas aparece un pequeño saco de monedas brillante. Viñeta 3: la otra figura sigue con la mirada el saco. Viñeta 4: la primera figura mueve el saco hacia una casilla del tablero. Viñeta 5: la segunda figura mueve su pieza justo hacia esa casilla. Viñeta 6: la primera figura sonríe levemente; tenía otra pieza preparada. Viñeta 7: detrás de una de las figuras, un barco de madera se hunde en el agua. Viñeta 8: la otra figura retrocede un paso. Viñeta 9: las dos figuras se dan la mano sobre el tablero.",
+          "theory": [
+            "Enséñame el incentivo y te diré el resultado (Charlie Munger). En 1902 el gobierno colonial francés de Hanói pagaba por cada cola de rata que le entregaban para acabar con una plaga. Pronto aparecieron ratas sin cola corriendo por la ciudad: la gente las soltaba para que siguieran criando, y hasta montaba criaderos. Ante cualquier conducta extraña, busca a quién le paga esa conducta, en dinero, estatus, cariño o comodidad.",
+            "La ley de Goodhart (Charles Goodhart, 1975): «cuando una medida se convierte en objetivo, deja de ser una buena medida». Si a un hospital lo premian por atender en menos de 4 horas, aparecerán pacientes ingresados a las 3 horas y 59 minutos. Si premias a un vendedor solo por número de ventas, venderá a quien no puede pagar. Antes de poner un objetivo, pregúntate cómo se podría cumplir haciendo trampa: alguien lo hará.",
+            "La tabla de pagos. Dibuja una tabla con tus opciones en las filas y las del otro en las columnas; en cada casilla, lo que gana cada uno. Busca una «estrategia dominante»: la que le conviene más al otro haga tú lo que hagas. Si existe, casi seguro la jugará. Y busca el «equilibrio de Nash» (John Nash, 1950): el punto donde nadie gana nada cambiando solo de jugada. Las situaciones tienden a quedarse ahí, aunque no sea lo mejor para nadie, como dos tiendas vecinas atrapadas en una guerra de precios.",
+            "La gente no es una calculadora: también juega a la justicia. En el «juego del ultimátum» (Werner Güth y colaboradores, 1982), una persona reparte 100 € y la otra acepta o rechaza; si rechaza, ninguno cobra nada. Un ser puramente racional aceptaría hasta 1 €, pero la mayoría rechaza ofertas por debajo del 20–30 %: prefiere perder dinero a aceptar una humillación. Lo que la persona siente como injusto entra en su tabla de pagos. Si ofreces un trato, ponte en su piel: ¿lo sentirá como un insulto?",
+            "El juego de la gallina y el compromiso creíble. Dos coches van de frente: el primero que se aparta pierde. Thomas Schelling («La estrategia del conflicto», 1960) explicó la paradoja: gana quien consigue quitarse a sí mismo la opción de ceder, y lo demuestra. Hernán Cortés hundió sus propios barcos en 1519 (no los quemó, como dice la leyenda): sus hombres ya no podían volver atrás, y todos lo sabían. Una amenaza o una promesa solo funciona si el otro cree que la vas a cumplir; si te sale caro cumplirla, no es creíble.",
+            "Las señales costosas. Hablar es gratis, por eso las palabras convencen poco cuando hay intereses. Una señal es creíble cuando le saldría cara a quien mintiera: Michael Spence (1973) explicó que un título difícil vale como señal porque a quien no tiene capacidad le cuesta mucho conseguirlo; Amotz Zahavi (1975) explicó así la cola del pavo real. Al revés, puedes filtrar a los demás con pruebas que solo pasan los sinceros: un pequeño compromiso previo, una garantía, una espera. Los estafadores y los reclutadores también usan señales caras (regalos, tiempo, favores) para parecer de fiar."
+          ],
+          "protocol": [
+            "Elige una persona cuya conducta no entiendas. Escribe todo lo que gana con ella (dinero, atención, poder, comodidad, evitar algo). Busca el incentivo escondido.",
+            "Antes de poner un objetivo a alguien (o a ti mismo), escribe tres formas de cumplirlo haciendo trampa. Ajusta la medida para que la trampa no compense.",
+            "Dibuja la tabla de pagos de un conflicto real: dos opciones por lado y lo que gana cada uno en cada casilla. Marca si alguien tiene una estrategia dominante.",
+            "Antes de hacer una oferta o negociar, pregúntate qué parte de ella el otro sentirá como injusta, y ajústala aunque no te cueste dinero.",
+            "Revisa las promesas y amenazas que te han hecho este mes: ¿cuáles serían caras de cumplir para quien las hizo? Esas son las creíbles. Haz lo mismo con las tuyas."
+          ],
+          "drills": [
+            {
+              "scenario": "Un ayuntamiento paga a los técnicos por cada bache que tapan. Al año siguiente hay más baches que nunca y muchos se reabren a las pocas semanas.",
+              "question": "¿Qué explica mejor lo que ocurre?",
+              "options": [
+                "El incentivo: se paga por bache tapado, no por calle en buen estado. A los técnicos les conviene hacer parches rápidos que vuelvan a romperse.",
+                "Que este año ha llovido más.",
+                "Que los técnicos son malas personas."
+              ],
+              "correct_index": 0,
+              "explanation": "Ley de Goodhart: la medida (baches tapados) se convirtió en objetivo y dejó de medir lo que importaba."
+            },
+            {
+              "scenario": "Ofreces a un compañero repartir una comisión de 1.000 €: tú te quedas 900 y él 100. Él lo rechaza, aunque sin acuerdo ninguno cobra nada.",
+              "question": "¿Por qué se comporta así?",
+              "options": [
+                "Porque siente la oferta como injusta y prefiere perder 100 € a aceptar una humillación, igual que en el juego del ultimátum.",
+                "Porque no sabe hacer cuentas.",
+                "Porque le sobra el dinero."
+              ],
+              "correct_index": 0,
+              "explanation": "La justicia percibida forma parte de la tabla de pagos de las personas reales."
+            },
+            {
+              "scenario": "En una negociación de alquiler, el propietario dice: «Si no aceptas hoy el precio, se lo alquilo a otro». No hay ningún otro interesado y el piso lleva tres meses vacío.",
+              "question": "¿Qué valor tiene esa amenaza?",
+              "options": [
+                "Poco: no es creíble, porque cumplirla le costaría más meses sin cobrar. Puedes mantener tu oferta con calma.",
+                "Mucho: hay que aceptar ya para no perderlo.",
+                "Ninguno, y conviene insultarle por intentarlo."
+              ],
+              "correct_index": 0,
+              "explanation": "Una amenaza solo vale si al que la hace le conviene cumplirla."
+            },
+            {
+              "scenario": "Dos candidatos dicen que les encanta tu proyecto. Uno solo lo dice; el otro se ha leído todo tu material, ha preparado una propuesta y ha venido en su día libre.",
+              "question": "¿Qué señal es más fiable y por qué?",
+              "options": [
+                "La del segundo: le ha costado tiempo y esfuerzo, y a quien no tuviera interés real le saldría caro fingirla.",
+                "Las dos valen igual: los dos han dicho lo mismo.",
+                "La del primero, porque ha sido más directo."
+              ],
+              "correct_index": 0,
+              "explanation": "Las palabras son gratis; las señales costosas son difíciles de falsificar."
+            }
+          ],
+          "icon": "l_game_theory",
+          "essence": "Para predecir lo que hará alguien, no preguntes qué dice que va a hacer: pregunta qué le conviene, sabiendo que él también piensa en lo que harás tú. Cambia los incentivos o el tablero, y cambia la jugada.",
+          "errors": [
+            "Creer lo que la gente dice que hará en lugar de mirar lo que le conviene hacer.",
+            "Poner objetivos con números sin pensar cómo se pueden cumplir con trampa.",
+            "Olvidar que las personas castigan lo que sienten como injusto aunque les cueste dinero."
+          ],
+          "sources": [
+            "John Nash (1950): el equilibrio de Nash; Thomas Schelling, «La estrategia del conflicto» (1960)",
+            "Werner Güth, Rolf Schmittberger y Bernd Schwarze (1982): el juego del ultimátum",
+            "Michael Spence (1973) y Amotz Zahavi (1975): señales costosas",
+            "Michael Vann (2003): la cacería de ratas de Hanói de 1902; Charlie Munger, «La psicología del error humano» (1995)",
+            "Cerebro · sop-the-entire-game-theory-explained-to-fall-asleep-to (Nash, el dilema del prisionero y las señales estratégicas de Schelling)",
+            "Cerebro · nlm-afin-arte-persuasion-generico-tanda5 (la ley de Goodhart: cuando la medida se convierte en objetivo)",
+            "Cerebro · sop-principios-de-maquiavelo (los intereses explican la conducta del poder)"
           ]
         },
         {
