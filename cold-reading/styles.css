@@ -943,3 +943,15 @@ button.mem-cell { cursor: pointer; }
   .cal-conf { grid-template-columns: repeat(3, 1fr); }
   .cal-statement { font-size: 18px; }
 }
+
+/* ---------- Profundiza con la IA (cada sección de una técnica) ---------- */
+#stage-ai-tools { margin-top: 18px; }
+.ai-tools { border: 1px solid color-mix(in srgb, #a855f7 45%, var(--border)); background: linear-gradient(180deg, rgba(168, 85, 247, 0.10), transparent 70%), var(--surface); }
+.ai-tools > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+.ai-tools > summary::-webkit-details-marker { display: none; }
+.ai-tools > summary::after { content: "▾"; margin-left: auto; color: var(--text-dim); transition: transform 0.15s; }
+.ai-tools[open] > summary::after { transform: rotate(180deg); }
+.ai-tools-ico .ico { width: 40px; height: 40px; }
+.ai-tools-nokey { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px dashed var(--border-strong); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ai-tools-quiz { margin-top: 12px; padding: 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
+.ai-quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }

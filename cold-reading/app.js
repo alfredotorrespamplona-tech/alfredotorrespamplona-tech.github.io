@@ -1144,6 +1144,7 @@ function renderModuleView(ws) {
       <button class="stage-tab surprise" id="btn-mod-surprise">${ico("dice")} Sorpresa</button>
     </div>
     <div id="stage-body" style="${pc(pillar.color)}"></div>
+    <div id="stage-ai-tools" style="${pc(pillar.color)}"></div>
   `;
 
   ws.querySelectorAll(".stage-tab[data-stage]").forEach(tab => {
@@ -1158,6 +1159,8 @@ function renderModuleView(ws) {
   const body = document.getElementById("stage-body");
   const renderers = { hook: stageHook, drill: stageDrill, cards: stageCards, mission: stageMission, teach: stageTeach, ai: stageAi };
   (renderers[stage] || stageHook)(body, mod, pillar, ws);
+  // «Profundiza con la IA»: atajos propios de cada sección (la pestaña IA ya tiene su chat completo).
+  if (stage !== "ai" && typeof aiSectionTools === "function") aiSectionTools(document.getElementById("stage-ai-tools"), mod, pillar, stage);
 }
 
 function setStage(mod, stage, ws) {

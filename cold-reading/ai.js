@@ -304,10 +304,10 @@ function aiMountChat(host, { system, placeholder, quick = [], intro = "", saveCo
     return div;
   };
 
-  async function send(userText, extraInstruction = "") {
+  async function send(userText, extraInstruction = "", shown = "") {
     if (!userText.trim()) return;
     if (!aiHasKey()) { toast("IA", "Primero pon tu clave de Groq en los Ajustes de la IA.", "", "lock"); return; }
-    addBubble("user", `<p>${esc(userText)}</p>`);
+    addBubble("user", `<p>${esc(shown || userText)}</p>`);
     convo.push({ role: "user", content: extraInstruction ? `${extraInstruction}\n\n${userText}` : userText });
     const wait = addBubble("bot", `<p class="muted">${ico("ai_lab")} Pensando…</p>`);
     btn.disabled = true;
@@ -316,7 +316,7 @@ function aiMountChat(host, { system, placeholder, quick = [], intro = "", saveCo
       const answer = await aiChat(msgs);
       convo.push({ role: "assistant", content: answer });
       wait.innerHTML = aiFormat(answer) + `<div class="ai-actions"><button class="link-btn ai-to-log">${ico("notebook")} Guardar en la Bitácora</button></div>`;
-      wait.querySelector(".ai-to-log").onclick = () => aiSaveToLog(userText, answer, saveContext);
+      wait.querySelector(".ai-to-log").onclick = () => aiSaveToLog(shown || userText, answer, saveContext);
     } catch (e) {
       convo.pop();
       wait.innerHTML = `<p class="ai-err">${ico("warning")} ${esc(e.message)}</p>`;
@@ -332,7 +332,8 @@ function aiMountChat(host, { system, placeholder, quick = [], intro = "", saveCo
       const q = quick[Number(b.dataset.q)];
       if (q.run) return q.run({ send, addBubble, thread, ta });
       if (q.needsText) { ta.placeholder = q.placeholder || ta.placeholder; ta.focus(); host._pending = q; return; }
-      send(q.prompt, q.instruction || "");
+      const val = (x) => (typeof x === "function" ? x() : x) || "";
+      send(val(q.prompt), val(q.instruction), q.shown ? val(q.shown) : q.label);
     };
   });
   // Si hay un atajo «necesita texto» pendiente, su instrucción acompaña al siguiente envío.
@@ -340,7 +341,7 @@ function aiMountChat(host, { system, placeholder, quick = [], intro = "", saveCo
     e.preventDefault();
     const t = ta.value; ta.value = "";
     const p = host._pending; host._pending = null;
-    send(t, p ? p.instruction : "");
+    send(t, p ? (typeof p.instruction === "function" ? p.instruction() : p.instruction) : "");
   };
   return { send, addBubble };
 }
@@ -407,41 +408,204 @@ function stageAi(body, mod, pillar) {
   });
 }
 
-/* Reto generado por la IA, con el mismo formato que los retos de la app (sin XP: es práctica libre). */
-async function aiDrill(host, mod, system) {
-  if (!aiHasKey()) { toast("IA", "Primero pon tu clave de Groq en los Ajustes de la IA.", "", "lock"); return; }
+/* Retos generados por la IA, con el mismo formato que los de la app.
+   opts: count (1 o una ronda), level (facil|medio|dificil), focus (texto en el que centrarse). */
+const AI_LEVELS = {
+  facil: "FÁCIL: escena clara con una pista evidente y errores fáciles de descartar.",
+  medio: "MEDIO: dos o tres pistas, una de ellas distractora, y errores típicos creíbles.",
+  dificil: "DIFÍCIL: pistas sutiles, una explicación inocente muy plausible y errores típicos muy tentadores; exige aplicar el protocolo con cuidado."
+};
+
+async function aiDrill(host, mod, system, opts = {}) {
+  const { count = 1, level = "medio", focus = "" } = opts;
+  if (!aiHasKey()) { toast("IA", "Primero pon tu clave de Groq en la pestaña IA de esta técnica.", "", "lock"); return; }
   host.style.display = "";
-  host.innerHTML = `<p class="muted">${ico("ai_lab")} Creando un reto nuevo…</p>`;
+  host.innerHTML = `<p class="muted">${ico("ai_lab")} ${count > 1 ? `Creando una ronda de ${count} retos…` : "Creando un reto nuevo…"}</p>`;
   host.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  const shape = `"scenario" (2-3 frases, escena cotidiana concreta), "question" (pregunta corta), "options" (array de 3 respuestas: la correcta y dos errores típicos creíbles, de longitud parecida), "correct_index" (0, 1 o 2, varía la posición), "explanation" (2-3 frases: por qué es la correcta y qué error enseñan las otras)`;
+  const ask = `Crea ${count > 1 ? `${count} retos nuevos, distintos entre sí (contextos variados: trabajo, familia, calle, internet, viajes)` : "UN reto nuevo"} para practicar «${mod.title}», distinto de los ejemplos de la teoría.
+Nivel ${AI_LEVELS[level] || AI_LEVELS.medio}
+${focus ? `Céntrate en esto: ${focus}\n` : ""}Devuelve SOLO un objeto JSON con la clave "items": un array de objetos con ${shape}.`;
   try {
-    const d = await aiChat([
-      { role: "system", content: system },
-      { role: "user", content: `Crea UN reto nuevo y original para practicar «${mod.title}», distinto de los ejemplos de la teoría. Devuelve SOLO un objeto JSON con: "scenario" (2-3 frases, escena cotidiana concreta), "question" (pregunta corta), "options" (array de 3 respuestas: la correcta y dos errores típicos creíbles), "correct_index" (0, 1 o 2), "explanation" (2 frases: por qué es la correcta y qué error evitan las otras).` }
-    ], { json: true, maxTokens: 900, temperature: 0.9 });
-    if (!d || !Array.isArray(d.options) || d.options.length < 2 || !d.scenario) throw new AiError("El reto no vino completo. Pide otro.");
+    const d = await aiChat([{ role: "system", content: system }, { role: "user", content: ask }],
+      { json: true, maxTokens: count > 1 ? 3200 : 1000, temperature: 0.9 });
+    const items = (Array.isArray(d?.items) ? d.items : d?.scenario ? [d] : [])
+      .filter(x => x && x.scenario && Array.isArray(x.options) && x.options.length >= 2);
+    if (!items.length) throw new AiError("Los retos no vinieron completos. Pide otros.");
+    aiQuizPlay(host, items, { mod, system, opts });
+  } catch (e) {
+    host.innerHTML = `<p class="ai-err">${ico("warning")} ${esc(e.message)}</p>`;
+  }
+}
+
+function aiQuizPlay(host, items, ctx) {
+  let k = 0, hits = 0;
+  const levelName = { facil: "fácil", medio: "medio", dificil: "difícil" }[ctx.opts.level || "medio"];
+  const paint = () => {
+    const d = items[k];
     const correct = Math.max(0, Math.min(d.options.length - 1, Number(d.correct_index) || 0));
     const order = d.options.map((o, i) => i).sort(() => Math.random() - 0.5);
     host.innerHTML = `
-      <span class="level-pill">${ico("sparkles")} Reto creado por la IA · práctica libre</span>
+      <div class="ai-quiz-head">
+        <span class="level-pill">${ico("sparkles")} Reto de la IA · nivel ${levelName}${items.length > 1 ? ` · ${k + 1} de ${items.length}` : ""}</span>
+        ${items.length > 1 ? `<span class="muted small">Aciertos: <b>${hits}</b></span>` : ""}
+      </div>
       <p class="scenario" style="margin-top:10px;">${esc(d.scenario)}</p>
       <p><strong>${esc(d.question || "¿Qué es lo más acertado?")}</strong></p>
       <div class="options">${order.map(i => `<button class="option-btn" data-i="${i}">${esc(d.options[i])}</button>`).join("")}</div>
-      <div class="ai-drill-out"></div>
-      <div class="row-actions"><button class="btn-secondary" id="ai-drill-next">${ico("dice")} Otro reto</button></div>`;
+      <div class="ai-drill-out"></div>`;
     host.querySelectorAll(".option-btn").forEach(b => {
       b.onclick = () => {
         const ok = Number(b.dataset.i) === correct;
+        if (ok) hits += 1;
         host.querySelectorAll(".option-btn").forEach(x => {
           x.disabled = true;
           if (Number(x.dataset.i) === correct) x.classList.add("correct");
         });
         if (!ok) b.classList.add("wrong");
-        sfx(ok ? "ok" : "bad");
-        host.querySelector(".ai-drill-out").innerHTML = `<div class="explanation ${ok ? "good" : "bad"}">${ok ? "¡Bien visto!" : "No era esa."} ${esc(d.explanation || "")}</div>`;
+        reward(ok, b, { base: 5 });
+        persistProgress();
+        const last = k + 1 >= items.length;
+        host.querySelector(".ai-drill-out").innerHTML = `
+          <div class="explanation ${ok ? "good" : "bad"}">${ok ? "¡Bien visto!" : "No era esa."} ${esc(d.explanation || "")}</div>
+          ${last && items.length > 1 ? `<div class="gain">${ico(hits === items.length ? "trophy" : "chart")} Ronda terminada: ${hits} de ${items.length}. ${hits === items.length ? "¡Perfecta! Sube de nivel." : hits >= items.length * 0.6 ? "Bien. Repasa la explicación de los fallos." : "Vuelve a las cartas y repite en nivel más fácil."}</div>` : ""}
+          <div class="row-actions" style="margin-top:10px;">
+            ${last ? `
+              <button class="btn-primary" data-again="${ctx.opts.level || "medio"}">${ico("dice")} ${items.length > 1 ? "Otra ronda" : "Otro reto"}</button>
+              ${ctx.opts.level !== "dificil" ? `<button class="btn-secondary" data-again="dificil">${ico("flame")} Más difícil</button>` : ""}
+              ${ctx.opts.level !== "facil" ? `<button class="btn-secondary" data-again="facil">${ico("bulb")} Más fácil</button>` : ""}`
+            : `<button class="btn-primary" id="ai-quiz-next">${ico("check")} Siguiente</button>`}
+          </div>`;
+        const nx = host.querySelector("#ai-quiz-next");
+        if (nx) nx.onclick = () => { k += 1; paint(); };
+        host.querySelectorAll("[data-again]").forEach(a => {
+          a.onclick = () => aiDrill(host, ctx.mod, ctx.system, { ...ctx.opts, level: a.dataset.again });
+        });
       };
     });
-    host.querySelector("#ai-drill-next").onclick = () => aiDrill(host, mod, system);
-  } catch (e) {
-    host.innerHTML = `<p class="ai-err">${ico("warning")} ${esc(e.message)}</p>`;
+  };
+  paint();
+}
+
+/* ---------- «Profundiza con la IA» en cada sección de una técnica ----------
+   Cada sección (Esencia, Reto, Cartas, Misión, Enséñalo) tiene sus propios atajos,
+   construidos con el contenido de esa técnica y con lo que el usuario está viendo. */
+
+function aiCurrentCard(mod) {
+  const i = Math.min((state.cardIndex || {})[mod.id] || 0, mod.theory.length - 1);
+  return { i, text: mod.theory[i] };
+}
+
+function aiCurrentDrill(mod) {
+  const list = drillsOf(mod);
+  return list[((state.drillIndices || {})[mod.id] || 0) % list.length];
+}
+
+function aiSiblingTitles(mod, pillar) {
+  return pillar.modules.filter(m => m.id !== mod.id).map(m => `«${m.title}»`).slice(0, 14).join(", ");
+}
+
+const AI_SECTIONS = {
+  hook: {
+    title: "Profundiza la idea con la IA",
+    sub: "Entiende por qué funciona, de dónde viene y dónde la vas a usar.",
+    quick: (mod, pillar, quiz, system) => [
+      { label: "Explícamelo con una analogía", icon: "bulb", prompt: () => `Explícame la idea central de «${mod.title}» con dos analogías de la vida diaria y luego en una frase sencilla. Idea: ${mod.essence}` },
+      { label: "¿Por qué funciona? La ciencia", icon: "brain", prompt: () => `¿Por qué funciona «${mod.title}»? Explica el mecanismo psicológico o científico de fondo, qué estudios o autores lo apoyan (solo si estás seguro) y cuáles son sus límites. Puedes extenderte hasta 350 palabras.` },
+      { label: "Un caso real famoso", icon: "detective", prompt: () => `Cuéntame un caso real y documentado (historia, crimen, espionaje, negocios o deporte) donde se vea «${mod.title}» en acción: qué pasó, qué se observó o decidió y qué lección deja. Si no conoces uno seguro, dilo y pon un ejemplo verosímil marcado como inventado.` },
+      { label: "¿Dónde la usaré esta semana?", icon: "calendar", needsText: true, placeholder: "Cuéntame tu semana: trabajo, estudios, familia, planes, gente que vas a ver…",
+        instruction: () => `Con lo que cuenta el usuario de su semana, señala 4 momentos concretos donde puede aplicar «${mod.title}», qué hacer exactamente en cada uno (siguiendo el protocolo) y qué apuntar después.` },
+      { label: "Mapa mental de la técnica", icon: "compass", prompt: () => `Haz un mapa mental en texto de «${mod.title}»: idea central, 4-5 ramas (qué es, cómo se hace, señales, errores, ética) con 2-3 puntos cada una, y cómo se conecta con otras técnicas de su mundo: ${aiSiblingTitles(mod, pillar)}.` }
+    ]
+  },
+  cards: {
+    title: "Profundiza esta carta con la IA",
+    sub: "Los botones usan la carta que tienes delante. Cambia de carta y vuelve a pulsar.",
+    quick: (mod, pillar, quiz, system) => [
+      { label: "Más ejemplos de esta carta", icon: "sparkles", shown: () => `Más ejemplos de la carta ${aiCurrentCard(mod).i + 1}`,
+        prompt: () => `Dame 4 ejemplos nuevos y concretos (trabajo, casa, calle e internet) de esta carta de «${mod.title}». Para cada uno: la escena en 1-2 frases y qué se observa o se deduce. Carta: «${aiCurrentCard(mod).text}»` },
+      { label: "Profundiza la carta", icon: "telescope", shown: () => `Profundiza la carta ${aiCurrentCard(mod).i + 1}`,
+        prompt: () => `Profundiza esta carta de «${mod.title}»: ## Matices que no dice, ## Qué dice la investigación (autores o estudios solo si estás seguro), ## Cuándo NO se cumple, ## Un ejercicio de 5 minutos para practicarla. Carta: «${aiCurrentCard(mod).text}». Puedes extenderte hasta 350 palabras.` },
+      { label: "Explícamela más fácil", icon: "bulb", shown: () => `Explícame más fácil la carta ${aiCurrentCard(mod).i + 1}`,
+        prompt: () => `Explícame esta carta como si tuviera 12 años, con una comparación de la vida diaria y una frase para recordarla: «${aiCurrentCard(mod).text}»` },
+      { label: "Pregúntame sobre esta carta", icon: "question", run: () => aiDrill(quiz, mod, system, { count: 3, level: "medio", focus: `comprobar si se entendió esta carta: «${aiCurrentCard(mod).text}»` }) },
+      { label: "Truco para recordarla", icon: "sh_mind_palace", shown: () => `Truco para recordar la carta ${aiCurrentCard(mod).i + 1}`,
+        prompt: () => `Crea un truco de memoria para esta carta: una imagen mental exagerada para el palacio de la memoria, una sigla o rima corta y una pregunta de repaso. Carta: «${aiCurrentCard(mod).text}»` }
+    ]
+  },
+  drill: {
+    title: "Más entrenamiento con la IA",
+    sub: "Retos nuevos de esta técnica a tu nivel, rondas completas y explicaciones a fondo.",
+    quick: (mod, pillar, quiz, system) => [
+      { label: "Reto fácil", icon: "bulb", run: () => aiDrill(quiz, mod, system, { level: "facil" }) },
+      { label: "Reto medio", icon: "target", run: () => aiDrill(quiz, mod, system, { level: "medio" }) },
+      { label: "Reto difícil", icon: "flame", run: () => aiDrill(quiz, mod, system, { level: "dificil" }) },
+      { label: "Ronda de 5 retos", icon: "swords", run: () => aiDrill(quiz, mod, system, { count: 5, level: "medio" }) },
+      { label: "Más retos como este", icon: "repeat", run: () => { const d = aiCurrentDrill(mod); aiDrill(quiz, mod, system, { count: 3, level: "medio", focus: `la misma habilidad que este reto, con escenas distintas: «${d.scenario}» → «${d.question}»` }); } },
+      { label: "Explícame este reto a fondo", icon: "search", shown: "Explícame a fondo el reto que tengo delante",
+        prompt: () => { const d = aiCurrentDrill(mod); return `Explícame a fondo este reto de «${mod.title}». Escenario: «${d.scenario}». Pregunta: «${d.question}». Respuesta correcta: «${d.options[d.correct_index]}». Otras opciones: «${d.options.filter((o, i) => i !== d.correct_index).join("» / «")}». Explica: ## El razonamiento paso a paso (qué pista mirar primero), ## Por qué fallan las otras opciones (qué error de pensamiento representan), ## Cómo reconocer este patrón la próxima vez.`; } }
+    ]
+  },
+  mission: {
+    title: "Personaliza la misión con la IA",
+    sub: "Adapta los pasos a tu vida, sube la dificultad o prepara un plan de entrenamiento.",
+    quick: (mod, pillar, quiz, system) => {
+      const practice = AI_MODULE_PRACTICE[mod.id] || AI_PILLAR_PRACTICE[pillar.id] || AI_PILLAR_PRACTICE.sherlock;
+      return [
+        { label: "Adapta la misión a mi día", icon: "map", needsText: true, placeholder: "¿Dónde vas a estar hoy, con quién y cuánto tiempo tienes?",
+          instruction: () => `Adapta la misión de campo de «${mod.title}» a lo que cuenta el usuario. Reescribe los pasos del protocolo para su día concreto (dónde, con quién, cuándo), con una forma de comprobar cada uno y qué apuntar en la Bitácora. Seguro, discreto y ético.` },
+        { label: "Plan de 7 días", icon: "calendar", prompt: () => `Diseña un plan de entrenamiento de 7 días para dominar «${mod.title}», de 10-15 minutos al día, de menos a más difícil, basado en su protocolo. Para cada día: ejercicio, dónde hacerlo y cómo saber si lo hiciste bien. Puedes extenderte hasta 400 palabras.` },
+        { label: "Una variante más difícil", icon: "flame", prompt: () => `Dame una versión avanzada de la misión de campo de «${mod.title}» para alguien que ya hizo la básica: 5 pasos más exigentes, cómo medir el progreso y un error nuevo que puede aparecer al subir de nivel.` },
+        { label: "Hoja de registro", icon: "clipboard", prompt: () => `Crea una hoja de registro sencilla para la misión de «${mod.title}»: los campos que debo apuntar (con un ejemplo rellenado en cada uno) y 3 preguntas para revisar al final del día.` },
+        { label: "¿Cómo evito las trampas?", icon: "warning", prompt: () => `Para cada uno de estos errores típicos de «${mod.title}», explica cómo darme cuenta de que lo estoy cometiendo y qué hacer en su lugar: ${(mod.errors || []).map(e => `«${e}»`).join(" ")}` },
+        { label: practice.label, icon: pillar.icon || "target", needsText: true, placeholder: practice.placeholder,
+          instruction: () => practice.instruction || `Aplica ESTA técnica al caso que cuenta el usuario, paso a paso, siguiendo su protocolo. Señala qué hizo bien y qué se le escapa.` }
+      ];
+    }
+  },
+  teach: {
+    title: "Mejora tu explicación con la IA",
+    sub: "Enseñar es la mejor prueba de que lo sabes. La IA te evalúa y te pone a prueba.",
+    quick: (mod, pillar, quiz, system) => [
+      { label: "Evalúa mi explicación", icon: "check", run: ({ send }) => {
+        const t = (document.getElementById("teach-text")?.value || "").trim();
+        if (t.length < 30) { toast("IA", "Escribe primero tu explicación (al menos un par de frases).", "", "cap"); return; }
+        send(`Mi explicación de «${mod.title}»: «${t}»`, `Evalúa la explicación del usuario comparándola con la teoría y el protocolo de la técnica: ## Nota de 0 a 10, ## Lo que está bien, ## Lo que falta o es inexacto, ## Tu ejemplo es bueno porque… / mejóralo así, ## Una versión mejorada con sus propias palabras (máximo 120 palabras). Sé amable y concreto.`, "Evalúa mi explicación");
+      } },
+      { label: "Hazme preguntas de alumno", icon: "question", prompt: () => `Hazme de alumno curioso y algo escéptico: plantéame 3 preguntas difíciles sobre «${mod.title}» (una de «¿y si…?», una de «¿cómo sabes que no es otra cosa?» y una de ética). No las respondas: espera mis respuestas y luego corrígelas.` },
+      { label: "Resumen para recordarla", icon: "scroll", prompt: () => `Resume «${mod.title}» para repasarla en 1 minuto: una frase, 5 puntos clave, el error más peligroso y una pregunta de autoevaluación.` },
+      { label: "Ejemplo de buena explicación", icon: "cap", prompt: () => `Escribe un ejemplo de buena explicación de «${mod.title}» para un amigo, de unas 120 palabras, con un ejemplo cotidiano. Después indica en 3 puntos qué la hace buena, para que yo escriba la mía con mis palabras.` },
+      { label: "Conéctala con otras técnicas", icon: "compass", prompt: () => `¿Cómo se combina «${mod.title}» con otras técnicas de su mundo (${aiSiblingTitles(mod, pillar)})? Elige las 3 más útiles y da un ejemplo de cómo usarlas juntas en una misma situación.` }
+    ]
   }
+};
+
+function aiSectionTools(host, mod, pillar, section) {
+  const cfg = AI_SECTIONS[section];
+  if (!host || !cfg) { if (host) host.innerHTML = ""; return; }
+  if (!state.aiToolsOpen) state.aiToolsOpen = {};
+  const open = state.aiToolsOpen[section] === true;
+  const hasKey = aiHasKey();
+  host.innerHTML = `
+    <details class="card ai-tools" ${open ? "open" : ""}>
+      <summary>
+        <span class="ai-tools-ico">${ico("ai_lab")}</span>
+        <span><b>${esc(cfg.title)}</b><br><span class="muted small">${esc(cfg.sub)}</span></span>
+      </summary>
+      ${hasKey ? "" : `<div class="ai-tools-nokey">${ico("lock")} Para usar estos botones pon tu clave gratis de Groq (se guarda solo en este dispositivo). <button class="btn-secondary btn-sm" id="ai-tools-setup">${ico("ai_lab")} Configurar la IA</button></div>`}
+      <div class="ai-tools-quiz" style="display:none;"></div>
+      <div class="ai-tools-chat"></div>
+    </details>`;
+  const det = host.querySelector("details");
+  det.ontoggle = () => { state.aiToolsOpen[section] = det.open; };
+  const setup = host.querySelector("#ai-tools-setup");
+  if (setup) setup.onclick = () => { state.moduleStage[mod.id] = "ai"; renderModuleView(document.getElementById("workspace")); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const system = `${AI_BASE_RULES}\n\n${aiModuleContext(mod, pillar)}\n\nEl usuario está en la sección «${section}» de la técnica y quiere profundizar.`;
+  const quiz = host.querySelector(".ai-tools-quiz");
+  aiMountChat(host.querySelector(".ai-tools-chat"), {
+    system,
+    saveContext: mod.id,
+    placeholder: `Pregunta lo que quieras sobre esta parte de «${mod.title}»…`,
+    quick: cfg.quick(mod, pillar, quiz, system)
+  });
 }
