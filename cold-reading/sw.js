@@ -1,4 +1,4 @@
-const CACHE_NAME = "cold-reading-lab-v21";
+const CACHE_NAME = "cold-reading-lab-v22";
 const CORE_ASSETS = [
   "./",
   "index.html",

@@ -184,7 +184,11 @@ async function init() {
   state.lastXp = computeXp();
 
   bindShellActions();
-  go(state.activeView);
+  navRestoring = true;
+  try { go(state.activeView); } finally { navRestoring = false; }
+  navInit();
+  const fab = document.getElementById("btn-home-fab");
+  if (fab) fab.onclick = () => { sfx("click"); go("home"); };
 }
 
 function go(view, extra = {}) {
@@ -205,6 +209,76 @@ function go(view, extra = {}) {
   renderSidebar();
   renderWorkspace();
   window.scrollTo({ top: 0 });
+  navPush();
+  updateHomeFab();
+}
+
+/* ---------- Botón «atrás» del móvil: vuelve a la pantalla anterior ----------
+   Cada pantalla (vista, técnica, pilar y sección de la técnica) se anota en el historial del
+   navegador. Así el botón atrás del teléfono vuelve a donde estabas en vez de cerrar la app.
+   Primero cierra lo que esté abierto (ventana o menú); en la Base, pide pulsar otra vez para salir. */
+let navRestoring = false;
+
+function navSnap() {
+  const s = { v: state.activeView, m: state.activeModuleId, p: state.activePillar, e: state.expandedPillar };
+  if (state.activeView === "module" && state.activeModuleId) s.s = state.moduleStage[state.activeModuleId] || "hook";
+  return s;
+}
+
+function navPush() {
+  if (navRestoring || !window.history || !history.pushState) return;
+  const cur = history.state && history.state.crl;
+  const snap = navSnap();
+  if (cur && JSON.stringify(cur) === JSON.stringify(snap)) return;
+  history.pushState({ crl: snap }, "");
+}
+
+function navRestore(snap) {
+  navRestoring = true;
+  try {
+    if (snap.m && snap.s) state.moduleStage[snap.m] = snap.s;
+    go(snap.v, { activeModuleId: snap.m, activePillar: snap.p, expandedPillar: snap.e });
+  } finally {
+    navRestoring = false;
+  }
+}
+
+function navInit() {
+  if (!window.history || !history.pushState) return;
+  history.replaceState({ crlGuard: true }, "");
+  history.pushState({ crl: navSnap() }, "");
+  window.addEventListener("popstate", (ev) => {
+    const root = document.getElementById("modal-root");
+    const shell = document.getElementById("app-shell");
+    if (root && root.children.length) {
+      const closer = root.querySelector("#br-close, .about-close, .modal-x");
+      if (closer) closer.click(); else root.innerHTML = "";
+      history.pushState({ crl: navSnap() }, "");
+      return;
+    }
+    if (shell.classList.contains("menu-open")) {
+      shell.classList.remove("menu-open");
+      history.pushState({ crl: navSnap() }, "");
+      return;
+    }
+    const st = ev.state || {};
+    if (st.crl) {
+      navRestore(st.crl);
+      return;
+    }
+    if (state.activeView !== "home") {
+      navRestoring = true;
+      try { go("home"); } finally { navRestoring = false; }
+      history.pushState({ crl: navSnap() }, "");
+      return;
+    }
+    toast("¿Quieres salir?", "Pulsa atrás otra vez para cerrar la app.", "", "home");
+  });
+}
+
+function updateHomeFab() {
+  const fab = document.getElementById("btn-home-fab");
+  if (fab) fab.classList.toggle("show", state.activeView !== "home");
 }
 
 function bindShellActions() {
@@ -1216,6 +1290,7 @@ function renderModuleView(ws) {
   const body = document.getElementById("stage-body");
   const renderers = { hook: stageHook, drill: stageDrill, cards: stageCards, mission: stageMission, teach: stageTeach, ai: stageAi };
   (renderers[stage] || stageHook)(body, mod, pillar, ws);
+  navPush();
   // «Profundiza con la IA»: atajos propios de cada sección (la pestaña IA ya tiene su chat completo).
   if (stage !== "ai" && typeof aiSectionTools === "function") aiSectionTools(document.getElementById("stage-ai-tools"), mod, pillar, stage);
 }
@@ -1224,6 +1299,7 @@ function setStage(mod, stage, ws) {
   state.moduleStage[mod.id] = stage;
   renderModuleView(ws);
   window.scrollTo({ top: 0, behavior: "smooth" });
+  navPush();
 }
 
 function stageHook(body, mod, pillar, ws) {

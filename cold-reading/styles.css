@@ -1021,3 +1021,18 @@ button.mem-cell { cursor: pointer; }
   border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 14px;
 }
 .keys-form input:focus, .ai-key-row input:focus, .ai-key-row select:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(155, 107, 255, 0.25); }
+
+/* ---------- Botón flotante para volver a la Base (panel principal) ---------- */
+.home-fab {
+  position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 79;
+  display: none; align-items: center; gap: 6px;
+  padding: 10px 16px 10px 12px; border-radius: 999px; border: 0; cursor: pointer;
+  font-weight: 800; font-size: 14px; color: #fff; background: var(--grad);
+  box-shadow: 0 4px 0 #5b2f9c, 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+.home-fab .ico { width: 22px; height: 22px; }
+.home-fab.show { display: inline-flex; animation: pop-in 0.25s ease; }
+.home-fab:active { transform: translateY(2px); box-shadow: 0 2px 0 #5b2f9c, 0 4px 12px rgba(0, 0, 0, 0.45); }
+@media (min-width: 961px) { .home-fab { left: auto; right: 22px; bottom: 84px; } }
+@media print { .home-fab { display: none !important; } }
+@media (max-width: 960px) { #workspace { padding-bottom: 76px; } }
