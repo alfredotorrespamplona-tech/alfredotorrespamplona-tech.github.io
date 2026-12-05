@@ -936,6 +936,7 @@ function settings({ back = home } = {}) {
     `${(ms / 1000).toLocaleString('es')} s${ms === 2000 ? ' (rápido)' : ms === 3000 ? ' (normal)' : ms === 6000 ? ' (para pensar con calma)' : ''}`)));
   const haptics = h('input', { type: 'checkbox', checked: s.settings.haptics !== false });
   const whisper = h('input', { type: 'checkbox', checked: s.settings.whisper !== false, disabled: canRecord ? null : true });
+  const whisperLive = h('input', { type: 'checkbox', checked: s.settings.whisperLive !== false, disabled: canRecord ? null : true });
   const solo = h('input', { type: 'checkbox', checked: s.settings.oneCharacter !== false });
   const comedy = h('input', { type: 'checkbox', checked: !!s.settings.comedy });
   const u = s.usage || { input: 0, output: 0, calls: 0 };
@@ -967,7 +968,9 @@ function settings({ back = home } = {}) {
       h('button.small', { onclick: () => { store.update(saveVoice); speak("Hi! I'm so glad to meet you. How was your day?", { character: { voice: { gender: 'female' } } }); } }, '🔊 Probar voz'),
       h('button.small', { onclick: () => practicePronunciation('Hello, how are you today?', { onResult: refreshCheck }) }, '🎤 Probar micrófono')),
     h('label.check', {}, whisper, ' 🎯 Pasar su voz a texto con Whisper de Groq (gratis): escribe lo que dijo de verdad, con errores incluidos'),
-    h('p.muted', {}, whisperStatus(s) + ' El reconocedor del teléfono a veces arregla solo lo que dijo mal, y entonces la corrección no ve el error. Con Whisper el texto aparece al terminar de hablar (un segundo después).'),
+    h('p.muted', {}, whisperStatus(s) + ' El reconocedor del teléfono a veces arregla solo lo que dijo mal, y entonces la corrección no ve el error.'),
+    h('label.check', {}, whisperLive, ' 👀 Ver su texto mientras habla en las charlas (con Whisper)'),
+    h('p.muted', {}, 'Cada pocos segundos se manda lo que lleva dicho y su texto va apareciendo. Al soltar el micrófono se revisa todo otra vez: ese es el texto que se envía. Gasta un poco más de Groq; si lo apaga, el texto aparece al soltar. En iPhone sale al soltar.'),
     h('small.muted', {}, 'En las charlas: mantenga presionado 🎤 mientras habla, el tiempo que quiera, y suéltelo para enviar. Una pausa no envía nada.'),
     h('label', {}, 'En los ejercicios, enviar tras un silencio de'), pauseSel,
     h('p.muted', {}, 'Antes de su primera palabra tiene 20 segundos para pensar. Si le corta las frases mientras piensa, súbalo. Para enviar sin esperar, toque el micrófono.'),
@@ -992,6 +995,7 @@ function settings({ back = home } = {}) {
           st.settings.sendPauseMs = +pauseSel.value;
           st.settings.haptics = haptics.checked;
           st.settings.whisper = whisper.checked;
+          st.settings.whisperLive = whisperLive.checked;
           st.settings.comedy = comedy.checked;
           st.settings.oneCharacter = solo.checked;
           plan.apply(st);

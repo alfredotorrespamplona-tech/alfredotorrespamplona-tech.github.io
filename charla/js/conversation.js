@@ -831,7 +831,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     // Sin manos libres no se corta por una pausa: usted decide cuándo enviar (soltando o tocando el micrófono).
     const manual = handsFree() ? {} : { pauseMs: NO_AUTO_SEND_MS, firstWordMs: NO_AUTO_SEND_MS };
     try {
-      return await listener.start({ lang: store.get().settings.targetLang, ...manual, maxMs: MAX_RECORD_MS, hold, onInterim: t => { heard = t; interim.textContent = [before, t].filter(Boolean).join(' ') || LISTENING; } });
+      return await listener.start({ lang: store.get().settings.targetLang, ...manual, maxMs: MAX_RECORD_MS, hold, live: store.get().settings.whisperLive !== false, onInterim: t => { heard = t; interim.textContent = [before, t].filter(Boolean).join(' ') || LISTENING; } });
     } finally {
       clearInterval(recWatch);
       setInterimHint = () => {};

@@ -89,8 +89,20 @@ function pauseWhisper(ms, now = Date.now()) {
   store.update(s => { s.groqPause = { ...(s.groqPause || {}), whisper: now + Math.max(30000, ms) }; });
 }
 
-// Manda el audio a Groq y devuelve el texto.
-export async function transcribe(blob, { lang = 'en-US', ext = 'webm', fetchFn = globalThis.fetch, st = store.get() } = {}) {
+// v81: texto casi en vivo. Mientras usted habla, lo grabado hasta ahora se manda a Whisper cada pocos segundos y
+// su texto va apareciendo (como en las apps que pasan la voz a texto en vivo). Al soltar se manda todo otra vez y
+// ese es el texto que cuenta. Para no gastar el límite de Groq, cada vez espera más (3 s, 6 s, 9 s, 12 s, 16 s…).
+export const LIVE_FIRST_MS = 2500;
+export const LIVE_MIN_MS = 3000;
+export const nextLiveAt = sentAtMs => sentAtMs + Math.max(LIVE_MIN_MS, sentAtMs * 0.35);
+// Solo con webm/ogg: un pedazo del principio se puede leer solo. (El mp4 del iPhone no: ahí el texto sale al soltar.)
+export const liveOk = ext => ext === 'webm' || ext === 'ogg';
+// Lo que se ve mientras graba con texto en vivo.
+export const liveLine = (text, el) => `${text} …  (🎤 ${clock(el)})`;
+
+// Manda el audio a Groq y devuelve el texto. partial: es un avance en vivo; si Groq dice «límite», no se pausa
+// Whisper (solo se deja de mostrar el avance; el texto final se pide igual).
+export async function transcribe(blob, { lang = 'en-US', ext = 'webm', fetchFn = globalThis.fetch, st = store.get(), partial = false } = {}) {
   const key = keyOf(st.settings);
   let last = null;
   for (const model of WHISPER_MODELS) {
@@ -118,6 +130,7 @@ export async function transcribe(blob, { lang = 'en-US', ext = 'webm', fetchFn =
       return String(data.text || '');
     }
     const body = await res.text().catch(() => '');
+    if (partial) throw new Error('avance en vivo: ' + res.status);
     if (res.status === 429) {
       const ms = retryAfterMs(res, body);
       pauseWhisper(ms);
@@ -132,7 +145,7 @@ export async function transcribe(blob, { lang = 'en-US', ext = 'webm', fetchFn =
 }
 
 // Igual que el reconocedor del teléfono (speech.js → Listener): start() devuelve { text, durationMs }.
-// Mientras graba, onInterim muestra el tiempo y el volumen (el texto llega al terminar).
+// Mientras graba, onInterim muestra el tiempo y el volumen; con live (v81) también el texto que va saliendo.
 // «Grabarse y compararse» (v45) pide además el audio: keepAudio devuelve { audio, recordedMs }, y con
 // transcribeAudio: false solo graba (sin clave de Groq no hay texto, pero se puede oír igual).
 // v46.1: lo grabado no se bota. Si toca «Listo» se pasa a texto aunque el medidor no haya notado su voz,
@@ -158,7 +171,7 @@ export class WhisperListener {
     this.active = false; this.end = null; this.cancel = null;
   }
 
-  start({ lang = 'en-US', onInterim, firstWordMs = 20000, pauseMs = 3000, keepAudio = false, transcribeAudio = true, maxMs = MAX_MS, hold = false } = {}) {
+  start({ lang = 'en-US', onInterim, firstWordMs = 20000, pauseMs = 3000, keepAudio = false, transcribeAudio = true, maxMs = MAX_MS, hold = false, live = false } = {}) {
     const d = this.deps;
     const getUserMedia = d.getUserMedia || (c => nav.mediaDevices.getUserMedia(c));
     const Recorder = d.MediaRecorder || globalThis.MediaRecorder;
@@ -171,6 +184,19 @@ export class WhisperListener {
       const chunks = [];
       const startedAt = performance.now();
       const mime = pickMime(d.isTypeSupported);
+      // v81: texto en vivo (ver nextLiveAt).
+      const liveOn = live && transcribeAudio && liveOk(mime.ext);
+      let liveNext = LIVE_FIRST_MS, livePending = false, liveStop = false, liveText = '';
+      const liveTick = (now, el) => {
+        if (!liveOn || liveStop || livePending || done || el < liveNext || !chunks.length || !(firstSpeechAt || deaf)) return;
+        livePending = true;
+        liveNext = nextLiveAt(el);
+        const spoken = firstSpeechAt ? now - firstSpeechAt : el;
+        toText(new Blob(chunks.slice(), { type: mime.type || 'audio/webm' }), { lang, ext: mime.ext, partial: true })
+          .then(t => { if (!done) { const c = cleanTranscript(t, spoken); if (c) liveText = c; } })
+          .catch(() => { liveStop = true; })
+          .finally(() => { livePending = false; });
+      };
       // El medidor de volumen se crea ya, en el mismo toque: si se crea después, Android lo deja en pausa y mide cero.
       try { if (AC) { ctx = new AC(); ctx.resume?.()?.catch?.(() => {}); } } catch { ctx = null; }
       const release = () => {
@@ -189,7 +215,7 @@ export class WhisperListener {
         const blob = new Blob(chunks, { type: mime.type || 'audio/webm' });
         const kept = keepAudio ? { audio: blob, recordedMs, speechMs: plan.durationMs } : {};
         if (!transcribeAudio) return resolve({ text: '', durationMs: plan.durationMs, ...kept });
-        onInterim?.('⏳ Escribiendo lo que dijo…');
+        onInterim?.(liveText ? `${liveText} …  ⏳` : '⏳ Escribiendo lo que dijo…');
         try {
           const text = cleanTranscript(await toText(blob, { lang, ext: mime.ext }), plan.ghostMs);
           resolve({ text, durationMs: text ? plan.durationMs : 0, whisper: true, ...kept });
@@ -234,7 +260,8 @@ export class WhisperListener {
           // Medidor en cero todo el rato: no oye (pasa en algunos Android). Se graba hasta que toque «Listo».
           if (an && !deaf && !firstSpeechAt && el > DEAF_MS && maxLevel < DEAF_LEVEL) deaf = true;
           if (deaf) {
-            onInterim?.(`🎤 Grabando ${clock(el)}  ·  ${hold ? 'suelte el botón y le muestro su texto' : 'hable y toque ⏹ (o el micrófono) cuando termine'}`);
+            liveTick(now, el);
+            onInterim?.(liveText ? liveLine(liveText, el) : `🎤 Grabando ${clock(el)}  ·  ${hold ? 'suelte el botón y le muestro su texto' : 'hable y toque ⏹ (o el micrófono) cuando termine'}`);
             if (el > maxMs) close();
             return;
           }
@@ -244,7 +271,9 @@ export class WhisperListener {
             if (++run >= SPEECH_FRAMES && !firstSpeechAt) firstSpeechAt = now - SPEECH_FRAMES * tick;
             if (run >= SPEECH_FRAMES || firstSpeechAt) lastSpeechAt = now;
           } else run = 0;
-          onInterim?.(`🎤 Grabando ${clock(el)} ${meter(level)}  ·  ${hold ? 'suelte el botón y le muestro su texto' : firstSpeechAt ? 'al callarse se pasa a texto (o toque ⏹)' : 'hable cuando quiera y toque ⏹ al terminar'}`);
+          liveTick(now, el);
+          if (liveText) onInterim?.(liveLine(liveText, el));
+          else onInterim?.(`🎤 Grabando ${clock(el)} ${meter(level)}  ·  ${hold ? 'suelte el botón y le muestro su texto' : firstSpeechAt ? 'al callarse se pasa a texto (o toque ⏹)' : 'hable cuando quiera y toque ⏹ al terminar'}`);
           if (el > maxMs) close();
           else if (firstSpeechAt && now - lastSpeechAt > pauseMs) close();
           else if (!firstSpeechAt && el > firstWordMs) { if (maxLevel < DEAF_LEVEL) deaf = true; else close(); }
