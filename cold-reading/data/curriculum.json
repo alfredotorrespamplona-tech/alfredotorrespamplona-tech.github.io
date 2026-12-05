@@ -8947,6 +8947,61 @@
               "explanation": "Cada dato mueve la balanza un poco. Saltar al 100 % con un solo dato es un error."
             },
             {
+              "scenario": "Tu hijo adolescente llega a casa una hora más tarde de lo acordado y huele a humo.",
+              "question": "¿Cómo lo piensas al estilo L?",
+              "options": [
+                "Separas los hechos (una hora tarde, olor a humo) y mantienes varias explicaciones abiertas (estuvo con fumadores, una barbacoa, ha fumado) antes de hablar con él.",
+                "Concluyes que ha empezado a fumar y lo castigas.",
+                "No piensas nada: los adolescentes siempre llegan tarde."
+              ],
+              "correct_index": 0,
+              "explanation": "Un dato admite varias explicaciones. Darles un peso a cada una y buscar el dato que las distinga evita acusar en falso."
+            },
+            {
+              "scenario": "Crees al 60 % que tu vecino es quien deja la basura en tu portal. Una noche le ves entrar en casa con las bolsas de basura todavía en la mano.",
+              "question": "¿Qué haces con tu estimación?",
+              "options": [
+                "La bajas: el dato encaja mejor con que tira la basura en otro momento o lugar. Sigues buscando otras explicaciones.",
+                "La subes al 100 %: lleva bolsas de basura.",
+                "No la cambias: ya habías decidido que era él."
+              ],
+              "correct_index": 0,
+              "explanation": "Cada dato nuevo mueve el número. Aquí el dato va en contra de tu idea, así que pesa menos."
+            },
+            {
+              "scenario": "Una cliente cancela una reunión importante a última hora por tercera vez.",
+              "question": "¿Qué explicaciones mantienes abiertas?",
+              "options": [
+                "Varias con su peso: ha perdido interés, tiene un problema interno en su empresa o le ha surgido algo personal. Luego buscas el dato que las distinga.",
+                "Solo una: no quiere trabajar contigo.",
+                "Ninguna: no merece la pena pensarlo."
+              ],
+              "correct_index": 0,
+              "explanation": "Nunca te quedes con una sola explicación. Varias hipótesis con porcentajes te obligan a buscar el dato decisivo."
+            },
+            {
+              "scenario": "Tu teoría sobre por qué tu planta se muere era el exceso de riego. Dejas de regarla una semana y sigue igual de mal.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Bajas el peso de esa explicación y subes el de otras (luz, plagas, maceta sin drenaje). Descartar también es avanzar.",
+                "Sigues sin regarla: tu teoría tiene que ser la correcta.",
+                "Te rindes: no se puede saber."
+              ],
+              "correct_index": 0,
+              "explanation": "Descartar una idea equivocada vale tanto como acertar. Redistribuyes el peso entre las explicaciones que quedan."
+            },
+            {
+              "scenario": "En una reunión, un compañero mira el reloj tres veces mientras hablas.",
+              "question": "¿Qué escribes en tus notas?",
+              "options": [
+                "Hecho: «miró el reloj 3 veces». Posibles explicaciones: le aburro, tiene prisa por otra reunión, espera una llamada.",
+                "«Le aburro».",
+                "«Es un maleducado»."
+              ],
+              "correct_index": 0,
+              "explanation": "Separa siempre el hecho de lo que piensas. El hecho no cambia; las interpretaciones se ponen a prueba."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Nunca te quedes con una sola explicación».",
               "question": "¿Para qué sirve «Nunca te quedes con una sola explicación»?",
               "options": [
@@ -8968,66 +9023,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «El equipo rojo: alguien que intente demostrar que te equivocas» y de «Patrones en la rutina».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Nunca te quedes con una sola explicación» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Nunca te quedes con una sola explicación»?",
-              "options": [
-                "Separa siempre el HECHO («miró el móvil 3 veces en un minuto») de lo que PIENSAS («oculta algo» o «espera una llamada del médico»).",
-                "Las rutinas dibujan a una persona: horarios, lugares y con quién se ve. No hace falta seguir a nadie: basta con notar lo que ya se repite.",
-                "La ley de Goodhart (Charles Goodhart, 1975): «cuando una medida se convierte en objetivo, deja de ser una buena medida»."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Patrones en la rutina» y de «Teoría de juegos: lee los incentivos del otro».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Nunca te quedes con una sola explicación».",
-              "question": "¿Cuándo se utiliza «Nunca te quedes con una sola explicación»?",
-              "options": [
-                "Siempre que tengas que interpretar algo incierto: personas, noticias, decisiones.",
-                "En entrevistas, negociaciones y conversaciones donde quieres más información.",
-                "Para prever conductas, negociar o protegerte de quien busca reclutarte."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «El poder del silencio» y de «Qué mueve a cada persona: MICE y el miedo de fondo».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Nunca te quedes con una sola explicación».",
-              "question": "¿Qué paso forma parte de la misión de «Nunca te quedes con una sola explicación»?",
-              "options": [
-                "Ante cualquier gesto, piensa al menos 2 explicaciones distintas.",
-                "Pregúntate: ¿qué es lo que más suele causar esto en la vida diaria?",
-                "Pregúntate qué haría fallar tu plan y prepara cómo evitarlo."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Primero lo más común» y de «Piensa varias jugadas adelante».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Nunca te quedes con una sola explicación» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Nunca te quedes con una sola explicación»?",
-              "options": [
-                "Descartar una idea equivocada vale tanto como acertar.",
-                "Si dejas tu ego a un lado, podrás observar con calma sin interrumpir.",
-                "Encontrar algo imposible en el tiempo vale más que 10 gestos de nervios."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «El poder del silencio» y de «¿Cuadran los tiempos?».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Nunca te quedes con una sola explicación» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Nunca te quedes con una sola explicación»?",
-              "options": [
-                "Thomas Bayes (1763) y Philip Tetlock, «Superpronosticadores» (2015).",
-                "Richards Heuer (CIA), «Psicología del análisis de inteligencia» (1999).",
-                "Howard Gardner (inteligencia intrapersonal) y Gabriele Oettingen (WOOP)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Enfrenta varias explicaciones» y de «Conócete y dirige tu mente».",
               "review": true
             }
           ],
@@ -9095,6 +9090,61 @@
               "explanation": "Cada prueba mueve el número según lo fuerte que sea. Actualizar no es rendirse."
             },
             {
+              "scenario": "Tu jefe te pregunta si el proyecto estará listo el viernes. Tú dices «seguramente».",
+              "question": "¿Qué respuesta le daría mejor información?",
+              "options": [
+                "«Calculo un 70 %: depende de que el proveedor entregue el miércoles».",
+                "«Seguramente sí, no te preocupes».",
+                "«No lo sé»."
+              ],
+              "correct_index": 0,
+              "explanation": "«Seguramente» significa cosas distintas para cada persona. Un número con su condición dice exactamente cuánto sabes."
+            },
+            {
+              "scenario": "Un amigo te pregunta si su pareja le es infiel porque está más distante. Tú estás seguro de que sí.",
+              "question": "¿Qué haces antes de responder?",
+              "options": [
+                "Le das un número honesto (pocos datos: quizá un 20 %) y le explicas qué otras causas hay y qué podría comprobar.",
+                "Le dices que sí, que está clarísimo.",
+                "Le dices que es imposible para que se quede tranquilo."
+              ],
+              "correct_index": 0,
+              "explanation": "Bajo presión el cerebro busca respuestas rápidas. Un número te recuerda que todavía no sabes del todo."
+            },
+            {
+              "scenario": "En tu cuaderno de predicciones, de todas las veces que dijiste «60 %», acertaste 9 de cada 10.",
+              "question": "¿Qué te dice esto?",
+              "options": [
+                "Que eres demasiado prudente en esos casos: podrías usar números más altos.",
+                "Que eres muy bueno y no tienes que cambiar nada.",
+                "Que la calibración no sirve para nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Estar bien calibrado es acertar más o menos lo que dices. Si aciertas mucho más, te estás quedando corto."
+            },
+            {
+              "scenario": "Un compañero contesta «50 %» a todas tus preguntas sobre el futuro del proyecto.",
+              "question": "¿Qué está haciendo?",
+              "options": [
+                "No mojarse: el 50 % para todo no es prudencia, es no pensar.",
+                "Ser muy prudente y honesto.",
+                "Calcular muy bien."
+              ],
+              "correct_index": 0,
+              "explanation": "Ponerle número sirve para pensar. Usar siempre el mismo número evita el esfuerzo de pensar."
+            },
+            {
+              "scenario": "Crees al 80 % que tu candidato favorito ganará las elecciones del club. Sale una encuesta fiable que le da 10 puntos menos.",
+              "question": "¿Cómo ajustas tu número?",
+              "options": [
+                "Lo bajas de forma razonable (quizá a un 60 %) y sigues atento a otros datos.",
+                "Lo bajas a 0 %: está perdido.",
+                "Lo mantienes en 80 %: las encuestas fallan."
+              ],
+              "correct_index": 0,
+              "explanation": "Cada dato mueve el número un poco, no de golpe. No te equivocaste: actualizaste."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «¿Cuánto de seguro estás? Ponle un número».",
               "question": "¿Para qué sirve «¿Cuánto de seguro estás? Ponle un número»?",
               "options": [
@@ -9116,66 +9166,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «El poder del silencio» y de «¿Cuadran los tiempos?».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «¿Cuánto de seguro estás? Ponle un número» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Usar siempre 50 % para no mojarte: eso no es prudencia, es no pensar.",
-                "Cuando sepas la verdad, marca si acertaste. Al final de la semana agrupa: ¿tus «90 %» aciertan 9 de cada 10?",
-                "Durante una semana, cada vez que leas a alguien (está nervioso, miente, le gustas), apunta tu conclusión con un número: «70 %»."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «¿Cuánto de seguro estás? Ponle un número» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «¿Cuánto de seguro estás? Ponle un número»?",
-              "options": [
-                "Los analistas de inteligencia usan escalas fijas: casi seguro (más del 90 %), probable (60–80 %), tan probable como no (50 %), poco probable (20–40 %), casi imposible (menos del 10 %).",
-                "La regla del umbral. Actúa cuando la probabilidad de que algo sea cierto supere este número: lo que cuesta actuar si al final no hacía falta, dividido entre ese coste más el daño que evitas si sí hacía falta.",
-                "Lo sorprendente: el equipo rojo sabía menos del tema, pero seguía encontrando cosas que el equipo principal había pasado por alto. No eran más listos: miraban en la otra dirección."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «¿Cuándo es suficiente? Umbrales para decidir» y de «El equipo rojo: alguien que intente demostrar que te equivocas».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «¿Cuánto de seguro estás? Ponle un número».",
-              "question": "¿Cuándo se utiliza «¿Cuánto de seguro estás? Ponle un número»?",
-              "options": [
-                "Antes de decidir, acusar o apostar por una conclusión.",
-                "En conflictos, negociaciones y relaciones de trabajo.",
-                "Ante una coartada o una historia con tiempos y lugares."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Qué necesita su ego» y de «¿Cuadran los tiempos?».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «¿Cuánto de seguro estás? Ponle un número».",
-              "question": "¿Qué paso forma parte de la misión de «¿Cuánto de seguro estás? Ponle un número»?",
-              "options": [
-                "Durante una semana, cada vez que leas a alguien (está nervioso, miente, le gustas), apunta tu conclusión con un número: «70 %».",
-                "Pon a esa información su código del Almirantazgo: una letra para la fuente (A–F) y un número para el dato (1–6). Escribe por qué.",
-                "Pide a una persona que piense distinto que te dé el mejor argumento en contra. Tú solo escuchas y apuntas; prohibido defenderte."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Higiene de la información: califica la fuente y el dato» y de «El equipo rojo: alguien que intente demostrar que te equivocas».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «¿Cuánto de seguro estás? Ponle un número» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «¿Cuánto de seguro estás? Ponle un número»?",
-              "options": [
-                "Bajo presión el cerebro busca una respuesta rápida para quitarse la incomodidad de no saber. Ponerle un número te recuerda que todavía no sabes del todo.",
-                "Somos malos jueces de nosotros mismos. Quien sabe poco de algo suele creer que sabe bastante (el efecto Dunning-Kruger, aunque su tamaño se discute).",
-                "Punto único de fallo: si todo depende de una sola persona, un solo cliente o una sola prueba, el conjunto es frágil aunque funcione bien durante años."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Conócete y dirige tu mente» y de «¿Qué tiene que salir bien? Los puntos débiles ocultos».",
               "review": true
             }
           ],
@@ -9261,6 +9251,50 @@
               "explanation": "El valor de la información depende de que pueda cambiar lo que vas a hacer."
             },
             {
+              "scenario": "Recibes un correo de tu banco avisando de un acceso raro a tu cuenta. Crees que hay solo un 15 % de que sea real.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Entrar a tu banco por la web o app oficial (no desde el correo) y cambiar la contraseña: es barato y te protege.",
+                "Nada: un 15 % es poco.",
+                "Responder al correo con tus datos para que lo revisen."
+              ],
+              "correct_index": 0,
+              "explanation": "Para precauciones baratas y reversibles, el listón es bajo. Pero se hace por el canal oficial, nunca desde el enlace."
+            },
+            {
+              "scenario": "Tu hija tiene fiebre alta y una mancha en la piel que no desaparece al apretar con un vaso. Crees que probablemente no sea grave.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Vas a urgencias ya: aunque sea poco probable, el daño de no ir sería enorme y el coste de ir es pequeño.",
+                "Esperas a mañana para ver si mejora.",
+                "Buscas en internet hasta estar seguro."
+              ],
+              "correct_index": 0,
+              "explanation": "Cuando fallar sale carísimo y protegerse sale barato, se actúa con poca certeza."
+            },
+            {
+              "scenario": "Tu equipo debate desde hace un mes qué herramienta de tareas usar. Se puede cambiar en cualquier momento sin perder datos.",
+              "question": "¿Cómo decides?",
+              "options": [
+                "Es una puerta de doble sentido: decidid ya con lo que sabéis y revisadlo en un mes.",
+                "Seguir investigando hasta estar seguros al 100 %.",
+                "Votar cada semana sin decidir."
+              ],
+              "correct_index": 0,
+              "explanation": "Las decisiones reversibles deben tomarse rápido. Esperar tiene un coste mayor que equivocarse."
+            },
+            {
+              "scenario": "Antes de una excursión a la montaña decides: «Si a las 14:00 no estamos en la cima, nos damos la vuelta». A las 14:00 estáis a 15 minutos y todos quieren seguir.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Respetar el umbral que fijaste en frío: os dais la vuelta.",
+                "Seguir: ya estáis muy cerca.",
+                "Votar en ese momento, con la emoción de la cumbre."
+              ],
+              "correct_index": 0,
+              "explanation": "Los umbrales se fijan antes y se respetan. Moverlos en caliente («ya que estamos tan cerca») es el error más peligroso."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «¿Cuándo es suficiente? Umbrales para decidir».",
               "question": "¿Para qué sirve «¿Cuándo es suficiente? Umbrales para decidir»?",
               "options": [
@@ -9282,54 +9316,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Higiene de la información: califica la fuente y el dato» y de «Qué mueve a cada persona: MICE y el miedo de fondo».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «¿Cuándo es suficiente? Umbrales para decidir» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Esperar a estar «seguro» para todo: en las precauciones baratas, ese retraso es el error más caro.",
-                "Escoge una decisión que tengas pendiente y escribe sus dos errores posibles: ¿qué pasa si actúas y no hacía falta?, ¿qué pasa si no actúas y sí hacía falta? Ponles un coste del 1 al 100.",
-                "Clasifica tus decisiones de la semana en «puerta de doble sentido» y «puerta de un solo sentido». Decide las primeras en menos de un día."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «¿Cuándo es suficiente? Umbrales para decidir» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «¿Cuándo es suficiente? Umbrales para decidir»?",
-              "options": [
-                "La regla del umbral. Actúa cuando la probabilidad de que algo sea cierto supere este número: lo que cuesta actuar si al final no hacía falta, dividido entre ese coste más el daño que evitas si sí hacía falta.",
-                "Los analistas de inteligencia usan escalas fijas: casi seguro (más del 90 %), probable (60–80 %), tan probable como no (50 %), poco probable (20–40 %), casi imposible (menos del 10 %).",
-                "Cada eslabón es un riesgo escondido: un negocio depende de clientes, proveedores, dinero y tecnología; una relación depende de confianza y comunicación."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «¿Cuánto de seguro estás? Ponle un número» y de «¿Qué tiene que salir bien? Los puntos débiles ocultos».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «¿Cuándo es suficiente? Umbrales para decidir».",
-              "question": "¿Cuándo se utiliza «¿Cuándo es suficiente? Umbrales para decidir»?",
-              "options": [
-                "En precauciones, acusaciones, inversiones y decisiones con información incompleta.",
-                "En entrevistas, negociaciones y conversaciones donde quieres más información.",
-                "Cuando sospechas de una filtración o quieres saber por dónde se mueve un dato."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «El poder del silencio» y de «Pruebas discretas».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «¿Cuándo es suficiente? Umbrales para decidir».",
-              "question": "¿Qué paso forma parte de la misión de «¿Cuándo es suficiente? Umbrales para decidir»?",
-              "options": [
-                "Escoge una decisión que tengas pendiente y escribe sus dos errores posibles: ¿qué pasa si actúas y no hacía falta?, ¿qué pasa si no actúas y sí hacía falta? Ponles un coste del 1 al 100.",
-                "Elige una meta importante de este año y escríbela en tres líneas: fin (qué quiero), medios (con qué cuento) y camino (cómo los uso). Si no puedes escribir el fin, empieza por ahí.",
-                "Haz tu mapa: tres cosas en las que eres bueno según los datos (no según tu impresión), tres en las que fallas y una prueba de cada una. Pide a dos personas de confianza que lo corrijan."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Estrategia: el porqué, el cómo y el cuándo» y de «Conócete y dirige tu mente».",
               "review": true
             }
           ],
@@ -9407,6 +9393,61 @@
               "explanation": "Lo más común casi siempre es lo aburrido. Empezar por ahí evita conflictos por historias inventadas. Y revisar el móvil de otra persona no es ético."
             },
             {
+              "scenario": "Tu coche hace un ruido raro al frenar. Un amigo dice que seguro es un fallo grave de la transmisión.",
+              "question": "¿Qué piensas primero?",
+              "options": [
+                "En lo más común: las pastillas de freno gastadas suelen hacer ese ruido; lo compruebas en el taller.",
+                "Que la transmisión está rota, como dice tu amigo.",
+                "Que el coche está para tirar."
+              ],
+              "correct_index": 0,
+              "explanation": "Si oyes cascos, piensa en caballos. Lo común es mucho más probable que lo raro."
+            },
+            {
+              "scenario": "Tienes dolor de cabeza desde esta mañana y en internet lees que puede ser un tumor.",
+              "question": "¿Cómo lo piensas?",
+              "options": [
+                "De cada 100 dolores de cabeza, casi todos son por cansancio, tensión, poca agua o falta de sueño; si persiste o es muy fuerte, al médico.",
+                "Que probablemente es un tumor, porque lo dice internet.",
+                "Que no hace falta pensar nada."
+              ],
+              "correct_index": 0,
+              "explanation": "La tasa base manda: lo raro existe, pero solo gana peso cuando los datos lo obligan."
+            },
+            {
+              "scenario": "Un desconocido te llama por tu nombre en la calle con mucha confianza.",
+              "question": "¿Cuál es la explicación más probable?",
+              "options": [
+                "Que te conoce de algo (un trabajo, un amigo común, un antiguo compañero) aunque tú no lo recuerdes.",
+                "Que es un espía que te vigila.",
+                "Que te ha investigado para engañarte."
+              ],
+              "correct_index": 0,
+              "explanation": "Empieza por lo común. Si luego aparecen datos raros (te pide dinero, presiona), ya ajustarás."
+            },
+            {
+              "scenario": "Una compañera tatuada y con el pelo de colores te dice que trabaja en «un banco».",
+              "question": "¿Qué haces con tu sorpresa?",
+              "options": [
+                "La sumas a lo común: en los bancos trabaja muchísima gente de todo tipo, así que lo más probable es que sea cierto.",
+                "Concluyes que miente: no tiene pinta de banquera.",
+                "Piensas que trabaja en un banco de tatuajes."
+              ],
+              "correct_index": 0,
+              "explanation": "La historia llamativa nos parece más probable que la normal. El aspecto pesa mucho menos que la cantidad de gente de cada tipo."
+            },
+            {
+              "scenario": "Tu ordenador va lento desde ayer y piensas que te han hackeado.",
+              "question": "¿Qué compruebas primero?",
+              "options": [
+                "Lo más frecuente: una actualización en marcha, muchas pestañas abiertas o el disco lleno.",
+                "Llamas a la policía.",
+                "Formateas el ordenador entero."
+              ],
+              "correct_index": 0,
+              "explanation": "Antes de la explicación más interesante, comprueba la más frecuente."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Primero lo más común».",
               "question": "¿Para qué sirve «Primero lo más común»?",
               "options": [
@@ -9428,66 +9469,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Intenta demostrar que te equivocas» y de «Piensa al revés: ¿cómo podría salir mal?».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Primero lo más común» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Elegir la explicación más interesante en vez de la más frecuente.",
-                "Dale un % a lo común y otro a lo raro. Empieza por lo común.",
-                "Escribe tu primera explicación."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Primero lo más común» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Primero lo más común»?",
-              "options": [
-                "L empieza siempre por lo más probable y solo pasa a ideas raras cuando los datos lo obligan.",
-                "Pre-mortem: imagina que ya te equivocaste y pregúntate por qué. Salen errores que antes no veías.",
-                "Ejemplos reales: Aldrich Ames vendió secretos de la CIA por dinero, ahogado en deudas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Piensa al revés: ¿cómo podría salir mal?» y de «Qué mueve a cada persona: MICE y el miedo de fondo».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Primero lo más común».",
-              "question": "¿Cuándo se utiliza «Primero lo más común»?",
-              "options": [
-                "Ante cualquier explicación llamativa o sospecha.",
-                "Antes de decir o hacer algo con consecuencias.",
-                "En conflictos, negociaciones y relaciones de trabajo."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Piensa varias jugadas adelante» y de «Qué necesita su ego».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Primero lo más común».",
-              "question": "¿Qué paso forma parte de la misión de «Primero lo más común»?",
-              "options": [
-                "Escribe tu primera explicación.",
-                "Anota sus 2 o 3 reacciones más probables.",
-                "Busca el patrón: horas, días, lugares."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Piensa varias jugadas adelante» y de «Patrones en la rutina».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Primero lo más común» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Primero lo más común»?",
-              "options": [
-                "Error típico: una historia llamativa nos parece más probable que una normal. ¿Una persona callada y con gafas es más probable bibliotecaria o comercial? Hay muchísimos más comerciales.",
-                "La intuición experta solo es fiable si se cumplen dos condiciones (Kahneman y Klein, 2009): un entorno con reglas bastante estables y práctica con respuesta rápida y clara de si acertaste.",
-                "Cuando llevas tiempo con una idea, tu cabeza clasifica como «sin importancia» lo que no encaja, antes de que te des cuenta. No lo escondes: simplemente deja de verse."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Reconocer patrones como un experto» y de «El equipo rojo: alguien que intente demostrar que te equivocas».",
               "review": true
             }
           ],
@@ -9558,6 +9539,61 @@
               "explanation": "Es el «equipo rojo» de los analistas: una forma barata de descubrir tus puntos ciegos."
             },
             {
+              "scenario": "Tu perro lleva dos días sin querer comer. Piensas que está enfermo.",
+              "question": "¿Qué haces como un analista?",
+              "options": [
+                "Escribes todas las explicaciones (enfermo, calor, cambio de pienso, le duele un diente, estrés por algo nuevo en casa) y buscas el dato que las distinga.",
+                "Lo llevas a operar de urgencia.",
+                "Te quedas con tu primera idea y no piensas más."
+              ],
+              "correct_index": 0,
+              "explanation": "Paso 1: todas las explicaciones, también las que no se te ocurrieron primero. Luego, el dato que las separa."
+            },
+            {
+              "scenario": "Las ventas de tu tienda han bajado un 20 % este mes. Tu socio dice que es por la nueva tienda de enfrente.",
+              "question": "¿Qué dato te ayuda más a decidir?",
+              "options": [
+                "Ver si también han bajado las ventas en las tiendas de la cadena que no tienen competencia nueva: eso separa «competencia» de «temporada baja».",
+                "Contar cuántos clientes entraron en la tienda de enfrente.",
+                "Buscar más razones que confirmen la idea de tu socio."
+              ],
+              "correct_index": 0,
+              "explanation": "Un dato que encaja con todas las explicaciones no sirve. Busca el que contradice alguna."
+            },
+            {
+              "scenario": "Tienes cinco pruebas de que tu teoría es correcta y dos datos que la contradicen.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Mirar los datos en contra con lupa: gana la explicación con menos datos en contra, no la que tiene más a favor.",
+                "Quedarte con la teoría: cinco a dos.",
+                "Ignorar los datos en contra."
+              ],
+              "correct_index": 0,
+              "explanation": "Casi cualquier idea tiene pruebas a favor. Lo que decide es lo que la contradice."
+            },
+            {
+              "scenario": "Solo ves dos explicaciones para el silencio de tu amiga: o está enfadada contigo, o todo va bien.",
+              "question": "¿Qué te falta?",
+              "options": [
+                "Más explicaciones: está ocupada, tiene un problema personal, perdió el móvil, está de viaje…",
+                "Nada: o una cosa o la otra.",
+                "Escribirle hasta que conteste."
+              ],
+              "correct_index": 0,
+              "explanation": "Pensar solo en la buena y la mala deja fuera las explicaciones más frecuentes."
+            },
+            {
+              "scenario": "En tu equipo todos coinciden en por qué falló el lanzamiento del producto.",
+              "question": "¿Qué haces antes de cerrar el tema?",
+              "options": [
+                "Pides a alguien que defienda a propósito otra explicación. Si nadie puede rebatirla, todavía no sabéis la respuesta.",
+                "Lo cerráis: si todos coinciden, es correcto.",
+                "Buscáis un culpable."
+              ],
+              "correct_index": 0,
+              "explanation": "El abogado del diablo pone a prueba lo que todos dan por hecho."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Enfrenta varias explicaciones».",
               "question": "¿Para qué sirve «Enfrenta varias explicaciones»?",
               "options": [
@@ -9579,66 +9615,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Piensa al revés: ¿cómo podría salir mal?» y de «Reduce las opciones paso a paso».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Enfrenta varias explicaciones» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Pensar solo en dos explicaciones (la buena y la mala).",
-                "Tacha los datos que encajan con todas: no ayudan a decidir.",
-                "Elige una duda real (¿por qué un amigo dejó de escribirte?) y escribe al menos 4 explicaciones."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Enfrenta varias explicaciones» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Enfrenta varias explicaciones»?",
-              "options": [
-                "Paso 1: escribe TODAS las explicaciones posibles, también las que no te gustan.",
-                "No busca culpables: busca la diferencia entre lo que esperabas y lo que pasó.",
-                "Ejemplos reales: Aldrich Ames vendió secretos de la CIA por dinero, ahogado en deudas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Repasa tus lecturas: el hábito que evita repetir errores» y de «Qué mueve a cada persona: MICE y el miedo de fondo».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Enfrenta varias explicaciones».",
-              "question": "¿Cuándo se utiliza «Enfrenta varias explicaciones»?",
-              "options": [
-                "En investigaciones, conflictos o decisiones donde hay varias versiones.",
-                "En tu área de experiencia y al entrenar con casos y respuesta rápida.",
-                "Cuando la comunicación es escrita o a distancia y algo cambia."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Reconocer patrones como un experto» y de «Leer chats, correos y videollamadas».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Enfrenta varias explicaciones».",
-              "question": "¿Qué paso forma parte de la misión de «Enfrenta varias explicaciones»?",
-              "options": [
-                "Elige una duda real (¿por qué un amigo dejó de escribirte?) y escribe al menos 4 explicaciones.",
-                "Antes de sacar una conclusión sobre alguien, imagina que te equivocaste: ¿qué se te escapó?",
-                "Aplica un segundo filtro distinto (quién lo sabía o quién gana) hasta quedarte con 1 o 2."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Piensa al revés: ¿cómo podría salir mal?» y de «Reduce las opciones paso a paso».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Enfrenta varias explicaciones» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Enfrenta varias explicaciones»?",
-              "options": [
-                "Paso 2: para cada dato, pregúntate a cuál de ellas contradice. Un dato que encaja con todas no sirve para decidir.",
-                "A quien tiene mucho ego le molesta que lo subestimen o que otro se lleve el mérito; ahí suele equivocarse.",
-                "Las preguntas: ¿qué esperaba que pasara?, ¿qué pasó de verdad?, ¿por qué hubo diferencia?, ¿qué repito y qué cambio?"
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Qué necesita su ego» y de «Repasa tus lecturas: el hábito que evita repetir errores».",
               "review": true
             }
           ],
@@ -9723,6 +9699,50 @@
               "explanation": "La repetición hace que suene cierto (verdad ilusoria), pero sin acceso directo de nadie no hay hecho."
             },
             {
+              "scenario": "Un compañero muy fiable te dice que «la empresa va a cerrar», porque lo ha leído en un comentario de una red social.",
+              "question": "¿Cómo lo calificas?",
+              "options": [
+                "Fuente fiable, pero dato muy dudoso: él no tiene acceso directo, lo repite de un comentario anónimo.",
+                "Totalmente cierto: él nunca miente.",
+                "Falso: las empresas nunca cierran."
+              ],
+              "correct_index": 0,
+              "explanation": "La fiabilidad de la persona y la del dato se califican por separado. Pregunta siempre cómo lo sabe."
+            },
+            {
+              "scenario": "Has oído tantas veces que «solo usamos el 10 % del cerebro» que te parece obvio.",
+              "question": "¿Qué deberías sospechar?",
+              "options": [
+                "Que lo crees por la repetición (efecto de verdad ilusoria), no porque lo hayas comprobado; de hecho, es un mito.",
+                "Que es cierto: si lo dice todo el mundo, es por algo.",
+                "Nada: lo que oyes mucho suele ser cierto."
+              ],
+              "correct_index": 0,
+              "explanation": "Una frase repetida nos parece más cierta, aunque sea falsa. La repetición no es una prueba."
+            },
+            {
+              "scenario": "En el grupo de WhatsApp de padres del colegio, ocho personas reenvían el mismo aviso de que «se suspenden las clases mañana».",
+              "question": "¿Cuántas fuentes tienes?",
+              "options": [
+                "Quizá una sola: hay que ver de dónde salió el primer mensaje y confirmarlo en la web o canal oficial del colegio.",
+                "Ocho: es casi seguro.",
+                "Ninguna: los grupos de padres nunca aciertan."
+              ],
+              "correct_index": 0,
+              "explanation": "Diez personas repitiendo lo mismo pueden ser una sola fuente. El eco no confirma nada."
+            },
+            {
+              "scenario": "Lees un titular que te indigna mucho y quieres compartirlo ya.",
+              "question": "¿Qué haces antes?",
+              "options": [
+                "Abres otra pestaña y buscas quién publica eso y qué dicen otros medios: lectura en horizontal.",
+                "Lo compartes: si te indigna tanto, será importante.",
+                "Lees el artículo entero varias veces."
+              ],
+              "correct_index": 0,
+              "explanation": "Los verificadores profesionales salen de la página para ver quién está detrás. Es más rápido y más fiable."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Higiene de la información: califica la fuente y el dato».",
               "question": "¿Para qué sirve «Higiene de la información: califica la fuente y el dato»?",
               "options": [
@@ -9744,54 +9764,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «¿Cuándo es suficiente? Umbrales para decidir» y de «Teoría de juegos: lee los incentivos del otro».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Higiene de la información: califica la fuente y el dato» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Dejar que lo fiable que es una persona decida lo cierto que es lo que cuenta: se califican por separado.",
-                "Antes de compartir algo en redes, aplica SIFT: para, busca quién es el autor en otra pestaña, busca otra fuente independiente y localiza el original (foto, documento o vídeo completo).",
-                "Durante una semana, apunta cada vez que te descubras creyendo algo solo porque lo has oído muchas veces. Compruébalo y anota si era cierto."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Higiene de la información: califica la fuente y el dato» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Higiene de la información: califica la fuente y el dato»?",
-              "options": [
-                "El código del Almirantazgo (lo usan la OTAN y muchas policías) califica dos cosas POR SEPARADO.",
-                "Ejemplos reales: Aldrich Ames vendió secretos de la CIA por dinero, ahogado en deudas.",
-                "Pre-mortem: imagina que ya te equivocaste y pregúntate por qué. Salen errores que antes no veías."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Qué mueve a cada persona: MICE y el miedo de fondo» y de «Piensa al revés: ¿cómo podría salir mal?».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Higiene de la información: califica la fuente y el dato».",
-              "question": "¿Cuándo se utiliza «Higiene de la información: califica la fuente y el dato»?",
-              "options": [
-                "Con noticias, rumores, chismes, mensajes reenviados e informes.",
-                "Al buscar la causa de un problema o entre varios sospechosos.",
-                "En negociaciones, conflictos, equipos y al poner objetivos."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Reduce las opciones paso a paso» y de «Teoría de juegos: lee los incentivos del otro».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Higiene de la información: califica la fuente y el dato».",
-              "question": "¿Qué paso forma parte de la misión de «Higiene de la información: califica la fuente y el dato»?",
-              "options": [
-                "Toma una noticia o un chisme de esta semana y separa en cuatro columnas: hechos, interpretaciones, rumores y opiniones. Cuenta cuántos hechos de verdad quedan.",
-                "Elige una persona cuya conducta no entiendas. Escribe todo lo que gana con ella (dinero, atención, poder, comodidad, evitar algo). Busca el incentivo escondido.",
-                "Para un proyecto o una relación que te preocupe, escribe hoy un cable trampa con fecha y criterio concreto. Guárdalo y respétalo cuando llegue el día."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Teoría de juegos: lee los incentivos del otro» y de «¿Cuándo es suficiente? Umbrales para decidir».",
               "review": true
             }
           ],
@@ -9869,6 +9841,61 @@
               "explanation": "La reacción natural es proteger tu idea. El ejercicio solo funciona si dejas que la ataquen."
             },
             {
+              "scenario": "Vas a invertir tus ahorros en un piso y estás convencido de que es una gran oportunidad.",
+              "question": "¿Quién sería un buen «equipo rojo»?",
+              "options": [
+                "Alguien de fuera que no gane nada con la compra (un amigo arquitecto o un asesor independiente) y al que pides que busque por qué es mala idea.",
+                "El agente inmobiliario que te lo vende.",
+                "Tu pareja, que está tan ilusionada como tú."
+              ],
+              "correct_index": 0,
+              "explanation": "El equipo rojo funciona si es distinto y no gana nada si tienes razón."
+            },
+            {
+              "scenario": "No tienes a nadie a quien pedir opinión sobre una decisión importante.",
+              "question": "¿Cómo haces tu propio equipo rojo?",
+              "options": [
+                "Escribes tu conclusión y después el mejor argumento en contra, como si tu trabajo dependiera de ganar esa discusión.",
+                "Repasas tus argumentos a favor hasta que te convenzan del todo.",
+                "Decides sin pensarlo más."
+              ],
+              "correct_index": 0,
+              "explanation": "La versión casera: cambiarte de sombrero y atacar tu propia idea con todas tus fuerzas."
+            },
+            {
+              "scenario": "Tu equipo rojo te dice que tu plan de marketing tiene un fallo grave. Te sientes atacado.",
+              "question": "¿Cómo lo tomas?",
+              "options": [
+                "Separas la idea de ti: atacan el plan, no a ti, y ese ataque te ahorra un error caro.",
+                "Defiendes tu plan con todo y descartas la crítica.",
+                "Dejas de hablar con quien te criticó."
+              ],
+              "correct_index": 0,
+              "explanation": "Tomarlo como algo personal anula el ejercicio. El equipo rojo está para ver lo que tú ya no ves."
+            },
+            {
+              "scenario": "Llevas semanas investigando por qué se van los clientes. Has descartado como «sin importancia» las quejas sobre el horario.",
+              "question": "¿Qué te enseña la idea del equipo rojo?",
+              "options": [
+                "Que cuando llevas tiempo con una idea, lo que no encaja deja de verse: alguien nuevo podría ver que el horario sí importa.",
+                "Que tienes razón: las quejas sobre el horario son siempre irrelevantes.",
+                "Que deberías investigar más tiempo tú solo."
+              ],
+              "correct_index": 0,
+              "explanation": "Tu cabeza clasifica como «sin importancia» lo que no encaja. Unos ojos nuevos miran en la otra dirección."
+            },
+            {
+              "scenario": "Montas un «equipo rojo» con tres amigos que siempre piensan como tú.",
+              "question": "¿Qué pasará probablemente?",
+              "options": [
+                "Que solo confirmarán lo que ya crees: es un equipo rojo de mentira.",
+                "Que encontrarán todos los fallos.",
+                "Que te llevarán la contraria por sistema."
+              ],
+              "correct_index": 0,
+              "explanation": "Sin diferencias reales de punto de vista, el equipo rojo es solo un eco."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «El equipo rojo: alguien que intente demostrar que te equivocas».",
               "question": "¿Para qué sirve «El equipo rojo: alguien que intente demostrar que te equivocas»?",
               "options": [
@@ -9890,66 +9917,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «¿Cuánto de seguro estás? Ponle un número» y de «Patrones en la rutina».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «El equipo rojo: alguien que intente demostrar que te equivocas» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Hacer un equipo rojo «de mentira» con gente que piensa como tú: solo confirma lo que ya crees.",
-                "Si no tienes a nadie, hazlo tú: 10 minutos escribiendo «por qué estoy equivocado» con la mayor fuerza posible.",
-                "Pide a una persona que piense distinto que te dé el mejor argumento en contra. Tú solo escuchas y apuntas; prohibido defenderte."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «El equipo rojo: alguien que intente demostrar que te equivocas» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «El equipo rojo: alguien que intente demostrar que te equivocas»?",
-              "options": [
-                "Lo sorprendente: el equipo rojo sabía menos del tema, pero seguía encontrando cosas que el equipo principal había pasado por alto. No eran más listos: miraban en la otra dirección.",
-                "La regla del umbral. Actúa cuando la probabilidad de que algo sea cierto supere este número: lo que cuesta actuar si al final no hacía falta, dividido entre ese coste más el daño que evitas si sí hacía falta.",
-                "Pensar sobre cómo piensas (metacognición) es el control de calidad de la mente. Los buenos analistas de inteligencia no se preguntan solo «¿qué creo?», sino «¿por qué lo creo?»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «¿Cuándo es suficiente? Umbrales para decidir» y de «Conócete y dirige tu mente».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «El equipo rojo: alguien que intente demostrar que te equivocas».",
-              "question": "¿Cuándo se utiliza «El equipo rojo: alguien que intente demostrar que te equivocas»?",
-              "options": [
-                "Antes de una decisión importante o cuando estás muy seguro.",
-                "Para planificar, revisar tus errores y mantener la calma.",
-                "En negociaciones, conflictos, equipos y al poner objetivos."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Conócete y dirige tu mente» y de «Teoría de juegos: lee los incentivos del otro».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «El equipo rojo: alguien que intente demostrar que te equivocas».",
-              "question": "¿Qué paso forma parte de la misión de «El equipo rojo: alguien que intente demostrar que te equivocas»?",
-              "options": [
-                "Elige una conclusión tuya sobre alguien o algo importante. Escríbela en una línea.",
-                "Comprueba los tiempos de viaje reales y datos externos (clima, cierres, registros).",
-                "Anota una cosa que acertaste (para repetirla) y una que fallaste (para cambiarla)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «¿Cuadran los tiempos?» y de «Repasa tus lecturas: el hábito que evita repetir errores».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «El equipo rojo: alguien que intente demostrar que te equivocas» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «El equipo rojo: alguien que intente demostrar que te equivocas»?",
-              "options": [
-                "Cuando llevas tiempo con una idea, tu cabeza clasifica como «sin importancia» lo que no encaja, antes de que te des cuenta. No lo escondes: simplemente deja de verse.",
-                "El motivo de fondo casi nunca es uno solo, y el dinero no suele ser el primero. Según el cerebro, al principio pesa más sentirse importante, respetado o necesario.",
-                "Somos malos jueces de nosotros mismos. Quien sabe poco de algo suele creer que sabe bastante (el efecto Dunning-Kruger, aunque su tamaño se discute)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Qué mueve a cada persona: MICE y el miedo de fondo» y de «Conócete y dirige tu mente».",
               "review": true
             }
           ],
@@ -10030,6 +9997,61 @@
               "explanation": "Es la prueba de L: información distinta para cada sospechoso. Úsala solo con datos inofensivos."
             },
             {
+              "scenario": "Crees que alguien de tu familia lee tu diario a escondidas.",
+              "question": "¿Qué prueba discreta y respetuosa puedes hacer?",
+              "options": [
+                "Escribir un detalle inventado e inofensivo (por ejemplo, un plan falso de fin de semana) y ver si alguien lo menciona.",
+                "Acusar a todos en la cena.",
+                "Leer tú los mensajes de todos para averiguarlo."
+              ],
+              "correct_index": 0,
+              "explanation": "Una prueba con información controlada da un hecho objetivo sin acusar a nadie ni invadir su intimidad."
+            },
+            {
+              "scenario": "Diseñas una prueba para saber quién filtra información en tu equipo, pero la haces tan rara que todos notan que pasa algo.",
+              "question": "¿Qué ha fallado?",
+              "options": [
+                "Que no fue natural: quien se siente vigilado cambia su forma de actuar y la prueba ya no vale.",
+                "Nada: lo importante es que sepan que vigilas.",
+                "Que no la hiciste más exagerada."
+              ],
+              "correct_index": 0,
+              "explanation": "La clave es que sea natural. Si se nota, contamina lo que quieres medir."
+            },
+            {
+              "scenario": "Sospechas que un vendedor de segunda mano te dice lo que quieres oír. Le preguntas por un detalle que tú ya conoces (el año del modelo).",
+              "question": "¿Para qué sirve esa pregunta?",
+              "options": [
+                "Para comprobar si responde con datos reales o inventa: ya conoces la respuesta.",
+                "Para presumir de lo que sabes.",
+                "No sirve para nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Preguntar algo cuya respuesta conoces es una prueba discreta de fiabilidad."
+            },
+            {
+              "scenario": "Has descubierto con una prueba discreta qué compañero filtraba la información.",
+              "question": "¿Cuál es el siguiente paso ético?",
+              "options": [
+                "Hablar con él o con la persona responsable con los hechos, sin humillarle en público.",
+                "Contarlo a todo el equipo para que le den la espalda.",
+                "Tenderle más trampas para castigarle."
+              ],
+              "correct_index": 0,
+              "explanation": "La prueba sirve para conocer la verdad, no para vengarse. Los hechos se tratan con discreción."
+            },
+            {
+              "scenario": "Quieres saber si tu hijo de verdad ha leído el libro que dice haber terminado.",
+              "question": "¿Qué haces sin acusarle?",
+              "options": [
+                "Le preguntas con curiosidad por un momento concreto del libro («¿qué te pareció el final?»).",
+                "Le dices que sabes que miente.",
+                "Le obligas a hacer un examen escrito."
+              ],
+              "correct_index": 0,
+              "explanation": "Una pregunta natural y concreta revela si sabe la verdad, sin ponerle a la defensiva."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Pruebas discretas».",
               "question": "¿Para qué sirve «Pruebas discretas»?",
               "options": [
@@ -10051,66 +10073,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Reduce las opciones paso a paso» y de «Piensa varias jugadas adelante».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Pruebas discretas» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Pruebas discretas»?",
-              "options": [
-                "Si das un dato un poco distinto a cada persona, o haces un comentario casual, solo quien sabe la verdad reaccionará.",
-                "Una historia inventada cuida lo grande pero olvida los tiempos. Ej.: cruzar la ciudad en 10 minutos en hora punta.",
-                "Pensar en primer orden es ver solo el efecto inmediato. Pensar en segundo orden es preguntarse «¿y después qué?»."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «¿Cuadran los tiempos?» y de «Piensa varias jugadas adelante».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Pruebas discretas».",
-              "question": "¿Cuándo se utiliza «Pruebas discretas»?",
-              "options": [
-                "Cuando sospechas de una filtración o quieres saber por dónde se mueve un dato.",
-                "En entrevistas, negociaciones y conversaciones donde quieres más información.",
-                "Con personas cercanas, en el trabajo o al analizar comportamientos en el tiempo."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «El poder del silencio» y de «Patrones en la rutina».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Pruebas discretas».",
-              "question": "¿Qué paso forma parte de la misión de «Pruebas discretas»?",
-              "options": [
-                "Decide qué quieres comprobar sin acusar a nadie.",
-                "Pregúntate: «si me equivoco, ¿qué debería ver?».",
-                "Mira cómo entra antes de cruzar la mirada con él."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Intenta demostrar que te equivocas» y de «Los primeros segundos al entrar».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Pruebas discretas» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Pruebas discretas»?",
-              "options": [
-                "La clave es que sea natural: quien se siente vigilado cambia su forma de actuar.",
-                "Nunca sospeches de alguien por su aspecto antes de reducir las opciones con hechos.",
-                "Si dejas tu ego a un lado, podrás observar con calma sin interrumpir."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Reduce las opciones paso a paso» y de «El poder del silencio».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Pruebas discretas» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Pruebas discretas»?",
-              "options": [
-                "Práctica de contrainteligencia (la «trampa del canario»); el caso de Midway (1942).",
-                "Código del Almirantazgo (OTAN), Wineburg y McGrew (2017) y Mike Caulfield (SIFT).",
-                "Karl Popper, «La lógica de la investigación científica» (1934); Peter Wason (1960)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Higiene de la información: califica la fuente y el dato» y de «Intenta demostrar que te equivocas».",
               "review": true
             }
           ],
@@ -10186,6 +10148,61 @@
               "explanation": "Lo que hay antes de la máscara es el estado real; no sabes la causa, pero sabes que hay algo."
             },
             {
+              "scenario": "Llegas pronto a una cena y ves entrar al anfitrión desde la cocina, suspirando con los hombros caídos; al verte, sonríe ampliamente.",
+              "question": "¿Qué te dicen esos primeros segundos?",
+              "options": [
+                "Que probablemente está cansado o agobiado con la cena; puedes ofrecerte a ayudar.",
+                "Que no quería que vinieras.",
+                "Nada: la sonrisa es lo que cuenta."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo que se ve antes de la máscara social muestra el estado real. Úsalo para ayudar."
+            },
+            {
+              "scenario": "Un candidato espera la entrevista en la recepción, encorvado y mirando el móvil sin parar. Cuando le llaman, se levanta muy recto y sonriente.",
+              "question": "¿Cómo lo interpretas?",
+              "options": [
+                "Estaba nervioso y activó su versión de entrevista: normal y humano, no una señal negativa.",
+                "Que es falso y no deberías contratarlo.",
+                "Que está muy seguro de sí mismo."
+              ],
+              "correct_index": 0,
+              "explanation": "El ajuste al sentirse observado es normal. Lo que importa es leer el estado real y ayudarle a relajarse."
+            },
+            {
+              "scenario": "Entras en la sala de profesores y la conversación se corta de golpe cuando te ven. Todos sonríen.",
+              "question": "¿Qué haces con esa observación?",
+              "options": [
+                "La anotas como un cambio provocado por tu llegada y mantienes varias explicaciones (hablaban de ti, de algo privado, de una sorpresa).",
+                "Concluyes que te critican.",
+                "La ignoras: no significa nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Junta la entrada (Sherlock), el ajuste (Jane) y varias explicaciones (L)."
+            },
+            {
+              "scenario": "Quieres saber de verdad cómo llega tu pareja del trabajo.",
+              "question": "¿Cuándo miras?",
+              "options": [
+                "En los primeros segundos, cuando entra por la puerta, antes de que se recomponga para saludarte.",
+                "Después de la cena, cuando ya está relajada.",
+                "Solo cuando te cuente cómo le ha ido."
+              ],
+              "correct_index": 0,
+              "explanation": "Los primeros segundos muestran el estado real. Luego llega la cara social."
+            },
+            {
+              "scenario": "Entras en un bar y ves a un amigo solo en la barra, con la mirada perdida y moviendo el vaso. Al verte, levanta la mano con energía.",
+              "question": "¿Qué es lo más prudente?",
+              "options": [
+                "Saludarle con normalidad y, en algún momento tranquilo, preguntarle cómo está de verdad.",
+                "Decirle nada más llegar: «te he visto triste».",
+                "Dar por hecho que está bien porque te ha saludado con energía."
+              ],
+              "correct_index": 0,
+              "explanation": "Los primeros segundos dan una pista. Se usa con tacto, no para exponer a nadie."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Los primeros segundos al entrar».",
               "question": "¿Para qué sirve «Los primeros segundos al entrar»?",
               "options": [
@@ -10207,66 +10224,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «¿Cuadran los tiempos?» y de «Repasa tus lecturas: el hábito que evita repetir errores».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Los primeros segundos al entrar» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Los primeros segundos al entrar»?",
-              "options": [
-                "Cuando nota que lo miran, se acomoda: endereza la espalda, se toca el pelo o la ropa, o cambia el paso.",
-                "Así deciden los bomberos. Gary Klein estudió a jefes de bomberos que decían tener un «sexto sentido».",
-                "El código del Almirantazgo (lo usan la OTAN y muchas policías) califica dos cosas POR SEPARADO."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Reconocer patrones como un experto» y de «Higiene de la información: califica la fuente y el dato».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Los primeros segundos al entrar».",
-              "question": "¿Cuándo se utiliza «Los primeros segundos al entrar»?",
-              "options": [
-                "Al llegar a una reunión, una casa o cualquier sitio con gente.",
-                "En negociaciones, conflictos, equipos y al poner objetivos.",
-                "Con noticias, rumores, chismes, mensajes reenviados e informes."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Teoría de juegos: lee los incentivos del otro» y de «Higiene de la información: califica la fuente y el dato».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Los primeros segundos al entrar».",
-              "question": "¿Qué paso forma parte de la misión de «Los primeros segundos al entrar»?",
-              "options": [
-                "Mira cómo entra antes de cruzar la mirada con él.",
-                "Pregúntate: «si me equivoco, ¿qué debería ver?».",
-                "Ordena en tu cabeza cada cosa que cuenta, con su hora."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Intenta demostrar que te equivocas» y de «¿Cuadran los tiempos?».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Los primeros segundos al entrar» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Los primeros segundos al entrar»?",
-              "options": [
-                "Junta la entrada (Sherlock), ese pequeño ajuste (Jane) y varias explicaciones (L) y tendrás un método completo.",
-                "Las preguntas: ¿qué esperaba que pasara?, ¿qué pasó de verdad?, ¿por qué hubo diferencia?, ¿qué repito y qué cambio?",
-                "Paso 2: para cada dato, pregúntate a cuál de ellas contradice. Un dato que encaja con todas no sirve para decidir."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Repasa tus lecturas: el hábito que evita repetir errores» y de «Enfrenta varias explicaciones».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Los primeros segundos al entrar» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Los primeros segundos al entrar»?",
-              "options": [
-                "Evy Poumpouras (Servicio Secreto).",
-                "Equipos rojos de la CIA y del ejército de EE. UU.",
-                "Sun Tzu, John Boyd (ciclo OODA) y Thomas Schelling."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «El equipo rojo: alguien que intente demostrar que te equivocas» y de «Estrategia: el porqué, el cómo y el cuándo».",
               "review": true
             }
           ],
@@ -10342,6 +10299,61 @@
               "explanation": "El silencio incomoda y la gente lo llena hablando. Es una de las herramientas más simples y potentes."
             },
             {
+              "scenario": "Le preguntas a tu hijo cómo le ha ido el examen. Dice «bien» y se queda mirando el plato.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Te quedas unos segundos en silencio tranquilo, sin presionar: a menudo sigue hablando y cuenta más.",
+                "Le acribillas a preguntas para que hable.",
+                "Cambias de tema enseguida."
+              ],
+              "correct_index": 0,
+              "explanation": "El silencio tranquilo invita a ampliar la respuesta. La presión hace que se cierre."
+            },
+            {
+              "scenario": "En una entrevista de trabajo, el candidato explica por qué dejó su último empleo con una respuesta corta y ensayada.",
+              "question": "¿Cómo usas el silencio?",
+              "options": [
+                "Asientes y esperas 3 o 4 segundos con calma; muchas veces añade el motivo real.",
+                "Pasas rápido a la siguiente pregunta.",
+                "Le dices que su respuesta suena ensayada."
+              ],
+              "correct_index": 0,
+              "explanation": "Tras la respuesta, unos segundos de silencio sin tensión dan espacio a lo que no tenía pensado decir."
+            },
+            {
+              "scenario": "Un amigo te dice «estoy tranquilo, de verdad», pero tiene los hombros tensos y respira corto.",
+              "question": "¿Qué te dice el desajuste?",
+              "options": [
+                "Que las palabras y el cuerpo no encajan: probablemente está más preocupado de lo que dice. Le das espacio para hablar.",
+                "Que miente y hay que decírselo.",
+                "Nada: lo que cuenta es lo que dice."
+              ],
+              "correct_index": 0,
+              "explanation": "Fíjate cuando las palabras no encajan con el cuerpo. Es una señal para escuchar más, no para acusar."
+            },
+            {
+              "scenario": "Durante un silencio en una conversación tensa sientes la urgencia de rellenarlo con un comentario.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Dejas tu ego a un lado y aguantas el silencio con calma: la incomodidad la resolverá el otro.",
+                "Lo rompes con una broma para aliviar la tensión.",
+                "Explicas de nuevo tu pregunta."
+              ],
+              "correct_index": 0,
+              "explanation": "Quien rellena el silencio suele ser quien suelta información. Si eres tú, la pierdes."
+            },
+            {
+              "scenario": "Negocias el precio de una reforma. El presupuesto que te dan te parece alto y no dices nada durante unos segundos, mirando el papel.",
+              "question": "¿Qué suele pasar?",
+              "options": [
+                "Que el otro empiece a justificar el precio o a ofrecer algún ajuste para llenar el silencio.",
+                "Que suba el precio.",
+                "Que se vaya ofendido."
+              ],
+              "correct_index": 0,
+              "explanation": "El silencio tranquilo es una herramienta clásica de negociación: deja que el otro mueva ficha."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «El poder del silencio».",
               "question": "¿Para qué sirve «El poder del silencio»?",
               "options": [
@@ -10363,66 +10375,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «El equipo rojo: alguien que intente demostrar que te equivocas» y de «¿Cuadran los tiempos?».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «El poder del silencio» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «El poder del silencio»?",
-              "options": [
-                "Fíjate cuando las palabras no encajan con el cuerpo: dice «estoy tranquilo» pero tiene los hombros tensos y respira corto.",
-                "Señales de cambio: pasa de mensajes relajados a muy formales o muy cortos, o escribe 3 párrafos para una excusa simple.",
-                "Si cruzas 2 o 3 datos reales (quién tenía acceso, a qué hora, quién gana algo), descartas casi todas las opciones sin interrogar a nadie."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Leer chats, correos y videollamadas» y de «Reduce las opciones paso a paso».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «El poder del silencio».",
-              "question": "¿Cuándo se utiliza «El poder del silencio»?",
-              "options": [
-                "En entrevistas, negociaciones y conversaciones donde quieres más información.",
-                "Con personas cercanas, en el trabajo o al analizar comportamientos en el tiempo.",
-                "Siempre que tengas que interpretar algo incierto: personas, noticias, decisiones."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Patrones en la rutina» y de «Nunca te quedes con una sola explicación».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «El poder del silencio».",
-              "question": "¿Qué paso forma parte de la misión de «El poder del silencio»?",
-              "options": [
-                "Haz una pregunta abierta y calla del todo cuando termine de responder.",
-                "Si alguien parece demasiado quieto o tranquilo, mira sus manos y sus pies.",
-                "Para cada una, piensa tu siguiente paso y su consecuencia («¿y después qué?»)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Intenta demostrar que te equivocas» y de «Piensa varias jugadas adelante».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «El poder del silencio» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «El poder del silencio»?",
-              "options": [
-                "Si dejas tu ego a un lado, podrás observar con calma sin interrumpir.",
-                "Encontrar algo imposible en el tiempo vale más que 10 gestos de nervios.",
-                "La clave es que sea natural: quien se siente vigilado cambia su forma de actuar."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «¿Cuadran los tiempos?» y de «Pruebas discretas».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «El poder del silencio» en su fuente original.",
-              "question": "¿De quién o de dónde viene «El poder del silencio»?",
-              "options": [
-                "Técnicas de entrevista e interrogatorio; Chris Voss (FBI).",
-                "Ajedrez y teoría de juegos (pensamiento de segundo orden).",
-                "Análisis de puntos únicos de fallo; análisis de inteligencia."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Piensa varias jugadas adelante» y de «¿Qué tiene que salir bien? Los puntos débiles ocultos».",
               "review": true
             }
           ],
@@ -10498,6 +10450,61 @@
               "explanation": "Busca lo que rompería tu idea. Si buscas solo lo que la confirma, siempre lo encontrarás."
             },
             {
+              "scenario": "Crees que tu compañero de piso se come tu comida. Te preguntas: «¿Qué dato demostraría que NO es él?».",
+              "question": "¿Qué compruebas?",
+              "options": [
+                "Si la comida desaparece también los días que él está de viaje: si es así, tu teoría cae.",
+                "Cuántas veces le ves comer en la cocina.",
+                "Si a él le gusta esa comida."
+              ],
+              "correct_index": 0,
+              "explanation": "Busca el dato que destruiría tu teoría. Si sobrevive, gana peso de verdad."
+            },
+            {
+              "scenario": "Estás convencido de que tus plantas crecen mejor con música. Solo has mirado las que tienen música.",
+              "question": "¿Cómo pones a prueba tu idea?",
+              "options": [
+                "Pones plantas iguales, con la misma luz y riego, sin música, y comparas.",
+                "Pones más música para ver si crecen más.",
+                "Preguntas a otros que creen lo mismo."
+              ],
+              "correct_index": 0,
+              "explanation": "Sin comparar con el caso contrario, solo ves lo que te da la razón."
+            },
+            {
+              "scenario": "Un cliente se rasca la nariz justo cuando le preguntas por el presupuesto.",
+              "question": "¿Qué te dice ese gesto?",
+              "options": [
+                "Solo que ese momento puede importar: no prueba nada, pero merece una pregunta más.",
+                "Que miente sobre el presupuesto.",
+                "Que no tiene dinero."
+              ],
+              "correct_index": 0,
+              "explanation": "Que un gesto coincida con una pregunta no prueba nada. Te dice dónde mirar."
+            },
+            {
+              "scenario": "Piensas que tu jefa te tiene manía porque te corrige mucho los informes.",
+              "question": "¿Qué pregunta te haces para falsar tu idea?",
+              "options": [
+                "«Si no me tuviera manía, ¿qué vería?»: compruebas si corrige igual los informes de los demás.",
+                "«¿Qué más cosas hace que demuestren su manía?».",
+                "«¿Quién más piensa que me tiene manía?»."
+              ],
+              "correct_index": 0,
+              "explanation": "Comparar con cómo trata a los demás te protege de ver solo lo que confirma tu idea."
+            },
+            {
+              "scenario": "En una reunión tensa, un directivo sonríe fijo y no parpadea, pero mueve el pie sin parar bajo la mesa.",
+              "question": "¿Dónde se escapa la tensión?",
+              "options": [
+                "Por la parte que no vigila: los pies. La cara la controla; el resto del cuerpo, menos.",
+                "Por ningún sitio: está tranquilo.",
+                "Por la sonrisa, que es auténtica."
+              ],
+              "correct_index": 0,
+              "explanation": "Quien sabe que lo miran controla la cara, pero los nervios salen por dedos, pies o respiración."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Intenta demostrar que te equivocas».",
               "question": "¿Para qué sirve «Intenta demostrar que te equivocas»?",
               "options": [
@@ -10519,66 +10526,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Reconocer patrones como un experto» y de «Los primeros segundos al entrar».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Intenta demostrar que te equivocas» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Intenta demostrar que te equivocas»?",
-              "options": [
-                "Quien sabe que lo miran finge calma con la mirada fija y el cuerpo rígido, pero los nervios se escapan por donde no vigila: dedos, pies o respiración.",
-                "Cada eslabón es un riesgo escondido: un negocio depende de clientes, proveedores, dinero y tecnología; una relación depende de confianza y comunicación.",
-                "El ciclo OODA de John Boyd, piloto de caza: Observar, Orientarse (interpretar con tu experiencia y tus modelos), Decidir y Actuar, una y otra vez."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «¿Qué tiene que salir bien? Los puntos débiles ocultos» y de «Estrategia: el porqué, el cómo y el cuándo».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Intenta demostrar que te equivocas».",
-              "question": "¿Cuándo se utiliza «Intenta demostrar que te equivocas»?",
-              "options": [
-                "Cuando ya tienes una explicación favorita.",
-                "Antes de decir o hacer algo con consecuencias.",
-                "Al revisar planes, coartadas o sistemas."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Piensa varias jugadas adelante» y de «¿Qué tiene que salir bien? Los puntos débiles ocultos».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Intenta demostrar que te equivocas».",
-              "question": "¿Qué paso forma parte de la misión de «Intenta demostrar que te equivocas»?",
-              "options": [
-                "Pregúntate: «si me equivoco, ¿qué debería ver?».",
-                "Decide qué quieres comprobar sin acusar a nadie.",
-                "Mira cómo entra antes de cruzar la mirada con él."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Pruebas discretas» y de «Los primeros segundos al entrar».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Intenta demostrar que te equivocas» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Intenta demostrar que te equivocas»?",
-              "options": [
-                "Que un gesto pase a la vez que una pregunta no prueba nada. Solo te dice que ese momento importa.",
-                "Pregunta siempre por el ACCESO: ¿cómo puede saber eso? ¿Lo vio, lo oyó de quien lo vio, o lo deduce?",
-                "A quien tiene mucho ego le molesta que lo subestimen o que otro se lleve el mérito; ahí suele equivocarse."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Higiene de la información: califica la fuente y el dato» y de «Qué necesita su ego».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Intenta demostrar que te equivocas» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Intenta demostrar que te equivocas»?",
-              "options": [
-                "Karl Popper, «La lógica de la investigación científica» (1934); Peter Wason (1960).",
-                "Práctica de contrainteligencia (la «trampa del canario»); el caso de Midway (1942).",
-                "Green y Swets (detección de señales, 1966), Jeff Bezos y Annie Duke («Quit», 2022)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Pruebas discretas» y de «¿Cuándo es suficiente? Umbrales para decidir».",
               "review": true
             }
           ],
@@ -10645,6 +10592,61 @@
               "explanation": "Pensar al revés es el antídoto contra la certeza rápida."
             },
             {
+              "scenario": "Vas a organizar la boda de tu hermana y todo parece estar atado.",
+              "question": "¿Cómo aplicas el pre-mortem?",
+              "options": [
+                "Imaginas que el día fue un desastre y te preguntas por qué: lluvia, retrasos del catering, un proveedor que no llega… y preparas un plan B.",
+                "Piensas solo en lo bonito que va a salir.",
+                "Te angustias pensando en todo lo que puede fallar y no haces nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Imaginar que ya salió mal saca errores que antes no veías. Sirve para preparar, no para paralizarse."
+            },
+            {
+              "scenario": "Te ofrecen por teléfono una inversión «sin riesgo» con un 20 % de beneficio al mes.",
+              "question": "¿Qué te preguntas pensando al revés?",
+              "options": [
+                "«Si alguien quisiera engañarme, ¿cómo lo haría?»: justo así, con prisas, promesas altas y sin riesgo.",
+                "«¿Cuánto dinero puedo invertir?».",
+                "«¿Qué haré con las ganancias?»."
+              ],
+              "correct_index": 0,
+              "explanation": "Pensar como el estafador te muestra dónde está la trampa."
+            },
+            {
+              "scenario": "Sospechas que un empleado inventa horas extra.",
+              "question": "¿Dónde buscas, pensando como él?",
+              "options": [
+                "En lo que yo cuidaría si quisiera inventarlas: los días sin control de entrada y las tareas que nadie comprueba.",
+                "En sus redes sociales.",
+                "En todo lo que hace, sin un criterio."
+              ],
+              "correct_index": 0,
+              "explanation": "Ponerte en su lugar te dice dónde buscar: L lo hace con Kira."
+            },
+            {
+              "scenario": "Vas a presentar un proyecto a la dirección y crees que es perfecto.",
+              "question": "¿Qué pregunta te prepara mejor?",
+              "options": [
+                "«¿Cuáles son las tres razones por las que podrían rechazarlo?», y preparas una respuesta para cada una.",
+                "«¿Cómo puedo hacer las diapositivas más bonitas?».",
+                "«¿Quién se llevará el mérito?»."
+              ],
+              "correct_index": 0,
+              "explanation": "Los estrategas empiezan al revés: ¿cómo podría fallar esto?"
+            },
+            {
+              "scenario": "Has pensado en cómo actuaría tu competidor «si fuera tú», pero hace justo lo contrario.",
+              "question": "¿Qué error cometiste?",
+              "options": [
+                "Creer que el otro piensa exactamente como tú: tu versión era solo un punto de partida.",
+                "Ninguno: tu competidor actúa sin lógica.",
+                "No haber pensado en ello más tiempo."
+              ],
+              "correct_index": 0,
+              "explanation": "Ponerse en el lugar del otro incluye sus intereses y lo que sabe, no solo los tuyos."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Piensa al revés: ¿cómo podría salir mal?».",
               "question": "¿Para qué sirve «Piensa al revés: ¿cómo podría salir mal?»?",
               "options": [
@@ -10666,66 +10668,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Enfrenta varias explicaciones» y de «Pruebas discretas».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Piensa al revés: ¿cómo podría salir mal?» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Quedarte en el miedo: pensar en fallos sirve para preparar, no para paralizarte.",
-                "Busca justo ahí. Apunta en la Bitácora si encontraste algo.",
-                "Antes de una decisión importante, escribe 3 razones por las que podría salir mal."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Piensa al revés: ¿cómo podría salir mal?» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Piensa al revés: ¿cómo podría salir mal?»?",
-              "options": [
-                "Pre-mortem: imagina que ya te equivocaste y pregúntate por qué. Salen errores que antes no veías.",
-                "Cuando nota que lo miran, se acomoda: endereza la espalda, se toca el pelo o la ropa, o cambia el paso.",
-                "L empieza siempre por lo más probable y solo pasa a ideas raras cuando los datos lo obligan."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Los primeros segundos al entrar» y de «Primero lo más común».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Piensa al revés: ¿cómo podría salir mal?».",
-              "question": "¿Cuándo se utiliza «Piensa al revés: ¿cómo podría salir mal?»?",
-              "options": [
-                "Al planificar, investigar o antes de decidir.",
-                "Al revisar planes, coartadas o sistemas.",
-                "Antes de decir o hacer algo con consecuencias."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «¿Qué tiene que salir bien? Los puntos débiles ocultos» y de «Piensa varias jugadas adelante».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Piensa al revés: ¿cómo podría salir mal?».",
-              "question": "¿Qué paso forma parte de la misión de «Piensa al revés: ¿cómo podría salir mal?»?",
-              "options": [
-                "Antes de una decisión importante, escribe 3 razones por las que podría salir mal.",
-                "Para cada una, piensa tu siguiente paso y su consecuencia («¿y después qué?»).",
-                "Comprueba los tiempos de viaje reales y datos externos (clima, cierres, registros)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Piensa varias jugadas adelante» y de «¿Cuadran los tiempos?».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Piensa al revés: ¿cómo podría salir mal?» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Piensa al revés: ¿cómo podría salir mal?»?",
-              "options": [
-                "L lo hace con Kira: se pone en su lugar y piensa qué haría él para no ser descubierto. Así sabe dónde buscar.",
-                "Junta la entrada (Sherlock), ese pequeño ajuste (Jane) y varias explicaciones (L) y tendrás un método completo.",
-                "En videollamada mira hombros, cuello y parpadeo, si mira a otra ventana a menudo y si cambia su respiración."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Los primeros segundos al entrar» y de «Leer chats, correos y videollamadas».",
               "review": true
             }
           ],
@@ -10798,6 +10740,61 @@
               "explanation": "Los efectos de segundo y tercer orden suelen pesar más que el primero."
             },
             {
+              "scenario": "Organizas un viaje en grupo con vuelos, hotel y una excursión que ya está pagada.",
+              "question": "¿Qué te preguntas al estilo analista?",
+              "options": [
+                "«¿Qué tiene que salir bien para que todo funcione?» y buscas el eslabón del que depende todo (por ejemplo, el vuelo de ida).",
+                "«¿Qué ropa llevo?».",
+                "«¿Cuántas fotos haré?»."
+              ],
+              "correct_index": 0,
+              "explanation": "Ver el plan como una cadena te muestra dónde está el riesgo escondido."
+            },
+            {
+              "scenario": "Toda la información de tu pequeño negocio está en el portátil de un solo empleado, que es el único que sabe la contraseña.",
+              "question": "¿Qué ves?",
+              "options": [
+                "Un punto único de fallo: si se pone enfermo o se va, todo se para. Hay que tener copias y accesos compartidos.",
+                "Una forma eficiente de trabajar.",
+                "Nada preocupante si lleva años funcionando."
+              ],
+              "correct_index": 0,
+              "explanation": "Si todo depende de una sola persona, el conjunto es frágil aunque funcione durante años."
+            },
+            {
+              "scenario": "Tu ciudad decide prohibir los coches en el centro. Ya pensaste en el primer efecto: menos tráfico.",
+              "question": "¿Qué te preguntas después?",
+              "options": [
+                "«¿Y después qué?»: más tráfico en las calles de alrededor, cambios en las tiendas del centro, más uso del transporte público…",
+                "Nada más: el efecto es menos tráfico.",
+                "Si te gusta la medida o no."
+              ],
+              "correct_index": 0,
+              "explanation": "Los efectos de segundo orden suelen ser los que sorprenden. Pregunta «¿y después qué?» dos veces."
+            },
+            {
+              "scenario": "Tu conclusión de que tu cuñado está enfadado se apoya en un único comentario seco que hizo en la comida.",
+              "question": "¿Qué le pasa a tu conclusión?",
+              "options": [
+                "Depende de una sola señal: es frágil. Busca otras señales antes de darlo por hecho.",
+                "Es sólida: un comentario seco es suficiente.",
+                "Es imposible saberlo, así que da igual."
+              ],
+              "correct_index": 0,
+              "explanation": "En la lectura de personas, una conclusión con una sola señal es un punto único de fallo."
+            },
+            {
+              "scenario": "Haces una lista de 50 posibles riesgos para tu mudanza y no avanzas con nada.",
+              "question": "¿Qué haces mejor?",
+              "options": [
+                "Quedarte con los 2 o 3 eslabones de los que más depende todo (el camión, las llaves, la fecha) y asegurar esos.",
+                "Seguir añadiendo riesgos hasta tenerlos todos.",
+                "Olvidarte de los riesgos."
+              ],
+              "correct_index": 0,
+              "explanation": "Buscar riesgos sin fin paraliza. Lo útil es encontrar los eslabones críticos."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «¿Qué tiene que salir bien? Los puntos débiles ocultos».",
               "question": "¿Para qué sirve «¿Qué tiene que salir bien? Los puntos débiles ocultos»?",
               "options": [
@@ -10819,66 +10816,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «El poder del silencio» y de «El equipo rojo: alguien que intente demostrar que te equivocas».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «¿Qué tiene que salir bien? Los puntos débiles ocultos» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Pensar solo en el primer efecto: los problemas grandes suelen venir en el segundo o tercer paso.",
-                "Revisa una lectura reciente de una persona: ¿se apoyaba en una sola señal? Busca dos más que la confirmen o la tumben.",
-                "Marca la que, si falla, lo tumba todo. Piensa un plan B solo para esa."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «¿Qué tiene que salir bien? Los puntos débiles ocultos» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «¿Qué tiene que salir bien? Los puntos débiles ocultos»?",
-              "options": [
-                "Cada eslabón es un riesgo escondido: un negocio depende de clientes, proveedores, dinero y tecnología; una relación depende de confianza y comunicación.",
-                "Quien sabe que lo miran finge calma con la mirada fija y el cuerpo rígido, pero los nervios se escapan por donde no vigila: dedos, pies o respiración.",
-                "Las rutinas dibujan a una persona: horarios, lugares y con quién se ve. No hace falta seguir a nadie: basta con notar lo que ya se repite."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Intenta demostrar que te equivocas» y de «Patrones en la rutina».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «¿Qué tiene que salir bien? Los puntos débiles ocultos».",
-              "question": "¿Cuándo se utiliza «¿Qué tiene que salir bien? Los puntos débiles ocultos»?",
-              "options": [
-                "Al revisar planes, coartadas o sistemas.",
-                "Cuando ya tienes una explicación favorita.",
-                "Al planificar, investigar o antes de decidir."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Intenta demostrar que te equivocas» y de «Piensa al revés: ¿cómo podría salir mal?».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «¿Qué tiene que salir bien? Los puntos débiles ocultos».",
-              "question": "¿Qué paso forma parte de la misión de «¿Qué tiene que salir bien? Los puntos débiles ocultos»?",
-              "options": [
-                "Elige un plan tuyo (un viaje, un proyecto). Escribe 5 cosas que tienen que salir bien para que funcione.",
-                "Quédate con la explicación con menos contradicciones y busca un dato nuevo que la ponga a prueba.",
-                "Antes de sacar una conclusión sobre alguien, imagina que te equivocaste: ¿qué se te escapó?"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Enfrenta varias explicaciones» y de «Piensa al revés: ¿cómo podría salir mal?».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «¿Qué tiene que salir bien? Los puntos débiles ocultos» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «¿Qué tiene que salir bien? Los puntos débiles ocultos»?",
-              "options": [
-                "Punto único de fallo: si todo depende de una sola persona, un solo cliente o una sola prueba, el conjunto es frágil aunque funcione bien durante años.",
-                "Listón bajo para protegerte, listón alto para acusar. El derecho lo sabe desde hace siglos: «más vale que escapen diez culpables que sufra un inocente»",
-                "El motivo de fondo casi nunca es uno solo, y el dinero no suele ser el primero. Según el cerebro, al principio pesa más sentirse importante, respetado o necesario."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «¿Cuándo es suficiente? Umbrales para decidir» y de «Qué mueve a cada persona: MICE y el miedo de fondo».",
               "review": true
             }
           ],
@@ -10959,6 +10896,61 @@
               "explanation": "En lo digital también hay un «normal». Lo que importa es el cambio: longitud, tiempo de respuesta y tono."
             },
             {
+              "scenario": "Tu jefe siempre empieza los correos con «¡Hola, equipo!» y emojis. Hoy escribe: «Buenos días. Necesito los informes antes de las 12».",
+              "question": "¿Qué te dice el cambio?",
+              "options": [
+                "Que algo ha cambiado (presión, prisa o un problema): conviene entregar a tiempo y quizá preguntar si todo va bien.",
+                "Que está enfadado contigo personalmente.",
+                "Nada: es solo un correo."
+              ],
+              "correct_index": 0,
+              "explanation": "En los mensajes también hay un «normal». Un cambio de tono es una señal, no una sentencia."
+            },
+            {
+              "scenario": "En una videollamada, un candidato mira a menudo hacia un lado de la pantalla y responde con frases muy pulidas.",
+              "question": "¿Qué hipótesis te planteas?",
+              "options": [
+                "Que quizá está leyendo notas o mirando otra ventana. Haces una pregunta inesperada y ves cómo responde.",
+                "Que tiene un problema en el cuello.",
+                "Que es muy bueno improvisando."
+              ],
+              "correct_index": 0,
+              "explanation": "En videollamada, mira adónde dirige la vista y si cambia la naturalidad. Compruébalo con una pregunta, no con una acusación."
+            },
+            {
+              "scenario": "Le pides a un amigo un pequeño favor por mensaje y te responde con tres párrafos explicando por qué no puede.",
+              "question": "¿Qué te sugiere?",
+              "options": [
+                "Que se siente incómodo o culpable por decir que no: la sobreexplicación suele ir con eso.",
+                "Que está muy ocupado.",
+                "Que le caes mal."
+              ],
+              "correct_index": 0,
+              "explanation": "Escribir mucho para una excusa sencilla es una señal de cambio respecto al mensaje corto habitual."
+            },
+            {
+              "scenario": "Tu madre siempre contesta con audios. Hoy solo responde con mensajes cortos de texto.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Lo notas como un cambio y le preguntas con naturalidad si está bien, sin dar nada por hecho (puede estar en un sitio con ruido).",
+                "Concluyes que está enfadada.",
+                "No le das importancia: no significa nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Cambio de canal es una señal. Hay explicaciones simples y otras que merecen una llamada."
+            },
+            {
+              "scenario": "Un compañero tarda horas en responder a tus mensajes, pero siempre ha sido así.",
+              "question": "¿Qué te dice su tardanza?",
+              "options": [
+                "Nada nuevo: es su forma normal. Solo importaría si cambiara.",
+                "Que te evita.",
+                "Que no le importa el trabajo."
+              ],
+              "correct_index": 0,
+              "explanation": "Sin conocer el normal de alguien no puedes leer un cambio. Lo habitual no es una señal."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Leer chats, correos y videollamadas».",
               "question": "¿Para qué sirve «Leer chats, correos y videollamadas»?",
               "options": [
@@ -10980,66 +10972,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «¿Cuadran los tiempos?» y de «Primero lo más común».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Leer chats, correos y videollamadas» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Leer chats, correos y videollamadas»?",
-              "options": [
-                "Señales de cambio: pasa de mensajes relajados a muy formales o muy cortos, o escribe 3 párrafos para una excusa simple.",
-                "La ley de Goodhart (Charles Goodhart, 1975): «cuando una medida se convierte en objetivo, deja de ser una buena medida».",
-                "Fíjate cuando las palabras no encajan con el cuerpo: dice «estoy tranquilo» pero tiene los hombros tensos y respira corto."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Teoría de juegos: lee los incentivos del otro» y de «El poder del silencio».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Leer chats, correos y videollamadas».",
-              "question": "¿Cuándo se utiliza «Leer chats, correos y videollamadas»?",
-              "options": [
-                "Cuando la comunicación es escrita o a distancia y algo cambia.",
-                "Al buscar la causa de un problema o entre varios sospechosos.",
-                "Al llegar a una reunión, una casa o cualquier sitio con gente."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Reduce las opciones paso a paso» y de «Los primeros segundos al entrar».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Leer chats, correos y videollamadas».",
-              "question": "¿Qué paso forma parte de la misión de «Leer chats, correos y videollamadas»?",
-              "options": [
-                "Compara el mensaje de hoy con sus últimos 10 mensajes normales.",
-                "Escribe qué esperabas leer en la persona y qué pasó de verdad.",
-                "No ataques de frente: plantea una duda suave sobre ese punto."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Repasa tus lecturas: el hábito que evita repetir errores» y de «Qué necesita su ego».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Leer chats, correos y videollamadas» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Leer chats, correos y videollamadas»?",
-              "options": [
-                "En videollamada mira hombros, cuello y parpadeo, si mira a otra ventana a menudo y si cambia su respiración.",
-                "L lo hace con Kira: se pone en su lugar y piensa qué haría él para no ser descubierto. Así sabe dónde buscar.",
-                "Pregunta siempre por el ACCESO: ¿cómo puede saber eso? ¿Lo vio, lo oyó de quien lo vio, o lo deduce?"
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Piensa al revés: ¿cómo podría salir mal?» y de «Higiene de la información: califica la fuente y el dato».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Leer chats, correos y videollamadas» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Leer chats, correos y videollamadas»?",
-              "options": [
-                "James Pennebaker, «The Secret Life of Pronouns» (2011).",
-                "Charlie Munger (inversión) y Gary Klein (premortem).",
-                "Ajedrez y teoría de juegos (pensamiento de segundo orden)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Piensa al revés: ¿cómo podría salir mal?» y de «Piensa varias jugadas adelante».",
               "review": true
             }
           ],
@@ -11114,6 +11046,61 @@
               "explanation": "Contrasta el relato con el mundo físico: distancias, horarios y recibos no mienten."
             },
             {
+              "scenario": "Tu hijo dice que estuvo estudiando en la biblioteca hasta las 20:00, pero la biblioteca cierra a las 18:00 los viernes.",
+              "question": "¿Qué tienes?",
+              "options": [
+                "Un dato objetivo que no encaja con su relato: le preguntas con calma dónde estuvo de 18:00 a 20:00.",
+                "Una prueba de que es un mentiroso.",
+                "Nada: no importa la hora."
+              ],
+              "correct_index": 0,
+              "explanation": "Comparar el relato con el mundo real (horarios) da datos más fiables que los gestos. Se usa para preguntar, no para condenar."
+            },
+            {
+              "scenario": "Un compañero dice que llegó tarde por un atasco en la autopista. Ese día la autopista estaba cerrada por obras y él no tiene coche.",
+              "question": "¿Qué detectas?",
+              "options": [
+                "Una contradicción con el mundo real: su relato no puede ser cierto tal como lo cuenta.",
+                "Una excusa normal.",
+                "Que tuvo muy mala suerte."
+              ],
+              "correct_index": 0,
+              "explanation": "Una historia inventada cuida lo grande pero olvida los detalles físicos."
+            },
+            {
+              "scenario": "Una tienda online dice que tu pedido «salió ayer», pero el número de seguimiento se creó hoy a las 9:00.",
+              "question": "¿Qué te dice?",
+              "options": [
+                "Que probablemente no salió ayer: el dato del sistema contradice lo que te dicen.",
+                "Que el sistema de seguimiento está mal.",
+                "Nada importante."
+              ],
+              "correct_index": 0,
+              "explanation": "Los registros objetivos (fechas, recibos, horas) valen más que una afirmación."
+            },
+            {
+              "scenario": "Un testigo dice que vio claramente la cara del conductor a las 21:30 de un día de diciembre, en una calle sin farolas.",
+              "question": "¿Qué compruebas?",
+              "options": [
+                "Si las condiciones físicas lo permitían: a esa hora de diciembre ya es de noche y sin luz es difícil ver una cara.",
+                "Si el testigo parece sincero.",
+                "Si el testigo tiene buena memoria en general."
+              ],
+              "correct_index": 0,
+              "explanation": "El clima, la luz y los horarios del mundo real ponen a prueba un relato mejor que los gestos."
+            },
+            {
+              "scenario": "Alguien dice que corrió 10 km en 25 minutos sin entrenar.",
+              "question": "¿Qué piensas?",
+              "options": [
+                "Que es casi imposible: es un ritmo de atleta de élite. Probablemente se confundió o exagera.",
+                "Que es un deportista nato.",
+                "Que es una marca normal."
+              ],
+              "correct_index": 0,
+              "explanation": "Algo imposible en tiempo vale más que diez gestos de nervios."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «¿Cuadran los tiempos?».",
               "question": "¿Para qué sirve «¿Cuadran los tiempos?»?",
               "options": [
@@ -11135,66 +11122,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Leer chats, correos y videollamadas» y de «Patrones en la rutina».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «¿Cuadran los tiempos?» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «¿Cuadran los tiempos?»?",
-              "options": [
-                "Una historia inventada cuida lo grande pero olvida los tiempos. Ej.: cruzar la ciudad en 10 minutos en hora punta.",
-                "Pensar en primer orden es ver solo el efecto inmediato. Pensar en segundo orden es preguntarse «¿y después qué?».",
-                "Señales de cambio: pasa de mensajes relajados a muy formales o muy cortos, o escribe 3 párrafos para una excusa simple."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Piensa varias jugadas adelante» y de «Leer chats, correos y videollamadas».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «¿Cuadran los tiempos?».",
-              "question": "¿Cuándo se utiliza «¿Cuadran los tiempos?»?",
-              "options": [
-                "Ante una coartada o una historia con tiempos y lugares.",
-                "Antes de una decisión importante o cuando estás muy seguro.",
-                "Antes de decidir, acusar o apostar por una conclusión."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «El equipo rojo: alguien que intente demostrar que te equivocas» y de «¿Cuánto de seguro estás? Ponle un número».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «¿Cuadran los tiempos?».",
-              "question": "¿Qué paso forma parte de la misión de «¿Cuadran los tiempos?»?",
-              "options": [
-                "Ordena en tu cabeza cada cosa que cuenta, con su hora.",
-                "Después de una conversación importante, abre la Bitácora.",
-                "Mira si reacciona de golpe para demostrar lo contrario."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Repasa tus lecturas: el hábito que evita repetir errores» y de «Qué necesita su ego».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «¿Cuadran los tiempos?» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «¿Cuadran los tiempos?»?",
-              "options": [
-                "Encontrar algo imposible en el tiempo vale más que 10 gestos de nervios.",
-                "La clave es que sea natural: quien se siente vigilado cambia su forma de actuar.",
-                "Si dejas tu ego a un lado, podrás observar con calma sin interrumpir."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Pruebas discretas» y de «El poder del silencio».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «¿Cuadran los tiempos?» en su fuente original.",
-              "question": "¿De quién o de dónde viene «¿Cuadran los tiempos?»?",
-              "options": [
-                "Aldert Vrij, «Detecting Lies and Deceit» (2008) e investigación policial.",
-                "Howard Gardner (inteligencia intrapersonal) y Gabriele Oettingen (WOOP).",
-                "Richards Heuer (CIA), «Psicología del análisis de inteligencia» (1999)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Conócete y dirige tu mente» y de «Enfrenta varias explicaciones».",
               "review": true
             }
           ],
@@ -11258,6 +11185,61 @@
               "explanation": "Si cambias varias cosas a la vez, nunca sabrás cuál era. Aislar variables es el método de L."
             },
             {
+              "scenario": "Te sale sarpullido en la piel desde que cambiaste de detergente, de crema y de champú la misma semana.",
+              "question": "¿Cómo averiguas la causa?",
+              "options": [
+                "Vuelves a lo de antes y reintroduces un producto cada vez, dejando unos días entre uno y otro.",
+                "Cambias los tres por otros productos nuevos.",
+                "Sigues con los tres para ver si te acostumbras."
+              ],
+              "correct_index": 0,
+              "explanation": "Cambiar una sola cosa cada vez aísla la variable."
+            },
+            {
+              "scenario": "Alguien se llevó un portátil de la oficina un sábado. Solo 6 personas tienen llave, y de esas, 4 estaban de viaje ese fin de semana.",
+              "question": "¿Qué has conseguido?",
+              "options": [
+                "Reducir la lista a 2 personas con hechos, sin acusar ni interrogar a nadie.",
+                "Saber quién fue.",
+                "Nada: hay que interrogar a todos."
+              ],
+              "correct_index": 0,
+              "explanation": "Cruzar 2 o 3 datos reales (acceso, horario) reduce las opciones sin sospechar de todos."
+            },
+            {
+              "scenario": "En un hotel, alguien deja una nota anónima de queja. Un compañero dice que fue «el huésped raro de la 204».",
+              "question": "¿Qué haces antes de sospechar de nadie?",
+              "options": [
+                "Reducir opciones con hechos: quién estaba en el hotel a esa hora, quién pasó por recepción, qué letra tiene la nota.",
+                "Ir a preguntar al de la 204.",
+                "Dar por hecho que fue él por su aspecto."
+              ],
+              "correct_index": 0,
+              "explanation": "Nunca sospeches por el aspecto antes de reducir las opciones con hechos."
+            },
+            {
+              "scenario": "Tu wifi se corta cada noche hacia las 21:00.",
+              "question": "¿Qué dato te ayuda a aislar la causa?",
+              "options": [
+                "Ver qué cambia a esa hora: quién se conecta, qué aparato se enciende (por ejemplo, el microondas) y si pasa en todas las habitaciones.",
+                "Cambiar de compañía de internet.",
+                "Reiniciar el router cada hora."
+              ],
+              "correct_index": 0,
+              "explanation": "Cruzar el momento con lo que cambia en ese momento aísla la variable."
+            },
+            {
+              "scenario": "Un pastel te sale seco. Cambiaste el horno, la harina y el tiempo de cocción respecto a la receta original.",
+              "question": "¿Qué harás la próxima vez?",
+              "options": [
+                "Repetir la receta cambiando solo una de las tres cosas para saber cuál fue la causa.",
+                "Cambiar las tres cosas otra vez.",
+                "Cambiar de receta."
+              ],
+              "correct_index": 0,
+              "explanation": "Con varias variables cambiadas a la vez no sabes cuál influye. De una en una, sí."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Reduce las opciones paso a paso».",
               "question": "¿Para qué sirve «Reduce las opciones paso a paso»?",
               "options": [
@@ -11279,66 +11261,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Enfrenta varias explicaciones» y de «Pruebas discretas».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Reduce las opciones paso a paso» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Reduce las opciones paso a paso»?",
-              "options": [
-                "Si cruzas 2 o 3 datos reales (quién tenía acceso, a qué hora, quién gana algo), descartas casi todas las opciones sin interrogar a nadie.",
-                "Las rutinas dibujan a una persona: horarios, lugares y con quién se ve. No hace falta seguir a nadie: basta con notar lo que ya se repite.",
-                "Cada eslabón es un riesgo escondido: un negocio depende de clientes, proveedores, dinero y tecnología; una relación depende de confianza y comunicación."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Patrones en la rutina» y de «¿Qué tiene que salir bien? Los puntos débiles ocultos».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Reduce las opciones paso a paso».",
-              "question": "¿Cuándo se utiliza «Reduce las opciones paso a paso»?",
-              "options": [
-                "Al buscar la causa de un problema o entre varios sospechosos.",
-                "En proyectos, negociaciones, conflictos y decisiones a largo plazo.",
-                "Al llegar a una reunión, una casa o cualquier sitio con gente."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Estrategia: el porqué, el cómo y el cuándo» y de «Los primeros segundos al entrar».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Reduce las opciones paso a paso».",
-              "question": "¿Qué paso forma parte de la misión de «Reduce las opciones paso a paso»?",
-              "options": [
-                "Haz la lista completa de posibilidades (por ejemplo, 10 personas o 5 causas).",
-                "En videollamada, fíjate si mira a otro punto justo al dar cifras o excusas.",
-                "Antes de una decisión importante, escribe 3 razones por las que podría salir mal."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Leer chats, correos y videollamadas» y de «Piensa al revés: ¿cómo podría salir mal?».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Reduce las opciones paso a paso» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Reduce las opciones paso a paso»?",
-              "options": [
-                "Nunca sospeches de alguien por su aspecto antes de reducir las opciones con hechos.",
-                "La clave es que sea natural: quien se siente vigilado cambia su forma de actuar.",
-                "L lo hace con Kira: se pone en su lugar y piensa qué haría él para no ser descubierto. Así sabe dónde buscar."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Pruebas discretas» y de «Piensa al revés: ¿cómo podría salir mal?».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Reduce las opciones paso a paso» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Reduce las opciones paso a paso»?",
-              "options": [
-                "John Stuart Mill (método de la diferencia, 1843) y el método científico.",
-                "Richards Heuer (CIA), «Psicología del análisis de inteligencia» (1999).",
-                "Aldert Vrij, «Detecting Lies and Deceit» (2008) e investigación policial."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Enfrenta varias explicaciones» y de «¿Cuadran los tiempos?».",
               "review": true
             }
           ],
@@ -11404,6 +11326,61 @@
               "explanation": "Si tú puedes leer los patrones de otros, otros pueden leer los tuyos. Romper un poco tu rutina es una protección sencilla."
             },
             {
+              "scenario": "Tu vecina mayor sale a pasear todos los días a las 10:00 con su perro. Hoy son las 13:00 y no la has visto.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Notas el cambio en su rutina y llamas a su puerta o a un familiar para comprobar que está bien.",
+                "Nada: no es asunto tuyo.",
+                "Esperas a ver si mañana sale."
+              ],
+              "correct_index": 0,
+              "explanation": "Las rutinas dibujan a una persona; un cambio repentino puede ser una señal para cuidar a alguien."
+            },
+            {
+              "scenario": "Un empleado que siempre comía con el equipo lleva tres semanas comiendo solo en su mesa.",
+              "question": "¿Qué haces con ese patrón?",
+              "options": [
+                "Lo notas como un cambio y piensas causas posibles (mucho trabajo, un problema, un conflicto) antes de hablar con él con tacto.",
+                "Concluyes que está enfadado con todos.",
+                "Lo comentas con el resto del equipo."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo más valioso son los cambios. Se piensan varias causas y se pregunta con delicadeza."
+            },
+            {
+              "scenario": "Has visto dos veces a tu compañero salir antes los viernes y crees que «siempre se escaquea».",
+              "question": "¿Qué te falta para hablar de patrón?",
+              "options": [
+                "Más datos: dos veces no son un patrón. Apunta fechas durante unas semanas.",
+                "Nada: dos veces ya es una costumbre.",
+                "Preguntar a los demás qué piensan."
+              ],
+              "correct_index": 0,
+              "explanation": "Sacar un patrón con 2 o 3 datos es un error típico. Anota fechas y horas: la memoria engaña."
+            },
+            {
+              "scenario": "Quieres saber por qué siempre estás cansado los miércoles.",
+              "question": "¿Cómo lo investigas?",
+              "options": [
+                "Apuntas durante unas semanas a qué hora te acuestas, qué comes y qué haces los martes y los miércoles.",
+                "Te tomas un café más los miércoles.",
+                "Lo atribuyes a la mitad de la semana."
+              ],
+              "correct_index": 0,
+              "explanation": "Aplica el método a ti: las notas revelan rutinas que la memoria no ve."
+            },
+            {
+              "scenario": "Una persona en un foro dice vivir en Madrid, pero siempre publica a las 3 de la madrugada hora de España y escribe «ahorita» y «celular».",
+              "question": "¿Qué te sugieren sus patrones?",
+              "options": [
+                "Que probablemente vive en América Latina: el horario y el vocabulario no encajan con lo que dice.",
+                "Que es insomne y vive en Madrid.",
+                "Nada: cualquiera puede escribir así."
+              ],
+              "correct_index": 0,
+              "explanation": "Los horarios y las costumbres repetidas dicen mucho. Es una hipótesis, no una certeza."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Patrones en la rutina».",
               "question": "¿Para qué sirve «Patrones en la rutina»?",
               "options": [
@@ -11425,66 +11402,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Intenta demostrar que te equivocas» y de «Los primeros segundos al entrar».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Patrones en la rutina» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Sacar un patrón con solo 2 o 3 datos.",
-                "Revisa tu propia rutina: ¿qué dice de ti?",
-                "Busca el patrón: horas, días, lugares."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Patrones en la rutina» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Patrones en la rutina»?",
-              "options": [
-                "Las rutinas dibujan a una persona: horarios, lugares y con quién se ve. No hace falta seguir a nadie: basta con notar lo que ya se repite.",
-                "Pensar en primer orden es ver solo el efecto inmediato. Pensar en segundo orden es preguntarse «¿y después qué?».",
-                "Separa siempre el HECHO («miró el móvil 3 veces en un minuto») de lo que PIENSAS («oculta algo» o «espera una llamada del médico»)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Piensa varias jugadas adelante» y de «Nunca te quedes con una sola explicación».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Patrones en la rutina».",
-              "question": "¿Cuándo se utiliza «Patrones en la rutina»?",
-              "options": [
-                "Con personas cercanas, en el trabajo o al analizar comportamientos en el tiempo.",
-                "En entrevistas, negociaciones y conversaciones donde quieres más información.",
-                "Cuando sospechas de una filtración o quieres saber por dónde se mueve un dato."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «El poder del silencio» y de «Pruebas discretas».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Patrones en la rutina».",
-              "question": "¿Qué paso forma parte de la misión de «Patrones en la rutina»?",
-              "options": [
-                "Elige algo que se repita (cuándo responde alguien, cuándo llega, cuándo publica) y anótalo durante una semana.",
-                "Antes de buscar más información, escribe qué resultado te haría cambiar de idea. Si no hay ninguno, decide ya.",
-                "Detecta frases sin responsable («se envió», «hubo un problema») o respuestas que esquivan la pregunta."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «¿Cuándo es suficiente? Umbrales para decidir» y de «Leer chats, correos y videollamadas».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Patrones en la rutina» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Patrones en la rutina»?",
-              "options": [
-                "Lo más valioso son los cambios: alguien puntual que empieza a llegar tarde, alguien que de repente come solo.",
-                "Junta la entrada (Sherlock), ese pequeño ajuste (Jane) y varias explicaciones (L) y tendrás un método completo.",
-                "En videollamada mira hombros, cuello y parpadeo, si mira a otra ventana a menudo y si cambia su respiración."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Los primeros segundos al entrar» y de «Leer chats, correos y videollamadas».",
               "review": true
             }
           ],
@@ -11570,6 +11487,50 @@
               "explanation": "Es la decisión por reconocimiento de Gary Klein: el experto nota la desviación del patrón antes de poder explicarla."
             },
             {
+              "scenario": "Un amigo te dice que su intuición para elegir pareja «nunca falla», aunque ha tenido muchas relaciones que acabaron mal.",
+              "question": "¿Qué le dirías sobre su intuición?",
+              "options": [
+                "Que en un terreno con respuestas tan confusas y tardías, la intuición aprende poco: mejor fijarse en hechos concretos.",
+                "Que la intuición siempre acierta.",
+                "Que deje de tener pareja."
+              ],
+              "correct_index": 0,
+              "explanation": "La intuición solo es fiable con reglas estables y respuesta rápida y clara. Las relaciones no cumplen eso."
+            },
+            {
+              "scenario": "Una enfermera veterana nota que un paciente «no está bien», aunque las constantes parecen normales.",
+              "question": "¿Qué deberían hacer sus compañeros?",
+              "options": [
+                "Tomarla en serio y revisar al paciente: su experiencia ha visto ese patrón cientos de veces y con respuesta clara.",
+                "Ignorarla: los números son normales.",
+                "Pedirle que lo demuestre antes de hacer nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Los expertos en entornos con reglas estables y práctica con respuesta clara desarrollan intuición fiable."
+            },
+            {
+              "scenario": "Ves tres coches rojos seguidos al ir al trabajo y piensas que es una señal de que hoy tendrás suerte.",
+              "question": "¿Qué te está pasando?",
+              "options": [
+                "Tu cerebro ve un patrón donde no lo hay: las coincidencias pasan todo el tiempo.",
+                "Has descubierto un patrón real.",
+                "Tienes un sexto sentido."
+              ],
+              "correct_index": 0,
+              "explanation": "Vemos caras en las nubes y rachas en el azar. Pregunta siempre cuántas veces pasa sin que signifique nada."
+            },
+            {
+              "scenario": "Quieres reconocer emociones en las caras más rápido.",
+              "question": "¿Cómo entrenas como un experto?",
+              "options": [
+                "Con muchos casos cortos, un poco por encima de tu nivel, sabiendo al momento si acertaste y repasando los fallos.",
+                "Leyendo un libro sobre emociones.",
+                "Mirando caras sin comprobar nunca si aciertas."
+              ],
+              "correct_index": 0,
+              "explanation": "Práctica deliberada: casos difíciles, respuesta inmediata y repaso de errores."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Reconocer patrones como un experto».",
               "question": "¿Para qué sirve «Reconocer patrones como un experto»?",
               "options": [
@@ -11591,54 +11552,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Intenta demostrar que te equivocas» y de «Piensa al revés: ¿cómo podría salir mal?».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Reconocer patrones como un experto» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Fiarte de corazonadas en terrenos sin reglas estables ni respuesta clara: ahí la intuición no aprende.",
-                "Cuando creas ver un patrón, búscale la tasa normal: ¿con qué frecuencia pasa eso sin que signifique nada?",
-                "Antes de fiarte de una corazonada, hazte las dos preguntas: ¿hay reglas estables aquí?, ¿he practicado con respuesta clara?"
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Reconocer patrones como un experto» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Reconocer patrones como un experto»?",
-              "options": [
-                "Así deciden los bomberos. Gary Klein estudió a jefes de bomberos que decían tener un «sexto sentido».",
-                "Pre-mortem: imagina que ya te equivocaste y pregúntate por qué. Salen errores que antes no veías.",
-                "Cuando nota que lo miran, se acomoda: endereza la espalda, se toca el pelo o la ropa, o cambia el paso."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Piensa al revés: ¿cómo podría salir mal?» y de «Los primeros segundos al entrar».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Reconocer patrones como un experto».",
-              "question": "¿Cuándo se utiliza «Reconocer patrones como un experto»?",
-              "options": [
-                "En tu área de experiencia y al entrenar con casos y respuesta rápida.",
-                "En proyectos, negociaciones, conflictos y decisiones a largo plazo.",
-                "Al llegar a una reunión, una casa o cualquier sitio con gente."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Estrategia: el porqué, el cómo y el cuándo» y de «Los primeros segundos al entrar».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Reconocer patrones como un experto».",
-              "question": "¿Qué paso forma parte de la misión de «Reconocer patrones como un experto»?",
-              "options": [
-                "Juega 10 minutos diarios a algo con patrones y respuesta inmediata (ajedrez táctico, sudokus, el modo Flash). Apunta tu tasa de aciertos semanal.",
-                "Haz el árbol de procedencia: ¿de dónde lo sacó quien te lo contó? Sigue la cadena hasta el origen o hasta donde se pierda. Marca dónde podría haber eco.",
-                "Para un proyecto o una relación que te preocupe, escribe hoy un cable trampa con fecha y criterio concreto. Guárdalo y respétalo cuando llegue el día."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Higiene de la información: califica la fuente y el dato» y de «¿Cuándo es suficiente? Umbrales para decidir».",
               "review": true
             }
           ],
@@ -11728,6 +11641,50 @@
               "explanation": "Comunicar respetando el miedo del otro es «empatía precisa», no manipulación: no le engañas, le quitas una amenaza innecesaria."
             },
             {
+              "scenario": "Un compañero empieza a contar cosas internas de la empresa a la competencia. Ha pasado un divorcio caro y le negaron un ascenso.",
+              "question": "¿Qué te dice el marco MICE?",
+              "options": [
+                "Que puede mezclar dinero (deudas del divorcio) y ego (ascenso negado): varios indicadores juntos justifican una hipótesis.",
+                "Que lo hace solo por dinero.",
+                "Que es imposible saberlo."
+              ],
+              "correct_index": 0,
+              "explanation": "El motivo casi nunca es uno solo. La suma de indicadores es lo que pesa."
+            },
+            {
+              "scenario": "Una voluntaria trabaja gratis muchas horas para una ONG y defiende su causa con pasión.",
+              "question": "¿Qué la mueve según MICE?",
+              "options": [
+                "Ideología: cree en la causa.",
+                "Dinero.",
+                "Compromiso: alguien la presiona."
+              ],
+              "correct_index": 0,
+              "explanation": "MICE sirve para entender a cualquiera, no solo a traidores. Las ideas mueven mucho."
+            },
+            {
+              "scenario": "Un amigo se ofende mucho cuando alguien sugiere que no sabe de algo, y siempre tiene que dar la última palabra.",
+              "question": "¿Qué miedo de fondo podría haber?",
+              "options": [
+                "Miedo a no estar a la altura o a quedar en evidencia: lo que se defiende con tanta fuerza suele estar cerca.",
+                "Miedo a la escasez de dinero.",
+                "Ninguno: simplemente sabe mucho."
+              ],
+              "correct_index": 0,
+              "explanation": "Por debajo del motivo está el miedo. Es una hipótesis para entenderle, nunca para usarla contra él."
+            },
+            {
+              "scenario": "Descubres que a tu compañero de negociación le preocupa mucho quedar mal ante su jefe.",
+              "question": "¿Qué uso es ético?",
+              "options": [
+                "Proponer un acuerdo que también le haga quedar bien a él: entender su miedo te ayuda a encontrar una salida para los dos.",
+                "Amenazarle con contarle a su jefe que negocia mal.",
+                "Presionarle justo ahí para sacarle más."
+              ],
+              "correct_index": 0,
+              "explanation": "Usar el miedo de otro para presionarle es explotarlo. Entenderlo para encontrar una salida compartida es leer bien."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Qué mueve a cada persona: MICE y el miedo de fondo».",
               "question": "¿Para qué sirve «Qué mueve a cada persona: MICE y el miedo de fondo»?",
               "options": [
@@ -11749,54 +11706,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Higiene de la información: califica la fuente y el dato» y de «¿Cuándo es suficiente? Umbrales para decidir».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Qué mueve a cada persona: MICE y el miedo de fondo» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Ver un motivo y convertirlo en culpa: una deuda o un ego grande no hacen a nadie traidor.",
-                "Usa la pregunta inversa: en lugar de «¿qué quiere?», pregúntate «¿qué intenta evitar?». Compara las dos respuestas.",
-                "Hazte tu propio MICE: ¿qué letra te haría más fácil de manipular a ti? Escríbelo en la Bitácora y piensa una defensa."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Qué mueve a cada persona: MICE y el miedo de fondo» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Qué mueve a cada persona: MICE y el miedo de fondo»?",
-              "options": [
-                "Ejemplos reales: Aldrich Ames vendió secretos de la CIA por dinero, ahogado en deudas.",
-                "Paso 1: escribe TODAS las explicaciones posibles, también las que no te gustan.",
-                "No busca culpables: busca la diferencia entre lo que esperabas y lo que pasó."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Enfrenta varias explicaciones» y de «Repasa tus lecturas: el hábito que evita repetir errores».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Qué mueve a cada persona: MICE y el miedo de fondo».",
-              "question": "¿Cuándo se utiliza «Qué mueve a cada persona: MICE y el miedo de fondo»?",
-              "options": [
-                "Para prever conductas, negociar o protegerte de quien busca reclutarte.",
-                "En investigaciones, conflictos o decisiones donde hay varias versiones.",
-                "En proyectos, negociaciones, conflictos y decisiones a largo plazo."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Enfrenta varias explicaciones» y de «Estrategia: el porqué, el cómo y el cuándo».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Qué mueve a cada persona: MICE y el miedo de fondo».",
-              "question": "¿Qué paso forma parte de la misión de «Qué mueve a cada persona: MICE y el miedo de fondo»?",
-              "options": [
-                "Elige a tres personas cercanas (sin juzgarlas). Para cada una, escribe qué letra de MICE la mueve más y qué miedo crees que la domina.",
-                "Clasifica tus decisiones de la semana en «puerta de doble sentido» y «puerta de un solo sentido». Decide las primeras en menos de un día.",
-                "Juega 10 minutos diarios a algo con patrones y respuesta inmediata (ajedrez táctico, sudokus, el modo Flash). Apunta tu tasa de aciertos semanal."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «¿Cuándo es suficiente? Umbrales para decidir» y de «Reconocer patrones como un experto».",
               "review": true
             }
           ],
@@ -11869,6 +11778,61 @@
               "explanation": "Leer qué necesita su ego te dice qué puerta abrir. Úsalo para conectar, no para humillar."
             },
             {
+              "scenario": "Un cliente necesita sentir que la idea final fue suya.",
+              "question": "¿Cómo presentas tu propuesta?",
+              "options": [
+                "Haciéndole preguntas que le lleven a construirla con sus propias palabras, y reconociendo sus aportaciones.",
+                "Diciéndole que tu idea es mejor que la suya.",
+                "Ignorando lo que dice para ir más rápido."
+              ],
+              "correct_index": 0,
+              "explanation": "Saber qué necesita su ego te ayuda a comunicarte con él, sin manipular el fondo de la propuesta."
+            },
+            {
+              "scenario": "Tu jefe necesita tener siempre razón. Le has detectado un error en un informe importante.",
+              "question": "¿Cómo se lo dices?",
+              "options": [
+                "En privado y como pregunta («¿Este dato podría ser de otro trimestre?»), para que pueda corregirlo sin sentirse humillado.",
+                "Delante de todo el equipo, para que quede claro.",
+                "No se lo dices."
+              ],
+              "correct_index": 0,
+              "explanation": "Conocer la necesidad de su ego te dice cómo dar el mensaje para que lo escuche."
+            },
+            {
+              "scenario": "Un compañero muy competitivo se niega a contarte cómo consiguió un cliente difícil.",
+              "question": "¿Qué comentario suave podría animarle a hablar?",
+              "options": [
+                "«Ese cliente era imposible; no me imagino cómo lo conseguiste».",
+                "«Seguro que tuviste suerte».",
+                "«Tampoco era para tanto»."
+              ],
+              "correct_index": 0,
+              "explanation": "A quien necesita ser admirado, la admiración sincera le abre la boca. Subestimarle le cierra."
+            },
+            {
+              "scenario": "Una persona con mucho ego se lleva el mérito del trabajo de otro en una reunión.",
+              "question": "¿Dónde suele equivocarse alguien así?",
+              "options": [
+                "Cuando le subestiman o cuando otro se lleva el mérito: ahí reacciona sin pensar y puede contradecirse.",
+                "En nada: el ego le da seguridad.",
+                "Cuando le alaban."
+              ],
+              "correct_index": 0,
+              "explanation": "A quien tiene mucho ego le molesta que lo subestimen; ahí suele cometer errores."
+            },
+            {
+              "scenario": "Has descubierto qué necesita el ego de un compañero.",
+              "question": "¿Qué uso es ético?",
+              "options": [
+                "Entenderle mejor y comunicarte con él de forma que se sienta respetado, no para humillarle o manipularle.",
+                "Provocarle a propósito para que haga el ridículo.",
+                "Contárselo a otros para que lo usen."
+              ],
+              "correct_index": 0,
+              "explanation": "Leer el ego de alguien es útil para comunicarse. Usarlo para dañar cruza la línea."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Qué necesita su ego».",
               "question": "¿Para qué sirve «Qué necesita su ego»?",
               "options": [
@@ -11890,66 +11854,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Piensa varias jugadas adelante» y de «Enfrenta varias explicaciones».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Qué necesita su ego» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Qué necesita su ego»?",
-              "options": [
-                "Si sabes qué le pica, un comentario o reto suave puede provocar una reacción que lo delate.",
-                "Ejemplos reales: Aldrich Ames vendió secretos de la CIA por dinero, ahogado en deudas.",
-                "Pre-mortem: imagina que ya te equivocaste y pregúntate por qué. Salen errores que antes no veías."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Qué mueve a cada persona: MICE y el miedo de fondo» y de «Piensa al revés: ¿cómo podría salir mal?».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Qué necesita su ego».",
-              "question": "¿Cuándo se utiliza «Qué necesita su ego»?",
-              "options": [
-                "En conflictos, negociaciones y relaciones de trabajo.",
-                "Después de cualquier situación importante, en 5 minutos.",
-                "Antes de decidir, acusar o apostar por una conclusión."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Repasa tus lecturas: el hábito que evita repetir errores» y de «¿Cuánto de seguro estás? Ponle un número».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Qué necesita su ego».",
-              "question": "¿Qué paso forma parte de la misión de «Qué necesita su ego»?",
-              "options": [
-                "Descubre qué protege más: su inteligencia, su imagen de buena persona o su control.",
-                "Comprueba los tiempos de viaje reales y datos externos (clima, cierres, registros).",
-                "Elige una conclusión tuya sobre alguien o algo importante. Escríbela en una línea."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «¿Cuadran los tiempos?» y de «El equipo rojo: alguien que intente demostrar que te equivocas».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Qué necesita su ego» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Qué necesita su ego»?",
-              "options": [
-                "A quien tiene mucho ego le molesta que lo subestimen o que otro se lleve el mérito; ahí suele equivocarse.",
-                "Lo más valioso son los cambios: alguien puntual que empieza a llegar tarde, alguien que de repente come solo.",
-                "En videollamada mira hombros, cuello y parpadeo, si mira a otra ventana a menudo y si cambia su respiración."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Patrones en la rutina» y de «Leer chats, correos y videollamadas».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Qué necesita su ego» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Qué necesita su ego»?",
-              "options": [
-                "Evy Poumpouras (influencia) y la psicología de la necesidad de estima.",
-                "John Nash, Thomas Schelling, Güth (ultimátum) y Charles Goodhart.",
-                "Análisis de puntos únicos de fallo; análisis de inteligencia."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Teoría de juegos: lee los incentivos del otro» y de «¿Qué tiene que salir bien? Los puntos débiles ocultos».",
               "review": true
             }
           ],
@@ -12016,6 +11920,61 @@
               "explanation": "L se adelanta: imagina la jugada del otro y busca lo que su plan no cubre. Acusar solo le da tiempo para defenderse."
             },
             {
+              "scenario": "Vas a pedir a tu casero que te baje el alquiler.",
+              "question": "¿Cómo te preparas pensando varias jugadas adelante?",
+              "options": [
+                "Pensando qué le preocupa (quedarse sin inquilino, los gastos), anticipando su respuesta y preparando 2 o 3 propuestas (más meses de contrato, pagar antes…).",
+                "Ir y pedirlo sin pensar en lo que dirá él.",
+                "Amenazar con irte desde el principio."
+              ],
+              "correct_index": 0,
+              "explanation": "Para anticipar al otro, piensa como él: ¿qué quiere?, ¿qué teme?"
+            },
+            {
+              "scenario": "Decides dar a tu hijo dinero cada vez que saca buena nota.",
+              "question": "¿Qué te preguntas pensando en segundo orden?",
+              "options": [
+                "«¿Y después qué?»: puede estudiar solo por el dinero, elegir asignaturas fáciles o dejar de esforzarse cuando no haya premio.",
+                "Nada: sacará mejores notas y punto.",
+                "Cuánto dinero darle."
+              ],
+              "correct_index": 0,
+              "explanation": "El primer efecto es mejores notas; el segundo puede ser perder la motivación propia."
+            },
+            {
+              "scenario": "Tienes una conversación difícil con un familiar y has preparado exactamente qué decir. Él reacciona de una forma que no esperabas.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Te adaptas: escuchas su reacción y cambias de plan en lugar de seguir tu guion.",
+                "Sigues con tu guion como sea.",
+                "Abandonas la conversación."
+              ],
+              "correct_index": 0,
+              "explanation": "Prepararlo todo y no adaptarte es un error típico. El plan es un punto de partida."
+            },
+            {
+              "scenario": "Quieres que tu equipo adopte un nuevo método de trabajo.",
+              "question": "¿Qué pregunta te hace pensar al revés?",
+              "options": [
+                "«¿Qué haría que fracasara?» (falta de formación, resistencia, prisas) y lo previenes.",
+                "«¿Cómo lo anuncio con más entusiasmo?».",
+                "«¿Quién tendrá la culpa si falla?»."
+              ],
+              "correct_index": 0,
+              "explanation": "Darle la vuelta al problema muestra los obstáculos antes de que aparezcan."
+            },
+            {
+              "scenario": "Tu competidor baja sus precios un 10 %. Tu primer impulso es bajarlos un 15 %.",
+              "question": "¿Qué piensas antes?",
+              "options": [
+                "Qué hará él después (bajar más) y si esa guerra de precios os dejará a los dos peor; quizá compitas en servicio.",
+                "Bajarlos un 20 % para ganar seguro.",
+                "No pensar y reaccionar rápido."
+              ],
+              "correct_index": 0,
+              "explanation": "Pensar solo en tu jugada sin anticipar la siguiente del otro lleva a guerras que nadie gana."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Piensa varias jugadas adelante».",
               "question": "¿Para qué sirve «Piensa varias jugadas adelante»?",
               "options": [
@@ -12037,66 +11996,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Qué necesita su ego» y de «Piensa al revés: ¿cómo podría salir mal?».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Piensa varias jugadas adelante» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Pensar solo en lo que tú quieres, no en lo que piensa el otro.",
-                "Para cada una, piensa tu siguiente paso y su consecuencia («¿y después qué?»).",
-                "Pregúntate qué haría fallar tu plan y prepara cómo evitarlo."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Piensa varias jugadas adelante» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Piensa varias jugadas adelante»?",
-              "options": [
-                "Pensar en primer orden es ver solo el efecto inmediato. Pensar en segundo orden es preguntarse «¿y después qué?».",
-                "Si das un dato un poco distinto a cada persona, o haces un comentario casual, solo quien sabe la verdad reaccionará.",
-                "Señales de cambio: pasa de mensajes relajados a muy formales o muy cortos, o escribe 3 párrafos para una excusa simple."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Pruebas discretas» y de «Leer chats, correos y videollamadas».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Piensa varias jugadas adelante».",
-              "question": "¿Cuándo se utiliza «Piensa varias jugadas adelante»?",
-              "options": [
-                "Antes de decir o hacer algo con consecuencias.",
-                "Ante cualquier explicación llamativa o sospecha.",
-                "Al revisar planes, coartadas o sistemas."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Primero lo más común» y de «¿Qué tiene que salir bien? Los puntos débiles ocultos».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Piensa varias jugadas adelante».",
-              "question": "¿Qué paso forma parte de la misión de «Piensa varias jugadas adelante»?",
-              "options": [
-                "Antes de una decisión o charla importante, escribe qué quiere la otra persona y qué teme.",
-                "Observa en silencio quién cambia su rutina, quién corrige el dato o quién se queda quieto.",
-                "Aplica un segundo filtro distinto (quién lo sabía o quién gana) hasta quedarte con 1 o 2."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Pruebas discretas» y de «Reduce las opciones paso a paso».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Piensa varias jugadas adelante» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Piensa varias jugadas adelante»?",
-              "options": [
-                "Para anticipar a alguien, piensa como él: ¿qué quiere?, ¿qué teme?, ¿qué haría yo en su lugar con lo que sabe?",
-                "Junta la entrada (Sherlock), ese pequeño ajuste (Jane) y varias explicaciones (L) y tendrás un método completo.",
-                "En videollamada mira hombros, cuello y parpadeo, si mira a otra ventana a menudo y si cambia su respiración."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Los primeros segundos al entrar» y de «Leer chats, correos y videollamadas».",
               "review": true
             }
           ],
@@ -12181,6 +12080,50 @@
               "explanation": "El cansancio y el agobio llevan a decir «no» por defecto. Elegir el momento y preparar la señal es la mitad de la estrategia."
             },
             {
+              "scenario": "Tu asociación de vecinos tiene una lista de 20 tareas, pero nadie sabe para qué hacen la mitad.",
+              "question": "¿Qué le falta?",
+              "options": [
+                "Un fin claro: qué quieren conseguir. Sin «para qué», el plan es solo una lista de tareas.",
+                "Más tareas en la lista.",
+                "Más gente para hacer las tareas."
+              ],
+              "correct_index": 0,
+              "explanation": "Toda estrategia une fines, medios y caminos. Sin el fin, no hay estrategia."
+            },
+            {
+              "scenario": "Quieres pedirle a tu pareja un cambio importante. Ella llega muy cansada y de mal humor.",
+              "question": "¿Cuándo hablas?",
+              "options": [
+                "Esperas a un momento tranquilo, observando con propósito: el cuándo también es estrategia.",
+                "Ahora mismo, para quitártelo de encima.",
+                "Nunca: es mejor no hablar de ello."
+              ],
+              "correct_index": 0,
+              "explanation": "Esperar no es quedarse quieto: es elegir el momento justo."
+            },
+            {
+              "scenario": "Tú y un amigo os perdéis en un festival sin batería en el móvil.",
+              "question": "¿Dónde vas a buscarle?",
+              "options": [
+                "Al punto más «obvio» para los dos: la entrada principal o el sitio donde quedasteis al llegar.",
+                "A cualquier sitio al azar.",
+                "Te quedas donde estás para siempre."
+              ],
+              "correct_index": 0,
+              "explanation": "Los puntos focales de Schelling: sin hablar, la gente se coordina en lo obvio para ambos."
+            },
+            {
+              "scenario": "Un vecino te pide prestada la escalera una y otra vez y nunca te devuelve el favor.",
+              "question": "¿Qué estrategia funciona en una relación que se repite?",
+              "options": [
+                "Cooperar de entrada, pero responder si no hay reciprocidad (decir que no una vez) y volver a cooperar si él cambia.",
+                "Prestársela siempre sin decir nada.",
+                "Dejar de hablarle para siempre."
+              ],
+              "correct_index": 0,
+              "explanation": "En juegos repetidos gana la cooperación inteligente, como «ojo por ojo» con perdón."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Estrategia: el porqué, el cómo y el cuándo».",
               "question": "¿Para qué sirve «Estrategia: el porqué, el cómo y el cuándo»?",
               "options": [
@@ -12202,54 +12145,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Nunca te quedes con una sola explicación» y de «¿Qué tiene que salir bien? Los puntos débiles ocultos».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Estrategia: el porqué, el cómo y el cuándo» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Planear sin un fin claro: sin «para qué», el plan es una lista de tareas.",
-                "Antes de actuar en algo importante, escribe la señal que te dirá «ahora»: el dato o el hecho que esperas. Si no llega, no actúes por impaciencia.",
-                "Elige una meta importante de este año y escríbela en tres líneas: fin (qué quiero), medios (con qué cuento) y camino (cómo los uso). Si no puedes escribir el fin, empieza por ahí."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Estrategia: el porqué, el cómo y el cuándo» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Estrategia: el porqué, el cómo y el cuándo»?",
-              "options": [
-                "El ciclo OODA de John Boyd, piloto de caza: Observar, Orientarse (interpretar con tu experiencia y tus modelos), Decidir y Actuar, una y otra vez.",
-                "Cada eslabón es un riesgo escondido: un negocio depende de clientes, proveedores, dinero y tecnología; una relación depende de confianza y comunicación.",
-                "Las rutinas dibujan a una persona: horarios, lugares y con quién se ve. No hace falta seguir a nadie: basta con notar lo que ya se repite."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «¿Qué tiene que salir bien? Los puntos débiles ocultos» y de «Patrones en la rutina».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Estrategia: el porqué, el cómo y el cuándo».",
-              "question": "¿Cuándo se utiliza «Estrategia: el porqué, el cómo y el cuándo»?",
-              "options": [
-                "En proyectos, negociaciones, conflictos y decisiones a largo plazo.",
-                "En tu área de experiencia y al entrenar con casos y respuesta rápida.",
-                "Al llegar a una reunión, una casa o cualquier sitio con gente."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Reconocer patrones como un experto» y de «Los primeros segundos al entrar».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Estrategia: el porqué, el cómo y el cuándo».",
-              "question": "¿Qué paso forma parte de la misión de «Estrategia: el porqué, el cómo y el cuándo»?",
-              "options": [
-                "Elige una meta importante de este año y escríbela en tres líneas: fin (qué quiero), medios (con qué cuento) y camino (cómo los uso). Si no puedes escribir el fin, empieza por ahí.",
-                "Dibuja la tabla de pagos de un conflicto real: dos opciones por lado y lo que gana cada uno en cada casilla. Marca si alguien tiene una estrategia dominante.",
-                "Haz tu mapa: tres cosas en las que eres bueno según los datos (no según tu impresión), tres en las que fallas y una prueba de cada una. Pide a dos personas de confianza que lo corrijan."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Teoría de juegos: lee los incentivos del otro» y de «Conócete y dirige tu mente».",
               "review": true
             }
           ],
@@ -12341,6 +12236,50 @@
               "explanation": "Las palabras son gratis; las señales costosas son difíciles de falsificar."
             },
             {
+              "scenario": "Una empresa premia a su servicio de atención al cliente por cerrar las incidencias en menos de 24 horas. Pronto, muchas se cierran sin resolverse.",
+              "question": "¿Qué ha pasado?",
+              "options": [
+                "La ley de Goodhart: la medida se convirtió en objetivo y dejó de medir lo que importaba (resolver problemas).",
+                "Que los empleados son vagos.",
+                "Que 24 horas es poco tiempo."
+              ],
+              "correct_index": 0,
+              "explanation": "Si premias un número, la gente optimiza el número. Piensa cómo se puede cumplir con trampa."
+            },
+            {
+              "scenario": "Un vendedor te dice: «Este es el último a este precio, mañana sube». Lo dice a todos los clientes.",
+              "question": "¿Cuánto vale esa frase?",
+              "options": [
+                "Poco: decirlo es gratis y le conviene. Una señal creíble le costaría algo si mintiera.",
+                "Mucho: lo dice un profesional.",
+                "Es una garantía."
+              ],
+              "correct_index": 0,
+              "explanation": "Hablar es gratis. Las palabras convencen poco cuando hay intereses; las señales costosas, más."
+            },
+            {
+              "scenario": "Repartes con un amigo 100 € que habéis ganado juntos. Le ofreces 30 y tú te quedas 70. Se enfada y prefiere romper el trato.",
+              "question": "¿Por qué actúa así, si pierde 30 €?",
+              "options": [
+                "Porque la gente también juega a la justicia: castiga lo que siente como injusto aunque le cueste dinero.",
+                "Porque no sabe hacer cuentas.",
+                "Porque quiere más de 100 €."
+              ],
+              "correct_index": 0,
+              "explanation": "El juego del ultimátum muestra que las ofertas que parecen injustas se rechazan."
+            },
+            {
+              "scenario": "Quieres que tus compañeros de piso limpien más, y propones pagar 5 € a quien más limpie cada semana.",
+              "question": "¿Qué incentivo has creado sin querer?",
+              "options": [
+                "Que compitan por parecer que limpian más (o que discutan por quién lo hizo), no necesariamente que la casa esté más limpia.",
+                "Ninguno: la casa estará más limpia seguro.",
+                "Que nadie limpie."
+              ],
+              "correct_index": 0,
+              "explanation": "Enséñame el incentivo y te diré el resultado. Mide lo que de verdad quieres, no un sustituto."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Teoría de juegos: lee los incentivos del otro».",
               "question": "¿Para qué sirve «Teoría de juegos: lee los incentivos del otro»?",
               "options": [
@@ -12362,54 +12301,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Estrategia: el porqué, el cómo y el cuándo» y de «Qué mueve a cada persona: MICE y el miedo de fondo».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Teoría de juegos: lee los incentivos del otro» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Creer lo que la gente dice que hará en lugar de mirar lo que le conviene hacer.",
-                "Revisa las promesas y amenazas que te han hecho este mes: ¿cuáles serían caras de cumplir para quien las hizo? Esas son las creíbles. Haz lo mismo con las tuyas.",
-                "Dibuja la tabla de pagos de un conflicto real: dos opciones por lado y lo que gana cada uno en cada casilla. Marca si alguien tiene una estrategia dominante."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Teoría de juegos: lee los incentivos del otro» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Teoría de juegos: lee los incentivos del otro»?",
-              "options": [
-                "La ley de Goodhart (Charles Goodhart, 1975): «cuando una medida se convierte en objetivo, deja de ser una buena medida».",
-                "Señales de cambio: pasa de mensajes relajados a muy formales o muy cortos, o escribe 3 párrafos para una excusa simple.",
-                "Si cruzas 2 o 3 datos reales (quién tenía acceso, a qué hora, quién gana algo), descartas casi todas las opciones sin interrogar a nadie."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Leer chats, correos y videollamadas» y de «Reduce las opciones paso a paso».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Teoría de juegos: lee los incentivos del otro».",
-              "question": "¿Cuándo se utiliza «Teoría de juegos: lee los incentivos del otro»?",
-              "options": [
-                "En negociaciones, conflictos, equipos y al poner objetivos.",
-                "Con noticias, rumores, chismes, mensajes reenviados e informes.",
-                "Después de cualquier situación importante, en 5 minutos."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Higiene de la información: califica la fuente y el dato» y de «Repasa tus lecturas: el hábito que evita repetir errores».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Teoría de juegos: lee los incentivos del otro».",
-              "question": "¿Qué paso forma parte de la misión de «Teoría de juegos: lee los incentivos del otro»?",
-              "options": [
-                "Elige una persona cuya conducta no entiendas. Escribe todo lo que gana con ella (dinero, atención, poder, comodidad, evitar algo). Busca el incentivo escondido.",
-                "Aplícalo para comunicar mejor: si a alguien le mueve el ego, reconoce su trabajo con datos concretos; si teme perder el control, dale dos opciones en vez de una orden.",
-                "Juega 10 minutos diarios a algo con patrones y respuesta inmediata (ajedrez táctico, sudokus, el modo Flash). Apunta tu tasa de aciertos semanal."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Qué mueve a cada persona: MICE y el miedo de fondo» y de «Reconocer patrones como un experto».",
               "review": true
             }
           ],
@@ -12486,6 +12377,61 @@
               "explanation": "Con el tiempo el recuerdo se ajusta a lo que te conviene creer. Pronto y por escrito es más fiel."
             },
             {
+              "scenario": "Tu presentación salió bien, pero no sabes muy bien por qué.",
+              "question": "¿Qué haces esa misma tarde?",
+              "options": [
+                "Escribes qué esperabas, qué pasó y qué funcionó para repetirlo a propósito.",
+                "Nada: salió bien y ya está.",
+                "Esperas a la próxima presentación para pensarlo."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo que salió bien también enseña. Sin repaso, el éxito queda en suerte."
+            },
+            {
+              "scenario": "Pensaste que tu amiga mentía sobre un viaje, y luego supiste que decía la verdad.",
+              "question": "¿Qué preguntas te haces en el repaso?",
+              "options": [
+                "¿Qué señales leí?, ¿por qué las interpreté así?, ¿qué otras explicaciones no consideré?, ¿qué haré distinto?",
+                "¿Quién tiene la culpa de mi error?",
+                "¿Cómo puedo justificar mi conclusión?"
+              ],
+              "correct_index": 0,
+              "explanation": "La revisión no busca culpables: busca la diferencia entre lo que esperabas y lo que pasó."
+            },
+            {
+              "scenario": "Tu equipo hace una revisión después de un proyecto fallido y todo se convierte en buscar culpables.",
+              "question": "¿Qué deberían cambiar?",
+              "options": [
+                "Centrarse en qué pasó y por qué, no en quién: así la gente cuenta los errores con honestidad.",
+                "Buscar al culpable más rápido.",
+                "Dejar de hacer revisiones."
+              ],
+              "correct_index": 0,
+              "explanation": "Si el repaso castiga, la gente esconde errores y nadie aprende."
+            },
+            {
+              "scenario": "Llevas un mes haciendo lecturas de personas en la app, pero nunca anotas si acertaste.",
+              "question": "¿Qué te pierdes?",
+              "options": [
+                "Saber en qué fallas de forma repetida: sin registro, repites los mismos errores con más confianza.",
+                "Nada: lo importante es practicar mucho.",
+                "Solo un poco de tiempo."
+              ],
+              "correct_index": 0,
+              "explanation": "L revisa cada movimiento. Sin repaso, la práctica no corrige."
+            },
+            {
+              "scenario": "Un amigo dice que se acuerda perfectamente de cómo fue la discusión de hace dos semanas y que él tenía razón.",
+              "question": "¿Qué sabes de la memoria?",
+              "options": [
+                "Que con los días arreglamos los recuerdos para quedar bien: el repaso se hace pronto y por escrito.",
+                "Que los recuerdos de discusiones son siempre exactos.",
+                "Que él siempre tiene razón."
+              ],
+              "correct_index": 0,
+              "explanation": "La memoria se acomoda. Escribir el mismo día evita que el recuerdo se maquille."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Repasa tus lecturas: el hábito que evita repetir errores».",
               "question": "¿Para qué sirve «Repasa tus lecturas: el hábito que evita repetir errores»?",
               "options": [
@@ -12507,66 +12453,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «¿Cuadran los tiempos?» y de «Patrones en la rutina».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Repasa tus lecturas: el hábito que evita repetir errores» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Repasar solo lo que salió mal: lo que salió bien también enseña.",
-                "Anota una cosa que acertaste (para repetirla) y una que fallaste (para cambiarla).",
-                "Escribe qué esperabas leer en la persona y qué pasó de verdad."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Repasa tus lecturas: el hábito que evita repetir errores» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Repasa tus lecturas: el hábito que evita repetir errores»?",
-              "options": [
-                "No busca culpables: busca la diferencia entre lo que esperabas y lo que pasó.",
-                "L empieza siempre por lo más probable y solo pasa a ideas raras cuando los datos lo obligan.",
-                "Ejemplos reales: Aldrich Ames vendió secretos de la CIA por dinero, ahogado en deudas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Primero lo más común» y de «Qué mueve a cada persona: MICE y el miedo de fondo».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Repasa tus lecturas: el hábito que evita repetir errores».",
-              "question": "¿Cuándo se utiliza «Repasa tus lecturas: el hábito que evita repetir errores»?",
-              "options": [
-                "Después de cualquier situación importante, en 5 minutos.",
-                "Para planificar, revisar tus errores y mantener la calma.",
-                "Ante una coartada o una historia con tiempos y lugares."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Conócete y dirige tu mente» y de «¿Cuadran los tiempos?».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Repasa tus lecturas: el hábito que evita repetir errores».",
-              "question": "¿Qué paso forma parte de la misión de «Repasa tus lecturas: el hábito que evita repetir errores»?",
-              "options": [
-                "Después de una conversación importante, abre la Bitácora.",
-                "Fíjate en su paso, su respiración y dónde lleva las manos.",
-                "Ordena en tu cabeza cada cosa que cuenta, con su hora."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Los primeros segundos al entrar» y de «¿Cuadran los tiempos?».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Repasa tus lecturas: el hábito que evita repetir errores» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Repasa tus lecturas: el hábito que evita repetir errores»?",
-              "options": [
-                "Las preguntas: ¿qué esperaba que pasara?, ¿qué pasó de verdad?, ¿por qué hubo diferencia?, ¿qué repito y qué cambio?",
-                "Junta la entrada (Sherlock), ese pequeño ajuste (Jane) y varias explicaciones (L) y tendrás un método completo.",
-                "Para anticipar a alguien, piensa como él: ¿qué quiere?, ¿qué teme?, ¿qué haría yo en su lugar con lo que sabe?"
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Los primeros segundos al entrar» y de «Piensa varias jugadas adelante».",
               "review": true
             }
           ],
@@ -12650,6 +12536,50 @@
               "explanation": "Juzgar solo por el resultado te enseña la lección equivocada. Revisa el proceso, gane o pierda."
             },
             {
+              "scenario": "Quieres empezar a correr y te imaginas cada día cruzando la meta de una carrera. Pero nunca sales a correr.",
+              "question": "¿Qué te propone el método WOOP?",
+              "options": [
+                "Añadir el obstáculo y un plan: «Si llego cansado del trabajo, me pongo las zapatillas nada más entrar y salgo 10 minutos».",
+                "Imaginar la meta con más detalle.",
+                "Esperar a tener más motivación."
+              ],
+              "correct_index": 0,
+              "explanation": "Soñar solo con el resultado relaja. Contrastarlo con el obstáculo y un plan «si… entonces…» lo hace realidad."
+            },
+            {
+              "scenario": "Después de una discusión, notas que llevas horas dándole vueltas a lo que dijiste.",
+              "question": "¿Qué te ayuda a conocerte mejor?",
+              "options": [
+                "Escribir los hechos: qué pasó, qué sentiste, qué hiciste y qué harías distinto.",
+                "Intentar no pensar más en ello.",
+                "Contarle la discusión a todo el mundo para que te den la razón."
+              ],
+              "correct_index": 0,
+              "explanation": "Escribir sobre lo que te afecta ordena la mente y te enseña tus patrones."
+            },
+            {
+              "scenario": "Crees que eres «muy bueno leyendo a la gente», pero tus datos de la app dicen que aciertas el 55 %.",
+              "question": "¿A qué haces caso?",
+              "options": [
+                "A los datos: la seguridad no mide la habilidad.",
+                "A tu impresión: te conoces mejor que una app.",
+                "A lo que digan tus amigos."
+              ],
+              "correct_index": 0,
+              "explanation": "Somos malos jueces de nosotros mismos. La solución no es la modestia: son los datos."
+            },
+            {
+              "scenario": "Antes de una decisión importante, te preguntas «¿por qué creo esto?» y descubres que das por hecho que tu jefe no aceptará un cambio.",
+              "question": "¿Qué has hecho?",
+              "options": [
+                "Metacognición: detectar un supuesto escondido que puede ser falso y conviene comprobar.",
+                "Perder el tiempo.",
+                "Dudar de ti mismo sin motivo."
+              ],
+              "correct_index": 0,
+              "explanation": "Pensar sobre cómo piensas es el control de calidad de la mente. Los supuestos escondidos son el error más peligroso."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Conócete y dirige tu mente».",
               "question": "¿Para qué sirve «Conócete y dirige tu mente»?",
               "options": [
@@ -12671,54 +12601,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «El poder del silencio» y de «¿Cuánto de seguro estás? Ponle un número».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Conócete y dirige tu mente» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Fiarte de tu impresión sobre ti mismo en vez de tus datos: la seguridad no mide la habilidad.",
-                "Cuando te asalte un pensamiento negativo, dilo en forma de observación: «estoy teniendo el pensamiento de que…». Apunta si baja su fuerza.",
-                "Haz tu mapa: tres cosas en las que eres bueno según los datos (no según tu impresión), tres en las que fallas y una prueba de cada una. Pide a dos personas de confianza que lo corrijan."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Conócete y dirige tu mente» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Conócete y dirige tu mente»?",
-              "options": [
-                "Pensar sobre cómo piensas (metacognición) es el control de calidad de la mente. Los buenos analistas de inteligencia no se preguntan solo «¿qué creo?», sino «¿por qué lo creo?»",
-                "Lo sorprendente: el equipo rojo sabía menos del tema, pero seguía encontrando cosas que el equipo principal había pasado por alto. No eran más listos: miraban en la otra dirección.",
-                "Los analistas de inteligencia usan escalas fijas: casi seguro (más del 90 %), probable (60–80 %), tan probable como no (50 %), poco probable (20–40 %), casi imposible (menos del 10 %)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «El equipo rojo: alguien que intente demostrar que te equivocas» y de «¿Cuánto de seguro estás? Ponle un número».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Conócete y dirige tu mente».",
-              "question": "¿Cuándo se utiliza «Conócete y dirige tu mente»?",
-              "options": [
-                "Para planificar, revisar tus errores y mantener la calma.",
-                "Cuando la comunicación es escrita o a distancia y algo cambia.",
-                "Después de cualquier situación importante, en 5 minutos."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Leer chats, correos y videollamadas» y de «Repasa tus lecturas: el hábito que evita repetir errores».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Conócete y dirige tu mente».",
-              "question": "¿Qué paso forma parte de la misión de «Conócete y dirige tu mente»?",
-              "options": [
-                "Haz tu mapa: tres cosas en las que eres bueno según los datos (no según tu impresión), tres en las que fallas y una prueba de cada una. Pide a dos personas de confianza que lo corrijan.",
-                "Antes de compartir algo en redes, aplica SIFT: para, busca quién es el autor en otra pestaña, busca otra fuente independiente y localiza el original (foto, documento o vídeo completo).",
-                "Revisa las promesas y amenazas que te han hecho este mes: ¿cuáles serían caras de cumplir para quien las hizo? Esas son las creíbles. Haz lo mismo con las tuyas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Higiene de la información: califica la fuente y el dato» y de «Teoría de juegos: lee los incentivos del otro».",
               "review": true
             }
           ],
