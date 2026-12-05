@@ -35,6 +35,7 @@ import * as ayuda from './ayuda.js';
 onMount(el => ayuda.decorate(el));
 // v75: el reloj Pomodoro (relojito en la barra de título mientras corre; botón ⏱ en la portada y el menú).
 import * as pomo from './pomodoroui.js';
+import * as K from './claves.js';
 onMount(() => pomo.decorate());
 import { workshop } from './workshop.js';
 import { tecnicasScreen } from './tecnicasscreen.js';
@@ -833,6 +834,65 @@ function vocabScreen() { openVocab({ home }); }
 // ---------------- Repaso personalizado (js/review.js) ----------------
 const review = () => startReview({ home });
 
+// ---------------- v86: 🔑 Mis claves de Groq guardadas ----------------
+// Pegar y guardar sus claves con un nombre; luego Copiar o Usar. Solo en este aparato (no viajan en la copia).
+function keyVault(groqKeyInput) {
+  const box = h('div.key-vault');
+  const label = h('input', { placeholder: 'Nombre (opcional): personal, trabajo…', maxlength: 40, autocomplete: 'off' });
+  const keyIn = h('input', { type: 'password', placeholder: 'Pegue aquí su clave (gsk_…)', autocomplete: 'off', spellcheck: 'false' });
+  const msg = h('small.muted');
+  const say = (t, cls = 'muted') => { msg.className = cls; setText(msg, t); };
+  const list = () => store.get().settings.groqKeys || [];
+  const pasteBtn = h('button.small', { onclick: async () => {
+    const t = await K.pasteText();
+    if (t) { keyIn.value = t; say(K.looksGroq(t) ? '📋 Pegada. Póngale un nombre si quiere y toque Guardar.' : '⚠️ Lo pegado no parece una clave de Groq (empiezan con gsk_). Revísela antes de guardar.', K.looksGroq(t) ? 'muted' : 'bad'); }
+    else { keyIn.focus(); say('Mantenga presionado el cuadro de la clave y toque «Pegar».'); }
+  } }, '📋 Pegar');
+  const saveBtn = h('button.small.primary', { onclick: () => {
+    try {
+      const next = K.addKey(list(), { label: label.value, key: keyIn.value });
+      store.update(st => { st.settings.groqKeys = next; });
+      const added = next.at(-1);
+      label.value = ''; keyIn.value = '';
+      say(`✅ Guardada como «${added.label}»${K.looksGroq(added.key) ? '' : ' (ojo: no empieza con gsk_)'}.`, 'good');
+      paint();
+    } catch (e) { say('⚠️ ' + e.message, 'bad'); }
+  } }, '💾 Guardar');
+  const rows = h('div.key-rows');
+  function paint() {
+    const inUse = store.get().settings.groqKey || '';
+    const items = list();
+    rows.replaceChildren(...(items.length ? items.map(x => {
+      let sure = false;
+      const del = h('button.tiny', { 'aria-label': `Borrar ${x.label}`, onclick: () => {
+        if (!sure) { sure = true; setText(del, '¿Borrar? Toque otra vez'); setTimeout(() => { if (del.isConnected) { sure = false; setText(del, '🗑'); } }, 4000); return; }
+        store.update(st => { st.settings.groqKeys = K.removeKey(st.settings.groqKeys || [], x.id); });
+        say(`Se borró «${x.label}» de la lista.`);
+        paint();
+      } }, '🗑');
+      return h('div.key-row', {},
+        h('div.key-info', {}, h('b', {}, x.label), h('code', {}, K.maskKey(x.key)), x.key === inUse ? h('span.key-inuse', {}, 'en uso') : null),
+        h('div.key-actions', {},
+          h('button.tiny', { onclick: async () => say((await K.copyText(x.key)) ? `📋 Copiada «${x.label}». Ya la puede pegar donde la necesite.` : '⚠️ El teléfono no dejó copiar.', 'good') }, '📋 Copiar'),
+          x.key === inUse ? null : h('button.tiny', { onclick: () => {
+            store.update(st => { st.settings.groqKey = x.key; st.groqPause = {}; });
+            if (groqKeyInput) groqKeyInput.value = x.key;
+            say(`✅ Ahora la app usa «${x.label}».`, 'good');
+            paint();
+          } }, '✅ Usar'),
+          del));
+    }) : [h('small.muted', {}, 'Todavía no tiene claves guardadas.')]));
+  }
+  paint();
+  box.append(
+    h('h4', {}, '🔑 Mis claves de Groq guardadas'),
+    h('small.muted', {}, 'Pegue sus claves y guárdelas con un nombre. Cuando las necesite: 📋 Copiar, o ✅ Usar para que la app la use. Se guardan solo en este teléfono: no van en la copia de seguridad.'),
+    label, keyIn,
+    h('div.row', {}, pasteBtn, saveBtn),
+    msg, rows);
+  return box;
+}
+
 // ---------------- Ajustes ----------------
 function settings({ back = home } = {}) {
   const again = () => settings({ back });
@@ -951,6 +1011,7 @@ function settings({ back = home } = {}) {
     aiStatus(s),
     h('label', {}, 'Clave de Groq (gratis · console.groq.com)'), groqKey,
     h('div.row', {}, groqTest), groqOut,
+    keyVault(groqKey),
     h('label', {}, 'Modelo de Groq preferido'), groqModel,
     h('label', {}, 'Clave de DeepSeek (respaldo de pago)'), key,
     h('div.row', {}, testBtn), connOut,

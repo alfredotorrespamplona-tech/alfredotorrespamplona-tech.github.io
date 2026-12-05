@@ -203,6 +203,7 @@ export function exportJson() {
   const copy = structuredClone(state);
   copy.settings.apiKey = '';
   copy.settings.groqKey = '';
+  delete copy.settings.groqKeys;   // v86: la libretita de claves tampoco viaja
   copy.backupOf = new Date().toISOString();
   return JSON.stringify(copy, null, 2);
 }
@@ -211,17 +212,18 @@ export function exportJson() {
 export function importJson(text) {
   const s = JSON.parse(text);
   if (!s || typeof s !== 'object' || !('settings' in s)) throw new Error('No es un respaldo de Charla');
-  const { apiKey, groqKey } = state.settings;
+  const { apiKey, groqKey, groqKeys } = state.settings;
   state = merge(s);
   if (!state.settings.apiKey) state.settings.apiKey = apiKey;
   if (!state.settings.groqKey) state.settings.groqKey = groqKey;
+  if (groqKeys) state.settings.groqKeys = groqKeys; else delete state.settings.groqKeys;   // v86: se quedan las de este teléfono
   delete state.backupOf;
   save();
 }
 
 // ---------------- Sincronización (v50) ----------------
 // Lo propio de cada aparato no viaja: las claves de IA y la voz (cada teléfono tiene otras voces y otro ritmo).
-export const DEVICE_SETTINGS = ['apiKey', 'groqKey', 'voiceURI', 'voiceEngine', 'naturalVoice', 'paceMs', 'lipUnitMs', 'voiceWords', 'theme', 'micMode'];
+export const DEVICE_SETTINGS = ['apiKey', 'groqKey', 'groqKeys', 'voiceURI', 'voiceEngine', 'naturalVoice', 'paceMs', 'lipUnitMs', 'voiceWords', 'theme', 'micMode'];
 const DEVICE_FIELDS = ['storagePersisted', 'groqPause'];
 export function syncSnapshot() {
   const copy = structuredClone(state);

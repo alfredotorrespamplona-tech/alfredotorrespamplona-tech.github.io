@@ -1228,4 +1228,13 @@ html { background: var(--bg); }
 .teacher-langs .chip[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
 .teacher-es { color: var(--muted); font-size: .95em; border-top: 1px dashed var(--line); padding-top: 6px; }
 .teacher-card > .tiny { justify-self: start; }
+/* v86: 🔑 Mis claves de Groq guardadas */
+.key-vault { display: grid; gap: 8px; padding: 12px; margin: 8px 0 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.key-vault h4 { margin: 0; }
+.key-rows { display: grid; gap: 6px; }
+.key-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; border-radius: 12px; background: var(--brand-50); }
+.key-info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.key-info code { font-size: .85em; color: var(--muted); }
+.key-inuse { font-size: .75em; padding: 1px 8px; border-radius: 999px; background: var(--good); color: #fff; }
+.key-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .idea-btn.has-idea::after { content: ''; position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 2px var(--surface); }
