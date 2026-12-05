@@ -508,7 +508,7 @@ const QUEST_POOL = [
   { id: "mission", icon: "map", text: "Completa la misión de campo de una técnica", target: 1, xp: 40 },
   { id: "memory", icon: "sh_mind_palace", text: "Supera 2 juegos del Gimnasio de memoria", target: 2, xp: 40 },
   { id: "senses", icon: "pillar_senses", text: "Haz 2 ejercicios o juegos de los sentidos", target: 2, xp: 40 },
-  { id: "imagery", icon: "comet", text: "Haz 1 sesión guiada o ejercicio de imaginación", target: 1, xp: 40 }
+  { id: "imagery", icon: "pillar_imagery", text: "Haz 1 sesión guiada o ejercicio de imaginación", target: 1, xp: 40 }
 ];
 const CHEST_XP = 100;
 
@@ -572,9 +572,10 @@ const ACHIEVEMENTS = [
   { id: "calib5", icon: "cal_game", name: "Bien calibrado", desc: "Completa 5 rondas de calibración", test: p => (p.calib?.rounds || 0) >= 5 },
   { id: "calib_sharp", icon: "l_confidence", name: "Superpronosticador", desc: "Brier por debajo de 0,12 en una ronda", test: p => p.calib?.best_brier !== null && p.calib?.best_brier !== undefined && p.calib.best_brier < 0.12 },
   { id: "sen_sharp", icon: "se_sight", name: "Sentidos afilados", desc: "Nivel avanzado (8) en un juego de los sentidos", test: p => Object.values(p.senses?.games || {}).some(g => (g.level || 1) >= 8) },
-  { id: "img_first", icon: "comet", name: "Primera visión", desc: "Completa una sesión guiada de imaginación", test: p => (p.imagery?.sessions || []).length >= 1 },
-  { id: "img_dragon", icon: "flame", name: "Jinete de dragón", desc: "Completa la sesión «Vuela en un dragón»", test: p => (p.imagery?.sessions || []).some(s => s.id === "dragon") },
-  { id: "img_ten", icon: "sparkles", name: "Imaginación entrenada", desc: "10 sesiones guiadas de imaginación", test: p => (p.imagery?.sessions || []).length >= 10 }
+  { id: "img_first", icon: "pillar_imagery", name: "Primera visión", desc: "Completa una sesión guiada de imaginación", test: p => (p.imagery?.sessions || []).length >= 1 },
+  { id: "img_dragon", icon: "im_dragon", name: "Jinete de dragón", desc: "Completa la sesión «Vuela en un dragón»", test: p => (p.imagery?.sessions || []).some(s => s.id === "dragon") },
+  { id: "img_ten", icon: "sparkles", name: "Imaginación entrenada", desc: "10 sesiones guiadas de imaginación", test: p => (p.imagery?.sessions || []).length >= 10 },
+  { id: "img_rot5", icon: "im_mental_rotation", name: "Mente que gira", desc: "Nivel 5 en «Gira la figura»", test: p => (p.imagery?.rot?.best || 1) >= 5 }
 ];
 const ACHIEVEMENT_XP = 50;
 
@@ -1078,7 +1079,7 @@ function renderHomeView(ws) {
       </button>
       <button class="play-tile" style="--tc:#5ad1e6" data-go="imagery">
         <span class="t-badge">${(state.progress.imagery?.sessions || []).length} sesiones</span>
-        <span class="t-ico">${ico("comet")}</span>
+        <span class="t-ico">${ico("pillar_imagery")}</span>
         <span><span class="t-name">Imaginación</span><br><span class="t-sub">Visualiza con todos los sentidos: del limón al dragón</span></span>
       </button>
       <button class="play-tile" style="--tc:#9b6bff" data-go="calib">
@@ -1326,7 +1327,7 @@ function stageHook(body, mod, pillar, ws) {
             <button class="btn-secondary" id="cta-mission">${ico("map")} Misión de campo</button>
             ${memGameForModule(mod.id) ? `<button class="btn-secondary" id="cta-memory">${ico(memGameForModule(mod.id).icon)} Entrénalo: ${esc(memGameForModule(mod.id).name)}</button>` : ""}
             ${senForModule(mod.id) ? `<button class="btn-secondary" id="cta-senses">${ico("pillar_senses")} Entrénalo: Gimnasio de los sentidos</button>` : ""}
-            ${imgForModule(mod.id) ? `<button class="btn-secondary" id="cta-imagery">${ico("comet")} Entrénalo: Gimnasio de imaginación</button>` : ""}
+            ${imgForModule(mod.id) ? `<button class="btn-secondary" id="cta-imagery">${ico("pillar_imagery")} Entrénalo: Gimnasio de imaginación</button>` : ""}
             <button class="btn-secondary" id="cta-ai">${ico("ai_lab")} Pregúntale a la IA</button>
             ${CAL_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-calib">${ico("cal_game")} Entrénalo: Juego de calibración</button>` : ""}
             ${BREATH_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-breath">${ico("cl_calm_pressure")} Respira conmigo (4-4-6)</button>` : ""}

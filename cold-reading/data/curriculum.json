@@ -51717,7 +51717,7 @@
       "id": "imagery",
       "name": "Pilar XVI: Imaginación y visualización creativa",
       "description": "Entrena tu imaginación con todos los sentidos: ver, oír, tocar, oler, saborear y sentir el movimiento por dentro, montar escenas vivas, inventar criaturas y mundos, y usarlo para ensayar, crear y calmarte. Del limón al vuelo en dragón.",
-      "icon": "comet",
+      "icon": "pillar_imagery",
       "color": "#5ad1e6",
       "modules": [
         {
@@ -51755,7 +51755,7 @@
             "A. Zeman, M. Dewar y S. Della Sala, «Lives without imagery: congenital aphantasia», Cortex (2015)",
             "R. Rademaker y J. Pearson, «Training visual imagery», Frontiers in Psychology (2012): con práctica mejora sobre todo la conciencia de la propia imagen"
           ],
-          "icon": "brain",
+          "icon": "im_what_is",
           "drills": [
             {
               "scenario": "Un amigo dice que él «no ve nada» al cerrar los ojos y que por eso no tiene imaginación.",
@@ -51862,11 +51862,11 @@
               "question": "¿Cuál de estas ideas pertenece a «Qué es imaginar con los sentidos»?",
               "options": [
                 "Cuando imaginas una manzana, tu cerebro reutiliza parte de lo que usa para ver una manzana de verdad.",
-                "No puedes atender a todo con la misma fuerza a la vez, ni en la realidad ni en la imaginación.",
-                "Einstein contó que, con 16 años, se imaginó persiguiendo un rayo de luz a su misma velocidad y se preguntó qué vería."
+                "Las imágenes eidéticas existen: algunos niños, tras mirar una lámina unos segundos, siguen «viéndola»",
+                "En 1893 Alfred Binet estudió a jugadores capaces de jugar varias partidas de ajedrez a ciegas a la vez."
               ],
               "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Los cinco sentidos a la vez» y de «¿Y si…?: experimentos mentales».",
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Memoria fotográfica: lo que es real y lo que no» y de «Ver sin ver: lo que imaginan de verdad los expertos».",
               "review": true
             }
           ],
@@ -51905,7 +51905,7 @@
             "J. Andrade y otros, «Assessing vividness of mental imagery: the Plymouth Sensory Imagery Questionnaire», British Journal of Psychology (2014): viveza en todos los sentidos",
             "R. Rademaker y J. Pearson, «Training visual imagery», Frontiers in Psychology (2012): la práctica mejora la conciencia de la propia imagen"
           ],
-          "icon": "chart",
+          "icon": "im_vividness_scale",
           "drills": [
             {
               "scenario": "Acabas una sesión y te sientes bien, así que pones un 5 en todo.",
@@ -52012,11 +52012,11 @@
               "question": "¿Cuál de estas ideas pertenece a «Mide tu viveza: la escala del 1 al 5»?",
               "options": [
                 "Los investigadores miden la imaginación con escalas: tras imaginar algo, la persona puntúa lo clara que fue la imagen.",
-                "Einstein contó que, con 16 años, se imaginó persiguiendo un rayo de luz a su misma velocidad y se preguntó qué vería.",
-                "Cuando imaginas una manzana, tu cerebro reutiliza parte de lo que usa para ver una manzana de verdad."
+                "Allan Paivio propuso que la mente guarda la información en dos códigos: uno verbal (palabras) y otro de imágenes.",
+                "Einstein contó que, con 16 años, se imaginó persiguiendo un rayo de luz a su misma velocidad y se preguntó qué vería."
               ],
               "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «¿Y si…?: experimentos mentales» y de «Qué es imaginar con los sentidos».",
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Doble código: palabras e imágenes para aprender» y de «¿Y si…?: experimentos mentales».",
               "review": true
             }
           ],
@@ -52055,7 +52055,7 @@
             "Cerebro · sop-100-sleep-hacks-to-fall-asleep-to (la visualización guiada calma la mente y el cuerpo)",
             "J. Pearson, «The human imagination», Nature Reviews Neuroscience (2019): lo que percibes compite con la imagen interna"
           ],
-          "icon": "cl_calm_pressure",
+          "icon": "im_prepare",
           "drills": [
             {
               "scenario": "Intentas imaginar un bosque en la oficina, con los ojos abiertos y notificaciones sonando.",
@@ -52163,10 +52163,10 @@
               "options": [
                 "La imaginación compite con lo que estás percibiendo. Si tienes los ojos abiertos y hay ruido, tu cerebro da prioridad a eso y la imagen se queda débil. Por eso casi todos los ejercicios empiezan cerrando los ojos.",
                 "Un director no solo decide qué pasa, sino cómo se ve: desde dónde mira la cámara, qué luz hay, si el plano es lejano o cercano, si va lento o rápido, qué música suena. Tú puedes hacer lo mismo dentro de tu cabeza.",
-                "Hay dos formas de imaginar un movimiento: verlo (como si lo grabara una cámara) o sentirlo (la tensión de los músculos, el equilibrio, el ritmo de la respiración). Esta segunda es la imaginación motora o kinestésica."
+                "Para mucha gente, el yo de dentro de 20 años se siente casi como un desconocido. Los estudios de Hal Hershfield muestran que, al pensar en el yo futuro, el cerebro se activa de forma parecida a cuando pensamos en otra persona."
               ],
               "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Dirige tu película: cámara, luz y música» y de «Sentir el movimiento: la imaginación del cuerpo».",
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Dirige tu película: cámara, luz y música» y de «Tu yo futuro: imaginarte con detalle cambia decisiones».",
               "review": true
             }
           ],
@@ -52205,7 +52205,7 @@
             "J. Pearson, «The human imagination», Nature Reviews Neuroscience (2019): ver e imaginar comparten circuitos",
             "Método de Kim y de los sentidos de este programa (Pilar VII: Afina tus sentidos)"
           ],
-          "icon": "eye",
+          "icon": "im_perceive_compare",
           "drills": [
             {
               "scenario": "Llevas días imaginando una moneda sin mirarla nunca y no sabes si mejoras.",
@@ -52355,7 +52355,7 @@
             "E. Holmes y A. Mathews, «Mental imagery and emotion: a special relationship?», Emotion (2005): las imágenes mueven emociones y reacciones físicas",
             "J. Andrade y otros, Psi-Q, British Journal of Psychology (2014): cada sentido imaginado tiene su propia viveza"
           ],
-          "icon": "se_taste",
+          "icon": "im_lemon",
           "drills": [
             {
               "scenario": "Haces el ejercicio del limón y al «morderlo» se te hace la boca agua.",
@@ -52505,7 +52505,7 @@
             "S. M. Kosslyn, T. Ball y B. Reiser, «Visual images preserve metric spatial information», Journal of Experimental Psychology: Human Perception and Performance (1978): recorrer una imagen lleva más tiempo cuanto más larga es la distancia",
             "S. M. Kosslyn, «Information representation in visual images», Cognitive Psychology (1975): los detalles se ven peor en imágenes pequeñas"
           ],
-          "icon": "telescope",
+          "icon": "im_zoom_detail",
           "drills": [
             {
               "scenario": "Imaginas una bicicleta y solo ves una forma borrosa.",
@@ -52600,11 +52600,11 @@
               "question": "¿Para qué sirve «Zoom y detalle: de la silueta a la textura»?",
               "options": [
                 "Dar detalle y nitidez a una imagen acercándote y alejándote a voluntad.",
-                "Mejorar la imaginación del olfato y del gusto, los sentidos más débiles.",
-                "Comprobar y enriquecer tus imágenes sacándolas fuera con palabras o dibujos."
+                "Conocer y practicar con prudencia técnicas para tener sueños lúcidos.",
+                "Mejorar la imaginación del olfato y del gusto, los sentidos más débiles."
               ],
               "correct_index": 0,
-              "explanation": "Ese es su propósito. Las otras opciones son de «Oler y saborear por dentro: los sentidos difíciles» y de «Describe y dibuja: pon la imagen a prueba».",
+              "explanation": "Ese es su propósito. Las otras opciones son de «Sueños lúcidos: imaginar desde dentro del sueño» y de «Oler y saborear por dentro: los sentidos difíciles».",
               "review": true
             },
             {
@@ -52655,7 +52655,7 @@
             "J. Andrade y otros, Psi-Q, British Journal of Psychology (2014): viveza auditiva frente a otros sentidos",
             "J. Pearson, «The human imagination», Nature Reviews Neuroscience (2019)"
           ],
-          "icon": "se_hearing",
+          "icon": "im_auditory",
           "drills": [
             {
               "scenario": "Imaginas una playa muy bonita, pero te parece falsa.",
@@ -52805,7 +52805,7 @@
             "J. Pearson, «The human imagination», Nature Reviews Neuroscience (2019)",
             "Pilar VII de este programa: Afina el tacto (percibir mejor para imaginar mejor)"
           ],
-          "icon": "se_touch",
+          "icon": "im_touch",
           "drills": [
             {
               "scenario": "Imaginas «un jersey suave» y no notas nada.",
@@ -52955,7 +52955,7 @@
             "J. Andrade y otros, Psi-Q, British Journal of Psychology (2014): el olfato y el gusto suelen ser los sentidos imaginados más débiles",
             "R. Herz, «The Scent of Desire» (2007): olores, recuerdos y emociones"
           ],
-          "icon": "se_smell",
+          "icon": "im_smell_taste",
           "drills": [
             {
               "scenario": "Intentas imaginar olor a café y no notas nada.",
@@ -53105,7 +53105,7 @@
             "J. Decety, M. Jeannerod y C. Prablanc, «The timing of mentally represented actions», Behavioural Brain Research (1989): imaginar y hacer un movimiento tardan un tiempo parecido",
             "Pilar VII de este programa: el sentido del cuerpo (kinestesia)"
           ],
-          "icon": "se_kinesthetic",
+          "icon": "im_motor",
           "drills": [
             {
               "scenario": "Imaginas que corres, pero solo ves la escena desde fuera, sin sentir nada.",
@@ -53255,7 +53255,7 @@
             "L. Libby, E. Shaeffer, R. Eibach y J. Slemmer, «Picture yourself at the polls», Psychological Science (2007): imaginarse en tercera persona",
             "E. Holmes y A. Mathews, «Mental imagery and emotion», Emotion (2005)"
           ],
-          "icon": "pj_peripheral_vision",
+          "icon": "im_perspective",
           "drills": [
             {
               "scenario": "Quieres sentir al máximo el vuelo en un dragón.",
@@ -53405,7 +53405,7 @@
             "D. Uttal y otros, «The malleability of spatial skills: a meta-analysis of training studies», Psychological Bulletin (2013): la práctica mejora las habilidades espaciales y la mejora dura",
             "M. Blajenkova, M. Kozhevnikov y M. Motes, «Object-spatial imagery», Applied Cognitive Psychology (2006): imaginar objetos e imaginar espacios son habilidades distintas"
           ],
-          "icon": "dice",
+          "icon": "im_mental_rotation",
           "drills": [
             {
               "scenario": "Tardas más en decidir si dos figuras son iguales cuando una está muy girada.",
@@ -53500,11 +53500,11 @@
               "question": "¿Para qué sirve «Gira objetos en tu cabeza: imaginación espacial»?",
               "options": [
                 "Manipular objetos en el espacio mental: girarlos, plegarlos y verlos desde otros ángulos.",
-                "Mantener una imagen estable durante más tiempo sin que se deforme ni se apague.",
-                "Aprovechar las imágenes espontáneas del inicio del sueño para la imaginación y la creatividad."
+                "Simular mentalmente mecanismos y sistemas para entenderlos, diseñarlos o arreglarlos.",
+                "Mantener una imagen estable durante más tiempo sin que se deforme ni se apague."
               ],
               "correct_index": 0,
-              "explanation": "Ese es su propósito. Las otras opciones son de «Sostén la imagen: estabilidad y refresco» y de «La frontera del sueño: imágenes hipnagógicas».",
+              "explanation": "Ese es su propósito. Las otras opciones son de «El taller mental: simular máquinas y sistemas» y de «Sostén la imagen: estabilidad y refresco».",
               "review": true
             },
             {
@@ -53512,11 +53512,11 @@
               "question": "¿Cuál de estas ideas pertenece a «Gira objetos en tu cabeza: imaginación espacial»?",
               "options": [
                 "En 1971, Roger Shepard y Jacqueline Metzler enseñaron a la gente pares de figuras hechas de cubos y preguntaron si eran la misma figura girada.",
-                "Nunca has volado en un dragón, así que no tienes ese recuerdo. Pero tu cerebro imagina el futuro y lo imposible recombinando trozos de experiencias reales.",
-                "Los grandes mundos de ficción parecen reales porque tienen reglas: cómo funciona el clima, qué se come, cómo se viaja, qué historia tiene el lugar."
+                "Horace Lecoq de Boisbaudran enseñaba dibujo en París y notó que sus alumnos copiaban bien pero no sabían representar lo que no tenían delante.",
+                "Nunca has volado en un dragón, así que no tienes ese recuerdo. Pero tu cerebro imagina el futuro y lo imposible recombinando trozos de experiencias reales."
               ],
               "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Proyecto guiado: vuela en un dragón» y de «Construye mundos con reglas propias».",
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «El método Lecoq: entrenar la memoria visual dibujando» y de «Proyecto guiado: vuela en un dragón».",
               "review": true
             }
           ],
@@ -53555,7 +53555,7 @@
             "A. Baddeley, «Working Memory» (1986): la memoria de trabajo sostiene pocas cosas a la vez",
             "J. Pearson, «The human imagination», Nature Reviews Neuroscience (2019)"
           ],
-          "icon": "map",
+          "icon": "im_layers",
           "drills": [
             {
               "scenario": "Intentas imaginar una plaza entera y se desmorona.",
@@ -53705,7 +53705,7 @@
             "M. Garry, C. Manning, E. Loftus y S. Sherman, «Imagination inflation», Psychonomic Bulletin & Review (1996): imaginar algo hace que parezca más probable que ocurrió",
             "Cerebro · sop-100-dark-psychology-tricks-that-feel-illegal-to-know (imaginar con viveza puede hacer que se recuerden como reales cosas que no pasaron; la memoria se reconstruye)"
           ],
-          "icon": "sh_mind_palace",
+          "icon": "im_memory_rebuild",
           "drills": [
             {
               "scenario": "Quieres entrenar la imaginación con material lleno de detalles reales.",
@@ -53813,10 +53813,10 @@
               "options": [
                 "Los recuerdos son el mejor material para entrenar la imaginación: tienen detalles reales de todos los sentidos. Volver a ellos con calma es como abrir un archivo lleno de piezas.",
                 "En un estudio clásico (Taylor y otros, 1998), unos estudiantes imaginaban cada día cómo sería sacar buena nota; otros imaginaban el proceso: dónde estudiaban, cuándo, cómo.",
-                "Cualquier habilidad mejora más rápido cuando sabes al momento si acertaste. Con la imaginación es difícil porque nadie ve tu imagen… salvo que la compares con la realidad."
+                "Cuando ves una manzana, la información sube desde la retina: primero bordes y colores en la corteza visual primaria (V1), después formas y por último el reconocimiento («es una manzana»)."
               ],
               "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Imagina el camino, no solo la meta» y de «Mira, cierra y compara».",
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Imagina el camino, no solo la meta» y de «Qué pasa en el cerebro cuando imaginas».",
               "review": true
             }
           ],
@@ -53855,7 +53855,7 @@
             "J. Pearson, «The human imagination», Nature Reviews Neuroscience (2019)",
             "Investigación sobre atención y meditación: notar la distracción y volver fortalece la atención (A. Lutz y otros, Trends in Cognitive Sciences, 2008)"
           ],
-          "icon": "stopwatch",
+          "icon": "im_hold_stable",
           "drills": [
             {
               "scenario": "Miras fijamente tu imagen de una manzana y se desvanece en pocos segundos.",
@@ -53950,11 +53950,11 @@
               "question": "¿Para qué sirve «Sostén la imagen: estabilidad y refresco»?",
               "options": [
                 "Mantener una imagen estable durante más tiempo sin que se deforme ni se apague.",
-                "Cambiar a voluntad las propiedades de una imagen para crear variaciones nuevas.",
-                "Comprobar y enriquecer tus imágenes sacándolas fuera con palabras o dibujos."
+                "Escribir y usar guiones de imaginación que incluyen las respuestas del cuerpo.",
+                "Cambiar a voluntad las propiedades de una imagen para crear variaciones nuevas."
               ],
               "correct_index": 0,
-              "explanation": "Ese es su propósito. Las otras opciones son de «Transforma: tamaño, material, color y física» y de «Describe y dibuja: pon la imagen a prueba».",
+              "explanation": "Ese es su propósito. Las otras opciones son de «Guiones de respuesta: imagina lo que hace tu cuerpo» y de «Transforma: tamaño, material, color y física».",
               "review": true
             },
             {
@@ -54005,7 +54005,7 @@
             "D. Schacter y D. Addis, «The cognitive neuroscience of constructive memory», Philosophical Transactions of the Royal Society B (2007): simular escenas futuras",
             "M. Jeannerod, «The representing brain», Behavioral and Brain Sciences (1994): simulación de acciones"
           ],
-          "icon": "comet",
+          "icon": "im_motion_scenes",
           "drills": [
             {
               "scenario": "Tu imagen de una pared se apaga enseguida, pero la de una cascada aguanta.",
@@ -54113,10 +54113,10 @@
               "options": [
                 "Las imágenes fijas tienden a apagarse; las que se mueven se refrescan solas. Por eso a mucha gente le resulta más fácil imaginar una cascada que una pared.",
                 "Los grandes mundos de ficción parecen reales porque tienen reglas: cómo funciona el clima, qué se come, cómo se viaja, qué historia tiene el lugar.",
-                "Cuando recuerdas o imaginas algo, a veces lo ves con tus propios ojos (primera persona) y a veces te ves desde fuera, como en una película (tercera persona)."
+                "Horace Lecoq de Boisbaudran enseñaba dibujo en París y notó que sus alumnos copiaban bien pero no sabían representar lo que no tenían delante."
               ],
               "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Construye mundos con reglas propias» y de «Desde dentro o desde fuera: primera y tercera persona».",
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Construye mundos con reglas propias» y de «El método Lecoq: entrenar la memoria visual dibujando».",
               "review": true
             }
           ],
@@ -54155,7 +54155,7 @@
             "J. Pearson, «The human imagination», Nature Reviews Neuroscience (2019)",
             "Investigación sobre atención: la atención se reparte por turnos entre fuentes de información (M. Posner, Attention in a Social World, 2012)"
           ],
-          "icon": "pillar_senses",
+          "icon": "im_multisense_stack",
           "drills": [
             {
               "scenario": "Intentas sentir los cinco sentidos con la misma fuerza a la vez y te bloqueas.",
@@ -54251,10 +54251,10 @@
               "options": [
                 "Sostener escenas con vista, oído, tacto, olfato, gusto y movimiento al mismo tiempo.",
                 "Crear en un minuto el estado tranquilo y atento en el que mejor se imagina.",
-                "Manipular objetos en el espacio mental: girarlos, plegarlos y verlos desde otros ángulos."
+                "Escribir y usar guiones de imaginación que incluyen las respuestas del cuerpo."
               ],
               "correct_index": 0,
-              "explanation": "Ese es su propósito. Las otras opciones son de «Prepara la mente: el estado para imaginar» y de «Gira objetos en tu cabeza: imaginación espacial».",
+              "explanation": "Ese es su propósito. Las otras opciones son de «Prepara la mente: el estado para imaginar» y de «Guiones de respuesta: imagina lo que hace tu cuerpo».",
               "review": true
             },
             {
@@ -54262,11 +54262,11 @@
               "question": "¿Cuál de estas ideas pertenece a «Los cinco sentidos a la vez»?",
               "options": [
                 "No puedes atender a todo con la misma fuerza a la vez, ni en la realidad ni en la imaginación.",
-                "Cuando imaginas una manzana, tu cerebro reutiliza parte de lo que usa para ver una manzana de verdad.",
-                "Los investigadores miden la imaginación con escalas: tras imaginar algo, la persona puntúa lo clara que fue la imagen."
+                "Las imágenes eidéticas existen: algunos niños, tras mirar una lámina unos segundos, siguen «viéndola»",
+                "En 1893 Alfred Binet estudió a jugadores capaces de jugar varias partidas de ajedrez a ciegas a la vez."
               ],
               "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Qué es imaginar con los sentidos» y de «Mide tu viveza: la escala del 1 al 5».",
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Memoria fotográfica: lo que es real y lo que no» y de «Ver sin ver: lo que imaginan de verdad los expertos».",
               "review": true
             }
           ],
@@ -54305,7 +54305,7 @@
             "T. Ward, «Structured imagination: the role of category structure in exemplar generation», Cognitive Psychology (1994): lo inventado se construye con estructuras conocidas",
             "M. Jeannerod, «The representing brain», Behavioral and Brain Sciences (1994): la imaginación del movimiento"
           ],
-          "icon": "flame",
+          "icon": "im_dragon",
           "drills": [
             {
               "scenario": "Quieres imaginar que vuelas en un dragón, pero no tienes ningún recuerdo parecido.",
@@ -54400,11 +54400,11 @@
               "question": "¿Para qué sirve «Proyecto guiado: vuela en un dragón»?",
               "options": [
                 "Vivir una escena fantástica con los cinco sentidos y el cuerpo, construida con piezas reales.",
-                "Aprovechar las imágenes espontáneas del inicio del sueño para la imaginación y la creatividad.",
-                "Sostener escenas con vista, oído, tacto, olfato, gusto y movimiento al mismo tiempo."
+                "Simular mentalmente mecanismos y sistemas para entenderlos, diseñarlos o arreglarlos.",
+                "Aprovechar las imágenes espontáneas del inicio del sueño para la imaginación y la creatividad."
               ],
               "correct_index": 0,
-              "explanation": "Ese es su propósito. Las otras opciones son de «La frontera del sueño: imágenes hipnagógicas» y de «Los cinco sentidos a la vez».",
+              "explanation": "Ese es su propósito. Las otras opciones son de «El taller mental: simular máquinas y sistemas» y de «La frontera del sueño: imágenes hipnagógicas».",
               "review": true
             },
             {
@@ -54455,7 +54455,7 @@
             "R. Finke, T. Ward y S. Smith, «Creative Cognition: Theory, Research, and Applications» (1992): el modelo Geneplore",
             "D. Schacter y D. Addis, Philosophical Transactions of the Royal Society B (2007): la imaginación recombina piezas"
           ],
-          "icon": "sparkles",
+          "icon": "im_combine",
           "drills": [
             {
               "scenario": "Te dan tres formas: una esfera, un gancho y un cilindro.",
@@ -54551,10 +54551,10 @@
               "options": [
                 "Generar ideas nuevas combinando formas y objetos en la imaginación.",
                 "Elegir y cambiar a voluntad entre verte desde dentro y desde fuera.",
-                "Medir la claridad de tus imágenes por sentido para seguir tu progreso."
+                "Conocer y practicar con prudencia técnicas para tener sueños lúcidos."
               ],
               "correct_index": 0,
-              "explanation": "Ese es su propósito. Las otras opciones son de «Desde dentro o desde fuera: primera y tercera persona» y de «Mide tu viveza: la escala del 1 al 5».",
+              "explanation": "Ese es su propósito. Las otras opciones son de «Desde dentro o desde fuera: primera y tercera persona» y de «Sueños lúcidos: imaginar desde dentro del sueño».",
               "review": true
             },
             {
@@ -54605,7 +54605,7 @@
             "S. M. Kosslyn, «Image and Mind» (1980): las imágenes se pueden transformar (girar, escalar, mover)",
             "Bob Eberle, «SCAMPER» (1971): sustituir, combinar, adaptar, modificar como técnica creativa"
           ],
-          "icon": "repeat",
+          "icon": "im_transform",
           "drills": [
             {
               "scenario": "Intentas cambiar el color de un coche imaginado y vuelve al color original.",
@@ -54701,10 +54701,10 @@
               "options": [
                 "Cambiar a voluntad las propiedades de una imagen para crear variaciones nuevas.",
                 "Entender qué es la imaginación sensorial y por qué cada persona la vive distinto.",
-                "Comprobar y enriquecer tus imágenes sacándolas fuera con palabras o dibujos."
+                "Entrenar una memoria visual precisa con un método progresivo de dibujo de memoria."
               ],
               "correct_index": 0,
-              "explanation": "Ese es su propósito. Las otras opciones son de «Qué es imaginar con los sentidos» y de «Describe y dibuja: pon la imagen a prueba».",
+              "explanation": "Ese es su propósito. Las otras opciones son de «Qué es imaginar con los sentidos» y de «El método Lecoq: entrenar la memoria visual dibujando».",
               "review": true
             },
             {
@@ -54712,11 +54712,11 @@
               "question": "¿Cuál de estas ideas pertenece a «Transforma: tamaño, material, color y física»?",
               "options": [
                 "Si puedes imaginar una taza, puedes imaginarla gigante, de hielo, derritiéndose o flotando. Transformar es tomar una imagen y cambiar una de sus propiedades mientras el resto se mantiene.",
-                "Los recuerdos son el mejor material para entrenar la imaginación: tienen detalles reales de todos los sentidos. Volver a ellos con calma es como abrir un archivo lleno de piezas.",
-                "Tu mente solo puede sostener unas pocas cosas a la vez. Si intentas imaginar una playa entera de golpe, con todo, la imagen se rompe. La solución es montarla por capas, igual que un decorado de teatro."
+                "En la meditación tibetana llamada Deity Yoga, el practicante construye con todo detalle la imagen de una figura y su entorno, la sostiene entera, no por partes, y al final la disuelve.",
+                "Cuando ves una manzana, la información sube desde la retina: primero bordes y colores en la corteza visual primaria (V1), después formas y por último el reconocimiento («es una manzana»)."
               ],
               "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Reconstruye un recuerdo con todos los sentidos» y de «Construye una escena por capas».",
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Construir, sostener y disolver: la visualización de los meditadores» y de «Qué pasa en el cerebro cuando imaginas».",
               "review": true
             }
           ],
@@ -54755,7 +54755,7 @@
             "R. Finke, T. Ward y S. Smith, «Creative Cognition» (1992)",
             "D. Schacter y D. Addis, Philosophical Transactions of the Royal Society B (2007)"
           ],
-          "icon": "gem",
+          "icon": "im_creatures",
           "drills": [
             {
               "scenario": "Inventas un alienígena y te sale con dos ojos, cuatro patas y simetría.",
@@ -54905,7 +54905,7 @@
             "E. Maguire y otros, «Routes to remembering: the brains behind superior memory», Nature Neuroscience (2003): los recorridos espaciales ayudan a recordar",
             "J. R. R. Tolkien, «Sobre los cuentos de hadas» (1947): la «subcreación» de mundos coherentes"
           ],
-          "icon": "globe",
+          "icon": "im_worldbuilding",
           "drills": [
             {
               "scenario": "Quieres crear un mundo de fantasía y empiezas por un continente con 20 reinos.",
@@ -55055,7 +55055,7 @@
             "Galileo Galilei, «Diálogos sobre dos nuevas ciencias» (1638): el experimento mental de los cuerpos que caen",
             "D. Gilbert y T. Wilson, «Prospection: experiencing the future», Science (2007): imaginar el futuro para decidir y sus límites"
           ],
-          "icon": "bulb",
+          "icon": "im_what_if",
           "drills": [
             {
               "scenario": "Te preguntas «¿y si no existiera el dinero?» y piensas «sería todo distinto».",
@@ -55162,11 +55162,11 @@
               "question": "¿Cuál de estas ideas pertenece a «¿Y si…?: experimentos mentales»?",
               "options": [
                 "Einstein contó que, con 16 años, se imaginó persiguiendo un rayo de luz a su misma velocidad y se preguntó qué vería.",
-                "Los investigadores miden la imaginación con escalas: tras imaginar algo, la persona puntúa lo clara que fue la imagen.",
-                "Cuando imaginas una manzana, tu cerebro reutiliza parte de lo que usa para ver una manzana de verdad."
+                "Nikola Tesla contó en su autobiografía (1919) que construía y probaba sus inventos en la mente antes de fabricarlos.",
+                "Allan Paivio propuso que la mente guarda la información en dos códigos: uno verbal (palabras) y otro de imágenes."
               ],
               "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Mide tu viveza: la escala del 1 al 5» y de «Qué es imaginar con los sentidos».",
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «El taller mental: simular máquinas y sistemas» y de «Doble código: palabras e imágenes para aprender».",
               "review": true
             }
           ],
@@ -55205,7 +55205,7 @@
             "Lenguaje cinematográfico: tipos de plano y uso expresivo de la luz (D. Bordwell y K. Thompson, «El arte cinematográfico»)",
             "E. Holmes y A. Mathews, «Mental imagery and emotion», Emotion (2005)"
           ],
-          "icon": "star",
+          "icon": "im_director",
           "drills": [
             {
               "scenario": "Quieres que una escena imaginada transmita nostalgia.",
@@ -55356,7 +55356,7 @@
             "J. Nicklaus, «Golf My Way» (1974): «ir al cine» antes de cada golpe (relato personal)",
             "Cerebro · sop-100-psychological-ways-to-not-give-a-f-ck (los atletas olímpicos visualizan tanto la victoria como la derrota para prepararse)"
           ],
-          "icon": "target",
+          "icon": "im_mental_rehearsal",
           "drills": [
             {
               "scenario": "Tienes un partido el sábado y piensas sustituir los entrenamientos por ensayo mental.",
@@ -55506,7 +55506,7 @@
             "G. Oettingen, «Rethinking Positive Thinking: Inside the New Science of Motivation» (2014): contraste mental y WOOP",
             "P. Gollwitzer, «Implementation intentions», American Psychologist (1999): los planes «si X, entonces Y»"
           ],
-          "icon": "ladder",
+          "icon": "im_process_vs_outcome",
           "drills": [
             {
               "scenario": "Cada noche imaginas con detalle lo feliz que serás cuando apruebes, y no estudias más.",
@@ -55601,11 +55601,11 @@
               "question": "¿Para qué sirve «Imagina el camino, no solo la meta»?",
               "options": [
                 "Usar la imaginación para lograr metas en vez de solo soñarlas.",
-                "Elegir y cambiar a voluntad entre verte desde dentro y desde fuera.",
-                "Montar escenas ricas y estables sin saturar la mente."
+                "Imaginar de forma esquemática y útil la estructura de un problema.",
+                "Elegir y cambiar a voluntad entre verte desde dentro y desde fuera."
               ],
               "correct_index": 0,
-              "explanation": "Ese es su propósito. Las otras opciones son de «Desde dentro o desde fuera: primera y tercera persona» y de «Construye una escena por capas».",
+              "explanation": "Ese es su propósito. Las otras opciones son de «Ver sin ver: lo que imaginan de verdad los expertos» y de «Desde dentro o desde fuera: primera y tercera persona».",
               "review": true
             },
             {
@@ -55613,11 +55613,11 @@
               "question": "¿Cuál de estas ideas pertenece a «Imagina el camino, no solo la meta»?",
               "options": [
                 "En un estudio clásico (Taylor y otros, 1998), unos estudiantes imaginaban cada día cómo sería sacar buena nota; otros imaginaban el proceso: dónde estudiaban, cuándo, cómo.",
-                "Si intentas mirar fijamente una imagen mental, se apaga o se deforma. Es normal: las imágenes se generan y se desvanecen en pocos segundos si no las mantienes activas.",
-                "Cuando recuerdas o imaginas algo, a veces lo ves con tus propios ojos (primera persona) y a veces te ves desde fuera, como en una película (tercera persona)."
+                "Cuando ves una manzana, la información sube desde la retina: primero bordes y colores en la corteza visual primaria (V1), después formas y por último el reconocimiento («es una manzana»).",
+                "Si intentas mirar fijamente una imagen mental, se apaga o se deforma. Es normal: las imágenes se generan y se desvanecen en pocos segundos si no las mantienes activas."
               ],
               "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Sostén la imagen: estabilidad y refresco» y de «Desde dentro o desde fuera: primera y tercera persona».",
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Qué pasa en el cerebro cuando imaginas» y de «Sostén la imagen: estabilidad y refresco».",
               "review": true
             }
           ],
@@ -55656,7 +55656,7 @@
             "A. Mavromatis, «Hypnagogia: The Unique State of Consciousness Between Wakefulness and Sleep» (1987)",
             "Cerebro · sop-100-sleep-hacks-to-fall-asleep-to (la visualización guiada al acostarse calma la mente y ayuda a dormir)"
           ],
-          "icon": "crown",
+          "icon": "im_hypnagogia",
           "drills": [
             {
               "scenario": "Al quedarte dormido ves caras y paisajes que no elegiste.",
@@ -55806,7 +55806,7 @@
             "D. Chambers y D. Reisberg, «Can mental images be ambiguous?», Journal of Experimental Psychology: Human Perception and Performance (1985): las figuras ambiguas se reinterpretan mejor dibujadas",
             "R. Finke, «Creative Imagery» (1990): dibujar formas preinventivas para descubrir usos"
           ],
-          "icon": "notebook",
+          "icon": "im_draw_describe",
           "drills": [
             {
               "scenario": "Crees que tu imagen de un café que visitas es perfecta, pero al dibujarlo no sabes dónde está la barra.",
@@ -55957,7 +55957,7 @@
             "C. Dance, A. Ipser y J. Simner, «The prevalence of aphantasia (imagery weakness) in the general population», Consciousness and Cognition (2022)",
             "W. Bainbridge y otros, «Quantifying aphantasia through drawing», Cortex (2021)"
           ],
-          "icon": "question",
+          "icon": "im_aphantasia",
           "drills": [
             {
               "scenario": "Tu amiga descubre a los 30 años que los demás «ven» imágenes al imaginar y ella no.",
@@ -56108,7 +56108,7 @@
             "A. Arntz, «Imagery rescripting as a therapeutic technique», Journal of Experimental Psychopathology (2012): uso terapéutico con profesionales",
             "Cerebro · sop-100-psychological-ways-to-not-give-a-f-ck (visualizar una barrera para no absorber las emociones intensas de otros)"
           ],
-          "icon": "heart",
+          "icon": "im_emotion_care",
           "drills": [
             {
               "scenario": "Antes de dormir imaginas con detalle cómo te despiden mañana y no puedes dormir.",
@@ -56216,10 +56216,10 @@
               "options": [
                 "Emily Holmes y Andrew Mathews encontraron que imaginar una situación provoca más emoción que pensarla con palabras. Es una herramienta poderosa en las dos direcciones: puede calmarte o asustarte.",
                 "Los recuerdos son el mejor material para entrenar la imaginación: tienen detalles reales de todos los sentidos. Volver a ellos con calma es como abrir un archivo lleno de piezas.",
-                "Thomas Ward pidió a la gente que inventara animales de otro planeta. Casi todos tenían ojos, patas y simetría como los de la Tierra. Lo llamó imaginación estructurada: lo nuevo se construye sobre lo que ya conocemos."
+                "En la meditación tibetana llamada Deity Yoga, el practicante construye con todo detalle la imagen de una figura y su entorno, la sostiene entera, no por partes, y al final la disuelve."
               ],
               "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Reconstruye un recuerdo con todos los sentidos» y de «Inventa criaturas y escapa de lo obvio».",
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Reconstruye un recuerdo con todos los sentidos» y de «Construir, sostener y disolver: la visualización de los meditadores».",
               "review": true
             }
           ],
@@ -56258,7 +56258,7 @@
             "N. Cepeda y otros, «Distributed practice in verbal recall tasks», Psychological Bulletin (2006): la práctica repartida rinde más",
             "R. Rademaker y J. Pearson, «Training visual imagery», Frontiers in Psychology (2012)"
           ],
-          "icon": "calendar",
+          "icon": "im_daily_plan",
           "drills": [
             {
               "scenario": "Tienes 70 minutos a la semana para entrenar tu imaginación.",
@@ -56354,10 +56354,10 @@
               "options": [
                 "Organizar la práctica diaria de imaginación de básico a avanzado.",
                 "Elegir y cambiar a voluntad entre verte desde dentro y desde fuera.",
-                "Dar detalle y nitidez a una imagen acercándote y alejándote a voluntad."
+                "Conocer y practicar con prudencia técnicas para tener sueños lúcidos."
               ],
               "correct_index": 0,
-              "explanation": "Ese es su propósito. Las otras opciones son de «Desde dentro o desde fuera: primera y tercera persona» y de «Zoom y detalle: de la silueta a la textura».",
+              "explanation": "Ese es su propósito. Las otras opciones son de «Desde dentro o desde fuera: primera y tercera persona» y de «Sueños lúcidos: imaginar desde dentro del sueño».",
               "review": true
             },
             {
@@ -56365,15 +56365,1519 @@
               "question": "¿Cuál de estas ideas pertenece a «Tu plan de entrenamiento: del limón al dragón»?",
               "options": [
                 "La imaginación se entrena como un instrumento: poco y a menudo. Diez a quince minutos diarios valen más que una hora el fin de semana.",
-                "Los grandes mundos de ficción parecen reales porque tienen reglas: cómo funciona el clima, qué se come, cómo se viaja, qué historia tiene el lugar.",
-                "En 1971, Roger Shepard y Jacqueline Metzler enseñaron a la gente pares de figuras hechas de cubos y preguntaron si eran la misma figura girada."
+                "Horace Lecoq de Boisbaudran enseñaba dibujo en París y notó que sus alumnos copiaban bien pero no sabían representar lo que no tenían delante.",
+                "Los grandes mundos de ficción parecen reales porque tienen reglas: cómo funciona el clima, qué se come, cómo se viaja, qué historia tiene el lugar."
               ],
               "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Construye mundos con reglas propias» y de «Gira objetos en tu cabeza: imaginación espacial».",
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «El método Lecoq: entrenar la memoria visual dibujando» y de «Construye mundos con reglas propias».",
               "review": true
             }
           ],
           "gif": "assets/gifs/im_daily_plan.gif"
+        },
+        {
+          "id": "im_neuro_deep",
+          "title": "Qué pasa en el cerebro cuando imaginas (a fondo)",
+          "level": "Nivel 4 — Maestría",
+          "essence": "Percibir va de los ojos hacia dentro; imaginar recorre el mismo camino al revés, desde la memoria hacia las zonas visuales. Entender ese viaje te dice exactamente qué entrenar.",
+          "purpose": "Entender el mecanismo de la imaginación para entrenarla con precisión.",
+          "when": "Cuando quieras saber por qué funcionan (o no) los ejercicios.",
+          "author": "Neurociencia de la imaginería (Kosslyn, Pearson, Dijkstra, Keogh).",
+          "theory": [
+            "Cuando ves una manzana, la información sube desde la retina: primero bordes y colores en la corteza visual primaria (V1), después formas y por último el reconocimiento («es una manzana»). Cuando la imaginas, el viaje es al revés: la memoria y las zonas frontales reactivan de arriba abajo las zonas visuales. Estudios de Nadine Dijkstra y otros muestran ese recorrido invertido.",
+            "No siempre se llega hasta abajo. Una revisión de 59 estudios (Kosslyn y Thompson, 2003) encontró que las zonas visuales más básicas se activan sobre todo cuando la imagen pide detalle fino: leer una letra pequeña en tu imagen, contar los pétalos. Por eso los ejercicios de detalle y zoom no son un adorno: obligan al cerebro a bajar hasta las zonas que dan nitidez.",
+            "La fuerza de la imagen se puede medir sin preguntarte. Joel Pearson usa la rivalidad binocular: imaginas unas rayas verdes y luego cada ojo ve una imagen distinta (rayas verdes en uno, rojas en otro). La que imaginaste tiende a «ganar» y verse primero. Cuánto gana mide tu imagen. En las personas con afantasía casi no gana. Y con un fondo muy iluminado el efecto se debilita: la luz real compite con la imagen.",
+            "Las diferencias entre personas también tienen base física. Se ha encontrado que una corteza visual menos «excitable» se asocia a imágenes más fuertes (Keogh, Bergmann y Pearson, 2020): menos ruido de fondo deja más sitio a la señal que viene de la memoria. Eso explica en parte por qué la viveza varía tanto y por qué no todo el mundo llega al mismo punto.",
+            "Consecuencias prácticas: 1) imagina con poca luz y ojos cerrados; 2) alimenta tu memoria con observación detallada, porque la imagen se fabrica con lo que guardaste; 3) pide detalles concretos para bajar hasta las zonas de nitidez; 4) mide lo que puedas, porque tu sensación de «lo veo claro» puede no coincidir con la fuerza real."
+          ],
+          "protocol": [
+            "BÁSICO · Luz y oscuridad: imagina la misma cara conocida 1 minuto con la luz encendida y los ojos abiertos, y otro minuto a oscuras y con los ojos cerrados. Puntúa del 1 al 5 cada vez.",
+            "BÁSICO · Bajar al detalle: imagina un libro abierto 2 minutos y trata de «leer» una palabra concreta de la página. Nota cómo la imagen se vuelve más precisa al pedirle eso.",
+            "MEDIO · Arriba y abajo: durante 3 minutos imagina un objeto primero como idea («una bici») y después baja: forma, piezas, colores, brillos, arañazos. Nota en qué paso se vuelve más visual.",
+            "MEDIO · Señal y ruido: durante 5 minutos imagina una escena en una habitación con ruido visual (tele, luces) y después en una habitación en penumbra. Anota qué cambia en la nitidez y la estabilidad.",
+            "AVANZADO · Tu propia rivalidad: mira unas rayas verdes en papel 10 segundos, imagínalas 7 segundos y luego mira de reojo un patrón de dos colores. Haz 10 intentos en 5 minutos y anota cuál «ganó»: es una aproximación casera, no una prueba de laboratorio.",
+            "AVANZADO · Diario de condiciones: durante dos semanas anota en cada sesión la hora, la luz, el cansancio y tu viveza media. En 10 minutos al final busca qué condiciones te dan mejores imágenes."
+          ],
+          "errors": [
+            "Pensar que imaginar es «inventar de la nada»: la imagen se fabrica con lo que guardaste.",
+            "Imaginar con mucha luz y ruido visual, que compiten con la imagen.",
+            "Fiarse solo de la sensación de nitidez sin comprobar nada."
+          ],
+          "sources": [
+            "S. M. Kosslyn y W. L. Thompson, «When is early visual cortex activated during visual mental imagery?», Psychological Bulletin (2003): revisión de 59 estudios",
+            "N. Dijkstra, S. Bosch y M. van Gerven, «Shared neural mechanisms of visual perception and imagery», Trends in Cognitive Sciences (2019): imaginar recorre el camino de la percepción al revés",
+            "J. Pearson, C. Clifford y F. Tong, «The functional impact of mental imagery on conscious perception», Current Biology (2008): la rivalidad binocular mide la fuerza de la imagen y la luz de fondo la debilita",
+            "R. Keogh, J. Bergmann y J. Pearson, «Cortical excitability controls the strength of mental imagery», eLife (2020)",
+            "R. Keogh y J. Pearson, «The blind mind», Cortex (2018): en la afantasía la imagen casi no influye en la rivalidad"
+          ],
+          "icon": "brain",
+          "drills": [
+            {
+              "scenario": "Imaginas una manzana y te sale una idea vaga, sin detalles.",
+              "question": "Según cómo funciona el cerebro, ¿qué te ayuda a hacerla más visual?",
+              "options": [
+                "Pedirle detalles finos (brillos, poros, una mancha concreta), que obligan a reactivar las zonas visuales más básicas.",
+                "Repetir «manzana» muchas veces.",
+                "Imaginar muchas manzanas a la vez."
+              ],
+              "correct_index": 0,
+              "explanation": "Las zonas visuales tempranas se activan sobre todo cuando la tarea pide detalle fino (Kosslyn y Thompson, 2003)."
+            },
+            {
+              "scenario": "¿En qué se diferencia el camino de imaginar del de ver?",
+              "question": "Elige la descripción más exacta.",
+              "options": [
+                "Ver sube desde los ojos hacia el reconocimiento; imaginar baja desde la memoria hacia las zonas visuales.",
+                "Son exactamente el mismo proceso.",
+                "Imaginar no usa ninguna zona visual."
+              ],
+              "correct_index": 0,
+              "explanation": "La imaginación reutiliza los circuitos de la percepción, pero en sentido inverso, de arriba abajo."
+            },
+            {
+              "scenario": "Practicas la visualización en una sala muy iluminada y con la tele encendida.",
+              "question": "¿Qué cambiarías?",
+              "options": [
+                "Poca luz y ojos cerrados: la luz y el ruido visual compiten con la imagen y la debilitan.",
+                "Más luz para ver mejor por dentro.",
+                "Nada: el entorno no influye."
+              ],
+              "correct_index": 0,
+              "explanation": "En los experimentos de Pearson, un fondo luminoso debilitaba el efecto de la imagen."
+            },
+            {
+              "scenario": "Un investigador mide la fuerza de tu imaginación sin preguntarte nada.",
+              "question": "¿Qué técnica usa probablemente?",
+              "options": [
+                "La rivalidad binocular: comprueba si lo que imaginaste «gana» cuando cada ojo ve una imagen distinta.",
+                "Te pregunta cuánto te gusta imaginar.",
+                "Te pide que cierres los ojos y te observa."
+              ],
+              "correct_index": 0,
+              "explanation": "Es una medida objetiva: la imagen previa sesga lo que ves después, y cuánto sesga indica su fuerza."
+            },
+            {
+              "scenario": "Tu amigo imagina con mucha más viveza que tú practicando lo mismo.",
+              "question": "¿Qué explicación es razonable?",
+              "options": [
+                "Hay diferencias físicas entre cerebros (por ejemplo, la excitabilidad de la corteza visual) que influyen en la viveza.",
+                "Que tú lo haces mal y él bien.",
+                "Que él miente."
+              ],
+              "correct_index": 0,
+              "explanation": "Keogh, Bergmann y Pearson (2020) relacionaron la fuerza de la imagen con la excitabilidad de la corteza visual."
+            },
+            {
+              "scenario": "Quieres imágenes más ricas a largo plazo.",
+              "question": "¿Qué hábito ataca la raíz del problema?",
+              "options": [
+                "Observar la realidad con detalle, porque la imagen se fabrica con lo que tu memoria guardó.",
+                "Imaginar más rápido.",
+                "Leer sobre neurociencia."
+              ],
+              "correct_index": 0,
+              "explanation": "Si la imaginación baja desde la memoria, una memoria sensorial pobre da imágenes pobres."
+            },
+            {
+              "scenario": "Sientes que «lo ves clarísimo», pero al describirlo te faltan detalles.",
+              "question": "¿Qué te enseña la neurociencia aquí?",
+              "options": [
+                "Que la sensación de nitidez y la fuerza real de la imagen no siempre coinciden; conviene comprobar.",
+                "Que la descripción no importa.",
+                "Que tu imagen es perfecta."
+              ],
+              "correct_index": 0,
+              "explanation": "La metacognición (darse cuenta de la propia imagen) se entrena precisamente porque puede fallar."
+            },
+            {
+              "scenario": "Una persona con afantasía casi no muestra el efecto de rivalidad binocular.",
+              "question": "¿Qué confirma eso?",
+              "options": [
+                "Que su falta de imágenes es real y medible, no falta de esfuerzo ni de vocabulario.",
+                "Que no se esfuerza.",
+                "Que la prueba está mal hecha."
+              ],
+              "correct_index": 0,
+              "explanation": "Keogh y Pearson (2018) usaron esta medida para mostrar que la afantasía es una diferencia real."
+            },
+            {
+              "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Qué pasa en el cerebro cuando imaginas».",
+              "question": "¿Para qué sirve «Qué pasa en el cerebro cuando imaginas»?",
+              "options": [
+                "Entender el mecanismo de la imaginación para entrenarla con precisión.",
+                "Dar detalle y nitidez a una imagen acercándote y alejándote a voluntad.",
+                "Elegir y cambiar a voluntad entre verte desde dentro y desde fuera."
+              ],
+              "correct_index": 0,
+              "explanation": "Ese es su propósito. Las otras opciones son de «Zoom y detalle: de la silueta a la textura» y de «Desde dentro o desde fuera: primera y tercera persona».",
+              "review": true
+            },
+            {
+              "scenario": "Repasa las cartas de «Qué pasa en el cerebro cuando imaginas» (carta 1).",
+              "question": "¿Cuál de estas ideas pertenece a «Qué pasa en el cerebro cuando imaginas»?",
+              "options": [
+                "Cuando ves una manzana, la información sube desde la retina: primero bordes y colores en la corteza visual primaria (V1), después formas y por último el reconocimiento («es una manzana»).",
+                "Los recuerdos son el mejor material para entrenar la imaginación: tienen detalles reales de todos los sentidos. Volver a ellos con calma es como abrir un archivo lleno de piezas.",
+                "El tacto es más que «tocar»: incluye textura (rugoso, liso), temperatura (frío, caliente), humedad, presión, vibración, peso y dolor. Cada una se puede imaginar por separado."
+              ],
+              "correct_index": 0,
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Reconstruye un recuerdo con todos los sentidos» y de «Tocar por dentro: textura, temperatura y peso».",
+              "review": true
+            }
+          ],
+          "gif": "assets/gifs/im_neuro_deep.gif"
+        },
+        {
+          "id": "im_bio_scripts",
+          "title": "Guiones de respuesta: imagina lo que hace tu cuerpo",
+          "level": "Nivel 4 — Maestría",
+          "essence": "Una imagen no es solo lo que ves: también es lo que hace tu cuerpo. Los guiones que describen tus reacciones (el corazón que late, los músculos que se tensan) producen imágenes más intensas y útiles.",
+          "purpose": "Escribir y usar guiones de imaginación que incluyen las respuestas del cuerpo.",
+          "when": "Para el ensayo mental, para preparar momentos de presión y para escenas inmersivas.",
+          "author": "Teoría bioinformacional de Peter Lang.",
+          "theory": [
+            "El psicólogo Peter Lang propuso que una imagen mental es como una red de «frases» guardadas en la memoria. Hay tres tipos: de estímulo (qué hay: un perro grande que ladra), de respuesta (qué hace tu cuerpo: el corazón se acelera, los hombros se tensan, das un paso atrás) y de significado (qué quiere decir: peligro).",
+            "En sus experimentos, los guiones que incluían frases de respuesta producían más reacción física (pulso, tensión muscular, sudor) que los que solo describían la escena. Y las personas entrenadas para notar sus reacciones al imaginar respondían todavía más. Imaginar con el cuerpo es imaginar más a fondo.",
+            "Esto cambia cómo escribes tus visualizaciones. Mal: «Estoy en el escenario, hay mucha gente». Bien: «Estoy en el escenario; noto el calor de los focos en la cara, el corazón me late fuerte, respiro hondo, mis pies empujan el suelo y mi voz sale firme».",
+            "Es la base del modelo PETTLEP del deporte: el ensayo funciona mejor cuando reproduce también lo que el cuerpo siente. Un ensayo sin respuestas es una película que miras; con respuestas es algo que vives.",
+            "Úsalo con cabeza: incluir respuestas de miedo en escenas temidas sube la ansiedad. Para preparar algo difícil, incluye las reacciones reales (nervios) y también la respuesta que quieres entrenar (respiro, me centro, sigo)."
+          ],
+          "protocol": [
+            "BÁSICO · Tres tipos de frase: elige una escena (subir a un autobús lleno) y escribe en 5 minutos 3 frases de estímulo, 3 de respuesta del cuerpo y 1 de significado.",
+            "BÁSICO · Con y sin cuerpo: imagina 2 minutos una escena solo con frases de estímulo y otros 2 añadiendo las respuestas del cuerpo. Puntúa del 1 al 10 la intensidad de cada versión.",
+            "MEDIO · Tu guion de presión: escribe en 10 minutos un guion de un momento de presión real (examen, entrevista) con estímulos, respuestas y la respuesta que quieres entrenar. Léelo y vívelo 3 minutos.",
+            "MEDIO · Nota tu cuerpo: durante 5 minutos imagina un momento emocionante y nota qué hace tu cuerpo: pulso, respiración, manos, hombros. Apúntalo para tus próximos guiones.",
+            "AVANZADO · Ensayo con respuesta entrenada: durante una semana, vive cada día 5 minutos tu guion de presión, incluyendo los nervios y tu respuesta de calma. Anota cómo te sientes antes y después.",
+            "AVANZADO · Dragón con cuerpo: reescribe en 10 minutos el vuelo en dragón añadiendo una respuesta del cuerpo a cada paso (agarre, respiración, estómago, frío) y haz la sesión con ese guion."
+          ],
+          "errors": [
+            "Escribir visualizaciones que solo describen el decorado.",
+            "Añadir solo reacciones de miedo en escenas que te preocupan, sin la respuesta que quieres entrenar.",
+            "Leer el guion deprisa sin dejar que el cuerpo responda."
+          ],
+          "sources": [
+            "P. J. Lang, «A bio-informational theory of emotional imagery», Psychophysiology (1979)",
+            "P. J. Lang, M. Kozak, G. Miller, D. Levin y A. McLean, «Emotional imagery: conceptual structure and pattern of somato-visceral response», Psychophysiology (1980): los guiones con respuestas y el entrenamiento en notarlas aumentan la reacción física",
+            "P. Holmes y D. Collins, «The PETTLEP approach to motor imagery», Journal of Applied Sport Psychology (2001)"
+          ],
+          "icon": "heart",
+          "drills": [
+            {
+              "scenario": "Tu guion dice: «Estoy en el escenario y hay mucha gente».",
+              "question": "¿Cómo lo haces más potente según Lang?",
+              "options": [
+                "Añadiendo respuestas del cuerpo: el calor de los focos, el corazón que late, la respiración, los pies que empujan el suelo.",
+                "Añadiendo más gente.",
+                "Haciéndolo más corto."
+              ],
+              "correct_index": 0,
+              "explanation": "Los guiones con frases de respuesta producían más reacción física que los que solo describían la escena."
+            },
+            {
+              "scenario": "¿Cuáles son los tres tipos de frase de una imagen según Lang?",
+              "question": "Elige la respuesta correcta.",
+              "options": [
+                "Estímulo (qué hay), respuesta (qué hace tu cuerpo) y significado (qué quiere decir).",
+                "Color, forma y tamaño.",
+                "Pasado, presente y futuro."
+              ],
+              "correct_index": 0,
+              "explanation": "La teoría bioinformacional describe la imagen como una red con esos tres tipos de información."
+            },
+            {
+              "scenario": "Vas a ensayar una entrevista de trabajo que te pone nervioso.",
+              "question": "¿Qué guion es mejor?",
+              "options": [
+                "Uno que incluya los nervios reales y la respuesta que quieres entrenar: respiro, me centro y respondo despacio.",
+                "Uno en el que no sientes nada.",
+                "Uno lleno de reacciones de pánico sin salida."
+              ],
+              "correct_index": 0,
+              "explanation": "Incluir la reacción real y la respuesta deseada entrena justo lo que necesitarás."
+            },
+            {
+              "scenario": "Lees tu guion deprisa, como una lista.",
+              "question": "¿Qué te falta para que funcione?",
+              "options": [
+                "Pausas para dejar que el cuerpo responda a cada frase.",
+                "Leerlo aún más deprisa.",
+                "Leerlo en voz baja."
+              ],
+              "correct_index": 0,
+              "explanation": "La respuesta física necesita tiempo; sin pausas, el guion se queda en palabras."
+            },
+            {
+              "scenario": "Un deportista ensaya su salida «viéndola» desde la grada.",
+              "question": "¿Qué añadirías?",
+              "options": [
+                "Una pasada en primera persona con las sensaciones del cuerpo: tensión en las piernas, respiración y el impulso.",
+                "Más público en la grada.",
+                "Una música más alta."
+              ],
+              "correct_index": 0,
+              "explanation": "PETTLEP y Lang coinciden: el ensayo es más eficaz cuando reproduce lo que el cuerpo siente."
+            },
+            {
+              "scenario": "Imaginas una escena que te da miedo y llenas el guion de reacciones de miedo.",
+              "question": "¿Qué riesgo hay?",
+              "options": [
+                "Aumentar la ansiedad en vez de entrenar una respuesta útil.",
+                "Ninguno.",
+                "Que la escena sea aburrida."
+              ],
+              "correct_index": 0,
+              "explanation": "Las respuestas imaginadas mueven el cuerpo de verdad; elige cuáles entrenas."
+            },
+            {
+              "scenario": "En el experimento de Lang, unas personas aprendieron a notar sus reacciones al imaginar.",
+              "question": "¿Qué ocurrió?",
+              "options": [
+                "Respondieron con más intensidad física a los guiones.",
+                "Dejaron de imaginar.",
+                "No cambió nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Entrenar la atención a las respuestas del cuerpo intensificó la imagen."
+            },
+            {
+              "scenario": "Reescribes el vuelo en dragón.",
+              "question": "¿Qué frase es de respuesta?",
+              "options": [
+                "«Aprieto las piernas contra su cuello y se me corta la respiración en la bajada».",
+                "«El dragón es de color cobre».",
+                "«Abajo hay un río»."
+              ],
+              "correct_index": 0,
+              "explanation": "Las frases de respuesta describen lo que hace tu cuerpo, no lo que hay fuera."
+            },
+            {
+              "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Guiones de respuesta: imagina lo que hace tu cuerpo».",
+              "question": "¿Para qué sirve «Guiones de respuesta: imagina lo que hace tu cuerpo»?",
+              "options": [
+                "Escribir y usar guiones de imaginación que incluyen las respuestas del cuerpo.",
+                "Crear en un minuto el estado tranquilo y atento en el que mejor se imagina.",
+                "Cambiar a voluntad las propiedades de una imagen para crear variaciones nuevas."
+              ],
+              "correct_index": 0,
+              "explanation": "Ese es su propósito. Las otras opciones son de «Prepara la mente: el estado para imaginar» y de «Transforma: tamaño, material, color y física».",
+              "review": true
+            },
+            {
+              "scenario": "Repasa las cartas de «Guiones de respuesta: imagina lo que hace tu cuerpo» (carta 1).",
+              "question": "¿Cuál de estas ideas pertenece a «Guiones de respuesta: imagina lo que hace tu cuerpo»?",
+              "options": [
+                "El psicólogo Peter Lang propuso que una imagen mental es como una red de «frases»",
+                "No puedes atender a todo con la misma fuerza a la vez, ni en la realidad ni en la imaginación.",
+                "En 1893 Alfred Binet estudió a jugadores capaces de jugar varias partidas de ajedrez a ciegas a la vez."
+              ],
+              "correct_index": 0,
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Los cinco sentidos a la vez» y de «Ver sin ver: lo que imaginan de verdad los expertos».",
+              "review": true
+            }
+          ],
+          "gif": "assets/gifs/im_bio_scripts.gif"
+        },
+        {
+          "id": "im_lecoq",
+          "title": "El método Lecoq: entrenar la memoria visual dibujando",
+          "level": "Nivel 4 — Maestría",
+          "essence": "Un profesor de París del siglo XIX entrenó a sus alumnos a dibujar de memoria con un método en escalones: mirar con intención, dibujar sin mirar, comparar y corregir. Sigue siendo uno de los entrenamientos más completos de la imagen visual.",
+          "purpose": "Entrenar una memoria visual precisa con un método progresivo de dibujo de memoria.",
+          "when": "Si quieres imágenes visuales fieles y detalladas, dibujes bien o no.",
+          "author": "Horace Lecoq de Boisbaudran, «La educación de la memoria pictórica» (1847).",
+          "theory": [
+            "Horace Lecoq de Boisbaudran enseñaba dibujo en París y notó que sus alumnos copiaban bien pero no sabían representar lo que no tenían delante. Diseñó un método para educar la memoria visual que publicó en 1847. Entre quienes pasaron por sus clases están Fantin-Latour y Rodin.",
+            "El método va en escalones. Primero, figuras muy simples (un trazo, un ángulo): las miras con atención, las tapas y las dibujas de memoria. Después comparas con el original, ves cada diferencia y repites. Solo cuando aciertas pasas a algo un poco más complejo.",
+            "La clave es mirar con intención de recordar: no «ver», sino estudiar. Lecoq pedía analizar proporciones, direcciones y relaciones (esto es el doble de largo que aquello; esta línea sube en diagonal). Esa forma de mirar convierte la imagen en algo que se puede reconstruir.",
+            "Los escalones siguen hasta lo difícil: objetos, caras, cuerpos en movimiento y escenas al aire libre que los alumnos miraban en el campo y pintaban horas después en el taller. Es la misma idea del ciclo mirar–imaginar–comparar, pero con un registro en papel que no miente.",
+            "No necesitas talento para el dibujo: el papel es una forma de comprobar tu imagen. Con semanas de práctica, mucha gente nota que «ve» por dentro con más precisión porque ha aprendido qué mirar."
+          ],
+          "protocol": [
+            "BÁSICO · El trazo: dibuja en un papel una figura simple de 3 líneas, mírala 10 segundos, tápala y dibújala de memoria. Compara y repite 5 veces con figuras nuevas en 5 minutos.",
+            "BÁSICO · Proporciones: mira una taza 30 segundos diciendo en voz baja relaciones («el asa mide la mitad de la altura»), tápala y dibújala en 2 minutos. Compara.",
+            "MEDIO · Objeto completo: estudia una zapatilla 2 minutos, guárdala y dibújala de memoria en 5 minutos. Compara, anota tres errores y repite al día siguiente.",
+            "MEDIO · Una cara: estudia la foto de una cara 2 minutos analizando distancias (ojos, nariz, boca) y dibújala de memoria en 5 minutos. Compara rasgo por rasgo.",
+            "AVANZADO · La escena aplazada: mira un rincón de la calle 3 minutos con intención de recordarlo y dibújalo 2 horas después en 10 minutos. Si puedes, vuelve y compara.",
+            "AVANZADO · Movimiento: mira a alguien caminar o un animal moverse 1 minuto y dibuja de memoria en 5 minutos una postura concreta que viste."
+          ],
+          "errors": [
+            "Mirar sin intención de recordar, como quien ve pasar algo.",
+            "Saltar a escenas complejas sin dominar las figuras simples.",
+            "Dibujar de memoria sin comparar después con el original."
+          ],
+          "sources": [
+            "H. Lecoq de Boisbaudran, «L'Éducation de la mémoire pittoresque» (1847); traducción inglesa: «The Training of the Memory in Art» (1911)",
+            "W. Bainbridge y otros, «Quantifying aphantasia through drawing», Cortex (2021): el dibujo de memoria refleja la imagen visual",
+            "M. Fahle y T. Poggio (eds.), «Perceptual Learning» (2002): la práctica con respuesta inmediata afina la percepción"
+          ],
+          "icon": "notebook",
+          "drills": [
+            {
+              "scenario": "Quieres empezar con el método Lecoq.",
+              "question": "¿Por dónde empiezas?",
+              "options": [
+                "Por figuras muy simples de pocos trazos: mirar, tapar, dibujar de memoria, comparar y repetir.",
+                "Por un paisaje entero.",
+                "Por un retrato al óleo."
+              ],
+              "correct_index": 0,
+              "explanation": "El método avanza en escalones; solo se sube cuando se acierta lo simple."
+            },
+            {
+              "scenario": "Miras una taza 30 segundos y al dibujarla las proporciones salen mal.",
+              "question": "¿Qué cambiarías al mirar?",
+              "options": [
+                "Analizar relaciones en voz baja: «el asa mide la mitad de la altura, el borde es más ancho que la base».",
+                "Mirarla más rato sin pensar.",
+                "Dibujarla mirándola."
+              ],
+              "correct_index": 0,
+              "explanation": "Lecoq pedía estudiar proporciones y direcciones: eso convierte lo visto en algo reconstruible."
+            },
+            {
+              "scenario": "Dibujas de memoria una zapatilla y no la comparas con la real.",
+              "question": "¿Qué pierdes?",
+              "options": [
+                "La respuesta que dice qué falló: sin comparar, no corriges tu imagen.",
+                "Nada, el dibujo ya está hecho.",
+                "Solo tiempo."
+              ],
+              "correct_index": 0,
+              "explanation": "El papel solo sirve como prueba si lo comparas con el original."
+            },
+            {
+              "scenario": "Dices que no sirves para esto porque dibujas mal.",
+              "question": "¿Qué responderías?",
+              "options": [
+                "Que el dibujo es una forma de comprobar tu imagen; la mejora está en saber qué mirar, no en el arte.",
+                "Que tienes razón.",
+                "Que primero hay que aprender a pintar."
+              ],
+              "correct_index": 0,
+              "explanation": "El objetivo es entrenar la memoria visual; la calidad estética importa poco."
+            },
+            {
+              "scenario": "¿Qué hacían los alumnos de Lecoq en los niveles más altos?",
+              "question": "Elige la respuesta correcta.",
+              "options": [
+                "Observar escenas y cuerpos en movimiento y representarlos horas después en el taller.",
+                "Copiar fotografías.",
+                "Dibujar siempre con el modelo delante."
+              ],
+              "correct_index": 0,
+              "explanation": "El método culminaba en representar de memoria lo visto en la vida real, incluso en movimiento."
+            },
+            {
+              "scenario": "Llevas semanas dibujando de memoria y notas que imaginas objetos con más precisión.",
+              "question": "¿Por qué puede ser?",
+              "options": [
+                "Porque has aprendido qué mirar y cómo guardarlo (proporciones, direcciones, relaciones).",
+                "Por casualidad.",
+                "Porque el lápiz es mejor."
+              ],
+              "correct_index": 0,
+              "explanation": "Mirar con intención de recordar mejora el material con el que se construyen las imágenes."
+            },
+            {
+              "scenario": "Miras una escena para dibujarla horas después.",
+              "question": "¿Cómo la miras?",
+              "options": [
+                "Estudiándola: estructura general, posición de cada cosa y algunos detalles clave, diciéndotelo con palabras.",
+                "Haciéndole una foto con el móvil.",
+                "Mirándola de reojo."
+              ],
+              "correct_index": 0,
+              "explanation": "El estudio activo hace que la escena sea recuperable más tarde."
+            },
+            {
+              "scenario": "Un amigo dice que la memoria visual es innata.",
+              "question": "¿Qué ejemplo histórico le darías?",
+              "options": [
+                "El método de Lecoq, que entrenaba la memoria visual de sus alumnos con escalones y comparación.",
+                "Ninguno, tiene razón.",
+                "La memoria fotográfica de los genios."
+              ],
+              "correct_index": 0,
+              "explanation": "Lecoq mostró en la práctica que la memoria visual se educa con método."
+            },
+            {
+              "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «El método Lecoq: entrenar la memoria visual dibujando».",
+              "question": "¿Para qué sirve «El método Lecoq: entrenar la memoria visual dibujando»?",
+              "options": [
+                "Entrenar una memoria visual precisa con un método progresivo de dibujo de memoria.",
+                "Practicar imágenes complejas completas con el ciclo construir, sostener y disolver.",
+                "Comprobar y enriquecer tus imágenes sacándolas fuera con palabras o dibujos."
+              ],
+              "correct_index": 0,
+              "explanation": "Ese es su propósito. Las otras opciones son de «Construir, sostener y disolver: la visualización de los meditadores» y de «Describe y dibuja: pon la imagen a prueba».",
+              "review": true
+            },
+            {
+              "scenario": "Repasa las cartas de «El método Lecoq: entrenar la memoria visual dibujando» (carta 1).",
+              "question": "¿Cuál de estas ideas pertenece a «El método Lecoq: entrenar la memoria visual dibujando»?",
+              "options": [
+                "Horace Lecoq de Boisbaudran enseñaba dibujo en París y notó que sus alumnos copiaban bien pero no sabían representar lo que no tenían delante.",
+                "Cuando recuerdas o imaginas algo, a veces lo ves con tus propios ojos (primera persona) y a veces te ves desde fuera, como en una película (tercera persona).",
+                "En 1971, Roger Shepard y Jacqueline Metzler enseñaron a la gente pares de figuras hechas de cubos y preguntaron si eran la misma figura girada."
+              ],
+              "correct_index": 0,
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Desde dentro o desde fuera: primera y tercera persona» y de «Gira objetos en tu cabeza: imaginación espacial».",
+              "review": true
+            }
+          ],
+          "gif": "assets/gifs/im_lecoq.gif"
+        },
+        {
+          "id": "im_construct_hold",
+          "title": "Construir, sostener y disolver: la visualización de los meditadores",
+          "level": "Nivel 4 — Maestría",
+          "essence": "Algunas tradiciones de meditación entrenan durante años a construir una imagen enorme y detallada, sostenerla entera y disolverla; un estudio encontró que esa práctica daba acceso temporal a una capacidad visual mucho mayor.",
+          "purpose": "Practicar imágenes complejas completas con el ciclo construir, sostener y disolver.",
+          "when": "Cuando ya dominas escenas y quieres el reto más exigente de control visual.",
+          "author": "Estudio de Kozhevnikov y otros (2009) sobre la meditación con visualización tibetana.",
+          "theory": [
+            "En la meditación tibetana llamada Deity Yoga, el practicante construye con todo detalle la imagen de una figura y su entorno, la sostiene entera, no por partes, y al final la disuelve. Es probablemente el entrenamiento de visualización más exigente que existe; se practica durante años.",
+            "Maria Kozhevnikov y su equipo midieron a estos meditadores con tareas visuales (girar figuras, recordar imágenes complejas). Tras una sesión de esa práctica rendían mucho mejor que antes, mientras que tras otra meditación sin imágenes no. Las personas que no meditaban no mostraban esa subida. Sugiere que el entrenamiento da acceso, durante un rato, a una capacidad visual mayor de lo normal.",
+            "No necesitas el contenido religioso para usar la estructura. Elige una imagen compleja y neutra: un mandala geométrico, un loto de cristal, un templo de luz. Construye desde el centro hacia fuera, pieza a pieza, con colores y brillos exactos.",
+            "La fase difícil es sostener la imagen entera de golpe, en lugar de recorrerla por partes. Al principio es imposible y la atención va saltando: es normal. Con práctica, la imagen se vuelve un todo que puedes «ver» a la vez durante unos segundos, luego más.",
+            "Disolver también es parte del entrenamiento: deshacer la imagen en luz o en vacío y quedarte un momento sin imagen. Entrena el control total: crear, mantener y soltar a voluntad. Y es honesto decirlo: el estudio es con practicantes expertos; nadie sabe aún cuánto se consigue con poca práctica."
+          ],
+          "protocol": [
+            "BÁSICO · Mandala sencillo: construye en 3 minutos un mandala de un círculo, un cuadrado y cuatro puntos de colores, desde el centro hacia fuera. Sostenlo 30 segundos entero y disuélvelo en luz.",
+            "BÁSICO · Construir y soltar: durante 5 minutos construye una flor de cristal, mantenla 20 segundos y disuélvela. Repite 3 veces más rápido cada vez.",
+            "MEDIO · Más capas: durante 7 minutos amplía el mandala con anillos de formas y colores, uno cada minuto, comprobando que los anteriores siguen ahí.",
+            "MEDIO · Todo a la vez: durante 5 minutos intenta ver el mandala completo de golpe, no por partes. Cuenta cuántos segundos lo logras y anota el récord.",
+            "AVANZADO · El templo de luz: construye durante 15 minutos un templo de luz con suelo, columnas, techo, colores y un sonido grave de fondo; sostenlo entero 1 minuto y disuélvelo.",
+            "AVANZADO · Antes y después: haz un ejercicio de rotación mental de 2 minutos antes y después de 15 minutos de construir y sostener, y anota si cambian tus aciertos."
+          ],
+          "errors": [
+            "Querer sostener la imagen completa desde el primer día.",
+            "Construir sin orden (de cualquier lado) en vez de desde el centro hacia fuera.",
+            "Saltarse la disolución, que entrena soltar la imagen a voluntad."
+          ],
+          "sources": [
+            "M. Kozhevnikov, O. Louchakova, Z. Josipovic y M. Motes, «The enhancement of visuospatial processing efficiency through Buddhist Deity meditation», Psychological Science (2009)",
+            "S. M. Kosslyn, «Image and Mind» (1980): límites de las imágenes completas y su mantenimiento",
+            "A. Lutz y otros, «Attention regulation and monitoring in meditation», Trends in Cognitive Sciences (2008)"
+          ],
+          "icon": "sparkles",
+          "drills": [
+            {
+              "scenario": "Empiezas a practicar construir y sostener.",
+              "question": "¿Qué imagen eliges al principio?",
+              "options": [
+                "Un mandala sencillo de pocas formas y colores, construido desde el centro hacia fuera.",
+                "Un templo enorme con cientos de detalles.",
+                "Una ciudad entera en movimiento."
+              ],
+              "correct_index": 0,
+              "explanation": "La complejidad se sube por capas, igual que en el resto del entrenamiento."
+            },
+            {
+              "scenario": "¿Qué encontró el estudio de Kozhevnikov con meditadores tibetanos?",
+              "question": "Elige la respuesta correcta.",
+              "options": [
+                "Que tras su meditación de visualización rendían mucho mejor en tareas visuales, y tras otra meditación sin imágenes no.",
+                "Que cualquier meditación mejora la visión de los ojos.",
+                "Que tenían memoria fotográfica."
+              ],
+              "correct_index": 0,
+              "explanation": "La mejora apareció tras la práctica de visualización, no tras la meditación sin imágenes."
+            },
+            {
+              "scenario": "Intentas ver el mandala entero y tu atención salta de una parte a otra.",
+              "question": "¿Cómo lo interpretas?",
+              "options": [
+                "Es lo normal al principio; con práctica se sostiene entero unos segundos y luego más.",
+                "Que no sirves para esto.",
+                "Que el mandala está mal construido."
+              ],
+              "correct_index": 0,
+              "explanation": "Sostener una imagen completa es la fase más difícil; se mide en segundos y sube poco a poco."
+            },
+            {
+              "scenario": "¿Para qué sirve disolver la imagen al final?",
+              "question": "Elige la mejor respuesta.",
+              "options": [
+                "Para entrenar el control completo: crear, mantener y soltar a voluntad.",
+                "Para olvidar lo practicado.",
+                "No sirve para nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Soltar a voluntad es parte del dominio; también ayuda con imágenes que no quieres retener."
+            },
+            {
+              "scenario": "No eres religioso y te interesa la técnica.",
+              "question": "¿Cómo la usas?",
+              "options": [
+                "Con una imagen neutra y compleja, como un mandala geométrico o un templo de luz, conservando la estructura del método.",
+                "No puedes usarla.",
+                "Solo copiando las figuras religiosas."
+              ],
+              "correct_index": 0,
+              "explanation": "La estructura (construir, sostener, disolver) funciona con cualquier imagen compleja."
+            },
+            {
+              "scenario": "Quieres comprobar si la práctica te afecta.",
+              "question": "¿Qué diseño casero es razonable?",
+              "options": [
+                "Medir tus aciertos en una tarea de rotación mental antes y después de la sesión, varias veces.",
+                "Preguntarte si te sientes más listo.",
+                "Hacerlo una vez y sacar conclusiones."
+              ],
+              "correct_index": 0,
+              "explanation": "Medir antes y después con la misma tarea, repetidamente, se parece al diseño del estudio."
+            },
+            {
+              "scenario": "Construyes el mandala desde los bordes y se te desordena.",
+              "question": "¿Qué cambias?",
+              "options": [
+                "Construir desde el centro hacia fuera, anillo a anillo.",
+                "Construirlo todo a la vez.",
+                "Hacerlo más grande."
+              ],
+              "correct_index": 0,
+              "explanation": "Un orden fijo da estructura y estabilidad a la imagen."
+            },
+            {
+              "scenario": "Un vendedor dice que esta técnica te dará «poderes visuales» en una semana.",
+              "question": "¿Qué sabes con honestidad?",
+              "options": [
+                "Que el estudio fue con practicantes de muchos años y no se sabe cuánto se logra con poca práctica.",
+                "Que es verdad.",
+                "Que no sirve para nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Un resultado con expertos no garantiza lo mismo con práctica corta."
+            },
+            {
+              "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Construir, sostener y disolver: la visualización de los meditadores».",
+              "question": "¿Para qué sirve «Construir, sostener y disolver: la visualización de los meditadores»?",
+              "options": [
+                "Practicar imágenes complejas completas con el ciclo construir, sostener y disolver.",
+                "Simular mentalmente mecanismos y sistemas para entenderlos, diseñarlos o arreglarlos.",
+                "Revivir recuerdos con detalle sin confundir lo imaginado con lo ocurrido."
+              ],
+              "correct_index": 0,
+              "explanation": "Ese es su propósito. Las otras opciones son de «El taller mental: simular máquinas y sistemas» y de «Reconstruye un recuerdo con todos los sentidos».",
+              "review": true
+            },
+            {
+              "scenario": "Repasa las cartas de «Construir, sostener y disolver: la visualización de los meditadores» (carta 1).",
+              "question": "¿Cuál de estas ideas pertenece a «Construir, sostener y disolver: la visualización de los meditadores»?",
+              "options": [
+                "En la meditación tibetana llamada Deity Yoga, el practicante construye con todo detalle la imagen de una figura y su entorno, la sostiene entera, no por partes, y al final la disuelve.",
+                "Los recuerdos son el mejor material para entrenar la imaginación: tienen detalles reales de todos los sentidos. Volver a ellos con calma es como abrir un archivo lleno de piezas.",
+                "Si puedes imaginar una taza, puedes imaginarla gigante, de hielo, derritiéndose o flotando. Transformar es tomar una imagen y cambiar una de sus propiedades mientras el resto se mantiene."
+              ],
+              "correct_index": 0,
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Reconstruye un recuerdo con todos los sentidos» y de «Transforma: tamaño, material, color y física».",
+              "review": true
+            }
+          ],
+          "gif": "assets/gifs/im_construct_hold.gif"
+        },
+        {
+          "id": "im_eidetic",
+          "title": "Memoria fotográfica: lo que es real y lo que no",
+          "level": "Nivel 4 — Maestría",
+          "essence": "La «memoria fotográfica» de las películas casi no existe en adultos; los campeones de memoria y los visualizadores expertos usan técnicas entrenadas, no un don mágico.",
+          "purpose": "Separar el mito de la memoria fotográfica de lo que sí se puede entrenar.",
+          "when": "Cuando te prometen memoria fotográfica o te comparas con supuestos genios.",
+          "author": "Investigación sobre imágenes eidéticas (Haber) y campeones de memoria (Maguire).",
+          "theory": [
+            "Las imágenes eidéticas existen: algunos niños, tras mirar una lámina unos segundos, siguen «viéndola» delante durante un rato y pueden recorrerla y describir detalles. Ralph Haber las estudió en los años 60 y 70 y las encontró en una minoría pequeña de niños, y casi nunca en adultos.",
+            "Pero no son fotos perfectas: las personas eidéticas cometen errores, la imagen se desvanece en minutos y no sirve para leer un texto que no entendieron. No es un superpoder de lectura.",
+            "El caso más famoso de memoria fotográfica adulta, «Elizabeth» (1970), que supuestamente podía fusionar en la mente imágenes de puntos al azar vistas por separado, nunca se repitió con otras personas ni se volvió a comprobar. Hoy se considera dudoso.",
+            "¿Y los campeones de memoria? Eleanor Maguire estudió a personas con memorias extraordinarias y no encontró cerebros especiales ni más inteligencia: casi todos usaban el método de los lugares (el palacio de la memoria), es decir, imágenes vivas colocadas en un recorrido. Técnica, no don.",
+            "La lección para tu entrenamiento: no persigas la memoria fotográfica. Persigue lo que funciona y está probado: mirar con intención, convertir lo abstracto en imágenes concretas y raras, colocarlas en lugares, y repasar. Eso sí lo consigue casi cualquiera."
+          ],
+          "protocol": [
+            "BÁSICO · Prueba honesta: mira una lámina con muchos detalles 30 segundos, tápala y durante 2 minutos intenta «leer» detalles en tu imagen. Comprueba cuántos acertaste.",
+            "BÁSICO · Palacio de 5 lugares: durante 5 minutos coloca 5 objetos de una lista en 5 lugares de tu casa como imágenes raras y vivas. Recórrelos y recítalos.",
+            "MEDIO · Lista de 15: memoriza en 10 minutos una lista de 15 palabras con un recorrido por tu barrio y compruébala una hora después.",
+            "MEDIO · Lo abstracto, concreto: convierte en 5 minutos 5 ideas abstractas de algo que estudies en imágenes concretas y raras, y colócalas en un recorrido.",
+            "AVANZADO · La baraja: intenta memorizar en 15 minutos el orden de 13 cartas con imágenes y un recorrido. Comprueba y anota tu tiempo.",
+            "AVANZADO · Comparar métodos: memoriza dos listas de 20 palabras durante 10 minutos cada una, una «mirándola mucho» y otra con imágenes y lugares, y compara cuántas recuerdas al día siguiente."
+          ],
+          "errors": [
+            "Creer que existe una memoria fotográfica adulta que se puede activar.",
+            "Compararse con supuestos genios en lugar de aprender sus técnicas.",
+            "Mirar mucho sin convertir lo visto en imágenes organizadas."
+          ],
+          "sources": [
+            "R. N. Haber, «Twenty years of haunting eidetic imagery: where's the ghost?», Behavioral and Brain Sciences (1979)",
+            "C. Stromeyer y J. Psotka, «The detailed texture of eidetic images», Nature (1970): el caso «Elizabeth», nunca replicado",
+            "E. Maguire, E. Valentine, J. Wilding y N. Kapur, «Routes to remembering: the brains behind superior memory», Nature Neuroscience (2003)",
+            "Pilar I de este programa: el palacio mental de Sherlock"
+          ],
+          "icon": "eye",
+          "drills": [
+            {
+              "scenario": "Un curso promete «activar tu memoria fotográfica dormida».",
+              "question": "¿Qué sabes de la evidencia?",
+              "options": [
+                "Que la memoria fotográfica adulta casi no existe; lo que funciona son técnicas como imágenes y lugares.",
+                "Que todos la tenemos dormida.",
+                "Que solo hace falta creer en ella."
+              ],
+              "correct_index": 0,
+              "explanation": "Las imágenes eidéticas aparecen sobre todo en una minoría de niños y no son fotos perfectas."
+            },
+            {
+              "scenario": "Un campeón de memoria recuerda el orden de una baraja en un minuto.",
+              "question": "¿Qué usa casi seguro?",
+              "options": [
+                "El método de los lugares: imágenes vivas colocadas en un recorrido mental.",
+                "Un cerebro especial de nacimiento.",
+                "Memoria fotográfica."
+              ],
+              "correct_index": 0,
+              "explanation": "Maguire no encontró cerebros especiales; casi todos usaban el método de los lugares."
+            },
+            {
+              "scenario": "Un niño describe una lámina como si aún la viera delante.",
+              "question": "¿Qué puede ser?",
+              "options": [
+                "Una imagen eidética, que aparece en una minoría de niños y se desvanece en minutos.",
+                "Una memoria perfecta para toda la vida.",
+                "Un truco."
+              ],
+              "correct_index": 0,
+              "explanation": "Haber las documentó en niños; no son permanentes ni perfectas."
+            },
+            {
+              "scenario": "Te hablan del caso «Elizabeth» como prueba de la memoria fotográfica.",
+              "question": "¿Qué deberías saber?",
+              "options": [
+                "Que nunca se replicó con otras personas ni se volvió a comprobar; hoy se considera dudoso.",
+                "Que está demostradísimo.",
+                "Que todos podemos hacer lo mismo."
+              ],
+              "correct_index": 0,
+              "explanation": "Un caso único sin replicar no es una prueba sólida."
+            },
+            {
+              "scenario": "Quieres recordar ideas abstractas de un tema que estudias.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Convertirlas en imágenes concretas y raras y colocarlas en un recorrido.",
+                "Mirarlas muchas veces esperando que se graben como una foto.",
+                "Leerlas en voz muy alta."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo concreto e imaginable se recuerda mucho mejor que lo abstracto."
+            },
+            {
+              "scenario": "Comparas memorizar «mirando mucho» frente a usar imágenes y lugares.",
+              "question": "¿Qué resultado es más probable al día siguiente?",
+              "options": [
+                "Recordar bastante más con imágenes y lugares.",
+                "Recordar igual.",
+                "Recordar más mirando mucho."
+              ],
+              "correct_index": 0,
+              "explanation": "Las técnicas de imágenes organizadas superan a la repetición pasiva."
+            },
+            {
+              "scenario": "Te frustras porque no ves las cosas «como en una foto».",
+              "question": "¿Qué conclusión es sana?",
+              "options": [
+                "Que casi nadie las ve así; el objetivo es imaginar con control y recordar con técnica.",
+                "Que tu memoria está rota.",
+                "Que no vale la pena entrenar."
+              ],
+              "correct_index": 0,
+              "explanation": "El ideal de la foto perfecta es un mito; el control y la técnica son reales."
+            },
+            {
+              "scenario": "Haces la prueba honesta de la lámina y aciertas pocos detalles.",
+              "question": "¿Qué te enseña?",
+              "options": [
+                "Que tu imagen guarda menos de lo que parece, y que mirar con intención y organizar ayuda a guardar más.",
+                "Que la prueba es injusta.",
+                "Que no hay nada que hacer."
+              ],
+              "correct_index": 0,
+              "explanation": "Comprobar contra la realidad muestra lo que de verdad retienes."
+            },
+            {
+              "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Memoria fotográfica: lo que es real y lo que no».",
+              "question": "¿Para qué sirve «Memoria fotográfica: lo que es real y lo que no»?",
+              "options": [
+                "Separar el mito de la memoria fotográfica de lo que sí se puede entrenar.",
+                "Mejorar una habilidad o prepararte para un momento ensayándolo en la mente.",
+                "Mejorar la imaginación del olfato y del gusto, los sentidos más débiles."
+              ],
+              "correct_index": 0,
+              "explanation": "Ese es su propósito. Las otras opciones son de «Ensayo mental: practicar sin moverte» y de «Oler y saborear por dentro: los sentidos difíciles».",
+              "review": true
+            },
+            {
+              "scenario": "Repasa las cartas de «Memoria fotográfica: lo que es real y lo que no» (carta 1).",
+              "question": "¿Cuál de estas ideas pertenece a «Memoria fotográfica: lo que es real y lo que no»?",
+              "options": [
+                "Las imágenes eidéticas existen: algunos niños, tras mirar una lámina unos segundos, siguen «viéndola»",
+                "Cuando imaginas una manzana, tu cerebro reutiliza parte de lo que usa para ver una manzana de verdad.",
+                "No puedes atender a todo con la misma fuerza a la vez, ni en la realidad ni en la imaginación."
+              ],
+              "correct_index": 0,
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Qué es imaginar con los sentidos» y de «Los cinco sentidos a la vez».",
+              "review": true
+            }
+          ],
+          "gif": "assets/gifs/im_eidetic.gif"
+        },
+        {
+          "id": "im_mechanical",
+          "title": "El taller mental: simular máquinas y sistemas",
+          "level": "Nivel 4 — Maestría",
+          "essence": "Puedes poner en marcha una máquina en tu mente para prever cómo se moverá; la gente lo hace paso a paso siguiendo la cadena de causas, y eso se puede entrenar con orden, gestos y bocetos.",
+          "purpose": "Simular mentalmente mecanismos y sistemas para entenderlos, diseñarlos o arreglarlos.",
+          "when": "Al montar, reparar, diseñar o entender cómo funciona algo.",
+          "author": "Investigación de Mary Hegarty sobre simulación mecánica; relatos de Tesla y Temple Grandin.",
+          "theory": [
+            "Nikola Tesla contó en su autobiografía (1919) que construía y probaba sus inventos en la mente antes de fabricarlos. Temple Grandin, diseñadora de instalaciones para ganado, explica en «Pensar en imágenes» que hace funcionar sus diseños en la cabeza para ver dónde fallan. Son relatos personales, pero describen una habilidad real.",
+            "Mary Hegarty estudió cómo la gente imagina sistemas de poleas y engranajes. Descubrió que no ven toda la máquina moverse a la vez como en una película: la animan por trozos, siguiendo la cadena de causas (esta cuerda tira, esta polea gira, entonces aquella sube). Cuanto más larga la cadena, más tardan y más se equivocan.",
+            "Esto da un método: 1) identifica dónde empieza el movimiento; 2) sigue la cadena eslabón a eslabón preguntando «¿y esto qué mueve?»; 3) comprueba la dirección y la velocidad de cada parte; 4) busca dónde podría atascarse.",
+            "Los gestos ayudan: mover las manos imitando los giros mejora la simulación. Y los bocetos también, porque sacan de la cabeza parte de la carga. Los buenos ingenieros alternan imaginar, dibujar y probar.",
+            "Aplicado a la vida: puedes simular un proceso (cómo llega un pedido, cómo se monta un mueble, cómo se moverá la gente por una sala) antes de hacerlo, y encontrar el fallo cuando aún es barato arreglarlo."
+          ],
+          "protocol": [
+            "BÁSICO · Dos engranajes: imagina 2 minutos dos engranajes en contacto: si el izquierdo gira en el sentido del reloj, ¿hacia dónde gira el derecho? Añade un tercero y responde de nuevo.",
+            "BÁSICO · Con las manos: imagina 3 minutos una polea con una cuerda y un peso y simula con las manos qué pasa al tirar. Dibuja tu respuesta.",
+            "MEDIO · La bici: imagina 5 minutos la cadena de una bici desde el pedal hasta la rueda, eslabón a eslabón, y explica en voz alta qué mueve a qué.",
+            "MEDIO · Mueble mental: antes de montar algo, simula en 10 minutos el montaje completo, paso a paso, y apunta dónde crees que habrá problemas. Luego compruébalo.",
+            "AVANZADO · Sistema con fallo: imagina 10 minutos un sistema de tu vida (la cisterna, una cerradura) funcionando y luego introduce un fallo. Deduce el síntoma que produciría.",
+            "AVANZADO · Diseña y prueba: diseña en 15 minutos un pequeño invento en la mente (un comedero automático), simúlalo, dibújalo y busca tres fallos antes de mejorarlo."
+          ],
+          "errors": [
+            "Intentar ver toda la máquina moverse a la vez.",
+            "No seguir la cadena de causas eslabón a eslabón.",
+            "Simular solo en la cabeza sin gestos, bocetos ni comprobación."
+          ],
+          "sources": [
+            "M. Hegarty, «Mechanical reasoning by mental simulation», Trends in Cognitive Sciences (2004)",
+            "M. Hegarty, «Mental animation: inferring motion from static displays of mechanical systems», Journal of Experimental Psychology: Learning, Memory, and Cognition (1992)",
+            "N. Tesla, «My Inventions» (1919) y T. Grandin, «Thinking in Pictures» (1995): relatos personales de simulación mental"
+          ],
+          "icon": "pj_feedback_loop",
+          "drills": [
+            {
+              "scenario": "Intentas imaginar una máquina compleja funcionando entera y te pierdes.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Seguir la cadena de causas eslabón a eslabón: dónde empieza el movimiento y qué mueve cada pieza.",
+                "Imaginarla más deprisa.",
+                "Imaginar solo el resultado final."
+              ],
+              "correct_index": 0,
+              "explanation": "Hegarty encontró que la gente anima los mecanismos por trozos, siguiendo las causas."
+            },
+            {
+              "scenario": "Tres engranajes en fila: el primero gira en el sentido del reloj.",
+              "question": "¿Hacia dónde gira el tercero?",
+              "options": [
+                "En el sentido del reloj: cada engranaje invierte el giro del anterior.",
+                "En sentido contrario al reloj.",
+                "No gira."
+              ],
+              "correct_index": 0,
+              "explanation": "El segundo gira al revés que el primero, y el tercero al revés que el segundo."
+            },
+            {
+              "scenario": "Simulas una polea y dudas del resultado.",
+              "question": "¿Qué te ayuda según la investigación?",
+              "options": [
+                "Hacer gestos con las manos imitando el movimiento y dibujar un boceto.",
+                "Quedarte quieto con los ojos cerrados.",
+                "Adivinar."
+              ],
+              "correct_index": 0,
+              "explanation": "Los gestos y los bocetos reducen la carga y mejoran la simulación."
+            },
+            {
+              "scenario": "Tesla decía que probaba sus inventos en la mente.",
+              "question": "¿Cómo debes tomarlo?",
+              "options": [
+                "Como un relato personal que ilustra una habilidad real, no como prueba científica.",
+                "Como prueba de que no hace falta fabricar prototipos.",
+                "Como una exageración sin ningún valor."
+              ],
+              "correct_index": 0,
+              "explanation": "Los relatos inspiran; la investigación (Hegarty) muestra cómo funciona la habilidad y sus límites."
+            },
+            {
+              "scenario": "Cuanto más larga es la cadena de piezas, más fallas al imaginarla.",
+              "question": "¿Qué estrategia usas?",
+              "options": [
+                "Dividir la cadena y comprobar cada tramo, apoyándote en un boceto.",
+                "Imaginarla toda a la vez.",
+                "Rendirte."
+              ],
+              "correct_index": 0,
+              "explanation": "La dificultad crece con la longitud; dividir y apoyarse en el papel compensa."
+            },
+            {
+              "scenario": "Vas a reorganizar la entrada de un evento.",
+              "question": "¿Cómo usas el taller mental?",
+              "options": [
+                "Simulando cómo llega y se mueve la gente paso a paso para encontrar dónde se formará un atasco.",
+                "Imaginando la sala vacía.",
+                "No hace falta imaginar nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Simular un proceso antes de hacerlo revela fallos cuando aún es barato arreglarlos."
+            },
+            {
+              "scenario": "Te falla la cisterna y quieres entender por qué.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Imaginar el mecanismo funcionando y preguntarte qué fallo produciría el síntoma que ves.",
+                "Golpearla.",
+                "Imaginar otra cisterna."
+              ],
+              "correct_index": 0,
+              "explanation": "Relacionar causas y síntomas mediante simulación es razonamiento mecánico."
+            },
+            {
+              "scenario": "Diseñas un invento en la mente y te parece perfecto.",
+              "question": "¿Qué paso no te saltas?",
+              "options": [
+                "Dibujarlo y simularlo buscando fallos a propósito.",
+                "Fabricarlo directamente.",
+                "Contárselo a todos."
+              ],
+              "correct_index": 0,
+              "explanation": "Imaginar, dibujar y probar en ciclos es como trabajan los buenos diseñadores."
+            },
+            {
+              "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «El taller mental: simular máquinas y sistemas».",
+              "question": "¿Para qué sirve «El taller mental: simular máquinas y sistemas»?",
+              "options": [
+                "Simular mentalmente mecanismos y sistemas para entenderlos, diseñarlos o arreglarlos.",
+                "Practicar imágenes complejas completas con el ciclo construir, sostener y disolver.",
+                "Entrenar una memoria visual precisa con un método progresivo de dibujo de memoria."
+              ],
+              "correct_index": 0,
+              "explanation": "Ese es su propósito. Las otras opciones son de «Construir, sostener y disolver: la visualización de los meditadores» y de «El método Lecoq: entrenar la memoria visual dibujando».",
+              "review": true
+            },
+            {
+              "scenario": "Repasa las cartas de «El taller mental: simular máquinas y sistemas» (carta 1).",
+              "question": "¿Cuál de estas ideas pertenece a «El taller mental: simular máquinas y sistemas»?",
+              "options": [
+                "Nikola Tesla contó en su autobiografía (1919) que construía y probaba sus inventos en la mente antes de fabricarlos.",
+                "Los investigadores miden la imaginación con escalas: tras imaginar algo, la persona puntúa lo clara que fue la imagen.",
+                "Einstein contó que, con 16 años, se imaginó persiguiendo un rayo de luz a su misma velocidad y se preguntó qué vería."
+              ],
+              "correct_index": 0,
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Mide tu viveza: la escala del 1 al 5» y de «¿Y si…?: experimentos mentales».",
+              "review": true
+            }
+          ],
+          "gif": "assets/gifs/im_mechanical.gif"
+        },
+        {
+          "id": "im_dual_coding",
+          "title": "Doble código: palabras e imágenes para aprender",
+          "level": "Nivel 4 — Maestría",
+          "essence": "Lo que guardas a la vez como palabra y como imagen se recuerda mucho mejor; convertir lo que estudias en escenas concretas que interactúan es una de las técnicas de memoria mejor probadas.",
+          "purpose": "Usar la imaginación para aprender y recordar cualquier contenido.",
+          "when": "Al estudiar, aprender idiomas, preparar una charla o recordar nombres.",
+          "author": "Teoría del doble código de Allan Paivio e investigación sobre imágenes interactivas.",
+          "theory": [
+            "Allan Paivio propuso que la mente guarda la información en dos códigos: uno verbal (palabras) y otro de imágenes. Las palabras concretas («elefante») se recuerdan mejor que las abstractas («justicia») porque activan los dos códigos a la vez. Es el efecto de concreción, uno de los más sólidos de la psicología de la memoria.",
+            "Gordon Bower mostró que, para recordar pares de palabras, imaginar los dos objetos interactuando (un perro que lleva un paraguas) funciona muchísimo mejor que imaginarlos por separado o repetirlos. La interacción crea un solo recuerdo con dos ganchos.",
+            "En idiomas existe el método de la palabra clave: para recordar que «pato» en inglés es duck, imaginas un pato metido en un «dock» (un muelle) o lo que te suene. Atkinson y Raugh encontraron mejoras grandes en vocabulario con este método.",
+            "Para lo abstracto, busca una imagen que lo represente: la inflación como un globo de precios que se hincha; un argumento como un puente con pilares. Y dibuja esquemas: un diagrama es una imagen que organiza ideas.",
+            "Límites: crear imágenes lleva tiempo al principio y no sustituye entender. Úsalo para fijar lo que ya comprendes, no para memorizar sin entender."
+          ],
+          "protocol": [
+            "BÁSICO · Pares en acción: memoriza en 3 minutos 10 pares de palabras imaginando cada par interactuando. Comprueba 10 minutos después.",
+            "BÁSICO · Nombres: durante 5 minutos, con 5 fotos de personas desconocidas y nombres inventados, crea para cada uno una imagen que una el nombre con un rasgo de la cara.",
+            "MEDIO · Vocabulario: aprende en 10 minutos 10 palabras de otro idioma con el método de la palabra clave y repásalas al día siguiente.",
+            "MEDIO · Lo abstracto: elige 5 conceptos de algo que estudies y busca en 10 minutos una imagen concreta para cada uno. Dibújalas en una hoja.",
+            "AVANZADO · Tema completo: convierte en 20 minutos un tema entero en un esquema dibujado con imágenes y recórrelo después con los ojos cerrados.",
+            "AVANZADO · Comparación: estudia dos listas de 15 palabras durante 5 minutos cada una, una repitiendo y otra con imágenes interactivas. Compara al día siguiente."
+          ],
+          "errors": [
+            "Imaginar los elementos por separado en vez de interactuando.",
+            "Usar imágenes para memorizar cosas que no se entienden.",
+            "Quedarse en imágenes genéricas y aburridas que no enganchan."
+          ],
+          "sources": [
+            "A. Paivio, «Imagery and Verbal Processes» (1971) y «Mental Representations: A Dual Coding Approach» (1986)",
+            "G. Bower, «Imagery as a relational organizer in associative learning», Journal of Verbal Learning and Verbal Behavior (1970): las imágenes interactivas mejoran mucho el recuerdo",
+            "R. Atkinson y M. Raugh, «An application of the mnemonic keyword method to the acquisition of a Russian vocabulary», Journal of Experimental Psychology: Human Learning and Memory (1975)"
+          ],
+          "icon": "books",
+          "drills": [
+            {
+              "scenario": "Tienes que recordar el par «perro – paraguas».",
+              "question": "¿Qué imagen funciona mejor?",
+              "options": [
+                "Un perro que lleva un paraguas abierto en la boca bajo la lluvia.",
+                "Un perro y, al lado, un paraguas.",
+                "Repetir «perro paraguas» diez veces."
+              ],
+              "correct_index": 0,
+              "explanation": "Bower mostró que las imágenes en interacción se recuerdan mucho mejor que separadas."
+            },
+            {
+              "scenario": "¿Por qué «elefante» se recuerda mejor que «justicia»?",
+              "question": "Elige la explicación de Paivio.",
+              "options": [
+                "Porque las palabras concretas se guardan a la vez como palabra y como imagen.",
+                "Porque es más larga.",
+                "Porque es más rara."
+              ],
+              "correct_index": 0,
+              "explanation": "El doble código da dos caminos para recuperar la información."
+            },
+            {
+              "scenario": "Estudias economía y la palabra «inflación» no se te queda.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Buscar una imagen concreta, como un globo de precios que se hincha, y unirla a la definición que entiendes.",
+                "Repetir la definición sin entenderla.",
+                "Saltarte el concepto."
+              ],
+              "correct_index": 0,
+              "explanation": "Convertir lo abstracto en concreto activa el código de imágenes."
+            },
+            {
+              "scenario": "Aprendes vocabulario de otro idioma.",
+              "question": "¿Qué método tiene buena evidencia?",
+              "options": [
+                "La palabra clave: una imagen que une el sonido de la palabra nueva con su significado.",
+                "Leer la lista una vez.",
+                "Escuchar música en ese idioma sin más."
+              ],
+              "correct_index": 0,
+              "explanation": "Atkinson y Raugh encontraron mejoras grandes con la palabra clave."
+            },
+            {
+              "scenario": "Usas imágenes para memorizar fórmulas que no entiendes.",
+              "question": "¿Qué problema hay?",
+              "options": [
+                "Que las imágenes fijan lo que se comprende, pero no sustituyen entenderlo.",
+                "Ninguno.",
+                "Que las imágenes no funcionan con números."
+              ],
+              "correct_index": 0,
+              "explanation": "La técnica es para recordar, no para saltarse la comprensión."
+            },
+            {
+              "scenario": "Tus imágenes de estudio son sosas y se te olvidan.",
+              "question": "¿Qué cambias?",
+              "options": [
+                "Hacerlas concretas, vivas, en movimiento y algo exageradas.",
+                "Hacerlas más pequeñas.",
+                "Usar solo palabras."
+              ],
+              "correct_index": 0,
+              "explanation": "Las imágenes vivas e interactivas enganchan mejor en la memoria."
+            },
+            {
+              "scenario": "Quieres recordar nombres de gente nueva.",
+              "question": "¿Qué técnica aplicas?",
+              "options": [
+                "Unir el nombre con una imagen y un rasgo de la cara de la persona.",
+                "Repetir el nombre una vez.",
+                "Pedir que te lo escriban."
+              ],
+              "correct_index": 0,
+              "explanation": "Es doble código aplicado: nombre más imagen enganchada a la cara."
+            },
+            {
+              "scenario": "Preparas una charla larga.",
+              "question": "¿Cómo usas el doble código?",
+              "options": [
+                "Convirtiendo cada idea principal en una imagen y colocándolas en un recorrido o un esquema dibujado.",
+                "Memorizando el texto palabra por palabra.",
+                "Improvisando todo."
+              ],
+              "correct_index": 0,
+              "explanation": "Imágenes organizadas te dan un mapa de la charla fácil de recorrer."
+            },
+            {
+              "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Doble código: palabras e imágenes para aprender».",
+              "question": "¿Para qué sirve «Doble código: palabras e imágenes para aprender»?",
+              "options": [
+                "Usar la imaginación para aprender y recordar cualquier contenido.",
+                "Elegir y cambiar a voluntad entre verte desde dentro y desde fuera.",
+                "Organizar la práctica diaria de imaginación de básico a avanzado."
+              ],
+              "correct_index": 0,
+              "explanation": "Ese es su propósito. Las otras opciones son de «Desde dentro o desde fuera: primera y tercera persona» y de «Tu plan de entrenamiento: del limón al dragón».",
+              "review": true
+            },
+            {
+              "scenario": "Repasa las cartas de «Doble código: palabras e imágenes para aprender» (carta 1).",
+              "question": "¿Cuál de estas ideas pertenece a «Doble código: palabras e imágenes para aprender»?",
+              "options": [
+                "Allan Paivio propuso que la mente guarda la información en dos códigos: uno verbal (palabras) y otro de imágenes.",
+                "Los investigadores miden la imaginación con escalas: tras imaginar algo, la persona puntúa lo clara que fue la imagen.",
+                "Einstein contó que, con 16 años, se imaginó persiguiendo un rayo de luz a su misma velocidad y se preguntó qué vería."
+              ],
+              "correct_index": 0,
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Mide tu viveza: la escala del 1 al 5» y de «¿Y si…?: experimentos mentales».",
+              "review": true
+            }
+          ],
+          "gif": "assets/gifs/im_dual_coding.gif"
+        },
+        {
+          "id": "im_future_self",
+          "title": "Tu yo futuro: imaginarte con detalle cambia decisiones",
+          "level": "Nivel 4 — Maestría",
+          "essence": "Imaginar con detalle a tu yo de dentro de años, o un momento concreto del futuro, hace que lo sientas más cercano y que tus decisiones de hoy cuenten más con él.",
+          "purpose": "Usar la imaginación del futuro para decidir mejor a largo plazo.",
+          "when": "Al ahorrar, cuidar la salud, estudiar o elegir entre algo ahora y algo mejor después.",
+          "author": "Investigación sobre continuidad con el yo futuro (Hershfield) y pensamiento episódico futuro.",
+          "theory": [
+            "Para mucha gente, el yo de dentro de 20 años se siente casi como un desconocido. Los estudios de Hal Hershfield muestran que, al pensar en el yo futuro, el cerebro se activa de forma parecida a cuando pensamos en otra persona. Y es difícil sacrificarse por un desconocido.",
+            "En un experimento, las personas que vieron una imagen envejecida de sí mismas decidieron guardar más dinero para la jubilación que las que vieron su imagen actual. Ver al yo futuro con detalle lo acerca.",
+            "Otros estudios usan el pensamiento episódico futuro: imaginar con detalle un acontecimiento concreto del futuro (la cena del sábado en un sitio concreto, con quién, qué pides). Cuando la gente hacía esto, tendía a elegir más a menudo la recompensa mayor y más lejana en lugar de la pequeña e inmediata.",
+            "Cómo hacerlo bien: concreto (un día y un lugar), con todos los sentidos y realista. No una fantasía de éxito, sino una escena normal de tu vida futura: tú a los 60 en tu cocina, cómo te mueves, qué tienes, qué agradeces a tu yo de hoy.",
+            "Combínalo con el contraste mental: imagina al yo futuro, luego el obstáculo de hoy (la tentación) y tu plan. La imagen da motivo; el plan da acción."
+          ],
+          "protocol": [
+            "BÁSICO · Carta del futuro: imagina 3 minutos a tu yo de dentro de 10 años en un día normal y escribe en 5 minutos una carta suya para ti.",
+            "BÁSICO · El sábado concreto: antes de una compra impulsiva, imagina 1 minuto con detalle algo concreto que harás con ese dinero dentro de un mes.",
+            "MEDIO · Yo a los 70: imagina 5 minutos a tu yo con 70 años: cómo se mueve, dónde vive, cómo está su salud. Nota qué hábito de hoy te agradece.",
+            "MEDIO · Episodios futuros: durante una semana, cada mañana imagina 2 minutos un momento concreto del fin de semana que viene y anota si cambias alguna decisión.",
+            "AVANZADO · Contraste con el yo futuro: imagina 10 minutos a tu yo futuro, después tu tentación de hoy con detalle y un plan «si pasa X, haré Y». Aplícalo una semana.",
+            "AVANZADO · Dos futuros: imagina 10 minutos dos versiones de tu yo dentro de 5 años según sigas o cambies un hábito. Nota la diferencia en el cuerpo y decide."
+          ],
+          "errors": [
+            "Imaginar el futuro como una fantasía perfecta en lugar de un día concreto y realista.",
+            "Hacerlo una vez y esperar que cambie los hábitos solo.",
+            "No convertir la imagen en un plan concreto."
+          ],
+          "sources": [
+            "H. Hershfield y otros, «Increasing saving behavior through age-progressed renderings of the future self», Journal of Marketing Research (2011)",
+            "H. Hershfield, «Future self-continuity», Annals of the New York Academy of Sciences (2011)",
+            "J. Peters y C. Büchel, «Episodic future thinking reduces reward delay discounting», Neuron (2010)",
+            "G. Oettingen, «Rethinking Positive Thinking» (2014)"
+          ],
+          "icon": "ladder",
+          "drills": [
+            {
+              "scenario": "Te cuesta ahorrar porque tu yo de dentro de 30 años te parece un extraño.",
+              "question": "¿Qué técnica tiene apoyo?",
+              "options": [
+                "Imaginar con detalle a tu yo futuro (o ver una imagen envejecida tuya) para sentirlo más cercano.",
+                "No pensar en el futuro.",
+                "Ahorrar solo cuando sobre."
+              ],
+              "correct_index": 0,
+              "explanation": "Hershfield encontró que ver al yo envejecido aumentaba el ahorro para la jubilación."
+            },
+            {
+              "scenario": "Dudas entre gastar ahora o guardar para un viaje dentro de tres meses.",
+              "question": "¿Qué te ayuda a elegir el viaje?",
+              "options": [
+                "Imaginar con detalle un momento concreto del viaje: el lugar, la luz, con quién estás.",
+                "Pensar «el viaje estará bien».",
+                "Decidir rápido."
+              ],
+              "correct_index": 0,
+              "explanation": "El pensamiento episódico futuro hacía elegir más a menudo la recompensa mayor y lejana."
+            },
+            {
+              "scenario": "Imaginas a tu yo futuro triunfando en un yate.",
+              "question": "¿Qué mejorarías?",
+              "options": [
+                "Imaginar un día normal y realista de tu vida futura, con detalles concretos.",
+                "Añadir más lujos.",
+                "Nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo concreto y realista conecta con las decisiones; la fantasía de éxito puede quitar energía."
+            },
+            {
+              "scenario": "¿Por qué el yo futuro se siente como un desconocido?",
+              "question": "Elige la mejor explicación.",
+              "options": [
+                "Porque al pensar en él el cerebro responde de forma parecida a cuando piensa en otra persona.",
+                "Porque no existe.",
+                "Porque la memoria falla."
+              ],
+              "correct_index": 0,
+              "explanation": "Hershfield relaciona esa desconexión con decisiones que perjudican al largo plazo."
+            },
+            {
+              "scenario": "Imaginas a tu yo futuro y te motivas, pero al día siguiente vuelves a lo mismo.",
+              "question": "¿Qué falta?",
+              "options": [
+                "Un plan concreto para el obstáculo de hoy: «si pasa X, haré Y».",
+                "Imaginarlo con más fuerza.",
+                "Imaginarlo más años en el futuro."
+              ],
+              "correct_index": 0,
+              "explanation": "La imagen da el motivo; el plan convierte el motivo en acción."
+            },
+            {
+              "scenario": "Quieres dejar un mal hábito.",
+              "question": "¿Qué ejercicio de imaginación es útil?",
+              "options": [
+                "Imaginar dos versiones concretas de tu yo dentro de 5 años, con y sin el hábito, y notar la diferencia.",
+                "Imaginar que el hábito desaparece solo.",
+                "No pensar en ello."
+              ],
+              "correct_index": 0,
+              "explanation": "Comparar futuros concretos hace tangibles las consecuencias."
+            },
+            {
+              "scenario": "Haces el ejercicio del yo futuro una sola vez.",
+              "question": "¿Qué esperar?",
+              "options": [
+                "Poco efecto duradero; conviene repetirlo y unirlo a planes concretos.",
+                "Un cambio permanente.",
+                "Que empeore todo."
+              ],
+              "correct_index": 0,
+              "explanation": "Las técnicas de imaginación ayudan cuando se practican y se convierten en acción."
+            },
+            {
+              "scenario": "Escribes una carta de tu yo de dentro de 10 años.",
+              "question": "¿Qué la hace útil?",
+              "options": [
+                "Que hable de un día concreto y de qué agradece o lamenta de tus hábitos actuales.",
+                "Que sea muy larga.",
+                "Que sea toda sobre éxitos."
+              ],
+              "correct_index": 0,
+              "explanation": "La concreción conecta el futuro con decisiones de hoy."
+            },
+            {
+              "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Tu yo futuro: imaginarte con detalle cambia decisiones».",
+              "question": "¿Para qué sirve «Tu yo futuro: imaginarte con detalle cambia decisiones»?",
+              "options": [
+                "Usar la imaginación del futuro para decidir mejor a largo plazo.",
+                "Imaginar de forma esquemática y útil la estructura de un problema.",
+                "Imaginar sonidos con su tono, volumen, ritmo, distancia y dirección."
+              ],
+              "correct_index": 0,
+              "explanation": "Ese es su propósito. Las otras opciones son de «Ver sin ver: lo que imaginan de verdad los expertos» y de «Oír por dentro: la imaginación del sonido».",
+              "review": true
+            },
+            {
+              "scenario": "Repasa las cartas de «Tu yo futuro: imaginarte con detalle cambia decisiones» (carta 1).",
+              "question": "¿Cuál de estas ideas pertenece a «Tu yo futuro: imaginarte con detalle cambia decisiones»?",
+              "options": [
+                "Para mucha gente, el yo de dentro de 20 años se siente casi como un desconocido. Los estudios de Hal Hershfield muestran que, al pensar en el yo futuro, el cerebro se activa de forma parecida a cuando pensamos en otra persona.",
+                "Un director no solo decide qué pasa, sino cómo se ve: desde dónde mira la cámara, qué luz hay, si el plano es lejano o cercano, si va lento o rápido, qué música suena. Tú puedes hacer lo mismo dentro de tu cabeza.",
+                "Thomas Ward pidió a la gente que inventara animales de otro planeta. Casi todos tenían ojos, patas y simetría como los de la Tierra. Lo llamó imaginación estructurada: lo nuevo se construye sobre lo que ya conocemos."
+              ],
+              "correct_index": 0,
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Dirige tu película: cámara, luz y música» y de «Inventa criaturas y escapa de lo obvio».",
+              "review": true
+            }
+          ],
+          "gif": "assets/gifs/im_future_self.gif"
+        },
+        {
+          "id": "im_lucid",
+          "title": "Sueños lúcidos: imaginar desde dentro del sueño",
+          "level": "Nivel 4 — Maestría",
+          "essence": "En un sueño lúcido sabes que estás soñando y a veces puedes dirigir la escena; es la experiencia de imaginación más vívida que existe y hay técnicas con cierta evidencia para provocarlo.",
+          "purpose": "Conocer y practicar con prudencia técnicas para tener sueños lúcidos.",
+          "when": "Si te atrae explorar la imaginación en su forma más vívida, sin sacrificar el descanso.",
+          "author": "Investigación de Stephen LaBerge y de Aspy y otros sobre inducción de sueños lúcidos.",
+          "theory": [
+            "Un sueño lúcido es un sueño en el que te das cuenta de que estás soñando. A veces puedes además cambiar la escena: volar, hablar con personajes, cambiar el paisaje. Para muchos es la imaginación más vívida posible, porque el cerebro dormido crea imágenes con toda la fuerza de la percepción.",
+            "Durante años se dudó de que existieran. Stephen LaBerge lo comprobó en laboratorio: personas en sueño REM, ya lúcidas, movían los ojos con una señal acordada (izquierda-derecha) que quedaba registrada. En 2021 un estudio incluso logró responder preguntas sencillas desde dentro del sueño.",
+            "La técnica con más evidencia es MILD (inducción mnemónica): al despertarte de noche, recuerdas el sueño que tenías, te repites con intención «la próxima vez que sueñe, me daré cuenta de que sueño» y te imaginas dentro de ese sueño dándote cuenta. En un estudio de Aspy y otros, combinada con despertarse tras unas 5 horas de sueño, consiguió sueños lúcidos en una parte de las noches, sobre todo en quienes volvían a dormirse rápido.",
+            "Ayudas: llevar un diario de sueños (aprendes a recordar y a reconocer señales que se repiten) y hacer pruebas de realidad durante el día (¿estoy soñando? mirar dos veces un texto o un reloj: en sueños suele cambiar).",
+            "Prudencia: no sacrifiques horas de sueño ni lo hagas cada noche. Si tienes insomnio, problemas de sueño o alguna condición psicológica en la que confundir sueño y realidad sea un riesgo, no lo practiques o consúltalo antes con un profesional."
+          ],
+          "protocol": [
+            "BÁSICO · Diario de sueños: durante 2 semanas, al despertar, apunta en 3 minutos todo lo que recuerdes de tus sueños, aunque sean trozos.",
+            "BÁSICO · Pruebas de realidad: durante una semana, 5 veces al día, pregúntate «¿estoy soñando?» y mira dos veces un texto o un reloj durante 10 segundos.",
+            "MEDIO · Señales de sueño: relee en 10 minutos tu diario de dos semanas y apunta las situaciones que se repiten (exámenes, casas, personas): son tus señales.",
+            "MEDIO · Intención antes de dormir: al acostarte, durante 2 minutos, repite con intención «la próxima vez que sueñe, me daré cuenta» e imagínate dándote cuenta en un sueño reciente.",
+            "AVANZADO · MILD con despertador: un fin de semana, pon una alarma tras unas 5 horas de sueño, recuerda el sueño, haz MILD durante 5 minutos y vuelve a dormir. Solo si al día siguiente puedes descansar.",
+            "AVANZADO · Dentro del sueño: si logras un sueño lúcido, prueba algo sencillo: mirarte las manos, tocar una pared, oler algo. Apúntalo al despertar en 5 minutos."
+          ],
+          "errors": [
+            "Sacrificar horas de sueño para conseguir sueños lúcidos.",
+            "No llevar diario de sueños y no recordar nada.",
+            "Practicarlo con insomnio o problemas de salud mental sin consultar."
+          ],
+          "sources": [
+            "S. LaBerge, L. Nagel, W. Dement y V. Zarcone, «Lucid dreaming verified by volitional communication during REM sleep», Perceptual and Motor Skills (1981)",
+            "D. Aspy, P. Delfabbro, M. Proeve y P. Mohr, «Reality testing and the mnemonic induction of lucid dreams», Dreaming (2017)",
+            "K. Konkoly y otros, «Real-time dialogue between experimenters and dreamers during REM sleep», Current Biology (2021)"
+          ],
+          "icon": "crown",
+          "drills": [
+            {
+              "scenario": "¿Qué es un sueño lúcido?",
+              "question": "Elige la respuesta correcta.",
+              "options": [
+                "Un sueño en el que te das cuenta de que estás soñando, y a veces puedes dirigirlo.",
+                "Un sueño con colores muy vivos.",
+                "Soñar despierto."
+              ],
+              "correct_index": 0,
+              "explanation": "La clave es la conciencia de estar soñando dentro del propio sueño."
+            },
+            {
+              "scenario": "¿Cómo se comprobó en laboratorio que los sueños lúcidos existen?",
+              "question": "Elige la respuesta correcta.",
+              "options": [
+                "Soñadores lúcidos en fase REM hicieron una señal acordada con los ojos que quedó registrada.",
+                "Preguntando a la gente por la mañana.",
+                "Con encuestas por internet."
+              ],
+              "correct_index": 0,
+              "explanation": "LaBerge usó movimientos oculares acordados, visibles en los registros del sueño."
+            },
+            {
+              "scenario": "Quieres probar la técnica con más evidencia.",
+              "question": "¿Cuál es?",
+              "options": [
+                "MILD: al despertar de noche, recordar el sueño, repetir la intención de darte cuenta e imaginarte dándote cuenta.",
+                "Dormir con la luz encendida.",
+                "Tomar mucho café antes de dormir."
+              ],
+              "correct_index": 0,
+              "explanation": "Aspy y otros encontraron que MILD, sobre todo con despertarse tras unas horas, producía sueños lúcidos en parte de las noches."
+            },
+            {
+              "scenario": "No recuerdas casi nunca tus sueños.",
+              "question": "¿Por dónde empiezas?",
+              "options": [
+                "Por un diario de sueños cada mañana, aunque solo sean trozos.",
+                "Por intentar volar en el sueño esta noche.",
+                "Por dormir menos."
+              ],
+              "correct_index": 0,
+              "explanation": "Sin recordar los sueños es difícil darse cuenta dentro de ellos; el diario entrena el recuerdo."
+            },
+            {
+              "scenario": "Haces una prueba de realidad durante el día.",
+              "question": "¿En qué consiste?",
+              "options": [
+                "Preguntarte si estás soñando y mirar dos veces un texto o un reloj, que en sueños suelen cambiar.",
+                "Pellizcarte fuerte.",
+                "Cerrar los ojos un minuto."
+              ],
+              "correct_index": 0,
+              "explanation": "La costumbre de dudar y comprobar puede trasladarse al sueño y despertar la lucidez."
+            },
+            {
+              "scenario": "Quieres practicar todas las noches con el despertador a las 3.",
+              "question": "¿Qué es lo prudente?",
+              "options": [
+                "No sacrificar el sueño: hacerlo de vez en cuando, cuando al día siguiente puedas descansar.",
+                "Hacerlo cada noche.",
+                "Ponerte varias alarmas por noche."
+              ],
+              "correct_index": 0,
+              "explanation": "Dormir bien es más importante que tener sueños lúcidos."
+            },
+            {
+              "scenario": "Una persona con episodios en los que confunde sueño y realidad quiere practicarlo.",
+              "question": "¿Qué le aconsejas?",
+              "options": [
+                "Que lo consulte antes con un profesional y que no lo practique por su cuenta.",
+                "Que lo haga cada noche.",
+                "Que use el despertador más veces."
+              ],
+              "correct_index": 0,
+              "explanation": "En algunas condiciones, difuminar la frontera entre sueño y realidad puede ser un riesgo."
+            },
+            {
+              "scenario": "Logras tu primer sueño lúcido y te emocionas tanto que te despiertas.",
+              "question": "¿Qué se suele recomendar para estabilizarlo?",
+              "options": [
+                "Centrarte en sensaciones del sueño: mirarte las manos, tocar una superficie, notar el suelo.",
+                "Gritar de alegría.",
+                "Abrir los ojos."
+              ],
+              "correct_index": 0,
+              "explanation": "Prestar atención a sensaciones del cuerpo dentro del sueño ayuda a no despertarse."
+            },
+            {
+              "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Sueños lúcidos: imaginar desde dentro del sueño».",
+              "question": "¿Para qué sirve «Sueños lúcidos: imaginar desde dentro del sueño»?",
+              "options": [
+                "Conocer y practicar con prudencia técnicas para tener sueños lúcidos.",
+                "Dar detalle y nitidez a una imagen acercándote y alejándote a voluntad.",
+                "Imaginar de forma esquemática y útil la estructura de un problema."
+              ],
+              "correct_index": 0,
+              "explanation": "Ese es su propósito. Las otras opciones son de «Zoom y detalle: de la silueta a la textura» y de «Ver sin ver: lo que imaginan de verdad los expertos».",
+              "review": true
+            },
+            {
+              "scenario": "Repasa las cartas de «Sueños lúcidos: imaginar desde dentro del sueño» (carta 1).",
+              "question": "¿Cuál de estas ideas pertenece a «Sueños lúcidos: imaginar desde dentro del sueño»?",
+              "options": [
+                "Un sueño lúcido es un sueño en el que te das cuenta de que estás soñando. A veces puedes además cambiar la escena: volar, hablar con personajes, cambiar el paisaje.",
+                "Si intentas mirar fijamente una imagen mental, se apaga o se deforma. Es normal: las imágenes se generan y se desvanecen en pocos segundos si no las mantienes activas.",
+                "Cuando recuerdas o imaginas algo, a veces lo ves con tus propios ojos (primera persona) y a veces te ves desde fuera, como en una película (tercera persona)."
+              ],
+              "correct_index": 0,
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Sostén la imagen: estabilidad y refresco» y de «Desde dentro o desde fuera: primera y tercera persona».",
+              "review": true
+            }
+          ],
+          "gif": "assets/gifs/im_lucid.gif"
+        },
+        {
+          "id": "im_schematic",
+          "title": "Ver sin ver: lo que imaginan de verdad los expertos",
+          "level": "Nivel 4 — Maestría",
+          "essence": "Los expertos no imaginan fotos detalladas: imaginan la estructura que importa (relaciones, fuerzas, posiciones). Aprender a imaginar lo esencial es la visualización de alto nivel.",
+          "purpose": "Imaginar de forma esquemática y útil la estructura de un problema.",
+          "when": "En ajedrez, deportes, programación, estrategia y cualquier campo complejo.",
+          "author": "Estudios de Alfred Binet sobre ajedrez a ciegas y de Chase y Simon sobre expertos.",
+          "theory": [
+            "En 1893 Alfred Binet estudió a jugadores capaces de jugar varias partidas de ajedrez a ciegas a la vez. Esperaba que «vieran» los tableros como fotos. Pero la mayoría describía otra cosa: no veían colores ni la forma de las piezas, sino una representación abstracta de posiciones, líneas de ataque y amenazas.",
+            "Chase y Simon (1973) mostraron que los maestros de ajedrez recuerdan posiciones reales de un vistazo mucho mejor que los novatos, pero no posiciones con las piezas puestas al azar. Su ventaja no es una memoria fotográfica: es que agrupan las piezas en patrones con sentido.",
+            "La lección es profunda: imaginar bien no siempre significa imaginar con más detalle. Significa imaginar lo relevante. Un entrenador ve líneas de pase, no las caras del público. Un programador ve el flujo de los datos, no los colores de la pantalla.",
+            "Para entrenarlo, imagina esquemas: el mapa de tu barrio como líneas y nodos, una conversación como un tablero de intereses, un partido como flechas de movimiento. Quita lo decorativo y quédate con relaciones, direcciones y fuerzas.",
+            "Las dos habilidades se complementan: la imagen rica y sensorial para vivir escenas, crear y ensayar; la imagen esquemática para pensar y decidir. Saber cuál usar en cada momento es dominio de verdad."
+          ],
+          "protocol": [
+            "BÁSICO · Tres en raya a ciegas: juega 5 minutos al tres en raya sin papel con alguien, diciendo las casillas en voz alta (de la 1 a la 9) e imaginando el tablero.",
+            "BÁSICO · Mapa de líneas: imagina 3 minutos tu barrio como un esquema de líneas (calles) y puntos (sitios importantes), sin colores ni fachadas. Dibújalo y compara con un mapa.",
+            "MEDIO · Ajedrez a ciegas: si sabes jugar, juega 10 minutos una partida corta sin mirar el tablero o contra una app con el tablero oculto.",
+            "MEDIO · El partido en flechas: mira 5 minutos de un partido y luego imagina la jugada clave como flechas de movimiento y espacios libres. Dibuja el esquema.",
+            "AVANZADO · Problema en estructura: elige un problema de tu vida o trabajo e imagínalo 10 minutos como un esquema de elementos, relaciones y fuerzas. Dibújalo y busca el punto clave.",
+            "AVANZADO · Del detalle al esquema: imagina 10 minutos una escena rica (una plaza) y después redúcela a su esquema (flujos de gente, puntos de reunión). Compara qué te sirve para qué."
+          ],
+          "errors": [
+            "Creer que imaginar bien es siempre imaginar con más detalle.",
+            "Llenar la imagen de decoración y perder la estructura.",
+            "Usar solo un tipo de imagen para todo."
+          ],
+          "sources": [
+            "A. Binet, «Psychologie des grands calculateurs et joueurs d'échecs» (1894): los jugadores a ciegas describen representaciones abstractas",
+            "W. Chase y H. Simon, «Perception in chess», Cognitive Psychology (1973): los expertos recuerdan patrones con sentido, no posiciones al azar",
+            "M. Blajenkova, M. Kozhevnikov y M. Motes, Applied Cognitive Psychology (2006): imaginación de objetos frente a imaginación espacial"
+          ],
+          "icon": "pj_game_tells",
+          "drills": [
+            {
+              "scenario": "Un jugador de ajedrez juega a ciegas varias partidas a la vez.",
+              "question": "¿Qué describían estos jugadores según Binet?",
+              "options": [
+                "Representaciones abstractas de posiciones y amenazas, no fotos con colores y formas de las piezas.",
+                "Fotos perfectas de cada tablero.",
+                "Nada en absoluto."
+              ],
+              "correct_index": 0,
+              "explanation": "Binet esperaba fotos mentales y encontró esquemas de relaciones."
+            },
+            {
+              "scenario": "Un maestro de ajedrez y un novato miran 5 segundos un tablero con piezas al azar.",
+              "question": "¿Qué pasa?",
+              "options": [
+                "Recuerdan parecido: la ventaja del maestro está en los patrones con sentido, no en una memoria fotográfica.",
+                "El maestro lo recuerda todo.",
+                "El novato recuerda más."
+              ],
+              "correct_index": 0,
+              "explanation": "Chase y Simon mostraron que la ventaja desaparece con posiciones al azar."
+            },
+            {
+              "scenario": "Eres entrenador y quieres analizar una jugada en la mente.",
+              "question": "¿Qué imaginas?",
+              "options": [
+                "Flechas de movimiento, espacios libres y líneas de pase: la estructura.",
+                "Las caras del público.",
+                "El color de las camisetas con todo detalle."
+              ],
+              "correct_index": 0,
+              "explanation": "La imagen experta se centra en lo relevante para decidir."
+            },
+            {
+              "scenario": "Te piden imaginar tu barrio para explicar una ruta.",
+              "question": "¿Qué tipo de imagen es más útil?",
+              "options": [
+                "Un esquema de líneas y puntos clave.",
+                "Una imagen detallada de cada fachada.",
+                "Ninguna."
+              ],
+              "correct_index": 0,
+              "explanation": "Para orientarse, el esquema es más claro que el detalle."
+            },
+            {
+              "scenario": "Llenas de detalles la imagen de un problema y no ves la salida.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Reducirla a su esquema: elementos, relaciones y fuerzas, y buscar el punto clave.",
+                "Añadir aún más detalle.",
+                "Dejar de pensar en ello."
+              ],
+              "correct_index": 0,
+              "explanation": "Quitar lo decorativo deja ver la estructura."
+            },
+            {
+              "scenario": "¿Cuándo conviene la imagen rica y sensorial y cuándo la esquemática?",
+              "question": "Elige la mejor respuesta.",
+              "options": [
+                "La rica para vivir, crear y ensayar escenas; la esquemática para pensar y decidir.",
+                "Siempre la rica.",
+                "Siempre la esquemática."
+              ],
+              "correct_index": 0,
+              "explanation": "Son herramientas complementarias; elegir bien es parte del dominio."
+            },
+            {
+              "scenario": "Juegas al tres en raya a ciegas y pierdes la posición.",
+              "question": "¿Qué te ayuda?",
+              "options": [
+                "Numerar las casillas y repasar en voz alta la posición tras cada jugada.",
+                "Intentar ver el tablero como una foto.",
+                "Jugar más rápido."
+              ],
+              "correct_index": 0,
+              "explanation": "Un código claro (números) es una forma de representación esquemática eficaz."
+            },
+            {
+              "scenario": "Alguien con poca imaginación visual es muy bueno en estrategia.",
+              "question": "¿Te sorprende?",
+              "options": [
+                "No: pensar con esquemas y relaciones no depende de tener imágenes vivas.",
+                "Sí, es imposible.",
+                "Sí, debe de hacer trampa."
+              ],
+              "correct_index": 0,
+              "explanation": "La imaginación espacial y esquemática es distinta de la viveza visual."
+            },
+            {
+              "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Ver sin ver: lo que imaginan de verdad los expertos».",
+              "question": "¿Para qué sirve «Ver sin ver: lo que imaginan de verdad los expertos»?",
+              "options": [
+                "Imaginar de forma esquemática y útil la estructura de un problema.",
+                "Usar la imaginación del futuro para decidir mejor a largo plazo.",
+                "Elegir y cambiar a voluntad entre verte desde dentro y desde fuera."
+              ],
+              "correct_index": 0,
+              "explanation": "Ese es su propósito. Las otras opciones son de «Tu yo futuro: imaginarte con detalle cambia decisiones» y de «Desde dentro o desde fuera: primera y tercera persona».",
+              "review": true
+            },
+            {
+              "scenario": "Repasa las cartas de «Ver sin ver: lo que imaginan de verdad los expertos» (carta 1).",
+              "question": "¿Cuál de estas ideas pertenece a «Ver sin ver: lo que imaginan de verdad los expertos»?",
+              "options": [
+                "En 1893 Alfred Binet estudió a jugadores capaces de jugar varias partidas de ajedrez a ciegas a la vez.",
+                "Las imágenes eidéticas existen: algunos niños, tras mirar una lámina unos segundos, siguen «viéndola»",
+                "No puedes atender a todo con la misma fuerza a la vez, ni en la realidad ni en la imaginación."
+              ],
+              "correct_index": 0,
+              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Memoria fotográfica: lo que es real y lo que no» y de «Los cinco sentidos a la vez».",
+              "review": true
+            }
+          ],
+          "gif": "assets/gifs/im_schematic.gif"
         }
       ]
     }
