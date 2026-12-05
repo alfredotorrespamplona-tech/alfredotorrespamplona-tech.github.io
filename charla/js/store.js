@@ -221,7 +221,7 @@ export function importJson(text) {
 
 // ---------------- Sincronización (v50) ----------------
 // Lo propio de cada aparato no viaja: las claves de IA y la voz (cada teléfono tiene otras voces y otro ritmo).
-export const DEVICE_SETTINGS = ['apiKey', 'groqKey', 'voiceURI', 'voiceEngine', 'naturalVoice', 'paceMs', 'lipUnitMs', 'voiceWords', 'theme'];
+export const DEVICE_SETTINGS = ['apiKey', 'groqKey', 'voiceURI', 'voiceEngine', 'naturalVoice', 'paceMs', 'lipUnitMs', 'voiceWords', 'theme', 'micMode'];
 const DEVICE_FIELDS = ['storagePersisted', 'groqPause'];
 export function syncSnapshot() {
   const copy = structuredClone(state);

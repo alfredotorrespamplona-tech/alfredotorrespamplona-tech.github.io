@@ -70,6 +70,21 @@ export function cleanTranscript(text, speechMs = 9999) {
   return t;
 }
 
+// v85: cómo se abre el micrófono. En algunos Android (p. ej. Xiaomi), con «cancelar eco» el micrófono del propio
+// teléfono queda en modo llamada y llega casi mudo: sin audífonos no se reconocía nada y con audífonos sí.
+// Como mientras usted habla la app está callada, no hace falta cancelar eco: por defecto se graba «directo».
+// Si aun así no llega sonido, la charla cambia sola al otro modo (settings.micMode, propio de cada aparato).
+export const MIC_MODES = ['raw', 'clean'];
+export const micMode = (st = store.get()) => (st.settings?.micMode === 'clean' ? 'clean' : 'raw');
+export function micConstraints(mode = 'raw') {
+  return mode === 'clean'
+    ? { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+    : { echoCancellation: false, noiseSuppression: false, autoGainControl: true };
+}
+export const otherMicMode = mode => (mode === 'clean' ? 'raw' : 'clean');
+// ¿Llegó sonido? Grabó más de 1,5 s y el medidor (que sí funcionaba) casi no marcó nada.
+export const silentRecording = ({ recordedMs = 0, maxLevel = 0, deaf = false } = {}) => recordedMs > 1500 && !deaf && maxLevel < HEARD_LEVEL;
+
 // Volumen (0..1) de un trozo de audio.
 export function rms(buf) {
   let sum = 0;
@@ -211,14 +226,15 @@ export class WhisperListener {
         const recordedMs = Math.round(performance.now() - startedAt);
         const speechMs = firstSpeechAt ? Math.max(500, lastSpeechAt - firstSpeechAt + 600) : 0;
         const plan = afterRecording({ aborted, chunks: chunks.length, heard: !!firstSpeechAt, manual, deaf, maxLevel, recordedMs, speechMs });
-        if (!plan.send) return resolve({ text: '', durationMs: 0 });
+        const info = { engine: 'whisper', silent: !aborted && silentRecording({ recordedMs, maxLevel, deaf }) };
+        if (!plan.send) return resolve({ text: '', durationMs: 0, ...info });
         const blob = new Blob(chunks, { type: mime.type || 'audio/webm' });
         const kept = keepAudio ? { audio: blob, recordedMs, speechMs: plan.durationMs } : {};
         if (!transcribeAudio) return resolve({ text: '', durationMs: plan.durationMs, ...kept });
         onInterim?.(liveText ? `${liveText} …  ⏳` : '⏳ Escribiendo lo que dijo…');
         try {
           const text = cleanTranscript(await toText(blob, { lang, ext: mime.ext }), plan.ghostMs);
-          resolve({ text, durationMs: text ? plan.durationMs : 0, whisper: true, ...kept });
+          resolve({ text, durationMs: text ? plan.durationMs : 0, whisper: true, ...info, silent: !text && info.silent, ...kept });
         } catch (e) {
           if (keepAudio) resolve({ text: '', durationMs: plan.durationMs, error: e.message, ...kept });   // la grabación no se pierde
           else reject(e);
@@ -235,7 +251,7 @@ export class WhisperListener {
       this.cancel = () => { aborted = true; close(); };
       this.active = true;
 
-      getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(s => {
+      getUserMedia({ audio: micConstraints(d.micMode || micMode()) }).then(s => {
         stream = s;
         if (done) { release(); return; }
         rec = new Recorder(s, mime.type ? { mimeType: mime.type } : undefined);

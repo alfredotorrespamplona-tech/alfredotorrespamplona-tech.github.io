@@ -38,6 +38,8 @@ export function setText(el, text) {
 
 export function mount(el) {
   const app = document.getElementById('app');
+  const prev = app.firstElementChild;   // v85: la pantalla que se va puede guardar y apagar lo suyo
+  if (prev && prev !== el) { try { prev._onLeave?.(); } catch {} }
   app.innerHTML = '';
   app.appendChild(el);
   autoDecorate(el);   // v54: ficha propia en el título de secciones y técnicas

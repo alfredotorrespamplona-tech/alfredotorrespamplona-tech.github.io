@@ -1172,7 +1172,59 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', noteAway);
 
+// ---------------- v85: botón atrás del celular y 🏠 ----------------
+// Atrás del celular: cierra lo que esté abierto encima (hoja, tutorial) o hace lo mismo que la flecha ← / ✕ de la
+// pantalla. En la portada, la primera vez avisa y la segunda (antes de 2,5 s) sí sale de la app.
+export const EXIT_WINDOW_MS = 2500;
+export function backTarget(doc = document) {
+  if (doc.querySelector('.sheet-backdrop')) return { kind: 'sheet' };
+  const skip = [...doc.querySelectorAll('.tut-layer button')].find(b => /Saltar/.test(b.textContent));
+  if (skip) return { kind: 'click', el: skip };
+  const pop = doc.querySelector('#app .idea-pop:not(.hidden) [aria-label="Cerrar"], #app .idea-pop:not(.hidden) .idea-close');
+  if (pop) return { kind: 'click', el: pop };
+  if (doc.querySelector('#app > .dashboard')) return { kind: 'exit' };
+  const btn = doc.querySelector('#app .topbar > button:first-child');
+  if (btn) return { kind: 'click', el: btn };
+  return { kind: 'cover' };
+}
+function setupBackButton() {
+  if (!history?.pushState) return;
+  try { history.replaceState({ charla: 'base' }, ''); history.pushState({ charla: 'guard' }, ''); } catch { return; }
+  let exitAt = 0;
+  addEventListener('popstate', () => {
+    const t = store.get().onboarded ? backTarget() : { kind: 'exit' };
+    if (t.kind === 'exit') {
+      if (Date.now() - exitAt < EXIT_WINDOW_MS) { history.back(); return; }   // segunda vez: sale de verdad
+      exitAt = Date.now();
+      toast('Toque atrás otra vez para salir de Charla');
+    } else if (t.kind === 'sheet') closeSheet();
+    else if (t.kind === 'click') t.el.click();
+    else { stopSpeaking(); cover(); }
+    history.pushState({ charla: 'guard' }, '');
+  });
+}
+// 🏠 arriba a la derecha en cada pantalla (menos la portada): va directo a la portada.
+function addHomeButton(root) {
+  const bar = root?.querySelector?.('.topbar');
+  if (!bar || bar.querySelector('.home-btn') || root.classList?.contains('dashboard')) return;
+  bar.appendChild(h('button.icon.home-btn', { 'aria-label': 'Ir a la portada', title: 'Ir a la portada', onclick: () => { stopSpeaking(); closeSheet(); cover(); } }, '🏠'));
+}
+onMount(el => addHomeButton(el));
+// Algunas pantallas rehacen su barra por dentro (sin montar otra): se vuelve a poner el 🏠.
+function watchHomeButton() {
+  const app = document.getElementById('app');
+  if (!app || typeof MutationObserver === 'undefined') return;
+  let queued = false;
+  new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; addHomeButton(app.firstElementChild); });
+  }).observe(app, { childList: true, subtree: true });
+}
+
 export function boot() {
+  setupBackButton();
+  watchHomeButton();
   for (const t of TECHNIQUES) registerTitle(t.name, t.id);
   applyTheme();
   watchSystemTheme();

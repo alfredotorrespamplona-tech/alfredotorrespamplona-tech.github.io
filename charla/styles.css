@@ -140,6 +140,8 @@ label.check input { width: 20px; height: 20px; accent-color: var(--brand); }
 .topbar { display: flex; align-items: center; gap: 6px; margin: -4px 0 10px; }
 .topbar h2 { margin: 0; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .topbar > button.icon:first-child { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+/* v85: 🏠 arriba a la derecha (ir a la portada) */
+.topbar > .home-btn { margin-left: auto; flex: none; }
 .topbar h2 .place-icon { width: 30px; height: 30px; }
 
 /* ---------- Bienvenida ---------- */

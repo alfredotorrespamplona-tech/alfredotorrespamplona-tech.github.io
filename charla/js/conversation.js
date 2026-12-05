@@ -17,6 +17,7 @@ import { sendToWorkshop } from './workshop.js';
 import { stealStart } from './tecnicas.js';
 import { framesGuide } from './tecnicasscreen.js';
 import * as PR from './profesor.js';
+import { micMode, otherMicMode } from './whisper.js';
 
 // Si se queda callado, el personaje retoma (una vez por turno; después solo se marca «¡Su turno!»).
 const NUDGES = ["Take your time. I'm listening!", 'No rush. What do you think?', 'Are you still there? Your turn!', "Go ahead, I'm all ears."];
@@ -139,6 +140,8 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     h('div.bottom', {}, interim, suggestBox, status, keyboardRow, controls));
   stage.append(ideaPop);   // encima de la imagen: no tapa el chat ni la respuesta nueva
   objList.classList.add('hidden');
+  // v85: si se sale por 🏠 o por el botón atrás del celular, la charla se guarda igual que con ✕.
+  screen._onLeave = () => { if (!alive) return; if (session.turns.length >= 1) saveDraft(); else clearDraft(); cleanup(); };
   mount(screen);
 
   const timer = screen.querySelector('.timer');
@@ -808,12 +811,22 @@ export function startConversation({ place, character, mission, onFinish, onExit,
       const r = await listenOnce({ hold });
       const text = String(r.text || '').trim(), durationMs = r.durationMs;
       if (!alive) return;
+      // v85: Whisper grabó pero no llegó sonido (pasa sin audífonos en algunos Android): se cambia la forma de abrir
+      // el micrófono para el siguiente intento.
+      if (!text && r.silent && leftCount === leftBefore) {
+        const next = otherMicMode(micMode());
+        store.update(st => { st.settings.micMode = next; });
+        micBtn.classList.add('pulse');
+        turnStatus('🎤 Su micrófono no mandó sonido. Ya cambié la forma de grabar: mantenga presionado 🎤 y dígalo otra vez.');
+        armNudge();
+        return;
+      }
       // No dijo nada: el personaje no lo apura con «no le entendí»; el micrófono queda listo para cuando quiera.
       if (!text && leftCount === leftBefore) {
         micBtn.classList.add('pulse');
         const talked = Date.now() - (listenStartedAt || Date.now()) > 1500;
         turnStatus(talked
-          ? '🎤 No alcancé a entender lo que dijo. Mantenga presionado el micrófono, hable cerca y suéltelo al terminar.'
+          ? `🎤 No alcancé a entender lo que dijo. Mantenga presionado el micrófono, hable cerca y suéltelo al terminar. (${r.engine === 'whisper' ? 'Whisper' : 'reconocedor del teléfono'})`
           : '🎤 Tómese su tiempo. Mantenga presionado el micrófono cuando esté listo.');
         armNudge();
         return;
