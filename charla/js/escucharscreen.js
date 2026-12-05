@@ -9,6 +9,7 @@ import { speak, stopSpeaking } from './speech.js';
 import { openWordExplorer, addVocab, findVocab } from './words.js';
 import { practicePronunciation } from './pronounce.js';
 import * as E from './escuchar.js';
+import { minadoScreen } from './minadoscreen.js';
 
 const MAX_MINE = 30;
 // Color de la ficha del ícono según el nivel (solo decora).
@@ -69,6 +70,9 @@ export function escucharScreen({ home }) {
         h('li', {}, 'Léala tocando las palabras que no sabe, y lleve a su repaso las frases que le gusten.')),
       h('small.muted', {}, `Hoy: ${today.count} ${today.count === 1 ? 'escuchada' : 'escuchadas'} · ${Math.round((s.escuchar.seconds || 0) / 60)} min en total`)),
     h('button.primary.wide', { onclick: () => openPiece(next, back) }, `▶️ Escuchar la siguiente: ${next.titleEs}`),
+    // v87: Refold: sacar frases i+1 de lo que usted ve fuera de la app (series, videos) y practicarlas con IA.
+    h('button.wide.mine-entry', { onclick: () => minadoScreen({ home: back }) },
+      h('b', {}, '🎯 Minar frases de lo que usted ve'), h('small.muted', {}, 'Pegue subtítulos o un texto: saque las frases con una palabra nueva y practíquelas (Refold)')),
     list,
     aiBox(back)));
 }

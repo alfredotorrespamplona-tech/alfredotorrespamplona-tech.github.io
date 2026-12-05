@@ -441,6 +441,21 @@ async function demo(task, messages) {
       ? { ok: false, reason: 'Ese tema no se puede practicar aquí. Pruebe con otra situación.' }
       : { ok: true, name: 'Devolver unos zapatos', icon: '👟', role: 'vendedor de la zapatería', description: 'Devuelve unos zapatos que te quedaron pequeños.', instruction: 'You work at a shoe store. The learner wants to return shoes that are too small. Ask for the receipt; the exact size is sold out, so offer another model or a refund.', objectives: [{ id: 'explain', text: 'Explain the problem' }, { id: 'receipt', text: 'Answer about the receipt' }, { id: 'choose', text: 'Choose a refund or an exchange' }], expressions: ["They're too small.", 'Here is the receipt.', "I'd prefer a refund."] };
     case 'custom_suggestion': return { text: 'Can I pay by card?', translation: '¿Puedo pagar con tarjeta?' };
+    case 'mine': {
+      const sent = (last.match(/Sentence: "([^"]+)"/) || [, 'I ran into an old friend at the store.'])[1];
+      const marked = (messages[0]?.content.match(/marked as new: ([^)]+)\)/) || [])[1];
+      const words = sent.replace(/[.!?]+$/, '').split(/\s+/);
+      const target = (marked && marked.split(',')[0].trim()) || words.slice().sort((a, b) => b.length - a.length)[0];
+      const re = new RegExp(target.replace(/[^A-Za-z' -]/g, ''), 'i');
+      const blank = re.test(sent) ? sent.replace(re, '___') : sent + ' ___';
+      return { es: `(demo) Traducción de: ${sent}`, target, meaning: '(demo) significado de la palabra nueva', note: '(demo) Se usa mucho al hablar.',
+        cloze: [{ en: blank, es: '(demo) la frase original', options: [target, 'table', 'quickly'], answer: 0 },
+          { en: `I use ___ every day.`, es: '(demo) La uso todos los días.', options: ['window', target, 'yellow'], answer: 1 },
+          { en: `Do you know ___?`, es: '(demo) ¿Conoces…?', options: ['seven', 'green', target], answer: 2 }],
+        examples: [{ en: `This is ${target}.`, es: '(demo) Esto es…' }, { en: `I like ${target}.`, es: '(demo) Me gusta…' }],
+        swap: { es: '(demo) Diga la frase en inglés.', en: sent },
+        question: { q: `When do you use "${target}"?`, es: '(demo) ¿Cuándo usa…?', model: `I use ${target} at work.` } };
+    }
     case 'teacher_ask': return { answer: '(demo) Para decir que llegó tarde por el tráfico, diga «I was late because of the traffic». «because of» va antes de una cosa, no de una frase.', english: 'I was late because of the traffic.', translation: 'Llegué tarde por el tráfico.' };
     case 'translate': return { translation: '(demo) Traducción al español de la frase.' };
     case 'word': return { word: 'latte', phonetic: '/ˈlɑː.teɪ/', category: 'Noun', definition: 'A coffee drink made with espresso and steamed milk.', translation: 'café con leche (latte)', example: "I'll have a latte, please.", conjugation: '', level: 'A2', formality: 'neutral', usefulness: 'high' };

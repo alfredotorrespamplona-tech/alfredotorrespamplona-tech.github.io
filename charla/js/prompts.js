@@ -158,6 +158,26 @@ Return ONLY JSON: {"answer": "your spoken answer in ${LEARNER_LANG}", "english":
   ];
 }
 
+// ---- v87: 🎯 Minar frases (Refold): de una frase que el aprendiz sacó de lo que ve, varios ejercicios ----
+export function mineMessages({ sentence, unknown = [], rankId, source = '' }) {
+  const rank = rankById(rankId);
+  return [
+    { role: 'system', content: `You are a friendly English teacher for a ${LEARNER_LANG}-speaking learner (level ${rank.code}). They mined this sentence from real content they enjoy${source ? ` (${source})` : ''}, Refold-style (i+1: one new piece).
+Make it stick fast with varied, dynamic exercises. Use simple, natural English for their level (${rank.prompt}). Explanations in ${LEARNER_LANG}, short, no grammar jargon.
+"target" = the ONE new word or chunk to learn in this sentence${unknown.length ? ` (the learner marked as new: ${unknown.join(', ')})` : ''}; if it is part of a phrase (phrasal verb, collocation, idiom), use the whole chunk exactly as it appears.
+Return ONLY JSON:
+{"es": "natural ${LEARNER_LANG} translation of the sentence",
+ "target": "the new word/chunk exactly as written in the sentence",
+ "meaning": "what the target means here, in ${LEARNER_LANG}, a few words",
+ "note": "one short ${LEARNER_LANG} tip on how/when it's used (no jargon)",
+ "cloze": [3 fill-in-the-blank items: the FIRST is the original sentence with the target replaced by ___; the other two are NEW everyday sentences using the target, also with ___; each {"en": "... ___ ...", "es": "${LEARNER_LANG} translation", "options": [3 short English options, one correct, the others plausible but wrong], "answer": index of the correct option}],
+ "examples": [2 new short everyday sentences using the target: {"en", "es"}],
+ "swap": {"es": "a ${LEARNER_LANG} sentence close to the original situation that the learner should say in English using the target", "en": "the natural English answer"},
+ "question": {"q": "a short personal question in English that invites the learner to answer using the target", "es": "${LEARNER_LANG} translation", "model": "a short model answer using the target"}}` },
+    { role: 'user', content: `Sentence: "${sentence}"` },
+  ];
+}
+
 // ---- ConversationCustomSuggestion ("¿cómo digo esto?") ----
 export function customSuggestionMessages({ history, rankId, spanish }) {
   const rank = rankById(rankId);

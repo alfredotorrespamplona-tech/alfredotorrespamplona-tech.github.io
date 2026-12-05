@@ -1237,4 +1237,38 @@ html { background: var(--bg); }
 .key-info code { font-size: .85em; color: var(--muted); }
 .key-inuse { font-size: .75em; padding: 1px 8px; border-radius: 999px; background: var(--good); color: #fff; }
 .key-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+/* v87: 🎯 Minar frases (Refold) */
+.mine-entry { display: grid; gap: 2px; text-align: left; margin: 8px 0; }
+.mine-text { width: 100%; min-height: 120px; resize: vertical; }
+.screen.mine > .text-input, .screen.mine > textarea { margin: 6px 0; }
+.mine-results { display: grid; gap: 8px; margin: 10px 0; }
+.mine-row { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.mine-row.on { border-color: var(--brand); background: var(--brand-50); }
+.mine-row.i1 .mine-sent small { color: var(--brand-ink); font-weight: 600; }
+.mine-sent p { margin: 0 0 2px; line-height: 1.6; }
+.mine-word { display: inline; padding: 0 4px; margin: 0 1px; border-radius: 6px; border: none; background: color-mix(in srgb, var(--brand) 22%, transparent); color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.mine-check input { width: 20px; height: 20px; margin-top: 3px; }
+.mine-go { position: sticky; bottom: 10px; z-index: 2; }
+.mine-saved { display: grid; gap: 8px; }
+.mine-list { display: grid; gap: 6px; }
+.mine-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px dashed var(--line); }
+.mine-item > div:first-child { display: grid; gap: 2px; min-width: 0; }
+.mine-item > :last-child:not(:first-child) { flex: none; display: flex; flex-wrap: nowrap; gap: 6px; margin: 0; }
+.mine-bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 4px 0; }
+.mine-bar > span { display: block; height: 100%; width: 0; background: var(--brand); transition: width .3s ease; }
+.mine-stage .card { display: grid; gap: 10px; }
+.mine-head { display: grid; gap: 2px; }
+.mine-big { font-size: 1.25rem; font-weight: 650; margin: 0; line-height: 1.4; }
+.mine-target { background: color-mix(in srgb, var(--brand) 25%, transparent); color: inherit; border-radius: 6px; padding: 0 3px; }
+.mine-opts, .mine-pieces { display: flex; flex-wrap: wrap; gap: 8px; }
+.mine-opt, .mine-piece { padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); font: inherit; font-weight: 600; }
+.mine-opt.right { background: var(--good-50); border-color: var(--good); }
+.mine-opt.wrong { background: color-mix(in srgb, var(--bad, #d33) 15%, transparent); border-color: var(--bad, #d33); }
+.mine-piece:disabled { opacity: .35; }
+.mine-built { min-height: 2.6em; padding: 8px 10px; border-radius: 12px; border: 1px dashed var(--line); margin: 0; font-weight: 600; }
+.mine-verdict { margin: 0; font-weight: 600; }
+.mine-verdict.good { color: var(--good); }
+.mine-verdict.bad { color: var(--bad, #d33); }
+.mine-ex p { margin: 2px 0; }
+.mine-end { text-align: center; }
 .idea-btn.has-idea::after { content: ''; position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 2px var(--surface); }

@@ -85,6 +85,7 @@ const DEFAULT = {
   rank: 1,                 // nivel en el que practica (1..6 = A1..C2): lenguaje, velocidad y ayudas
   highestRank: 1,          // nivel más alto desbloqueado
   starsTowardUnlock: 0,    // estrellas juntadas para desbloquear el siguiente
+  minado: { known: [], items: [] },   // v87: 🎯 frases minadas (Refold) y palabras que marcó como sabidas
   levelCustom: {},         // ajustes personalizados sobre los del nivel (se borran al cambiar de nivel)
   placementPending: false, // la primera charla ajusta el nivel de la autoevaluación
   motivation: '',
@@ -154,6 +155,9 @@ function merge(s) {
   out.highestRank = Math.min(6, Math.max(out.rank, out.highestRank | 0));
   delete out.settings.levelLocks;   // los candados ya no existen (un respaldo viejo podía traerlos puestos)
   if (!out.levelCustom || typeof out.levelCustom !== 'object') out.levelCustom = {};
+  if (!out.minado || typeof out.minado !== 'object') out.minado = { known: [], items: [] };   // v87
+  if (!Array.isArray(out.minado.known)) out.minado.known = [];
+  if (!Array.isArray(out.minado.items)) out.minado.items = [];
   delete out.difficulty; delete out.highestDifficulty;
   // Antes solo se contaban las veces completada: cada una vale 2 estrellas de experiencia de la misión.
   if (!out.missionXp || typeof out.missionXp !== 'object') out.missionXp = {};
