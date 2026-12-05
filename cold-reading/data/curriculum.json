@@ -64,6 +64,61 @@
               "explanation": "Vemos muchas cosas por costumbre sin fijarnos. Observar empieza cuando decides prestar atención a algo concreto."
             },
             {
+              "scenario": "Estás en la sala de espera del médico con el móvil en la mano y diez minutos libres.",
+              "question": "¿Cómo aprovechas el tiempo para entrenar la observación?",
+              "options": [
+                "Guardas el móvil, eliges un ancla (por ejemplo, la mesa de revistas), la miras 10 segundos, cierras los ojos y repasas lo que había.",
+                "Miras toda la sala de golpe intentando quedarte con todo.",
+                "Esperas a estar en un sitio más interesante: aquí no hay nada que observar."
+              ],
+              "correct_index": 0,
+              "explanation": "La observación se entrena a propósito y con un ancla. Mirar todo a la vez no deja nada en la memoria, y cualquier sitio sirve para practicar."
+            },
+            {
+              "scenario": "Tu hijo y tú jugáis al juego de Kim con 10 objetos de la cocina. Él siempre gana porque tú solo recuerdas los primeros que miraste.",
+              "question": "¿Qué cambias para mejorar?",
+              "options": [
+                "Pones nombre a cada objeto en voz baja y los agrupas (cubiertos, frutas, recipientes) mientras miras.",
+                "Miras más rápido para que te dé tiempo a verlos todos dos veces.",
+                "Te concentras solo en los objetos que te gustan."
+              ],
+              "correct_index": 0,
+              "explanation": "Nombrar y agrupar convierte diez cosas sueltas en tres o cuatro grupos, que se recuerdan mucho mejor."
+            },
+            {
+              "scenario": "Llevas una semana entrenando 5 minutos al día y todavía no notas ninguna mejora.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Sigues: los cambios suelen notarse a las 2 o 3 semanas de práctica diaria, y apuntas tus resultados para comparar.",
+                "Lo dejas: si no se nota en una semana es que no tienes el don.",
+                "Pasas a practicar una hora al día durante un solo día."
+              ],
+              "correct_index": 0,
+              "explanation": "Observar es una habilidad, no un don. Se entrena con poco tiempo y constancia; apuntar resultados te enseña que avanzas."
+            },
+            {
+              "scenario": "Sales de una reunión y tu jefa te pregunta cuántas personas había y quién llegó tarde. No lo sabes.",
+              "question": "¿Qué hábito te habría ayudado?",
+              "options": [
+                "Al entrar, hacer un barrido rápido a propósito (cuántos hay, quién falta) y repasarlo mentalmente al sentarte.",
+                "Mirar a cada persona fijamente durante la reunión.",
+                "Grabar la reunión con el móvil sin avisar."
+              ],
+              "correct_index": 0,
+              "explanation": "Ver no es observar: hay que fijarse a propósito y comprobar luego qué recuerdas. Grabar sin avisar no es ético."
+            },
+            {
+              "scenario": "En el juego de Kim te quitan un objeto y dices que falta «algo azul», pero no sabes qué era.",
+              "question": "¿Qué te faltó al mirar?",
+              "options": [
+                "Ponerle nombre a cada objeto: recordaste el color, pero no lo identificaste.",
+                "Mirar los objetos durante menos tiempo.",
+                "Nada: recordar el color ya es suficiente."
+              ],
+              "correct_index": 0,
+              "explanation": "La observación tiene tres partes: fijarte, entender lo que ves (ponerle nombre) y recordarlo. Sin nombre, el recuerdo queda borroso."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Mira y recuerda».",
               "question": "¿Para qué sirve «Mira y recuerda»?",
               "options": [
@@ -85,66 +140,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Lo que falta: el perro que no ladró» y de «Palacio mental: guarda lo que ves».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Mira y recuerda» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Mirar todo deprisa sin nombrar nada.",
-                "Míralos 30 segundos. Ponles nombre en voz baja y agrúpalos (para escribir, para comer, de metal…).",
-                "Repite: que quiten o cambien uno y di cuál fue. Cada semana baja el tiempo o sube los objetos."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Mira y recuerda» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Mira y recuerda»?",
-              "options": [
-                "Observar no es un don, es una habilidad con 3 partes: fijarte a propósito, entender lo que ves y recordarlo después.",
-                "Si un tacón está más gastado que el otro, la persona pisa de forma desigual, tuvo una lesión o siempre va con prisa.",
-                "Los callos dicen mucho: en el dedo medio, escribe a mano; en las yemas, toca un instrumento de cuerda; en la palma, usa herramientas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Zapatos y postura» y de «Leer las manos».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Mira y recuerda».",
-              "question": "¿Cuándo se utiliza «Mira y recuerda»?",
-              "options": [
-                "Al entrar en una sala, antes de una reunión o como ejercicio diario de 5 minutos con objetos de casa.",
-                "Cuando estás seguro de que «no había nada», en escenas con mucho movimiento o cuando tienes una idea fija.",
-                "Cuando una historia «cuadra demasiado» o algo habitual no ocurre (un ruido, un mensaje, un objeto)."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Tu cerebro te engaña al mirar» y de «Lo que falta: el perro que no ladró».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Mira y recuerda».",
-              "question": "¿Qué paso forma parte de la misión de «Mira y recuerda»?",
-              "options": [
-                "Pide a alguien que ponga 10 objetos pequeños en una mesa (o usa una foto con muchas cosas).",
-                "En una conversación, fíjate en el tema que la persona evita o en la pregunta obvia que no hace.",
-                "Antes de entrar a una habitación, di qué esperas ver. Al entrar, busca lo que no encaja con eso."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Lo que falta: el perro que no ladró» y de «Tu cerebro te engaña al mirar».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Mira y recuerda» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Mira y recuerda»?",
-              "options": [
-                "El juego de Kim (lo usan scouts y espías): miras unos objetos unos segundos, alguien quita o cambia uno y tú dices cuál.",
-                "Un lugar se aprende en tres capas. Primero los puntos de referencia (la puerta, la ventana, la lámpara).",
-                "Un bolsillo deformado, una mancha en un solo lado o marcas del móvil revelan rutinas que se repiten cada día."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Memoria espacial: el mapa de la escena» y de «Pequeñas pistas que se suman».",
               "review": true
             }
           ],
@@ -216,6 +211,61 @@
               "explanation": "Es ceguera por atención. La solución es alternar: foco en un detalle, luego vistazo general, luego otra vez foco."
             },
             {
+              "scenario": "Buscas las llaves por toda la casa y al final estaban en la mesa de la entrada, donde ya habías mirado dos veces.",
+              "question": "¿Qué te ha pasado?",
+              "options": [
+                "Tu cerebro esperaba verlas en otro sitio o de otra forma y no las «vio» aunque estaban delante.",
+                "Alguien las movió mientras buscabas.",
+                "Necesitas gafas urgentemente."
+              ],
+              "correct_index": 0,
+              "explanation": "No vemos lo que hay, vemos lo que esperamos. Por eso conviene mirar a propósito, despacio y en orden."
+            },
+            {
+              "scenario": "Te has comprado un coche rojo y ahora te parece que la ciudad está llena de coches rojos.",
+              "question": "¿Qué explica esa sensación?",
+              "options": [
+                "La ilusión de frecuencia: no hay más coches rojos, solo te fijas más en ellos.",
+                "Que se ha puesto de moda el rojo justo esta semana.",
+                "Que tu coche ha inspirado a tus vecinos."
+              ],
+              "correct_index": 0,
+              "explanation": "Cuando algo te llama la atención, lo notas en todas partes. La cantidad real no cambia."
+            },
+            {
+              "scenario": "Un amigo y tú veis el mismo partido. Él jura que el árbitro pitó mal tres veces; tú no recuerdas ninguna.",
+              "question": "¿Qué es lo más probable?",
+              "options": [
+                "Que cada uno vio lo que esperaba según su equipo; lo sensato es repetir la jugada y mirarla con calma.",
+                "Que tu amigo miente a propósito.",
+                "Que tú no estabas mirando el partido."
+              ],
+              "correct_index": 0,
+              "explanation": "El cerebro rellena con lo que espera. Dos personas pueden ver la misma escena de forma distinta sin mentir."
+            },
+            {
+              "scenario": "Revisas un informe buscando faltas de ortografía y no te das cuenta de que falta una página entera.",
+              "question": "¿Qué te pasó?",
+              "options": [
+                "Ceguera por atención: estabas tan centrado en las faltas que no viste lo demás.",
+                "La página se perdió al imprimir, así que no es culpa de nadie.",
+                "Leíste demasiado despacio."
+              ],
+              "correct_index": 0,
+              "explanation": "Cuando te concentras en una cosa dejas de ver otras. Por eso conviene hacer un último repaso general, con la mirada abierta."
+            },
+            {
+              "scenario": "Un compañero se cortó el pelo y se quitó la barba. Lo saludas como siempre y él te pregunta, molesto, si no notas nada.",
+              "question": "¿Por qué no lo notaste?",
+              "options": [
+                "Por la ceguera al cambio: tu cerebro vio a «tu compañero de siempre» y no comparó los detalles.",
+                "Porque no te importa tu compañero.",
+                "Porque los cambios de aspecto son imposibles de notar."
+              ],
+              "correct_index": 0,
+              "explanation": "Si no miras a propósito, el cerebro usa la imagen que ya tenía guardada. Mirar dos veces, buscando lo distinto, lo evita."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Tu cerebro te engaña al mirar».",
               "question": "¿Para qué sirve «Tu cerebro te engaña al mirar»?",
               "options": [
@@ -237,66 +287,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Observar con los 5 sentidos» y de «Leer notas y escritura».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Tu cerebro te engaña al mirar» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Creer que «lo habrías notado» si algo cambiara: casi nadie lo nota.",
-                "Hoy, en un sitio conocido (tu calle, tu oficina), busca 3 cosas que nunca habías notado.",
-                "Juega a «¿Qué cambió?» en el Gimnasio de memoria: entrena justo esta ceguera."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Tu cerebro te engaña al mirar» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Tu cerebro te engaña al mirar»?",
-              "options": [
-                "Ceguera por atención: cuando te concentras en una cosa, dejas de ver otras que están delante de ti (el famoso experimento del gorila que cruza la cancha y nadie ve).",
-                "Clasificar es la base: si no sabes que una araña no es un insecto (tiene ocho patas y el cuerpo en dos partes), no puedes notar el detalle que cambia la historia.",
-                "Lo mismo pasa hoy con el móvil: muchos arañazos alrededor del puerto de carga indican que lo conecta a oscuras, con prisa o con el pulso inestable."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Inteligencia naturalista: leer barro, plantas, animales y clima» y de «Objetos personales: móvil, llaves y bolso».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Tu cerebro te engaña al mirar».",
-              "question": "¿Cuándo se utiliza «Tu cerebro te engaña al mirar»?",
-              "options": [
-                "Cuando estás seguro de que «no había nada», en escenas con mucho movimiento o cuando tienes una idea fija.",
-                "Al entrar en una sala, antes de una reunión o como ejercicio diario de 5 minutos con objetos de casa.",
-                "Cuando la información está dispersa: redes sociales, conversaciones sueltas, documentos o rutinas."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Mira y recuerda» y de «Une las piezas sueltas: lo que está a plena vista».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Tu cerebro te engaña al mirar».",
-              "question": "¿Qué paso forma parte de la misión de «Tu cerebro te engaña al mirar»?",
-              "options": [
-                "Hoy, en un sitio conocido (tu calle, tu oficina), busca 3 cosas que nunca habías notado.",
-                "Al saludar a alguien, fíjate en una cosa que no sea visual: olor, voz, apretón de manos.",
-                "Mira cinturón, reloj y anillos: ¿hay marcas de algo que ya no está o de un cambio de talla?"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Observar con los 5 sentidos» y de «Piel, pelo y porte».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Tu cerebro te engaña al mirar» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Tu cerebro te engaña al mirar»?",
-              "options": [
-                "Tu cerebro rellena los huecos con lo que espera ver. Por eso dos testigos cuentan la misma escena de forma distinta.",
-                "El juego de Kim (lo usan scouts y espías): miras unos objetos unos segundos, alguien quita o cambia uno y tú dices cuál.",
-                "Hacia donde apuntan los pies es hacia donde quiere ir su atención: la salida o la persona que le interesa."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Mira y recuerda» y de «Zapatos y postura».",
               "review": true
             }
           ],
@@ -376,6 +366,61 @@
               "explanation": "Los zurdos que escriben a mano suelen mancharse justo ese borde. Es una pista fácil de comprobar: mira con qué mano firma."
             },
             {
+              "scenario": "Una mujer te da la mano: palma áspera, callos en la base de los dedos y uñas cortas con restos de tierra.",
+              "question": "¿Qué hipótesis te planteas?",
+              "options": [
+                "Que trabaja con herramientas o la tierra (jardinería, campo, obra) y lo comprobarás con otras pistas.",
+                "Que es pianista profesional.",
+                "Que no se cuida, así que es descuidada en todo."
+              ],
+              "correct_index": 0,
+              "explanation": "Los callos en la palma indican herramientas. Es una hipótesis que hay que confirmar, nunca un juicio sobre la persona."
+            },
+            {
+              "scenario": "Un hombre tamborilea con los dedos en la mesa, se frota los nudillos y se toca el anillo sin parar mientras espera una entrevista.",
+              "question": "¿Qué te dicen sus manos?",
+              "options": [
+                "Que está nervioso: las manos inquietas suelen descargar tensión.",
+                "Que miente sobre su currículum.",
+                "Que es músico."
+              ],
+              "correct_index": 0,
+              "explanation": "Las manos muestran el estado de ánimo antes que las palabras. Nervios no es lo mismo que mentira."
+            },
+            {
+              "scenario": "Una estudiante tiene un callo marcado en el lado del dedo corazón de la mano izquierda y tinta en el canto de esa misma mano.",
+              "question": "¿Qué deduces?",
+              "options": [
+                "Que es zurda y escribe mucho a mano.",
+                "Que es diestra y usa mucho el ratón.",
+                "Que se ha hecho daño en la mano izquierda."
+              ],
+              "correct_index": 0,
+              "explanation": "El callo de escribir sale en el dedo corazón de la mano que sujeta el bolígrafo, y la tinta en el canto delata que la mano arrastra lo escrito."
+            },
+            {
+              "scenario": "Un cocinero se presenta para un trabajo. Ves pequeñas cicatrices y quemaduras en el dorso de las manos y los antebrazos.",
+              "question": "¿Qué te dicen?",
+              "options": [
+                "Que probablemente lleva años trabajando en cocina: hornos y cuchillos dejan esas marcas.",
+                "Que ha tenido peleas.",
+                "Que es descuidado y no deberías contratarlo."
+              ],
+              "correct_index": 0,
+              "explanation": "Las marcas cuentan su oficio. Interpretarlas como algo negativo es un juicio que las pistas no apoyan."
+            },
+            {
+              "scenario": "Ves a alguien con las uñas mordidas hasta la piel y los padrastros rojos.",
+              "question": "¿Qué haces con ese dato?",
+              "options": [
+                "Lo tomas como posible señal de ansiedad o hábito nervioso, y no lo comentas.",
+                "Le dices que deje de morderse las uñas.",
+                "Concluyes que es una persona poco fiable."
+              ],
+              "correct_index": 0,
+              "explanation": "Es un dato sobre su estado o sus hábitos, no sobre su carácter. Se usa para entender, en silencio."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Leer las manos».",
               "question": "¿Para qué sirve «Leer las manos»?",
               "options": [
@@ -397,66 +442,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Leer la ropa» y de «Pequeñas pistas que se suman».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Leer las manos» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Leer las manos»?",
-              "options": [
-                "Los callos dicen mucho: en el dedo medio, escribe a mano; en las yemas, toca un instrumento de cuerda; en la palma, usa herramientas.",
-                "Hay pistas de tiempo: un vaso que suda, un café tibio, una suela húmeda, tinta fresca o el papel que quedó encima del montón.",
-                "Lo mismo pasa hoy con el móvil: muchos arañazos alrededor del puerto de carga indican que lo conecta a oscuras, con prisa o con el pulso inestable."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «¿Cuándo pasó? Pistas de tiempo» y de «Objetos personales: móvil, llaves y bolso».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Leer las manos».",
-              "question": "¿Cuándo se utiliza «Leer las manos»?",
-              "options": [
-                "Al saludar a alguien o en una conversación tranquila, como primera hipótesis que luego compruebas.",
-                "Cuando la información está dispersa: redes sociales, conversaciones sueltas, documentos o rutinas.",
-                "Al entrar en un sitio que tendrás que recordar o comparar después: casa, oficina, coche, escena."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Une las piezas sueltas: lo que está a plena vista» y de «Memoria espacial: el mapa de la escena».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Leer las manos».",
-              "question": "¿Qué paso forma parte de la misión de «Leer las manos»?",
-              "options": [
-                "Descubre su mano fuerte: el reloj suele ir en la otra, y la manga de la mano fuerte se gasta más.",
-                "Busca el desgaste en objetos de uso diario: teclas brillantes, esquinas dobladas, llaves pulidas.",
-                "Separa lo que está para lucir (libros intactos, premios) de lo que se usa (gastado, notas dobladas)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «¿Cuándo pasó? Pistas de tiempo» y de «Leer un lugar».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Leer las manos» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Leer las manos»?",
-              "options": [
-                "Una franja de piel más clara en la muñeca, sin reloj, indica que se lo quitó hace poco.",
-                "Ropa nueva con el cuello mal doblado o un botón suelto sugiere que hoy salió con prisa.",
-                "Un lugar se aprende en tres capas. Primero los puntos de referencia (la puerta, la ventana, la lámpara)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Leer la ropa» y de «Memoria espacial: el mapa de la escena».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Leer las manos» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Leer las manos»?",
-              "options": [
-                "Arthur Conan Doyle y el doctor Joseph Bell, el cirujano que inspiró a Sherlock Holmes.",
-                "John O'Keefe (células de lugar, Nobel 2014) y Eleanor Maguire (taxistas de Londres, 2000).",
-                "Albert S. Osborn, «Questioned Documents» (1910); la grafología no tiene validez científica (Dean, 1992)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Memoria espacial: el mapa de la escena» y de «Leer notas y escritura».",
               "review": true
             }
           ],
@@ -532,6 +517,61 @@
               "explanation": "El brillo dice cómo quiere verse; el desgaste dice cómo vive. Cuando no coinciden, el desgaste suele ser más fiable."
             },
             {
+              "scenario": "En una fiesta, una invitada te habla con la cara girada hacia ti, pero sus dos pies apuntan hacia la puerta.",
+              "question": "¿Qué te dice eso?",
+              "options": [
+                "Que probablemente quiere irse o estar en otro sitio: es buen momento para cerrar la charla con amabilidad.",
+                "Que le encanta la conversación.",
+                "Que tiene frío."
+              ],
+              "correct_index": 0,
+              "explanation": "Los pies apuntan hacia donde quiere ir la atención. La cara se controla; los pies, mucho menos."
+            },
+            {
+              "scenario": "Un cliente llega con zapatillas deportivas muy caras, pero la puntera derecha está rozada y la suela, casi nueva.",
+              "question": "¿Qué es lo más probable?",
+              "options": [
+                "Que son nuevas o las usa poco, y el roce de la puntera es de algo puntual (conducir, un golpe), no de caminar mucho.",
+                "Que corre maratones todas las semanas.",
+                "Que las ha robado."
+              ],
+              "correct_index": 0,
+              "explanation": "Una suela casi nueva dice poco uso. El roce en la puntera derecha suele venir de conducir o de un tropiezo."
+            },
+            {
+              "scenario": "Tu compañero, que siempre lleva zapatos limpios, aparece varios días seguidos con los zapatos sin limpiar y los cordones mal atados.",
+              "question": "¿Qué te dice el cambio?",
+              "options": [
+                "Que algo ha cambiado en su rutina o en su ánimo: es una señal para preguntar con tacto cómo está.",
+                "Que se ha vuelto vago.",
+                "Nada: los zapatos no dicen nada de nadie."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo importante es el cambio respecto a su normal. Un descuido nuevo puede indicar prisa, cansancio o preocupación."
+            },
+            {
+              "scenario": "Una señora mayor camina despacio y el tacón izquierdo de sus zapatos está mucho más gastado que el derecho.",
+              "question": "¿Qué hipótesis tiene más sentido?",
+              "options": [
+                "Que apoya más peso en el lado izquierdo, quizá por una molestia en la otra pierna o cadera.",
+                "Que siempre camina en círculos.",
+                "Que compra zapatos baratos."
+              ],
+              "correct_index": 0,
+              "explanation": "Un desgaste desigual indica una pisada desigual: una lesión o dolor hace cargar más un lado."
+            },
+            {
+              "scenario": "En una entrevista de trabajo, el candidato tiene los pies enroscados en las patas de la silla y muy echados hacia atrás.",
+              "question": "¿Qué suele indicar esa postura?",
+              "options": [
+                "Tensión o inseguridad: se «sujeta» a la silla. Es buen momento para hacer que se sienta cómodo.",
+                "Que está muy relajado.",
+                "Que miente en todo lo que dice."
+              ],
+              "correct_index": 0,
+              "explanation": "Los pies escondidos y enganchados suelen ir con nervios. Nervios no es mentira: ayúdale a relajarse y verás a la persona real."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Zapatos y postura».",
               "question": "¿Para qué sirve «Zapatos y postura»?",
               "options": [
@@ -553,66 +593,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Pequeñas pistas que se suman» y de «Del efecto a la causa».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Zapatos y postura» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Zapatos y postura»?",
-              "options": [
-                "Si un tacón está más gastado que el otro, la persona pisa de forma desigual, tuvo una lesión o siempre va con prisa.",
-                "Se entrena como un músculo. Los taxistas de Londres estudian durante años miles de calles para el examen «The Knowledge».",
-                "Prepararse con ética es mirar información pública: su trabajo, lo que publicó, el plan del evento, quién estará."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Memoria espacial: el mapa de la escena» y de «Llegar preparado».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Zapatos y postura».",
-              "question": "¿Cuándo se utiliza «Zapatos y postura»?",
-              "options": [
-                "Cuando la ves caminar o esperar, y para completar otras pistas de ropa y manos.",
-                "Al visitar un espacio ajeno o en videollamadas, como hipótesis respetuosa.",
-                "Para recordar listas, nombres, datos de una escena o un discurso sin papel."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Leer un lugar» y de «Palacio mental: guarda lo que ves».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Zapatos y postura».",
-              "question": "¿Qué paso forma parte de la misión de «Zapatos y postura»?",
-              "options": [
-                "Mira la punta y el talón: barro seco sugiere campo; polvo fino sugiere ciudad u obra.",
-                "Compara la ropa con las manos y los zapatos: ¿la prisa es de siempre o solo de hoy?",
-                "Compara la piel de la cara con la de las muñecas y el cuello: ¿hay marcas de sol?"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Leer la ropa» y de «Piel, pelo y porte».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Zapatos y postura» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Zapatos y postura»?",
-              "options": [
-                "Hacia donde apuntan los pies es hacia donde quiere ir su atención: la salida o la persona que le interesa.",
-                "Un bolsillo deformado, una mancha en un solo lado o marcas del móvil revelan rutinas que se repiten cada día.",
-                "La tinta corrida hacia un lado suele ser de alguien zurdo que arrastra la mano sobre lo recién escrito."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Pequeñas pistas que se suman» y de «Leer notas y escritura».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Zapatos y postura» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Zapatos y postura»?",
-              "options": [
-                "Arthur Conan Doyle (Sherlock Holmes) y Joe Navarro, «El cuerpo habla» (2008).",
-                "Howard Gardner (inteligencia naturalista, 1995) y Louis Liebenberg (rastreo).",
-                "Ray Hyman (1977) e Ian Rowland, estudiosos de la lectura en frío y en caliente."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Inteligencia naturalista: leer barro, plantas, animales y clima» y de «Llegar preparado».",
               "review": true
             }
           ],
@@ -681,6 +661,61 @@
               "explanation": "La marca solo dice que llevó un anillo mucho tiempo y se lo quitó hace poco. Hay muchas razones posibles (trabajo, deporte, lo perdió). Y es un tema delicado: no se comenta."
             },
             {
+              "scenario": "Un nuevo vecino tiene la cara morena salvo un antifaz más claro alrededor de los ojos.",
+              "question": "¿Qué te sugiere?",
+              "options": [
+                "Que pasa tiempo al sol con gafas: quizá esquía, navega o trabaja al aire libre.",
+                "Que tiene una enfermedad de la piel.",
+                "Que se ha maquillado mal."
+              ],
+              "correct_index": 0,
+              "explanation": "La marca de gafas cuenta dónde le da el sol. Es una hipótesis para confirmar, no un comentario para hacerle."
+            },
+            {
+              "scenario": "Un hombre entra en la sala, se coloca de espaldas a la pared, se pone muy recto y repasa con la vista las salidas.",
+              "question": "¿Qué hipótesis te planteas?",
+              "options": [
+                "Que tiene formación de seguridad, policía o ejército: postura recta y hábito de controlar el espacio.",
+                "Que está perdido y no sabe dónde sentarse.",
+                "Que le duele la espalda."
+              ],
+              "correct_index": 0,
+              "explanation": "El porte y los hábitos de vigilancia delatan entrenamiento. Como siempre, hacen falta más pistas para confirmarlo."
+            },
+            {
+              "scenario": "Tu cuñado tiene una cicatriz reciente en la rodilla y ahora baja las escaleras de lado.",
+              "question": "¿Qué haces con lo que ves?",
+              "options": [
+                "Deduces una operación o lesión reciente de rodilla y, si acaso, le ofreces ayuda sin hacer comentarios sobre su cuerpo.",
+                "Le preguntas delante de todos qué le ha pasado.",
+                "No sacas ninguna conclusión: las cicatrices no dicen nada."
+              ],
+              "correct_index": 0,
+              "explanation": "El cuerpo guarda la historia de alguien. Úsalo para entender y ayudar, nunca para exponerlo."
+            },
+            {
+              "scenario": "Una compañera tiene los hombros adelantados, el cuello hacia delante y se frota los ojos a menudo.",
+              "question": "¿Qué es lo más probable?",
+              "options": [
+                "Que pasa muchas horas delante de una pantalla.",
+                "Que es muy tímida.",
+                "Que ha dormido mal una sola noche."
+              ],
+              "correct_index": 0,
+              "explanation": "La postura delata hábitos repetidos: hombros y cuello hacia delante son típicos del trabajo con ordenador."
+            },
+            {
+              "scenario": "Ves a una mujer con los brazos morenos solo hasta la mitad del brazo y la marca clara de un reloj.",
+              "question": "¿Qué te dicen esas marcas?",
+              "options": [
+                "Que pasa tiempo al sol con camiseta de manga corta y suele llevar reloj, aunque hoy no lo lleve.",
+                "Que ha estado de vacaciones en la playa en bikini.",
+                "Que se ha puesto autobronceador."
+              ],
+              "correct_index": 0,
+              "explanation": "El moreno hasta la manga indica sol con ropa puesta (trabajo o deporte al aire libre). En la playa el moreno sería uniforme."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Piel, pelo y porte».",
               "question": "¿Para qué sirve «Piel, pelo y porte»?",
               "options": [
@@ -702,66 +737,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Lo que falta: el perro que no ladró» y de «Inteligencia naturalista: leer barro, plantas, animales y clima».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Piel, pelo y porte» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Hablar del cuerpo o la salud de alguien en voz alta.",
-                "Mira cinturón, reloj y anillos: ¿hay marcas de algo que ya no está o de un cambio de talla?",
-                "Observa cómo se para y camina: ¿recto y medido, encorvado, cojeando?"
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Piel, pelo y porte» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Piel, pelo y porte»?",
-              "options": [
-                "Las marcas de sol cuentan mucho: brazos morenos solo hasta la manga (trabajo al aire libre), la marca de unas gafas de sol o de un anillo.",
-                "Lo mismo pasa hoy con el móvil: muchos arañazos alrededor del puerto de carga indican que lo conecta a oscuras, con prisa o con el pulso inestable.",
-                "Los callos dicen mucho: en el dedo medio, escribe a mano; en las yemas, toca un instrumento de cuerda; en la palma, usa herramientas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Objetos personales: móvil, llaves y bolso» y de «Leer las manos».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Piel, pelo y porte».",
-              "question": "¿Cuándo se utiliza «Piel, pelo y porte»?",
-              "options": [
-                "Al observar a una persona nueva, siempre como hipótesis y con respeto.",
-                "Para recordar listas, nombres, datos de una escena o un discurso sin papel.",
-                "Antes de una entrevista, reunión o negociación; nunca para engañar a nadie."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Palacio mental: guarda lo que ves» y de «Llegar preparado».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Piel, pelo y porte».",
-              "question": "¿Qué paso forma parte de la misión de «Piel, pelo y porte»?",
-              "options": [
-                "Compara la piel de la cara con la de las muñecas y el cuello: ¿hay marcas de sol?",
-                "Juega a «¿Qué cambió?» en el Gimnasio de memoria: entrena justo esta ceguera.",
-                "Mira de qué lado están el ratón, la taza o la lámpara para saber qué mano usa."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Tu cerebro te engaña al mirar» y de «Leer un lugar».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Piel, pelo y porte» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Piel, pelo y porte»?",
-              "options": [
-                "El cinturón habla del peso: si un agujero está gastado pero ya no lo usa, cambió de talla hace poco.",
-                "Un lugar se aprende en tres capas. Primero los puntos de referencia (la puerta, la ventana, la lámpara).",
-                "Tu cerebro rellena los huecos con lo que espera ver. Por eso dos testigos cuentan la misma escena de forma distinta."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Memoria espacial: el mapa de la escena» y de «Tu cerebro te engaña al mirar».",
               "review": true
             }
           ],
@@ -840,6 +815,61 @@
               "explanation": "Una pista sola puede engañar; tres que apuntan a la misma causa ya son una deducción sólida."
             },
             {
+              "scenario": "Un compañero llega con los ojos rojos, el pelo despeinado por detrás y una marca de la almohada en la mejilla.",
+              "question": "¿Qué concluyes con estas tres pistas?",
+              "options": [
+                "Que acaba de despertarse, probablemente se ha dormido: las tres pistas apuntan a lo mismo.",
+                "Que ha estado llorando.",
+                "Que tiene alergia."
+              ],
+              "correct_index": 0,
+              "explanation": "Una pista sola (ojos rojos) podría ser muchas cosas. Tres pistas independientes que coinciden forman una idea sólida."
+            },
+            {
+              "scenario": "Solo ves una pista: una persona tiene una mancha de café en la camisa.",
+              "question": "¿Qué haces?",
+              "options": [
+                "La anotas como dato suelto y buscas más pistas antes de concluir nada.",
+                "Concluyes que es descuidada.",
+                "Concluyes que no ha dormido."
+              ],
+              "correct_index": 0,
+              "explanation": "Una pista sola es ruido. Sherlock no adivina: espera a que varias pistas apunten a lo mismo."
+            },
+            {
+              "scenario": "Una vecina lleva siempre el bolsillo derecho del abrigo deformado, el móvil tiene la funda gastada en una esquina y se le cae a menudo.",
+              "question": "¿Qué rutina te cuentan?",
+              "options": [
+                "Que guarda el móvil siempre en el bolsillo derecho y lo saca y mete muchas veces al día.",
+                "Que lleva una piedra en el bolsillo.",
+                "Que acaba de comprarse el abrigo."
+              ],
+              "correct_index": 0,
+              "explanation": "Los desgastes repetidos en el mismo sitio cuentan rutinas diarias."
+            },
+            {
+              "scenario": "Un hombre tiene polvo blanco en las manos, motas blancas en el pelo y huele ligeramente a pintura.",
+              "question": "¿Qué hipótesis tiene más fuerza?",
+              "options": [
+                "Que ha estado pintando o reformando algo, quizá en casa o en el trabajo.",
+                "Que es panadero.",
+                "Que tiene caspa."
+              ],
+              "correct_index": 0,
+              "explanation": "El polvo blanco solo podría ser harina o yeso, pero el olor a pintura y las motas en el pelo inclinan la balanza hacia una reforma."
+            },
+            {
+              "scenario": "Tu hija dice que ha estado estudiando toda la tarde en casa de una amiga. Sus libros siguen en tu mesa y huele a cloro.",
+              "question": "¿Qué haces con estas pistas?",
+              "options": [
+                "Ves que no encajan con su versión (quizá fue a la piscina) y se lo preguntas con calma, sin acusar.",
+                "La castigas porque está claro que miente.",
+                "No dices nada: dos pistas no significan nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Varias pistas que no cuadran con un relato son motivo para preguntar, no para condenar."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Pequeñas pistas que se suman».",
               "question": "¿Para qué sirve «Pequeñas pistas que se suman»?",
               "options": [
@@ -861,66 +891,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Leer un lugar» y de «Zapatos y postura».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Pequeñas pistas que se suman» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Pequeñas pistas que se suman»?",
-              "options": [
-                "Una pista sola es ruido. Tres pistas que coinciden ya forman una idea sólida.",
-                "En segundos cruza 3 pistas (ropa, manos, zapatos) para descartar lo que no puede ser.",
-                "Funciona porque recordamos mucho mejor lugares e imágenes que listas de palabras."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Del efecto a la causa» y de «Palacio mental: guarda lo que ves».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Pequeñas pistas que se suman».",
-              "question": "¿Cuándo se utiliza «Pequeñas pistas que se suman»?",
-              "options": [
-                "Cada vez que quieras deducir algo: si solo tienes una pista, todavía no tienes conclusión.",
-                "Al llegar a un sitio después de un hecho o para comprobar si un relato encaja en el tiempo.",
-                "Al aire libre, en el campo o cuando una pista viene de la naturaleza (suelo, polen, huellas)."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «¿Cuándo pasó? Pistas de tiempo» y de «Inteligencia naturalista: leer barro, plantas, animales y clima».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Pequeñas pistas que se suman».",
-              "question": "¿Qué paso forma parte de la misión de «Pequeñas pistas que se suman»?",
-              "options": [
-                "Divide el cuerpo en 4 zonas: cabeza y cuello, pecho y bolsillos, manos y brazos, piernas y zapatos.",
-                "Míralos 30 segundos. Ponles nombre en voz baja y agrúpalos (para escribir, para comer, de metal…).",
-                "Distingue notas tranquilas de notas con prisa: letra de tamaños distintos y abreviaturas de golpe."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Mira y recuerda» y de «Leer notas y escritura».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Pequeñas pistas que se suman» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Pequeñas pistas que se suman»?",
-              "options": [
-                "Un bolsillo deformado, una mancha en un solo lado o marcas del móvil revelan rutinas que se repiten cada día.",
-                "Tu cerebro rellena los huecos con lo que espera ver. Por eso dos testigos cuentan la misma escena de forma distinta.",
-                "Hacia donde apuntan los pies es hacia donde quiere ir su atención: la salida o la persona que le interesa."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Tu cerebro te engaña al mirar» y de «Zapatos y postura».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Pequeñas pistas que se suman» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Pequeñas pistas que se suman»?",
-              "options": [
-                "Arthur Conan Doyle, «El signo de los cuatro» (1890), y el método de convergencia de pruebas.",
-                "John O'Keefe (células de lugar, Nobel 2014) y Eleanor Maguire (taxistas de Londres, 2000).",
-                "Rudyard Kipling, «Kim» (1901); lo adoptaron los scouts y el entrenamiento militar de observación."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Memoria espacial: el mapa de la escena» y de «Mira y recuerda».",
               "review": true
             }
           ],
@@ -988,6 +958,61 @@
               "explanation": "Más datos no es más claridad. El trabajo está en filtrar, comprobar y conectar."
             },
             {
+              "scenario": "Una amiga publica a diario fotos del gimnasio a la misma hora, menciona su barrio en otra publicación y en otra se ve su portal.",
+              "question": "¿Qué riesgo ves al juntar las piezas?",
+              "options": [
+                "Que cualquiera puede saber dónde vive y a qué hora no está en casa: conviene avisarla.",
+                "Ninguno: cada foto por separado es inofensiva.",
+                "Que publica demasiado y aburre a sus seguidores."
+              ],
+              "correct_index": 0,
+              "explanation": "Las piezas sueltas parecen inocentes; juntas cuentan una rutina. Úsalo para protegerte y proteger a otros."
+            },
+            {
+              "scenario": "En el trabajo ves que un compañero se ha cortado el pelo, lleva traje un martes y pide la tarde libre por «médico».",
+              "question": "¿Qué haces con estas piezas?",
+              "options": [
+                "Formas una hipótesis (quizá tiene una entrevista de trabajo), pero no la comentas con nadie.",
+                "Se lo cuentas al jefe para que esté prevenido.",
+                "Le preguntas delante de todos si se va de la empresa."
+              ],
+              "correct_index": 0,
+              "explanation": "Juntar piezas da una hipótesis, no una certeza. Y lo que deduces de otros no se divulga."
+            },
+            {
+              "scenario": "Investigas qué restaurante abrirá en el local de tu calle: has visto un anuncio de empleo de cocineros de sushi, cajas con un logo y una licencia en la puerta.",
+              "question": "¿Cuál es el paso siguiente?",
+              "options": [
+                "Comprobar si las piezas se confirman entre sí (el logo de las cajas coincide con la licencia) antes de concluir.",
+                "Concluir que será japonés solo por el anuncio.",
+                "Buscar más datos sin parar, aunque ya tengas suficientes."
+              ],
+              "correct_index": 0,
+              "explanation": "El trabajo va en orden: reunir, comprobar, conectar y concluir. Lo que se confirma entre sí pesa más."
+            },
+            {
+              "scenario": "Tienes veinte datos sobre un problema del barrio y no sabes por dónde empezar.",
+              "question": "¿Qué haces primero?",
+              "options": [
+                "Filtrar: quedarte con los datos fiables y ver cuáles apuntan en la misma dirección.",
+                "Buscar veinte datos más.",
+                "Elegir el dato que más te llamó la atención y concluir con él."
+              ],
+              "correct_index": 0,
+              "explanation": "Hoy lo difícil no es encontrar datos sino filtrarlos. El ruido tapa lo importante."
+            },
+            {
+              "scenario": "Vas a subir una foto de tu nuevo coche con la matrícula visible, delante de tu casa y con la etiqueta «primer día en el trabajo nuevo».",
+              "question": "¿Qué cambias antes de publicarla?",
+              "options": [
+                "Tapas la matrícula y evitas que se vea tu casa: juntas, esas piezas dicen quién eres, dónde vives y cuándo no estás.",
+                "Nada, es solo una foto.",
+                "Solo quitas la etiqueta del trabajo."
+              ],
+              "correct_index": 0,
+              "explanation": "Revisa qué cuentan tus piezas juntas antes de compartirlas."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Une las piezas sueltas: lo que está a plena vista».",
               "question": "¿Para qué sirve «Une las piezas sueltas: lo que está a plena vista»?",
               "options": [
@@ -1009,66 +1034,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Inteligencia naturalista: leer barro, plantas, animales y clima» y de «Objetos personales: móvil, llaves y bolso».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Une las piezas sueltas: lo que está a plena vista» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Unir piezas que no están confirmadas: una cadena es tan fuerte como su pieza más floja.",
-                "En una conversación, apunta mentalmente 3 datos sueltos que la persona suelta sin darle importancia. Al final, únelos: ¿qué historia cuentan juntos?",
-                "Elige una foto tuya ya publicada. Haz una lista de todo lo que se ve al fondo y de lo que alguien podría deducir (barrio, horario, trabajo, rutina)."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Une las piezas sueltas: lo que está a plena vista» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Une las piezas sueltas: lo que está a plena vista»?",
-              "options": [
-                "Los analistas de inteligencia descubren cosas importantes juntando piezas públicas y aburridas: una foto con algo al fondo, un anuncio de trabajo raro, un envío, una imagen de satélite. Ninguna por sí sola significa nada.",
-                "Clasificar es la base: si no sabes que una araña no es un insecto (tiene ocho patas y el cuerpo en dos partes), no puedes notar el detalle que cambia la historia.",
-                "Ceguera por atención: cuando te concentras en una cosa, dejas de ver otras que están delante de ti (el famoso experimento del gorila que cruza la cancha y nadie ve)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Inteligencia naturalista: leer barro, plantas, animales y clima» y de «Tu cerebro te engaña al mirar».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Une las piezas sueltas: lo que está a plena vista».",
-              "question": "¿Cuándo se utiliza «Une las piezas sueltas: lo que está a plena vista»?",
-              "options": [
-                "Cuando la información está dispersa: redes sociales, conversaciones sueltas, documentos o rutinas.",
-                "Al saludar a alguien o en una conversación tranquila, como primera hipótesis que luego compruebas.",
-                "Cada vez que quieras deducir algo: si solo tienes una pista, todavía no tienes conclusión."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Leer las manos» y de «Pequeñas pistas que se suman».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Une las piezas sueltas: lo que está a plena vista».",
-              "question": "¿Qué paso forma parte de la misión de «Une las piezas sueltas: lo que está a plena vista»?",
-              "options": [
-                "Elige una foto tuya ya publicada. Haz una lista de todo lo que se ve al fondo y de lo que alguien podría deducir (barrio, horario, trabajo, rutina).",
-                "Juego de las huellas: pisa barro y vuelve a mirar tu huella a la hora, a las 4 horas y al día siguiente. Apunta cómo cambian los bordes.",
-                "En cada sitio nuevo (cafetería, consulta, tienda), nombra por dentro las dos salidas más cercanas antes de sentarte. En una semana lo harás sin pensar."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Inteligencia naturalista: leer barro, plantas, animales y clima» y de «Memoria espacial: el mapa de la escena».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Une las piezas sueltas: lo que está a plena vista» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Une las piezas sueltas: lo que está a plena vista»?",
-              "options": [
-                "Lo difícil hoy no es encontrar datos, sino filtrar. Hay tanto ruido que lo importante se pierde entre lo que parece igual de importante.",
-                "El oído también: el acento, un llavero que suena mucho (muchas llaves = muchas puertas a su cargo), pasos apurados o arrastrados.",
-                "Tu cerebro rellena los huecos con lo que espera ver. Por eso dos testigos cuentan la misma escena de forma distinta."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Observar con los 5 sentidos» y de «Tu cerebro te engaña al mirar».",
               "review": true
             }
           ],
@@ -1141,6 +1106,61 @@
               "explanation": "Guardar los detalles, y no solo tu conclusión, te deja revisar tu razonamiento después y comprobar si te equivocaste."
             },
             {
+              "scenario": "Tienes que recordar la lista de la compra: pan, huevos, detergente y plátanos, sin papel.",
+              "question": "¿Cómo lo haces con el palacio mental?",
+              "options": [
+                "Pones una barra de pan gigante en la puerta, huevos rotos en el pasillo, espuma de detergente en el sofá y plátanos colgando de la lámpara.",
+                "Repites la lista en voz alta muchas veces.",
+                "Imaginas los cuatro productos juntos en una bolsa."
+              ],
+              "correct_index": 0,
+              "explanation": "Cada dato en un lugar distinto de un recorrido que conoces, con imágenes raras y grandes. Así lo recuperas paseando."
+            },
+            {
+              "scenario": "Usaste tu palacio para recordar unos nombres, pero al pasear por él las imágenes están borrosas.",
+              "question": "¿Qué mejorarías?",
+              "options": [
+                "Hacer las imágenes más exageradas, con movimiento y absurdas: lo raro se recuerda mejor.",
+                "Usar un sitio que conozcas menos, para que sea un reto.",
+                "Poner todos los nombres en la misma habitación."
+              ],
+              "correct_index": 0,
+              "explanation": "Cuanto más rara, grande y con movimiento es la imagen, mejor se recuerda."
+            },
+            {
+              "scenario": "Quieres recordar la matrícula 4729 KLP de un coche que te ha llamado la atención.",
+              "question": "¿Qué método del palacio usarías?",
+              "options": [
+                "Convertir números y letras en imágenes (un velero para el 4, un koala, una lámpara…) y colocarlas en la entrada de tu casa.",
+                "Mirarla fijamente un minuto.",
+                "Decirla una vez en voz alta."
+              ],
+              "correct_index": 0,
+              "explanation": "Los espías recuerdan matrículas sin escribir convirtiendo datos en imágenes y dejándolas en lugares conocidos."
+            },
+            {
+              "scenario": "Estás nervioso antes de un examen y no consigues «entrar» en tu palacio mental.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Respiras despacio unos segundos antes de empezar el recorrido: con calma se recuerda mejor.",
+                "Recorres el palacio lo más rápido posible.",
+                "Cambias de palacio en ese momento."
+              ],
+              "correct_index": 0,
+              "explanation": "El estrés bloquea la memoria. Respirar despacio antes de «entrar» ayuda a recuperar las imágenes."
+            },
+            {
+              "scenario": "Tu palacio mental es tu casa y ya lo has usado para muchas listas. Ahora se te mezclan las imágenes de unas listas con otras.",
+              "question": "¿Qué solución es la mejor?",
+              "options": [
+                "Crear otro palacio (tu camino al trabajo, la casa de tus abuelos) o reservar cada habitación para un tipo de información.",
+                "Dejar de usar la técnica porque ya no funciona.",
+                "Poner las imágenes nuevas encima de las viejas."
+              ],
+              "correct_index": 0,
+              "explanation": "Puedes tener varios palacios. Separar los recorridos evita que las listas se mezclen."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Palacio mental: guarda lo que ves».",
               "question": "¿Para qué sirve «Palacio mental: guarda lo que ves»?",
               "options": [
@@ -1162,66 +1182,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Memoria espacial: el mapa de la escena» y de «Observar con los 5 sentidos».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Palacio mental: guarda lo que ves» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Usar un lugar que no conoces bien.",
-                "Elige un recorrido que conozcas de memoria y marca 10 puntos en orden (puerta, entrada, sofá, mesa…).",
-                "Recorre el palacio en tu mente 2 veces seguidas, despacio."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Palacio mental: guarda lo que ves» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Palacio mental: guarda lo que ves»?",
-              "options": [
-                "Funciona porque recordamos mucho mejor lugares e imágenes que listas de palabras.",
-                "Una pista sola es ruido. Tres pistas que coinciden ya forman una idea sólida.",
-                "Donde hay polvo, nadie toca nada. Lo limpio o rayado muestra lo que se usa cada día."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Pequeñas pistas que se suman» y de «Leer un lugar».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Palacio mental: guarda lo que ves».",
-              "question": "¿Cuándo se utiliza «Palacio mental: guarda lo que ves»?",
-              "options": [
-                "Para recordar listas, nombres, datos de una escena o un discurso sin papel.",
-                "En un primer contacto, sumado a otras pistas y comprobándolo con preguntas.",
-                "Antes de una entrevista, reunión o negociación; nunca para engañar a nadie."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Leer la ropa» y de «Llegar preparado».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Palacio mental: guarda lo que ves».",
-              "question": "¿Qué paso forma parte de la misión de «Palacio mental: guarda lo que ves»?",
-              "options": [
-                "Elige un recorrido que conozcas de memoria y marca 10 puntos en orden (puerta, entrada, sofá, mesa…).",
-                "Usa el calor o la humedad (café, vaso, paraguas, chaqueta) para calcular hace cuántos minutos pasó algo.",
-                "Sal 10 minutos a un sitio con pájaros. Apunta cuándo se callan o salen volando y busca qué lo provocó."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «¿Cuándo pasó? Pistas de tiempo» y de «Inteligencia naturalista: leer barro, plantas, animales y clima».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Palacio mental: guarda lo que ves» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Palacio mental: guarda lo que ves»?",
-              "options": [
-                "Eliges un sitio que conoces muy bien (tu casa, tu camino al trabajo) y dejas cada dato en un punto concreto: la puerta, el sofá, la nevera.",
-                "Lo difícil hoy no es encontrar datos, sino filtrar. Hay tanto ruido que lo importante se pierde entre lo que parece igual de importante.",
-                "Dónde está la silla respecto a la puerta, si el escritorio hace de muro y qué hay a mano dicen quién manda, quién está alerta y qué hábitos hay."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Une las piezas sueltas: lo que está a plena vista» y de «Leer un lugar».",
               "review": true
             }
           ],
@@ -1305,6 +1265,61 @@
               "explanation": "Es la conciencia situacional de los espías aplicada al día a día: sin miedo, solo con el mapa básico preparado."
             },
             {
+              "scenario": "Entras en un hotel nuevo y quieres orientarte por si hay que salir de noche con prisa.",
+              "question": "¿Qué memorizas primero?",
+              "options": [
+                "Los puntos fijos (tu puerta, el ascensor, la escalera de emergencia) y la ruta entre ellos, contando las puertas.",
+                "El color de la moqueta y de los cuadros.",
+                "Nada: en caso de emergencia seguirás a los demás."
+              ],
+              "correct_index": 0,
+              "explanation": "Un lugar se aprende por capas: puntos de referencia, rutas entre ellos y luego los detalles."
+            },
+            {
+              "scenario": "Un amigo te pide que describas la cocina de tu madre y empiezas a enumerar objetos al azar.",
+              "question": "¿Qué método te haría más preciso?",
+              "options": [
+                "Recorrer la cocina en barrido, siempre en el mismo orden, colocando cada objeto respecto a la puerta y la ventana.",
+                "Enumerar primero los objetos más bonitos.",
+                "Describir solo lo que se usa a diario."
+              ],
+              "correct_index": 0,
+              "explanation": "Un mapa se recuerda mejor que una lista: puntos fijos y un barrido en orden."
+            },
+            {
+              "scenario": "Declaras como testigo y no estás seguro de si la puerta del garaje estaba a la izquierda o a la derecha.",
+              "question": "¿Qué dices?",
+              "options": [
+                "Que no estás seguro de esa posición, en lugar de decir dónde «suele» estar.",
+                "La pones a la derecha porque en la mayoría de garajes está ahí.",
+                "Dices lo que te parezca más lógico para no quedar mal."
+              ],
+              "correct_index": 0,
+              "explanation": "La memoria rellena huecos con lo habitual. Si no estás seguro, dilo: un recuerdo inventado parece real."
+            },
+            {
+              "scenario": "Aparcas en un centro comercial enorme y sueles perder el coche.",
+              "question": "¿Qué haces al bajarte?",
+              "options": [
+                "Te fijas en dos puntos fijos (la columna con su letra y la entrada más cercana) y repasas la ruta al alejarte.",
+                "Confías en que te acordarás porque has aparcado allí muchas veces.",
+                "Haces una foto del coche, sin nada alrededor."
+              ],
+              "correct_index": 0,
+              "explanation": "Los puntos de referencia y la ruta entre ellos forman el mapa. Una foto solo del coche no te dice dónde está."
+            },
+            {
+              "scenario": "Una taxista de Londres pasa años estudiando las calles para el examen «The Knowledge».",
+              "question": "¿Qué demostró Eleanor Maguire con ellos?",
+              "options": [
+                "Que la memoria espacial se entrena: la parte del cerebro que guarda los mapas crecía con los años de práctica.",
+                "Que solo algunas personas nacen con buena orientación.",
+                "Que memorizar calles empeora la memoria."
+              ],
+              "correct_index": 0,
+              "explanation": "El GPS del cerebro se entrena como un músculo."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Memoria espacial: el mapa de la escena».",
               "question": "¿Para qué sirve «Memoria espacial: el mapa de la escena»?",
               "options": [
@@ -1314,66 +1329,6 @@
               ],
               "correct_index": 0,
               "explanation": "Ese es su propósito. Las otras opciones son de «Del efecto a la causa» y de «¿Cuándo pasó? Pistas de tiempo».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Memoria espacial: el mapa de la escena» (carta 1).",
-              "question": "¿Cuál de estas ideas pertenece a «Memoria espacial: el mapa de la escena»?",
-              "options": [
-                "Tu cerebro tiene un GPS. En el hipocampo hay «células de lugar» que se activan en un punto concreto de una habitación, y cerca hay «células de rejilla»",
-                "Sherlock (y también Patrick Jane) usa un «palacio mental». Es una técnica de memoria real con más de 2.000 años: el método de los lugares.",
-                "En un cuento de Conan Doyle, Sherlock resuelve el caso por un detalle extraño: el perro no ladró esa noche. Si no ladró, el ladrón era alguien a quien el perro conocía."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Palacio mental: guarda lo que ves» y de «Lo que falta: el perro que no ladró».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Memoria espacial: el mapa de la escena» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Memorizar objetos sueltos sin su posición: recordarás «qué había», pero no podrás notar qué se movió.",
-                "Entra en una habitación que no conozcas bien, mírala 20 segundos con el barrido de cuatro partes y sal. Dibuja el plano desde arriba: puertas, ventanas, muebles y cinco objetos pequeños. Vuelve y corrige en otro color.",
-                "Juego del cambio: pide a alguien que mueva dos objetos de una habitación que acabas de estudiar. Encuéntralos repasando tu plano zona a zona, no mirando al azar."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Memoria espacial: el mapa de la escena» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Memoria espacial: el mapa de la escena»?",
-              "options": [
-                "Se entrena como un músculo. Los taxistas de Londres estudian durante años miles de calles para el examen «The Knowledge».",
-                "Si un tacón está más gastado que el otro, la persona pisa de forma desigual, tuvo una lesión o siempre va con prisa.",
-                "Prepararse con ética es mirar información pública: su trabajo, lo que publicó, el plan del evento, quién estará."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Zapatos y postura» y de «Llegar preparado».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Memoria espacial: el mapa de la escena».",
-              "question": "¿Cuándo se utiliza «Memoria espacial: el mapa de la escena»?",
-              "options": [
-                "Al entrar en un sitio que tendrás que recordar o comparar después: casa, oficina, coche, escena.",
-                "Cuando la información está dispersa: redes sociales, conversaciones sueltas, documentos o rutinas.",
-                "Al aire libre, en el campo o cuando una pista viene de la naturaleza (suelo, polen, huellas)."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Une las piezas sueltas: lo que está a plena vista» y de «Inteligencia naturalista: leer barro, plantas, animales y clima».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Memoria espacial: el mapa de la escena».",
-              "question": "¿Qué paso forma parte de la misión de «Memoria espacial: el mapa de la escena»?",
-              "options": [
-                "Entra en una habitación que no conozcas bien, mírala 20 segundos con el barrido de cuatro partes y sal. Dibuja el plano desde arriba: puertas, ventanas, muebles y cinco objetos pequeños. Vuelve y corrige en otro color.",
-                "Elige una foto tuya ya publicada. Haz una lista de todo lo que se ve al fondo y de lo que alguien podría deducir (barrio, horario, trabajo, rutina).",
-                "Antes de entrar a una reunión, piensa qué es lo normal en ella (quién habla, quién llega primero). Después, apunta lo que no pasó."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Une las piezas sueltas: lo que está a plena vista» y de «Lo que falta: el perro que no ladró».",
               "review": true
             }
           ],
@@ -1457,6 +1412,61 @@
               "explanation": "El desgaste de puños y los arreglos caseros cuentan la historia de la prenda, no solo de cómo se viste hoy."
             },
             {
+              "scenario": "Una amiga llega a cenar con la camisa arrugada en la espalda y marcas del cinturón de seguridad en diagonal sobre el pecho.",
+              "question": "¿Qué te dice la ropa?",
+              "options": [
+                "Que viene de un viaje en coche largo.",
+                "Que ha dormido con esa ropa.",
+                "Que no tiene plancha."
+              ],
+              "correct_index": 0,
+              "explanation": "Las arrugas de estar sentado más la marca del cinturón cuentan las últimas horas: un trayecto largo en coche."
+            },
+            {
+              "scenario": "Un compañero lleva siempre el bolsillo trasero izquierdo del pantalón deformado con forma rectangular.",
+              "question": "¿Qué deduces?",
+              "options": [
+                "Que lleva la cartera en ese bolsillo y probablemente la saca con la mano izquierda.",
+                "Que es diestro.",
+                "Que el pantalón es de segunda mano."
+              ],
+              "correct_index": 0,
+              "explanation": "Un bolsillo deformado del mismo lado dice qué lleva a diario y con qué mano lo saca."
+            },
+            {
+              "scenario": "Un invitado lleva un traje elegante, pero con la etiqueta de la tienda todavía cosida en la manga.",
+              "question": "¿Qué es lo más probable?",
+              "options": [
+                "Que el traje es nuevo y se lo puso con prisa, quizá comprado para este evento.",
+                "Que es un traje de alquiler muy viejo.",
+                "Que lo hace a propósito como moda."
+              ],
+              "correct_index": 0,
+              "explanation": "Ropa nueva con un descuido evidente sugiere estreno y prisa. Es una hipótesis, no algo que haya que señalarle."
+            },
+            {
+              "scenario": "Una vecina tiene pelos blancos de animal en los bajos del pantalón negro y una mancha de barro con forma de pata en la rodilla.",
+              "question": "¿Qué te cuenta su ropa?",
+              "options": [
+                "Que tiene un perro de pelo blanco que le salta encima al saludarla.",
+                "Que trabaja en una granja.",
+                "Que se ha caído en un parque."
+              ],
+              "correct_index": 0,
+              "explanation": "Los pelos y la huella de pata a la altura de la rodilla apuntan a un perro que salta. Dos pistas que coinciden."
+            },
+            {
+              "scenario": "Un candidato llega a la entrevista con la ropa planchada, pero la espalda de la chaqueta mojada y el pelo seco.",
+              "question": "¿Qué explica mejor estas pistas?",
+              "options": [
+                "Que se apoyó en algo mojado (un asiento del autobús, una pared) o llevaba una mochila húmeda, no que le llovió.",
+                "Que le ha llovido mucho por el camino.",
+                "Que sudó porque está muy nervioso."
+              ],
+              "correct_index": 0,
+              "explanation": "Si hubiera llovido, tendría el pelo mojado. Mira qué pistas encajan entre sí y cuáles descartan una explicación."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Leer la ropa».",
               "question": "¿Para qué sirve «Leer la ropa»?",
               "options": [
@@ -1478,66 +1488,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Leer las manos» y de «Pequeñas pistas que se suman».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Leer la ropa» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Leer la ropa»?",
-              "options": [
-                "Un bolsillo siempre deformado del mismo lado dice qué lleva a diario y con qué mano lo saca.",
-                "Donde hay polvo, nadie toca nada. Lo limpio o rayado muestra lo que se usa cada día.",
-                "En segundos cruza 3 pistas (ropa, manos, zapatos) para descartar lo que no puede ser."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Leer un lugar» y de «Del efecto a la causa».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Leer la ropa».",
-              "question": "¿Cuándo se utiliza «Leer la ropa»?",
-              "options": [
-                "En un primer contacto, sumado a otras pistas y comprobándolo con preguntas.",
-                "Al visitar un espacio ajeno o en videollamadas, como hipótesis respetuosa.",
-                "Cuando alguien deja sus cosas a la vista: mesa, barra, mostrador, reunión."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Leer un lugar» y de «Objetos personales: móvil, llaves y bolso».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Leer la ropa».",
-              "question": "¿Qué paso forma parte de la misión de «Leer la ropa»?",
-              "options": [
-                "En los primeros 2 segundos mira hombros, cuello y puños.",
-                "Pregúntate qué gesto repetido produce ese desgaste.",
-                "Recorre el palacio en tu mente 2 veces seguidas, despacio."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Objetos personales: móvil, llaves y bolso» y de «Palacio mental: guarda lo que ves».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Leer la ropa» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Leer la ropa»?",
-              "options": [
-                "Ropa nueva con el cuello mal doblado o un botón suelto sugiere que hoy salió con prisa.",
-                "Una franja de piel más clara en la muñeca, sin reloj, indica que se lo quitó hace poco.",
-                "Un dato previo real más lo que observas en persona te da mucha más precisión."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Leer las manos» y de «Llegar preparado».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Leer la ropa» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Leer la ropa»?",
-              "options": [
-                "Arthur Conan Doyle (Sherlock Holmes) y el entrenamiento de observación de los servicios de inteligencia.",
-                "Daniel Simons y Christopher Chabris, el gorila invisible (1999); investigación sobre ceguera al cambio.",
-                "Simónides de Ceos (método de los lugares); Joshua Foer, «Los desafíos de la memoria» (2011)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Tu cerebro te engaña al mirar» y de «Palacio mental: guarda lo que ves».",
               "review": true
             }
           ],
@@ -1605,6 +1555,61 @@
               "explanation": "El desgaste aparece en dos sitios a la vez, así que el hábito es claro. Ser zurda es solo una posibilidad: muchos diestros cargan a la izquierda para tener libre la mano fuerte."
             },
             {
+              "scenario": "En la mesa de un compañero ves su taza con el logo de una maratón y un llavero de un club de corredores.",
+              "question": "¿Qué hipótesis te planteas?",
+              "options": [
+                "Que corre, quizá en un club, y que es un buen tema para iniciar una conversación.",
+                "Que colecciona tazas.",
+                "Que trabaja en una tienda de deportes."
+              ],
+              "correct_index": 0,
+              "explanation": "Los objetos muestran hábitos e intereses. Usarlos para conectar es ético; revisar sus cosas, no."
+            },
+            {
+              "scenario": "Un cliente saca un móvil con la pantalla rota de esquina a esquina y una funda muy usada, pero un reloj inteligente nuevo y caro.",
+              "question": "¿Qué te dicen esos objetos?",
+              "options": [
+                "Que no ha cambiado el móvil quizá por falta de tiempo o de interés, y que da prioridad a otros gastos.",
+                "Que no tiene dinero.",
+                "Que lo acaban de atracar."
+              ],
+              "correct_index": 0,
+              "explanation": "Los objetos cuentan prioridades y hábitos, no la situación económica completa. Hay que combinar pistas."
+            },
+            {
+              "scenario": "En el despacho de tu jefa ves en su llavero tres llaves de casa, una de coche y la llave de un buzón con el número 2B.",
+              "question": "¿Qué haces con estos datos?",
+              "options": [
+                "Te quedas con los hábitos generales (tiene coche y vive en un piso) y no buscas más.",
+                "Apuntas el número del buzón por si te sirve.",
+                "Le preguntas dónde vive exactamente."
+              ],
+              "correct_index": 0,
+              "explanation": "Observar lo que está a la vista vale para entender. Guardar datos privados para usarlos cruza la línea ética."
+            },
+            {
+              "scenario": "La mochila de tu hijo tiene una correa mucho más gastada que la otra y él se queja del hombro derecho.",
+              "question": "¿Qué deduces y qué haces?",
+              "options": [
+                "Que la lleva siempre colgada del hombro derecho con peso: le enseñas a usar las dos correas.",
+                "Que la mochila es de mala calidad.",
+                "Que se ha peleado en el colegio."
+              ],
+              "correct_index": 0,
+              "explanation": "El desgaste desigual dice en qué hombro va y cuánto pesa. La pista lleva a una solución práctica."
+            },
+            {
+              "scenario": "El móvil de un desconocido en el tren tiene la funda gastada solo en la esquina inferior derecha.",
+              "question": "¿Qué es lo más probable?",
+              "options": [
+                "Que lo usa mucho con la mano derecha, sujetándolo por esa esquina.",
+                "Que es zurdo.",
+                "Que se le cae siempre por esa esquina."
+              ],
+              "correct_index": 0,
+              "explanation": "El desgaste aparece justo donde se usa: la esquina que roza la mano de cada día."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Objetos personales: móvil, llaves y bolso».",
               "question": "¿Para qué sirve «Objetos personales: móvil, llaves y bolso»?",
               "options": [
@@ -1626,66 +1631,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Une las piezas sueltas: lo que está a plena vista» y de «Inteligencia naturalista: leer barro, plantas, animales y clima».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Objetos personales: móvil, llaves y bolso» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Revisar o tocar objetos ajenos sin permiso.",
-                "Forma una idea y busca una pista en otra zona (ropa, manos) que la confirme.",
-                "Fíjate en el desgaste: ¿dónde está rayado, brillante o deformado?"
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Objetos personales: móvil, llaves y bolso» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Objetos personales: móvil, llaves y bolso»?",
-              "options": [
-                "Lo mismo pasa hoy con el móvil: muchos arañazos alrededor del puerto de carga indican que lo conecta a oscuras, con prisa o con el pulso inestable.",
-                "Los callos dicen mucho: en el dedo medio, escribe a mano; en las yemas, toca un instrumento de cuerda; en la palma, usa herramientas.",
-                "Se entrena como un músculo. Los taxistas de Londres estudian durante años miles de calles para el examen «The Knowledge»."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Leer las manos» y de «Memoria espacial: el mapa de la escena».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Objetos personales: móvil, llaves y bolso».",
-              "question": "¿Cuándo se utiliza «Objetos personales: móvil, llaves y bolso»?",
-              "options": [
-                "Cuando alguien deja sus cosas a la vista: mesa, barra, mostrador, reunión.",
-                "En un primer contacto, sumado a otras pistas y comprobándolo con preguntas.",
-                "Para recordar listas, nombres, datos de una escena o un discurso sin papel."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Leer la ropa» y de «Palacio mental: guarda lo que ves».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Objetos personales: móvil, llaves y bolso».",
-              "question": "¿Qué paso forma parte de la misión de «Objetos personales: móvil, llaves y bolso»?",
-              "options": [
-                "Fíjate en el desgaste: ¿dónde está rayado, brillante o deformado?",
-                "Observa cómo se para y camina: ¿recto y medido, encorvado, cojeando?",
-                "Separa lo que VES (un hecho) de lo que PIENSAS (tu explicación)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Piel, pelo y porte» y de «Pequeñas pistas que se suman».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Objetos personales: móvil, llaves y bolso» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Objetos personales: móvil, llaves y bolso»?",
-              "options": [
-                "Las llaves cuentan una vida: cuántas hay (casa, coche, trabajo), cuál brilla más (la que más usa) y qué llaveros lleva (recuerdos, empresa, gimnasio).",
-                "Para ver lo que falta necesitas saber qué es lo normal. Primero aprende el orden esperado (quién llega, qué se dice, qué hay en una mesa) y luego busca el hueco.",
-                "Dónde está la silla respecto a la puerta, si el escritorio hace de muro y qué hay a mano dicen quién manda, quién está alerta y qué hábitos hay."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Lo que falta: el perro que no ladró» y de «Leer un lugar».",
               "review": true
             }
           ],
@@ -1756,6 +1701,61 @@
               "explanation": "Un olor es una pista, no una conclusión. Y aunque aciertes, los temas de salud se tratan con discreción."
             },
             {
+              "scenario": "Entras en casa de un amigo y huele a pintura fresca, oyes un ventilador y ves una escalera plegada detrás de la puerta.",
+              "question": "¿Qué deduces?",
+              "options": [
+                "Que acaba de pintar alguna habitación: olfato, oído y vista apuntan a lo mismo.",
+                "Que va a mudarse.",
+                "Que tiene goteras."
+              ],
+              "correct_index": 0,
+              "explanation": "Un sentido da una pista; tres sentidos que coinciden dan una conclusión."
+            },
+            {
+              "scenario": "Un compañero te jura que ha venido andando con calma, pero oyes que respira rápido y le notas la mano húmeda al saludarle.",
+              "question": "¿Qué te dicen el oído y el tacto?",
+              "options": [
+                "Que probablemente ha venido con prisa o corriendo, aunque diga lo contrario; no hace falta decírselo.",
+                "Que está enfermo.",
+                "Que miente sobre todo lo demás."
+              ],
+              "correct_index": 0,
+              "explanation": "Respiración agitada y manos húmedas cuentan otra historia. Una contradicción pequeña no convierte a nadie en mentiroso."
+            },
+            {
+              "scenario": "Por teléfono, un supuesto técnico de tu banco te pide datos. Oyes de fondo muchas voces y un ruido de centralita.",
+              "question": "¿Qué te dice el oído?",
+              "options": [
+                "Que puede ser una centralita de llamadas masivas, típica de estafas: cuelgas y llamas tú al banco por el número oficial.",
+                "Que es un banco grande y por eso hay ruido.",
+                "Nada importante: el ruido de fondo no da pistas."
+              ],
+              "correct_index": 0,
+              "explanation": "Los sonidos también son pistas. Ante la duda, verifica por otro canal y no des datos."
+            },
+            {
+              "scenario": "Tu pareja llega a casa y su abrigo huele a tabaco, aunque no fuma.",
+              "question": "¿Qué haces con esa pista?",
+              "options": [
+                "La tomas como un dato suelto (pudo estar cerca de fumadores) y no sacas conclusiones con un solo sentido.",
+                "Concluyes que ha empezado a fumar a escondidas.",
+                "Le acusas de haber estado en un bar."
+              ],
+              "correct_index": 0,
+              "explanation": "Un sentido da una pista, no una conclusión. Hacen falta más datos que apunten a lo mismo."
+            },
+            {
+              "scenario": "En una casa rural, al abrir el sótano notas olor a humedad, el aire frío y ves manchas oscuras en la pared.",
+              "question": "¿Qué concluyes?",
+              "options": [
+                "Que hay un problema de humedad: lo dicen el olfato, el tacto y la vista a la vez.",
+                "Que el sótano está recién limpio.",
+                "Que hay un animal escondido."
+              ],
+              "correct_index": 0,
+              "explanation": "Varias pistas de distintos sentidos apuntando a lo mismo forman una conclusión fiable."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Observar con los 5 sentidos».",
               "question": "¿Para qué sirve «Observar con los 5 sentidos»?",
               "options": [
@@ -1777,66 +1777,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Palacio mental: guarda lo que ves» y de «Tu cerebro te engaña al mirar».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Observar con los 5 sentidos» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Sacar conclusiones de un olor suelto: el perfume puede ser de otra persona.",
-                "Al entrar en un sitio, cierra los ojos 5 segundos y di 3 cosas que oyes y 2 que hueles.",
-                "Al saludar a alguien, fíjate en una cosa que no sea visual: olor, voz, apretón de manos."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Observar con los 5 sentidos» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Observar con los 5 sentidos»?",
-              "options": [
-                "El olfato da pistas rápidas: tabaco, gasolina, hospital, cocina, perfume caro o barato, humedad de un sótano.",
-                "Se entrena como un músculo. Los taxistas de Londres estudian durante años miles de calles para el examen «The Knowledge».",
-                "Las notas al margen con otro bolígrafo muestran que la persona volvió a revisar el papel más tarde."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Memoria espacial: el mapa de la escena» y de «Leer notas y escritura».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Observar con los 5 sentidos».",
-              "question": "¿Cuándo se utiliza «Observar con los 5 sentidos»?",
-              "options": [
-                "En cualquier escena: al entrar en un lugar, al conocer a alguien o al reconstruir lo que pasó.",
-                "Al aire libre, en el campo o cuando una pista viene de la naturaleza (suelo, polen, huellas).",
-                "Cuando una historia «cuadra demasiado» o algo habitual no ocurre (un ruido, un mensaje, un objeto)."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Inteligencia naturalista: leer barro, plantas, animales y clima» y de «Lo que falta: el perro que no ladró».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Observar con los 5 sentidos».",
-              "question": "¿Qué paso forma parte de la misión de «Observar con los 5 sentidos»?",
-              "options": [
-                "Al entrar en un sitio, cierra los ojos 5 segundos y di 3 cosas que oyes y 2 que hueles.",
-                "No los recites como un interrogatorio: úsalos para hacer mejores preguntas y ver cómo reacciona.",
-                "Mira la punta y el talón: barro seco sugiere campo; polvo fino sugiere ciudad u obra."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Llegar preparado» y de «Zapatos y postura».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Observar con los 5 sentidos» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Observar con los 5 sentidos»?",
-              "options": [
-                "El oído también: el acento, un llavero que suena mucho (muchas llaves = muchas puertas a su cargo), pasos apurados o arrastrados.",
-                "Eliges un sitio que conoces muy bien (tu casa, tu camino al trabajo) y dejas cada dato en un punto concreto: la puerta, el sofá, la nevera.",
-                "Un lugar se aprende en tres capas. Primero los puntos de referencia (la puerta, la ventana, la lámpara)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Palacio mental: guarda lo que ves» y de «Memoria espacial: el mapa de la escena».",
               "review": true
             }
           ],
@@ -1921,6 +1861,61 @@
               "explanation": "Los insectos tienen seis patas y las arañas ocho. Una categoría bien puesta abre las preguntas correctas."
             },
             {
+              "scenario": "Vuelves de un paseo por el campo y tu perro tiene semillas con pinchos enganchadas en el pelo y las patas manchadas de barro rojo.",
+              "question": "¿Qué te dicen esas pistas?",
+              "options": [
+                "Por dónde ha pasado: zonas de hierba alta y un terreno de arcilla roja, no solo el camino asfaltado.",
+                "Que se ha peleado con otro perro.",
+                "Que tiene una enfermedad de la piel."
+              ],
+              "correct_index": 0,
+              "explanation": "Las semillas y el tipo de barro cuentan dónde ha estado alguien. Holmes leía las salpicaduras del pantalón igual."
+            },
+            {
+              "scenario": "Estás de excursión y de repente el bosque se queda en silencio: los pájaros dejan de cantar a la vez.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Prestas atención a tu alrededor: algo los ha alarmado (un depredador, una persona, una tormenta que se acerca).",
+                "Nada: los pájaros se callan cuando se cansan.",
+                "Haces ruido para que vuelvan a cantar."
+              ],
+              "correct_index": 0,
+              "explanation": "Los animales son sensores. Un silencio repentino es una señal que merece atención."
+            },
+            {
+              "scenario": "Un niño te enseña un «insecto» con concha que ha encontrado en el jardín. Tiene muchísimas patas y se enrolla como una bola.",
+              "question": "¿Qué le explicas?",
+              "options": [
+                "Que no es un insecto: los insectos tienen seis patas; este es una cochinilla, pariente de los cangrejos.",
+                "Que es un escarabajo bebé.",
+                "Que es una araña enrollada."
+              ],
+              "correct_index": 0,
+              "explanation": "Clasificar bien es la base. Quien distingue grupos nota el detalle que cambia la historia."
+            },
+            {
+              "scenario": "Encuentras unas huellas de zapato en el barro del jardín: las de ida son cortas y hondas en la punta; las de vuelta, largas y hondas en el talón.",
+              "question": "¿Qué te cuentan?",
+              "options": [
+                "Que la persona fue hacia la casa con cautela o de puntillas y volvió caminando normal o deprisa.",
+                "Que eran dos personas distintas.",
+                "Nada: todas las huellas son iguales."
+              ],
+              "correct_index": 0,
+              "explanation": "Rastrear es formular hipótesis con lo que se ve: la profundidad y la distancia entre huellas cuentan cómo se movía."
+            },
+            {
+              "scenario": "Un amigo dice que ha estado toda la tarde en la playa, pero en sus zapatos hay agujas de pino y tierra oscura de bosque.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Tomas nota de que las pistas no encajan con su relato y, si importa, le preguntas con naturalidad.",
+                "Le dices que te ha mentido.",
+                "Concluyes que hay pinos en todas las playas."
+              ],
+              "correct_index": 0,
+              "explanation": "El barro y las plantas sugieren un tipo de lugar, no una prueba absoluta. Úsalo con prudencia."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Inteligencia naturalista: leer barro, plantas, animales y clima».",
               "question": "¿Para qué sirve «Inteligencia naturalista: leer barro, plantas, animales y clima»?",
               "options": [
@@ -1930,66 +1925,6 @@
               ],
               "correct_index": 0,
               "explanation": "Ese es su propósito. Las otras opciones son de «Del efecto a la causa» y de «Mira y recuerda».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Inteligencia naturalista: leer barro, plantas, animales y clima» (carta 1).",
-              "question": "¿Cuál de estas ideas pertenece a «Inteligencia naturalista: leer barro, plantas, animales y clima»?",
-              "options": [
-                "Howard Gardner añadió la inteligencia naturalista a su lista en 1999. Es la capacidad de distinguir, ordenar y clasificar seres y cosas del entorno (plantas, animales, rocas, nubes) y de usar esas diferencias.",
-                "En «El signo de los cuatro», Sherlock examina el reloj de bolsillo que Watson heredó: los arañazos alrededor del agujero de la llave revelan que su dueño anterior le daba cuerda con la mano temblorosa porque bebía.",
-                "Al conocer a Watson, Sherlock adivina que viene de Afganistán: cara morena pero muñecas claras (sol fuerte, no piel morena), porte de militar y una herida que lo hace moverse rígido."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Objetos personales: móvil, llaves y bolso» y de «Piel, pelo y porte».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Inteligencia naturalista: leer barro, plantas, animales y clima» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Confundir categorías («todos los bichos son insectos»): sin clasificación no ves la excepción.",
-                "Aprende a estimar la hora por la sombra: a mediodía es la más corta. Comprueba tu estimación con el reloj tres días seguidos.",
-                "Elige un parque y aprende a distinguir cinco árboles por la hoja y la corteza. Haz una ficha de cada uno con una foto."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Inteligencia naturalista: leer barro, plantas, animales y clima» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Inteligencia naturalista: leer barro, plantas, animales y clima»?",
-              "options": [
-                "Clasificar es la base: si no sabes que una araña no es un insecto (tiene ocho patas y el cuerpo en dos partes), no puedes notar el detalle que cambia la historia.",
-                "El cerebro se fija en lo que aparece, no en lo que falta. Por eso casi nadie nota una ausencia: el saludo que no llegó, la foto que ya no está, la pregunta que nadie hizo.",
-                "Ceguera por atención: cuando te concentras en una cosa, dejas de ver otras que están delante de ti (el famoso experimento del gorila que cruza la cancha y nadie ve)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Lo que falta: el perro que no ladró» y de «Tu cerebro te engaña al mirar».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Inteligencia naturalista: leer barro, plantas, animales y clima».",
-              "question": "¿Cuándo se utiliza «Inteligencia naturalista: leer barro, plantas, animales y clima»?",
-              "options": [
-                "Al aire libre, en el campo o cuando una pista viene de la naturaleza (suelo, polen, huellas).",
-                "En cualquier escena: al entrar en un lugar, al conocer a alguien o al reconstruir lo que pasó.",
-                "Con notas, listas, firmas o mensajes escritos a mano cuya autoría o contexto quieras entender."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Observar con los 5 sentidos» y de «Leer notas y escritura».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Inteligencia naturalista: leer barro, plantas, animales y clima».",
-              "question": "¿Qué paso forma parte de la misión de «Inteligencia naturalista: leer barro, plantas, animales y clima»?",
-              "options": [
-                "Elige un parque y aprende a distinguir cinco árboles por la hoja y la corteza. Haz una ficha de cada uno con una foto.",
-                "Apunta en la Bitácora una conclusión a la que llegaste uniendo al menos 3 piezas, y cómo comprobaste si era cierta.",
-                "Usa el calor o la humedad (café, vaso, paraguas, chaqueta) para calcular hace cuántos minutos pasó algo."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Une las piezas sueltas: lo que está a plena vista» y de «¿Cuándo pasó? Pistas de tiempo».",
               "review": true
             }
           ],
@@ -2074,6 +2009,61 @@
               "explanation": "Lo que se usa no tiene polvo. Lo expuesto para los demás (diplomas, libros) dice cómo quiere verse; lo usado dice qué le importa hoy."
             },
             {
+              "scenario": "Visitas a un cliente en su casa. El salón está impecable, pero la mesa del comedor está llena de papeles, facturas y una calculadora.",
+              "question": "¿Qué te dice el lugar?",
+              "options": [
+                "Que ese es su sitio real de trabajo o de preocupaciones: quizá está revisando sus cuentas.",
+                "Que es una persona desordenada en todo.",
+                "Que acaba de mudarse."
+              ],
+              "correct_index": 0,
+              "explanation": "Nadie arregla cada rincón. Lo que se usa de verdad está donde hay desorden y desgaste."
+            },
+            {
+              "scenario": "En la oficina de tu nuevo jefe, su escritorio está entre la puerta y su silla, y él se sienta de cara a la entrada.",
+              "question": "¿Qué sugiere esa colocación?",
+              "options": [
+                "Que le gusta controlar quién entra y mantener una barrera: marca autoridad y distancia.",
+                "Que la oficina es pequeña.",
+                "Que es muy abierto y cercano."
+              ],
+              "correct_index": 0,
+              "explanation": "Dónde está la silla respecto a la puerta y si el escritorio hace de muro dicen quién manda y quién está alerta."
+            },
+            {
+              "scenario": "En casa de tus suegros, todas las fotos de la estantería tienen polvo menos una, que está en primera fila y sin polvo.",
+              "question": "¿Qué te dice ese detalle?",
+              "options": [
+                "Que esa foto se coge o se limpia a menudo: es importante para ellos ahora.",
+                "Que la acaban de comprar.",
+                "Nada: el polvo es aleatorio."
+              ],
+              "correct_index": 0,
+              "explanation": "Donde hay polvo nadie toca nada; lo limpio muestra lo que se usa o se mira cada día."
+            },
+            {
+              "scenario": "Entras en el piso de alquiler que vas a visitar. Huele a ambientador muy fuerte, hay una alfombra recién puesta en el centro y las ventanas están abiertas en pleno invierno.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Sospechas que intentan tapar algo (humedad, olor, una mancha) y miras bajo la alfombra y en las esquinas.",
+                "Te alegras de que esté tan limpio y firmas el contrato.",
+                "Cierras las ventanas porque hace frío."
+              ],
+              "correct_index": 0,
+              "explanation": "Un lugar miente menos que su dueño, pero a veces se «maquilla». Busca lo que no encaja con lo normal."
+            },
+            {
+              "scenario": "En la sala de descanso del trabajo, la cafetera está reluciente pero el microondas tiene restos de comida de varios días.",
+              "question": "¿Qué te dice?",
+              "options": [
+                "Que alguien se encarga de la cafetera (o se usa más y se cuida), pero nadie se responsabiliza del microondas.",
+                "Que la cafetera es nueva.",
+                "Que nadie usa el microondas."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo limpio y lo sucio muestran hábitos y responsabilidades del grupo."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Leer un lugar».",
               "question": "¿Para qué sirve «Leer un lugar»?",
               "options": [
@@ -2095,66 +2085,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Del efecto a la causa» y de «Leer las manos».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Leer un lugar» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Leer un lugar»?",
-              "options": [
-                "Donde hay polvo, nadie toca nada. Lo limpio o rayado muestra lo que se usa cada día.",
-                "En segundos cruza 3 pistas (ropa, manos, zapatos) para descartar lo que no puede ser.",
-                "Funciona porque recordamos mucho mejor lugares e imágenes que listas de palabras."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Del efecto a la causa» y de «Palacio mental: guarda lo que ves».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Leer un lugar».",
-              "question": "¿Cuándo se utiliza «Leer un lugar»?",
-              "options": [
-                "Al visitar un espacio ajeno o en videollamadas, como hipótesis respetuosa.",
-                "En un primer contacto, sumado a otras pistas y comprobándolo con preguntas.",
-                "Antes de una entrevista, reunión o negociación; nunca para engañar a nadie."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Leer la ropa» y de «Llegar preparado».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Leer un lugar».",
-              "question": "¿Qué paso forma parte de la misión de «Leer un lugar»?",
-              "options": [
-                "Al entrar, mira salidas, ventanas y asientos: ¿quién ve la puerta de frente?",
-                "Revisa si algún bolsillo pesa más o tiene la forma de llaves, móvil o libreta.",
-                "Apunta en la Bitácora una deducción que hiciste con un sentido distinto de la vista."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Leer la ropa» y de «Observar con los 5 sentidos».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Leer un lugar» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Leer un lugar»?",
-              "options": [
-                "Dónde está la silla respecto a la puerta, si el escritorio hace de muro y qué hay a mano dicen quién manda, quién está alerta y qué hábitos hay.",
-                "Las llaves cuentan una vida: cuántas hay (casa, coche, trabajo), cuál brilla más (la que más usa) y qué llaveros lleva (recuerdos, empresa, gimnasio).",
-                "Eliges un sitio que conoces muy bien (tu casa, tu camino al trabajo) y dejas cada dato en un punto concreto: la puerta, el sofá, la nevera."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Objetos personales: móvil, llaves y bolso» y de «Palacio mental: guarda lo que ves».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Leer un lugar» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Leer un lugar»?",
-              "options": [
-                "Sam Gosling, «Snoop: lo que tus cosas dicen de ti» (2008).",
-                "Charles S. Peirce (razonamiento abductivo) y Arthur Conan Doyle.",
-                "Edmond Locard (principio de intercambio) y Arthur Conan Doyle."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Del efecto a la causa» y de «¿Cuándo pasó? Pistas de tiempo».",
               "review": true
             }
           ],
@@ -2222,6 +2152,61 @@
               "explanation": "Lo que se llevaron (y lo que dejaron) dice qué buscaban. Lo que falta habla tanto como lo que hay."
             },
             {
+              "scenario": "Tu hijo adolescente siempre te cuenta cómo le ha ido el día. Hoy responde «bien» a todo y no menciona a su mejor amigo, del que siempre habla.",
+              "question": "¿Cuál es la pista más fuerte?",
+              "options": [
+                "La ausencia: que no nombre a su amigo cuando siempre lo hace. Puede haber pasado algo entre ellos.",
+                "Que diga «bien», porque significa que todo va bien.",
+                "Ninguna: los adolescentes son así."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo que falta respecto a lo normal suele ser lo importante. Para verlo, primero hay que conocer su normal."
+            },
+            {
+              "scenario": "En una reunión de equipo se habla de todos los proyectos menos del que lleva la directora, que suele presumir de él.",
+              "question": "¿Qué te dice ese hueco?",
+              "options": [
+                "Que quizá ese proyecto va mal: lo que se evita con cuidado suele ser lo importante.",
+                "Que va tan bien que no hace falta hablar de él.",
+                "Nada: no se puede hablar de todo."
+              ],
+              "correct_index": 0,
+              "explanation": "Pregunta clave: si todo fuera normal, ¿qué debería estar viendo aquí que no veo?"
+            },
+            {
+              "scenario": "Tu vecino saca la basura cada noche a las nueve. Hace tres días que no lo hace y la luz de su cocina está siempre encendida.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Notas que se ha roto su rutina y llamas a su puerta o avisas a alguien para comprobar que está bien.",
+                "No haces nada: no es asunto tuyo.",
+                "Concluyes que se ha ido de vacaciones con la luz encendida."
+              ],
+              "correct_index": 0,
+              "explanation": "Los espías buscan el cambio: una rutina que se rompe es la pista. Aquí la pista sirve para cuidar a alguien."
+            },
+            {
+              "scenario": "Recibes un correo de «tu banco» con su logo y tu nombre, pero falta la firma habitual y no menciona los últimos números de tu cuenta, como hacen siempre.",
+              "question": "¿Qué te dice lo que falta?",
+              "options": [
+                "Que puede ser un engaño: lo que siempre aparece en los correos auténticos no está.",
+                "Nada: los bancos cambian de formato a menudo.",
+                "Que es un correo urgente y por eso es más corto."
+              ],
+              "correct_index": 0,
+              "explanation": "Conocer lo normal permite notar la ausencia. Ante la duda, entra al banco por su web oficial, no desde el correo."
+            },
+            {
+              "scenario": "En un cumpleaños familiar, todos los primos están en la foto de grupo salvo uno, que suele estar siempre en el centro.",
+              "question": "¿Qué haces con esa ausencia?",
+              "options": [
+                "La notas y, en privado y con tacto, preguntas si está todo bien con él.",
+                "La comentas en voz alta en la fiesta.",
+                "No le das importancia: se habrá despistado."
+              ],
+              "correct_index": 0,
+              "explanation": "La ausencia de alguien que siempre está es una pista. Se usa con discreción."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Lo que falta: el perro que no ladró».",
               "question": "¿Para qué sirve «Lo que falta: el perro que no ladró»?",
               "options": [
@@ -2243,66 +2228,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Mira y recuerda» y de «Memoria espacial: el mapa de la escena».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Lo que falta: el perro que no ladró» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Buscar ausencias sin saber qué es lo normal: sin línea base, todo parece que falta.",
-                "En una conversación, fíjate en el tema que la persona evita o en la pregunta obvia que no hace.",
-                "Antes de entrar a una reunión, piensa qué es lo normal en ella (quién habla, quién llega primero). Después, apunta lo que no pasó."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Lo que falta: el perro que no ladró» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Lo que falta: el perro que no ladró»?",
-              "options": [
-                "El cerebro se fija en lo que aparece, no en lo que falta. Por eso casi nadie nota una ausencia: el saludo que no llegó, la foto que ya no está, la pregunta que nadie hizo.",
-                "Ceguera por atención: cuando te concentras en una cosa, dejas de ver otras que están delante de ti (el famoso experimento del gorila que cruza la cancha y nadie ve).",
-                "Los callos dicen mucho: en el dedo medio, escribe a mano; en las yemas, toca un instrumento de cuerda; en la palma, usa herramientas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Tu cerebro te engaña al mirar» y de «Leer las manos».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Lo que falta: el perro que no ladró».",
-              "question": "¿Cuándo se utiliza «Lo que falta: el perro que no ladró»?",
-              "options": [
-                "Cuando una historia «cuadra demasiado» o algo habitual no ocurre (un ruido, un mensaje, un objeto).",
-                "Al entrar en una sala, antes de una reunión o como ejercicio diario de 5 minutos con objetos de casa.",
-                "Cuando estás seguro de que «no había nada», en escenas con mucho movimiento o cuando tienes una idea fija."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Mira y recuerda» y de «Tu cerebro te engaña al mirar».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Lo que falta: el perro que no ladró».",
-              "question": "¿Qué paso forma parte de la misión de «Lo que falta: el perro que no ladró»?",
-              "options": [
-                "En un sitio que conoces bien (tu calle, tu oficina), busca hoy 2 cosas que faltan o que ya no están donde solían.",
-                "Piensa una idea que se pueda comprobar. No la des por segura hasta tener una segunda pista que apunte a lo mismo.",
-                "Cuenta en pasos la distancia de la puerta a tres puntos. Al día siguiente, dibújalo otra vez sin mirar y compara."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Leer las manos» y de «Memoria espacial: el mapa de la escena».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Lo que falta: el perro que no ladró» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Lo que falta: el perro que no ladró»?",
-              "options": [
-                "Para ver lo que falta necesitas saber qué es lo normal. Primero aprende el orden esperado (quién llega, qué se dice, qué hay en una mesa) y luego busca el hueco.",
-                "Las llaves cuentan una vida: cuántas hay (casa, coche, trabajo), cuál brilla más (la que más usa) y qué llaveros lleva (recuerdos, empresa, gimnasio).",
-                "Sherlock Holmes presume en «Estudio en escarlata» de distinguir los tipos de suelo de un vistazo y de saber, por las salpicaduras del pantalón, por qué zona de Londres ha caminado alguien."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Objetos personales: móvil, llaves y bolso» y de «Inteligencia naturalista: leer barro, plantas, animales y clima».",
               "review": true
             }
           ],
@@ -2383,6 +2308,61 @@
               "explanation": "Los restos que cambian con el tiempo (café, hielo, comida) son relojes naturales. Úsalos para ordenar lo que pasó."
             },
             {
+              "scenario": "Llegas a casa y en la encimera hay un vaso con hielo casi entero, todavía con gotas por fuera.",
+              "question": "¿Cuándo se sirvió?",
+              "options": [
+                "Hace muy poco, unos minutos: el hielo apenas se ha derretido.",
+                "Hace horas.",
+                "Ayer por la noche."
+              ],
+              "correct_index": 0,
+              "explanation": "Un vaso que suda con el hielo entero es una pista de tiempo: alguien acaba de estar ahí."
+            },
+            {
+              "scenario": "En el buzón de tu vecina se acumulan cartas y publicidad: abajo están mojadas y arrugadas, arriba secas y lisas. Llovió hace cuatro días.",
+              "question": "¿Qué te dice el orden?",
+              "options": [
+                "Que lleva al menos cuatro días sin recoger el correo: lo de abajo se mojó con la lluvia y lo de arriba llegó después.",
+                "Que lo recogió ayer.",
+                "Nada: el orden del buzón es aleatorio."
+              ],
+              "correct_index": 0,
+              "explanation": "El orden de las capas reconstruye la secuencia: lo de abajo es lo más antiguo."
+            },
+            {
+              "scenario": "En la mesa de un compañero hay un bocadillo a medio comer, todavía blando, y su ordenador con la pantalla apagada.",
+              "question": "¿Qué sugiere?",
+              "options": [
+                "Que se levantó con prisa hace poco: dejó la comida a medias y el ordenador se apagó solo por inactividad.",
+                "Que se ha ido a casa hace horas.",
+                "Que no le gusta el bocadillo."
+              ],
+              "correct_index": 0,
+              "explanation": "La comida aún blanda marca un tiempo corto; la pantalla apagada, que han pasado al menos unos minutos."
+            },
+            {
+              "scenario": "Una nota en la nevera está escrita con tinta que se emborrona al tocarla, y debajo hay otra nota con el papel amarillento.",
+              "question": "¿Qué notas son más recientes?",
+              "options": [
+                "La de tinta fresca es muy reciente; la amarillenta lleva ahí semanas o meses.",
+                "Las dos son de hoy.",
+                "La amarillenta es la más nueva."
+              ],
+              "correct_index": 0,
+              "explanation": "Tinta fresca y papel envejecido son relojes naturales."
+            },
+            {
+              "scenario": "Aparcas junto al coche de tu compañero. El parabrisas tiene escarcha, pero el capó está limpio de escarcha y templado.",
+              "question": "¿Qué te dice?",
+              "options": [
+                "Que el motor estuvo en marcha hace poco: llegó hace un rato, aunque el cristal ya ha vuelto a enfriarse.",
+                "Que el coche lleva toda la noche aparcado.",
+                "Que el capó es de otro material."
+              ],
+              "correct_index": 0,
+              "explanation": "Un capó templado sin escarcha marca un uso reciente: es una pista de tiempo por tacto y vista."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «¿Cuándo pasó? Pistas de tiempo».",
               "question": "¿Para qué sirve «¿Cuándo pasó? Pistas de tiempo»?",
               "options": [
@@ -2404,66 +2384,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Llegar preparado» y de «Del efecto a la causa».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «¿Cuándo pasó? Pistas de tiempo» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «¿Cuándo pasó? Pistas de tiempo»?",
-              "options": [
-                "Hay pistas de tiempo: un vaso que suda, un café tibio, una suela húmeda, tinta fresca o el papel que quedó encima del montón.",
-                "Se entrena como un músculo. Los taxistas de Londres estudian durante años miles de calles para el examen «The Knowledge».",
-                "Los callos dicen mucho: en el dedo medio, escribe a mano; en las yemas, toca un instrumento de cuerda; en la palma, usa herramientas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Memoria espacial: el mapa de la escena» y de «Leer las manos».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «¿Cuándo pasó? Pistas de tiempo».",
-              "question": "¿Cuándo se utiliza «¿Cuándo pasó? Pistas de tiempo»?",
-              "options": [
-                "Al llegar a un sitio después de un hecho o para comprobar si un relato encaja en el tiempo.",
-                "Cada vez que quieras deducir algo: si solo tienes una pista, todavía no tienes conclusión.",
-                "En cualquier escena: al entrar en un lugar, al conocer a alguien o al reconstruir lo que pasó."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Pequeñas pistas que se suman» y de «Observar con los 5 sentidos».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «¿Cuándo pasó? Pistas de tiempo».",
-              "question": "¿Qué paso forma parte de la misión de «¿Cuándo pasó? Pistas de tiempo»?",
-              "options": [
-                "Ordena las pistas por capas: qué quedó encima de qué.",
-                "Durante la charla, fíjate hacia dónde apuntan sus pies.",
-                "Piensa 3 causas que podrían producir exactamente eso."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Zapatos y postura» y de «Del efecto a la causa».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «¿Cuándo pasó? Pistas de tiempo» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «¿Cuándo pasó? Pistas de tiempo»?",
-              "options": [
-                "En un llavero, la llave más brillante es la que se usa cada día.",
-                "Cuando descartas lo imposible, lo que queda gana fuerza, aunque parezca raro.",
-                "Un dato previo real más lo que observas en persona te da mucha más precisión."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Del efecto a la causa» y de «Llegar preparado».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «¿Cuándo pasó? Pistas de tiempo» en su fuente original.",
-              "question": "¿De quién o de dónde viene «¿Cuándo pasó? Pistas de tiempo»?",
-              "options": [
-                "Edmond Locard (principio de intercambio) y Arthur Conan Doyle.",
-                "Sam Gosling, «Snoop: lo que tus cosas dicen de ti» (2008).",
-                "Ray Hyman (1977) e Ian Rowland, estudiosos de la lectura en frío y en caliente."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Leer un lugar» y de «Llegar preparado».",
               "review": true
             }
           ],
@@ -2539,6 +2459,61 @@
               "explanation": "La escritura da datos físicos (espacio, presión, prisa), no rasgos de personalidad mágicos."
             },
             {
+              "scenario": "Un amigo te enseña un análisis grafológico que dice que es «muy creativo y algo inseguro» por su letra inclinada.",
+              "question": "¿Qué le dices?",
+              "options": [
+                "Que la grafología no tiene base científica: la letra sí da datos como la mano o la prisa, pero no la personalidad.",
+                "Que es muy preciso y debería hacer caso.",
+                "Que la letra inclinada significa que miente."
+              ],
+              "correct_index": 0,
+              "explanation": "La letra no revela la personalidad (eso es un mito), pero sí datos reales y medibles."
+            },
+            {
+              "scenario": "En un parte de un accidente, la firma está trazada con mucha presión: casi rompe el papel y se nota por detrás.",
+              "question": "¿Qué dato objetivo te da?",
+              "options": [
+                "Que se firmó con mucha fuerza, quizá con tensión o enfado en ese momento.",
+                "Que la persona es violenta.",
+                "Que la firma es falsa."
+              ],
+              "correct_index": 0,
+              "explanation": "La presión es un dato real del momento de escribir. No es un retrato del carácter."
+            },
+            {
+              "scenario": "En un documento ves que una cifra está escrita con otro bolígrafo y con letra más pequeña que el resto.",
+              "question": "¿Qué es lo más probable?",
+              "options": [
+                "Que se añadió o corrigió más tarde: conviene preguntar quién y cuándo la cambió.",
+                "Que el bolígrafo se quedó sin tinta a mitad.",
+                "Nada importante."
+              ],
+              "correct_index": 0,
+              "explanation": "Las notas con otro bolígrafo muestran que alguien volvió al papel más tarde. En documentos importantes, eso importa."
+            },
+            {
+              "scenario": "Recibes una tarjeta de felicitación escrita a mano: las primeras líneas son cuidadas y las últimas, cada vez más rápidas y torcidas.",
+              "question": "¿Qué te dice?",
+              "options": [
+                "Que se escribió con prisa al final, quizá en el último momento.",
+                "Que la escribieron dos personas.",
+                "Que la persona está enfadada contigo."
+              ],
+              "correct_index": 0,
+              "explanation": "El cambio de letra dentro del mismo texto cuenta la prisa con la que se terminó."
+            },
+            {
+              "scenario": "En la pizarra de la oficina hay un mensaje con la tinta corrida hacia la derecha en cada línea.",
+              "question": "¿Qué hipótesis tiene más sentido?",
+              "options": [
+                "Que lo escribió una persona zurda, que arrastra la mano sobre lo recién escrito.",
+                "Que lo escribió alguien muy rápido y diestro.",
+                "Que el rotulador era de mala calidad."
+              ],
+              "correct_index": 0,
+              "explanation": "La tinta corrida hacia un lado suele ser de alguien zurdo. Combínalo con otras pistas para saber quién fue."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Leer notas y escritura».",
               "question": "¿Para qué sirve «Leer notas y escritura»?",
               "options": [
@@ -2560,66 +2535,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Tu cerebro te engaña al mirar» y de «Palacio mental: guarda lo que ves».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Leer notas y escritura» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Leer notas y escritura»?",
-              "options": [
-                "Las notas al margen con otro bolígrafo muestran que la persona volvió a revisar el papel más tarde.",
-                "Un bolsillo siempre deformado del mismo lado dice qué lleva a diario y con qué mano lo saca.",
-                "El olfato da pistas rápidas: tabaco, gasolina, hospital, cocina, perfume caro o barato, humedad de un sótano."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Leer la ropa» y de «Observar con los 5 sentidos».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Leer notas y escritura».",
-              "question": "¿Cuándo se utiliza «Leer notas y escritura»?",
-              "options": [
-                "Con notas, listas, firmas o mensajes escritos a mano cuya autoría o contexto quieras entender.",
-                "Al entrar en un sitio que tendrás que recordar o comparar después: casa, oficina, coche, escena.",
-                "Al entrar en una sala, antes de una reunión o como ejercicio diario de 5 minutos con objetos de casa."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Memoria espacial: el mapa de la escena» y de «Mira y recuerda».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Leer notas y escritura».",
-              "question": "¿Qué paso forma parte de la misión de «Leer notas y escritura»?",
-              "options": [
-                "Mira si quedó marcada la hoja de debajo de una página arrancada.",
-                "Fíjate en el desgaste: ¿dónde está rayado, brillante o deformado?",
-                "Separa lo que VES (un hecho) de lo que PIENSAS (tu explicación)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Objetos personales: móvil, llaves y bolso» y de «Pequeñas pistas que se suman».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Leer notas y escritura» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Leer notas y escritura»?",
-              "options": [
-                "La tinta corrida hacia un lado suele ser de alguien zurdo que arrastra la mano sobre lo recién escrito.",
-                "El cinturón habla del peso: si un agujero está gastado pero ya no lo usa, cambió de talla hace poco.",
-                "Hacia donde apuntan los pies es hacia donde quiere ir su atención: la salida o la persona que le interesa."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Piel, pelo y porte» y de «Zapatos y postura».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Leer notas y escritura» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Leer notas y escritura»?",
-              "options": [
-                "Albert S. Osborn, «Questioned Documents» (1910); la grafología no tiene validez científica (Dean, 1992).",
-                "Rudyard Kipling, «Kim» (1901); lo adoptaron los scouts y el entrenamiento militar de observación.",
-                "Arthur Conan Doyle (Sherlock Holmes) y el entrenamiento de observación de los servicios de inteligencia."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Mira y recuerda» y de «Leer la ropa».",
               "review": true
             }
           ],
@@ -2684,6 +2599,61 @@
               "explanation": "Razonar del efecto a la causa: buscas la explicación que da cuenta de TODOS los efectos, no solo de uno."
             },
             {
+              "scenario": "Tu compañera llega con el pelo mojado, una bolsa de deporte y huele a cloro.",
+              "question": "¿Cuál es la causa más probable?",
+              "options": [
+                "Que viene de nadar en una piscina.",
+                "Que le ha pillado la lluvia.",
+                "Que se ha duchado en casa con prisa."
+              ],
+              "correct_index": 0,
+              "explanation": "Del efecto a la causa: el cloro y la bolsa descartan la lluvia y la ducha de casa. Lo que queda gana fuerza."
+            },
+            {
+              "scenario": "El coche no arranca. Las luces del salpicadero se encienden débiles y el motor hace «clic clic».",
+              "question": "¿Qué razonamiento hacia atrás es el mejor?",
+              "options": [
+                "Que la batería tiene poca carga: el motor de arranque no recibe suficiente corriente.",
+                "Que no tiene gasolina.",
+                "Que el motor está roto."
+              ],
+              "correct_index": 0,
+              "explanation": "Parte de lo que ves (luces débiles, clic) y busca la causa más probable. Sin gasolina, las luces irían bien."
+            },
+            {
+              "scenario": "Un hombre en el aeropuerto lleva ropa de invierno, una gorra de un equipo de béisbol de Toronto y una etiqueta de equipaje con el código YYZ.",
+              "question": "¿De dónde viene probablemente?",
+              "options": [
+                "De Toronto: la etiqueta YYZ es su aeropuerto, y la ropa y la gorra encajan.",
+                "De una playa del Caribe.",
+                "No se puede saber nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Tres pistas independientes que apuntan a lo mismo dan una conclusión con fuerza."
+            },
+            {
+              "scenario": "Tu planta tiene las hojas amarillas y blandas y la tierra siempre está húmeda.",
+              "question": "¿Cuál es la causa más probable?",
+              "options": [
+                "Exceso de riego: las raíces no respiran.",
+                "Falta de agua.",
+                "Demasiado sol."
+              ],
+              "correct_index": 0,
+              "explanation": "Hojas amarillas pueden tener varias causas, pero la tierra siempre húmeda descarta la sequía y apunta al exceso de agua."
+            },
+            {
+              "scenario": "Una vecina sale cada mañana a las 7 con ropa de hospital y vuelve a las 3; hoy sale a las 9 de la noche con la misma ropa.",
+              "question": "¿Qué explicación encaja mejor?",
+              "options": [
+                "Que hoy le ha tocado turno de noche.",
+                "Que ha dejado su trabajo.",
+                "Que se ha equivocado de hora."
+              ],
+              "correct_index": 0,
+              "explanation": "Cuando descartas lo improbable, lo que queda gana fuerza: la ropa de trabajo con otro horario apunta a un cambio de turno."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Del efecto a la causa».",
               "question": "¿Para qué sirve «Del efecto a la causa»?",
               "options": [
@@ -2705,66 +2675,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Leer un lugar» y de «Pequeñas pistas que se suman».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Del efecto a la causa» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Del efecto a la causa»?",
-              "options": [
-                "En segundos cruza 3 pistas (ropa, manos, zapatos) para descartar lo que no puede ser.",
-                "Donde hay polvo, nadie toca nada. Lo limpio o rayado muestra lo que se usa cada día.",
-                "Un bolsillo siempre deformado del mismo lado dice qué lleva a diario y con qué mano lo saca."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Leer un lugar» y de «Leer la ropa».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Del efecto a la causa».",
-              "question": "¿Cuándo se utiliza «Del efecto a la causa»?",
-              "options": [
-                "Ante cualquier pista o situación extraña antes de sacar una conclusión.",
-                "Al visitar un espacio ajeno o en videollamadas, como hipótesis respetuosa.",
-                "Cuando alguien deja sus cosas a la vista: mesa, barra, mostrador, reunión."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Leer un lugar» y de «Objetos personales: móvil, llaves y bolso».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Del efecto a la causa».",
-              "question": "¿Qué paso forma parte de la misión de «Del efecto a la causa»?",
-              "options": [
-                "Elige un detalle concreto: una mancha, un rasguño, un desgaste o una postura.",
-                "Forma una idea y busca una pista en otra zona (ropa, manos) que la confirme.",
-                "Tápalos y escribe todos los que recuerdes, con su color y su posición."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Objetos personales: móvil, llaves y bolso» y de «Mira y recuerda».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Del efecto a la causa» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Del efecto a la causa»?",
-              "options": [
-                "Cuando descartas lo imposible, lo que queda gana fuerza, aunque parezca raro.",
-                "Un dato previo real más lo que observas en persona te da mucha más precisión.",
-                "Ropa nueva con el cuello mal doblado o un botón suelto sugiere que hoy salió con prisa."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Llegar preparado» y de «Leer la ropa».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Del efecto a la causa» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Del efecto a la causa»?",
-              "options": [
-                "Charles S. Peirce (razonamiento abductivo) y Arthur Conan Doyle.",
-                "Sam Gosling, «Snoop: lo que tus cosas dicen de ti» (2008).",
-                "Ray Hyman (1977) e Ian Rowland, estudiosos de la lectura en frío y en caliente."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Leer un lugar» y de «Llegar preparado».",
               "review": true
             }
           ],
@@ -2829,6 +2739,61 @@
               "explanation": "Llegar preparado es profesional. Fingir que es un poder de lectura es engañar y destruye la confianza si se descubre."
             },
             {
+              "scenario": "Vas a una entrevista de trabajo mañana.",
+              "question": "¿Cómo te preparas con ética?",
+              "options": [
+                "Lees la web de la empresa, sus noticias y el perfil profesional público de quien te entrevista.",
+                "Buscas fotos personales de la entrevistadora y de su familia.",
+                "Pides a un conocido que trabaja allí que te pase documentos internos."
+              ],
+              "correct_index": 0,
+              "explanation": "Prepararse con ética es usar información pública y profesional. Lo privado o confidencial queda fuera."
+            },
+            {
+              "scenario": "Has leído que tu nuevo cliente acaba de ganar un premio. En la reunión, lo ves sonriente y relajado.",
+              "question": "¿Cómo lo usas?",
+              "options": [
+                "Le felicitas con naturalidad por el premio y dejas que te cuente: un dato previo más lo que ves, sin exagerar.",
+                "Finges adivinar que «le ha pasado algo muy bueno» para impresionarle.",
+                "No lo mencionas nunca para que no sepa que te informaste."
+              ],
+              "correct_index": 0,
+              "explanation": "Un dato previo real, usado con honestidad, crea conexión. Fingir que lo adivinas es manipular."
+            },
+            {
+              "scenario": "Un «vidente» acierta que tu abuelo se llamaba Manuel y que tenía un perro. Luego descubres que esos datos están en tus redes sociales.",
+              "question": "¿Qué técnica usó?",
+              "options": [
+                "Lectura previa sin ética: buscó tus datos públicos y los presentó como poderes.",
+                "Lectura en frío pura: lo dedujo de tus gestos.",
+                "Tiene un don real."
+              ],
+              "correct_index": 0,
+              "explanation": "Informarse antes no es malo; presentarlo como «adivinación» para engañar sí lo es."
+            },
+            {
+              "scenario": "Antes de una reunión con un posible socio, encuentras su dirección de casa en un registro público.",
+              "question": "¿Qué haces con ese dato?",
+              "options": [
+                "No lo usas: no tiene que ver con la reunión y nombrarlo resultaría invasivo.",
+                "Se lo mencionas para demostrar lo bien preparado que vienes.",
+                "Pasas por delante de su casa para conocerle mejor."
+              ],
+              "correct_index": 0,
+              "explanation": "La preparación ética se queda en lo útil y profesional. Que algo sea público no significa que sea apropiado usarlo."
+            },
+            {
+              "scenario": "Vas a dar una charla y sabes, por el programa, que asistirán sobre todo profesores jubilados.",
+              "question": "¿Cómo combinas ese dato con lo que observes?",
+              "options": [
+                "Preparas ejemplos para ese público y, al llegar, ajustas según sus caras y reacciones.",
+                "Das la charla que tenías preparada sin cambiar nada.",
+                "Ignoras lo que veas en la sala porque ya sabes quién es el público."
+              ],
+              "correct_index": 0,
+              "explanation": "El profesional llega preparado y luego afina en vivo. Contexto previo más observación da mucha más precisión."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Llegar preparado».",
               "question": "¿Para qué sirve «Llegar preparado»?",
               "options": [
@@ -2850,66 +2815,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «¿Cuándo pasó? Pistas de tiempo» y de «Del efecto a la causa».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Llegar preparado» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Llegar preparado»?",
-              "options": [
-                "Prepararse con ética es mirar información pública: su trabajo, lo que publicó, el plan del evento, quién estará.",
-                "Observar no es un don, es una habilidad con 3 partes: fijarte a propósito, entender lo que ves y recordarlo después.",
-                "Si un tacón está más gastado que el otro, la persona pisa de forma desigual, tuvo una lesión o siempre va con prisa."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Mira y recuerda» y de «Zapatos y postura».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Llegar preparado».",
-              "question": "¿Cuándo se utiliza «Llegar preparado»?",
-              "options": [
-                "Antes de una entrevista, reunión o negociación; nunca para engañar a nadie.",
-                "Al visitar un espacio ajeno o en videollamadas, como hipótesis respetuosa.",
-                "Cuando la ves caminar o esperar, y para completar otras pistas de ropa y manos."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Leer un lugar» y de «Zapatos y postura».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Llegar preparado».",
-              "question": "¿Qué paso forma parte de la misión de «Llegar preparado»?",
-              "options": [
-                "Antes de una reunión importante, busca 3 datos públicos útiles: un proyecto reciente, sus intereses, el lugar.",
-                "Compara ropa y zapatos. Si la ropa es cara y los zapatos están descuidados, los zapatos suelen decir la verdad.",
-                "Mira si los objetos encajan entre sí (móvil caro con funda rota, llavero de gimnasio y zapatillas deportivas)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Zapatos y postura» y de «Objetos personales: móvil, llaves y bolso».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Llegar preparado» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Llegar preparado»?",
-              "options": [
-                "Un dato previo real más lo que observas en persona te da mucha más precisión.",
-                "Cuando descartas lo imposible, lo que queda gana fuerza, aunque parezca raro.",
-                "En un llavero, la llave más brillante es la que se usa cada día."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Del efecto a la causa» y de «¿Cuándo pasó? Pistas de tiempo».",
-              "review": true
-            },
-            {
-              "scenario": "Quieres leer más sobre «Llegar preparado» en su fuente original.",
-              "question": "¿De quién o de dónde viene «Llegar preparado»?",
-              "options": [
-                "Ray Hyman (1977) e Ian Rowland, estudiosos de la lectura en frío y en caliente.",
-                "Arthur Conan Doyle y la tradición de la medicina de observación de Joseph Bell.",
-                "Arthur Conan Doyle y el doctor Joseph Bell, el cirujano que inspiró a Sherlock Holmes."
-              ],
-              "correct_index": 0,
-              "explanation": "Es su autor o fuente principal. Las otras opciones son de «Piel, pelo y porte» y de «Leer las manos».",
               "review": true
             }
           ],
