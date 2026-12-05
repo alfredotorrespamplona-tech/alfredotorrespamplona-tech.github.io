@@ -72,7 +72,6 @@ const DEFAULT = {
     voiceURI: '',
     voiceEngine: 'phone',    // 'phone' (voz del sistema, inmediata) o 'natural' (Kokoro, más bonita pero lenta)
     naturalVoice: '',        // '' = la de cada personaje
-    autoListen: false,       // manos libres (LiveMode): escucha sola y envía tras una pausa
     teacher: true,           // v80: 🎓 profesor en español en las charlas
     teacherLang: 'auto',     // v82: idioma del profesor: auto (según nivel) · es · mix · en
     whisperLive: true,       // v81: con Whisper, ver su texto mientras habla (gasta un poco más de Groq)

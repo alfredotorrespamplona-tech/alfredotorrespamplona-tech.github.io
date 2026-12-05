@@ -991,7 +991,6 @@ function settings({ back = home } = {}) {
           st.settings.model = model.value.trim() || 'deepseek-flash';
           st.settings.baseUrl = baseUrl.value.trim() || 'https://api.deepseek.com';
           saveVoice(st);
-          st.settings.autoListen = false;
           st.settings.sendPauseMs = +pauseSel.value;
           st.settings.haptics = haptics.checked;
           st.settings.whisper = whisper.checked;

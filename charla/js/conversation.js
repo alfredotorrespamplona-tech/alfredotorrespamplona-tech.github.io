@@ -21,13 +21,12 @@ import * as PR from './profesor.js';
 // Si se queda callado, el personaje retoma (una vez por turno; después solo se marca «¡Su turno!»).
 const NUDGES = ["Take your time. I'm listening!", 'No rush. What do you think?', 'Are you still there? Your turn!', "Go ahead, I'm all ears."];
 export const NUDGE_MS = 25000;
-export const COMMIT_MS = 2500;   // manos libres: pausa antes de enviar lo dicho (se puede cancelar)
 const WAIT_MS = 90000;           // «necesito un momento»: el personaje espera sin apurar
 const WAIT_LINES = ['Sure, take your time.', "No problem, I'll wait.", 'Of course. Take a moment.'];
-// Grabación: máximo 45 s; en los últimos 10 avisa, y al final envía lo que alcanzó a decir.
-export const MAX_RECORD_MS = 10 * 60000;   // v78: libre (10 min es solo un tope por si se queda pegado)
+// Grabación libre: 10 min es solo un tope por si el botón se queda pegado (en los últimos 30 s avisa).
+export const MAX_RECORD_MS = 10 * 60000;   // v78
 export const TAP_MS = 350;                  // v76: menos que esto es un toque (no mantener presionado)
-export const NO_AUTO_SEND_MS = 10 * 60000;  // v76: sin manos libres, una pausa no envía (se envía al soltar)
+export const NO_AUTO_SEND_MS = 10 * 60000;  // v76: una pausa no envía (se envía al soltar)
 export const RECORD_WARN_MS = 30000;
 
 const NOT_HEARD = ["Sorry, I didn't catch that. Could you say it again?", 'Hmm, what was that?', 'Sorry, can you repeat that?', "I didn't quite hear you. One more time?"];
@@ -68,8 +67,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   }
   const system = P.characterSystem({ character, place, mission, rankId: s.rank, rel, learnerName: s.name,
     learner: { interests: s.interests, ageGroup: s.ageGroup, motivation: s.motivation, gender: s.gender }, comedy: !!s.settings.comedy });
-  // v78: sin manos libres (el usuario lo pidió): el micrófono nunca se abre ni envía solo. Mantener presionado y soltar.
-  const handsFree = () => false;
+  // v78/v84: no hay manos libres (el usuario lo pidió): el micrófono nunca se abre ni envía solo. Mantener presionado y soltar.
   const listener = new Listener();
   let busy = false;
   let suggestionTimer = null;
@@ -538,7 +536,6 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     if (Date.now() < waitUntil) { setStatus('⏳ Tómese su tiempo. Mantenga presionado 🎤 cuando esté listo.'); armNudge(); return; }
     if (!session.turns.length && tutorial.needed('conv')) { await tutorial.tour('conv', tourSteps(bubble)); if (!alive) return; }
     armNudge();
-    if (handsFree() && canListen && !document.hidden) toggleMic();
   }
 
   // Tutorial de la primera charla: qué hace cada botón.
@@ -772,7 +769,6 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     if (e.button > 0) return;
     e.preventDefault();
     lastPointerAt = Date.now();
-    if (handsFree()) { toggleMic(); return; }
     try { micBtn.setPointerCapture(e.pointerId); } catch {}
     if (listener.active) { holdAt = 0; listener.stop(); return; }   // estaba abierto por un toque: enviar
     holdAt = Date.now();
@@ -809,18 +805,8 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     buzz('tap');
     const leftBefore = leftCount;
     try {
-      // Manos libres: después de hablar hay una pausa corta para cancelar, seguir hablando o enviar ya.
-      let text = '', durationMs = 0, cancelled = false;
-      for (;;) {
-        const r = await listenOnce(text, { hold });
-        text = [text, r.text].filter(Boolean).join(' ').trim();
-        durationMs += r.durationMs;
-        if (!alive || !handsFree() || !text) break;
-        const choice = await commitDelay(text);
-        if (choice === 'more') continue;
-        cancelled = choice === 'cancel';
-        break;
-      }
+      const r = await listenOnce({ hold });
+      const text = String(r.text || '').trim(), durationMs = r.durationMs;
       if (!alive) return;
       // No dijo nada: el personaje no lo apura con «no le entendí»; el micrófono queda listo para cuando quiera.
       if (!text && leftCount === leftBefore) {
@@ -834,7 +820,6 @@ export function startConversation({ place, character, mission, onFinish, onExit,
       }
       // Salió de la app mientras grababa: no se envía un pedazo; se sigue cuando vuelva.
       if (leftCount !== leftBefore) { setStatus('🎤 Se pausó el micrófono al salir. Tóquelo para seguir.'); return; }
-      if (cancelled) { setStatus('Cancelado. Mantenga presionado 🎤 cuando quiera hablar.'); return; }
       const usedSuggestion = !!pendingSuggestion && similarity(text, pendingSuggestion) > 0.6;
       pendingSuggestion = null;
       await learnerTurn(text, { durationMs, usedSuggestion });
@@ -845,7 +830,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   }
 
   // Una grabación (hasta que se calla o llega al máximo), con el texto que se va reconociendo.
-  async function listenOnce(before = '', { hold = false } = {}) {
+  async function listenOnce({ hold = false } = {}) {
     const startedAt = Date.now();
     // Aviso de que la grabación está por terminar; al final se envía lo que alcanzó a decir.
     const recWatch = setInterval(() => {
@@ -858,12 +843,12 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     interim.classList.remove('hidden');
     let LISTENING = hold ? 'Escuchando… hable y suelte el botón para enviar' : 'Escuchando… tómese su tiempo (toque el micrófono para enviar)';
     let heard = '';
-    setInterimHint = t => { LISTENING = t; if (!heard) interim.textContent = before || LISTENING; };
-    interim.textContent = before || LISTENING;
-    // Sin manos libres no se corta por una pausa: usted decide cuándo enviar (soltando o tocando el micrófono).
-    const manual = handsFree() ? {} : { pauseMs: NO_AUTO_SEND_MS, firstWordMs: NO_AUTO_SEND_MS };
+    setInterimHint = t => { LISTENING = t; if (!heard) interim.textContent = LISTENING; };
+    interim.textContent = LISTENING;
+    // Una pausa no corta: usted decide cuándo enviar (soltando o tocando el micrófono).
+    const manual = { pauseMs: NO_AUTO_SEND_MS, firstWordMs: NO_AUTO_SEND_MS };
     try {
-      return await listener.start({ lang: store.get().settings.targetLang, ...manual, maxMs: MAX_RECORD_MS, hold, live: store.get().settings.whisperLive !== false, onInterim: t => { heard = t; interim.textContent = [before, t].filter(Boolean).join(' ') || LISTENING; } });
+      return await listener.start({ lang: store.get().settings.targetLang, ...manual, maxMs: MAX_RECORD_MS, hold, live: store.get().settings.whisperLive !== false, onInterim: t => { heard = t; interim.textContent = t || LISTENING; } });
     } finally {
       clearInterval(recWatch);
       setInterimHint = () => {};
@@ -872,22 +857,6 @@ export function startConversation({ place, character, mission, onFinish, onExit,
       avatar.setListening(false);
       interim.classList.add('hidden');
     }
-  }
-
-  // LiveModeCommitDelay: muestra lo que entendió y lo envía solo después de una pausa corta.
-  function commitDelay(text) {
-    return new Promise(resolve => {
-      const done = v => { clearTimeout(t); box.remove(); resolve(v); };
-      const box = h('div.commit', { role: 'status' },
-        h('div.commit-text', {}, text),
-        h('div.commit-bar', { style: { animationDuration: COMMIT_MS + 'ms' } }),
-        h('div.row', {},
-          h('button.tiny', { onclick: () => done('cancel') }, '✕ Cancelar'),
-          h('button.tiny', { onclick: () => done('more') }, '🎤 Seguir hablando'),
-          h('button.tiny.primary', { onclick: () => done('send') }, 'Enviar ya')));
-      interim.after(box);
-      const t = setTimeout(() => done(alive ? 'send' : 'cancel'), COMMIT_MS);
-    });
   }
 
   function toggleKeyboard(force) {

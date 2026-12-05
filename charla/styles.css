@@ -609,12 +609,6 @@ button.round.pulse { background: var(--brand-50); border-color: var(--brand); co
 label > select, label > input, label > textarea { font-weight: 400; }
 .segmented { width: fit-content; max-width: 100%; }
 
-/* Manos libres: pausa antes de enviar */
-.live-toggle.on { color: var(--brand); background: color-mix(in srgb, var(--brand) 14%, transparent); }
-.commit { border: 1px solid var(--line, #8884); border-radius: 14px; padding: 8px 10px; margin: 6px 0; }
-.commit-text { font-weight: 600; margin-bottom: 6px; }
-.commit-bar { height: 4px; border-radius: 4px; background: var(--brand); transform-origin: left; animation: commit-shrink linear forwards; margin-bottom: 8px; }
-@keyframes commit-shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 .word-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
 .word-chips .chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line, #8884); }
 
