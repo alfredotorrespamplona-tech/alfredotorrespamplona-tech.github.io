@@ -20288,15 +20288,15 @@
               "explanation": "Cialdini: devuelve favores con favores, no trucos con obediencia."
             },
             {
-              "scenario": "Quieres tener el sábado libre para irte todo el día con tus amigos, pero a tu pareja no le gusta que te desaparezcas el fin de semana entero.",
+              "scenario": "Tus amigos organizan un viaje de jueves a domingo. Te encantaría ir, pero sabes que a tu pareja no le gusta que desaparezcas todo el fin de semana.",
               "question": "¿Qué respuesta aplica bien «Cialdini I: reciprocidad y concesiones»?",
               "options": [
-                "Amor, mis amigos me invitaron a un viaje de jueves a domingo fuera de la ciudad. Sé que es mucho tiempo, así que les diré que no. Pero, ¿estaría bien si al menos me voy con ellos solo este sábado desde la mañana hasta la noche?",
-                "Me voy a ir todo el sábado con mis amigos, ya lo decidí.",
-                "¿Me dejas ir el sábado con mis amigos todo el día?"
+                "Amor, los chicos van de jueves a domingo y me encantaría ir, pero sé que es mucho. ¿Qué te parece si voy solo el sábado y el domingo lo pasamos juntos haciendo lo que tú elijas?",
+                "Me invento que me invitaron a un viaje de 4 días, para que «solo el sábado» parezca poco.",
+                "Me voy los cuatro días, ya lo decidí."
               ],
               "correct_index": 0,
-              "explanation": "Pedir el viaje de 4 días fue el señuelo brutal. Al «sacrificarte» y renunciar al viaje largo, pedir «solo el sábado» parece una concesión tan razonable que tu pareja te la aprobará casi como un alivio."
+              "explanation": "Concesión recíproca honesta: la petición grande es real (el viaje existe) y renuncias a ella de verdad, además de ofrecer algo a cambio. Si la petición grande es inventada, es una trampa; si tu pareja la descubre, todas tus concesiones futuras parecerán teatro."
             },
             {
               "scenario": "Quieres pedir un aumento de sueldo del 10%. Si pides el 10% directo, el jefe lo negociará al 5%.",
@@ -20310,37 +20310,37 @@
               "explanation": "Si inicias en 10%, el 10% es el techo. Al iniciar en 30% (y aceptar la retirada), el 10% se convierte en el «consuelo barato» que el jefe estará feliz de otorgarte para no perderte."
             },
             {
-              "scenario": "Quieres que tu hijo adolescente limpie el garaje completo, pero es una tarea odiosa de 3 horas.",
+              "scenario": "Este fin de semana hay que hacer garaje, jardín y ventanas. Quieres que tu hijo adolescente se encargue del garaje, una tarea odiosa.",
               "question": "¿Qué respuesta aplica bien «Cialdini I: reciprocidad y concesiones»?",
               "options": [
-                "Hijo, este fin de semana necesitamos repintar las paredes de toda la casa y arreglar el techo, me vas a ayudar todo el sábado. [El hijo protesta desesperado]. Está bien, entiendo que querías descansar. Hagamos algo: tú solo encárgate de limpiar el garaje en un par de horas hoy, y yo hago todo lo demás el fin de semana.",
-                "Hijo, te toca limpiar todo el garaje, baja y empieza ya.",
-                "Si limpias el garaje te doy dinero para que salgas."
+                "Hijo, este finde toca garaje, jardín y ventanas. Si tú te encargas del garaje hoy en un par de horas, yo me ocupo de lo demás y tienes el sábado libre. ¿Trato?",
+                "Le anuncio que hay que repintar toda la casa (aunque no es verdad) y, cuando proteste, le «rebajo» la tarea a solo el garaje.",
+                "Hijo, te toca limpiar todo el garaje, baja y empieza ya."
               ],
               "correct_index": 0,
-              "explanation": "La amenaza de «pintar toda la casa» hizo que limpiar el garaje pasara de ser un castigo a ser la ruta de escape deseada. El adolescente limpiará el garaje casi con gratitud."
+              "explanation": "La concesión es real: le quitas trabajo que existe de verdad y le das algo a cambio (el sábado libre). Inventar una tarea enorme para que la real parezca pequeña funciona una vez; cuando lo descubra, desconfiará de cada encargo que le pidas."
             },
             {
-              "scenario": "Estás recolectando firmas en tu vecindario para un proyecto. Necesitas que un vecino firme tu papel, pero la gente es apática.",
+              "scenario": "Tu asociación de vecinos organiza brigadas de limpieza los domingos en el parque y, además, recoge firmas para pedir barredoras a la alcaldía.",
               "question": "¿Qué respuesta aplica bien «Cialdini I: reciprocidad y concesiones»?",
               "options": [
-                "Buenas tardes, vecino. Estamos organizando brigadas de limpieza de 5 horas todos los domingos para el parque, ¿quiere anotarse? [El vecino dice que no tiene tiempo]. Lo comprendo perfectamente. ¿Al menos nos regalaría una simple firma en este papel para que la alcaldía nos mande barredoras?",
-                "Por favor, ¿me firma esta petición para mejorar la calle?",
-                "Firme aquí para que el gobierno limpie el parque, no le toma nada de tiempo."
+                "Buenas tardes, vecino. Hacemos brigadas de limpieza los domingos en el parque, ¿le gustaría unirse? [No tiene tiempo]. Lo entiendo. Si no puede venir, también nos ayuda mucho con su firma para pedir barredoras.",
+                "Le pido 5 horas cada domingo en una brigada que no existe, sabiendo que dirá que no, para que la firma le parezca poco.",
+                "Firme aquí, que no le toma nada de tiempo."
               ],
               "correct_index": 0,
-              "explanation": "Al negarse a donar 5 horas físicas (que es lo que tú sabías que harían), su cerebro siente que «te debe» algo por no ayudar a la comunidad. Te dará la firma en un segundo."
+              "explanation": "Puerta en la cara honesta: las dos peticiones son reales y le das una forma más pequeña de ayudar. Funciona porque una negativa seguida de una concesión invita a corresponder. Si la petición grande es falsa, es manipulación, y en un barrio se sabe rápido."
             },
             {
               "scenario": "Eres diseñador freelance. Quieres que el cliente te pague un adelanto del 50%, pero es tacaño.",
               "question": "¿Qué respuesta aplica bien «Cialdini I: reciprocidad y concesiones»?",
               "options": [
-                "Señor, mi política normal para empezar a diseñar hoy es un pago del 100% por adelantado por seguridad. [El cliente se espanta]. Entiendo, tal vez sea mucho riesgo para ser la primera vez que trabajamos. Para darle tranquilidad a ambos, arranquemos solo con el 50% hoy.",
-                "Le pido por favor que me adelante el 50% para poder empezar a trabajar.",
-                "No se preocupe, págueme todo al final del proyecto cuando esté satisfecho."
+                "Mi forma habitual de trabajar es 50% al empezar y 50% a la entrega. Como es nuestro primer proyecto, si le da más tranquilidad, lo partimos en tres: 40% hoy, 30% con el boceto aprobado y 30% al final.",
+                "Le digo que mi política es cobrar el 100% por adelantado (no lo es) y, cuando se asuste, «bajo» al 50%.",
+                "No se preocupe, págueme todo al final cuando esté satisfecho."
               ],
               "correct_index": 0,
-              "explanation": "El 100% inicial es un absurdo corporativo que espanta a cualquiera. Cuando bajas al 50% (tu objetivo real), el cliente siente que ganó la negociación y te pagará al instante."
+              "explanation": "Concesión real sobre tu condición real: cedes algo de verdad (un pago más repartido) y el cliente siente que lo escuchaste. Inventar una «política del 100%» es un precio falso; si el cliente habla con otro cliente tuyo, quedas como alguien que miente en las cifras."
             },
             {
               "scenario": "Quieres tener el fin de semana libre para irte de viaje con tus amigos, sabiendo que tu pareja esperaba que se quedaran en casa.",
@@ -20509,12 +20509,12 @@
               "scenario": "Tu hijo no quiere usar rodilleras para patinar porque dice que «se ve tonto».",
               "question": "¿Qué respuesta aplica bien «Cialdini II: prueba social y unidad»?",
               "options": [
-                "Entiendo. Pero, ¿te has fijado que Tony Hawk y todos los patinadores profesionales que ves en YouTube jamás entran a una rampa sin sus rodilleras puestas?",
-                "Si no te pones las rodilleras no hay patineta, punto.",
-                "Las rodilleras te protegen de romperte un hueso, tienes que usarlas."
+                "Mira los vídeos de rampa de los profesionales, como Tony Hawk: casi todos llevan casco y rodilleras. ¿Lo comprobamos juntos ahora?",
+                "Todos los patinadores profesionales del mundo, sin excepción, llevan siempre rodilleras.",
+                "Si no te pones las rodilleras no hay patineta, punto."
               ],
               "correct_index": 0,
-              "explanation": "A los niños no les importa la seguridad, les importa el estatus. Si sus ídolos (prueba social de autoridad) lo hacen, de repente las rodilleras son geniales."
+              "explanation": "La prueba social funciona cuando es verificable: en rampa la mayoría de los profesionales sí usa protecciones, y le invitas a comprobarlo. Una frase absoluta («todos, siempre») la tumba el primer vídeo de patinaje callejero que vea, y con ella tu credibilidad."
             },
             {
               "scenario": "Estás organizando una colecta para un amigo enfermo en un chat grupal, pero nadie se anima a ser el primero en donar.",
@@ -23380,12 +23380,12 @@
               "scenario": "El guardia del banco te dice robóticamente: «No puede entrar, son las 4:01 PM». Discutirle que tu reloj dice 3:59 no ha funcionado.",
               "question": "¿Qué respuesta aplica bien «Flexibilidad Conductual»?",
               "options": [
-                "Dejo de discutir la hora. Doy un paso atrás, me agarro la cabeza con desesperación cómica y le digo: «Amigo, si no pago esto hoy, mi esposa me va a matar, literalmente me echa de la casa. ¿Me salvas la vida, por favor?».",
-                "Levantar la voz y exigir hablar con el gerente porque es una injusticia.",
-                "Decirle que es un exagerado y amenazarlo con grabar un video para redes sociales."
+                "Dejo de discutir la hora y cambio de enfoque: «Tiene razón, ya cerraron. Si no pago hoy me cobran un recargo. ¿Hay alguien dentro que pueda atenderme o puedo pagarlo hoy por otra vía?».",
+                "Me agarro la cabeza y le digo que, si no pago hoy, mi esposa me echa de casa (no es verdad), para darle pena.",
+                "Levanto la voz y exijo hablar con el gerente porque es una injusticia."
               ],
               "correct_index": 0,
-              "explanation": "El guardia está blindado contra el «yo tengo la razón». Al cambiar al rol de «víctima suplicante» y apelar a la empatía entre humanos, desarmaste su escudo de autoridad."
+              "explanation": "Flexibilidad es cambiar de estrategia: dejas de pelear la hora, le das la razón y buscas otra vía con el motivo real. Inventar un drama para darle pena puede funcionar, pero sigue siendo una mentira, y casi nunca hace falta."
             },
             {
               "scenario": "Llevas media hora intentando convencer a tu padre con datos, y no funciona.",
@@ -25436,23 +25436,23 @@
               "scenario": "Notas que tu pareja está comiendo muy mal últimamente y descuidando su salud. Quieres que se cuide sin decirle «estás engordando o comiendo basura».",
               "question": "¿Qué respuesta aplica bien «Índice Referencial»?",
               "options": [
-                "Amor, vi un documental interesantísimo anoche sobre cómo las parejas que cambian su alimentación juntas reportan tener el triple de energía y mejor humor. Me dio muchísimas ganas de que hagamos ese experimento nosotros también.",
-                "Deberías comer más sano, últimamente te veo descuidando mucho tu dieta.",
-                "Voy a empezar a cocinar yo porque la comida que estamos pidiendo nos está haciendo daño."
+                "Amor, anoche vi un documental sobre parejas que cambian juntas su forma de comer y me dieron muchas ganas de probarlo contigo. ¿Hacemos un mes cocinando nosotros?",
+                "Le digo que un estudio demostró que las parejas que comen sano tienen el triple de energía (me lo invento, pero suena bien).",
+                "Deberías comer más sano; últimamente te veo descuidando mucho tu dieta."
               ],
               "correct_index": 0,
-              "explanation": "No la/lo atacaste. Trasladaste la lección a «un documental» y a «las parejas exitosas». Su ego no se sintió juzgado y la invitación a mejorar se volvió atractiva."
+              "explanation": "El índice referencial desplaza el foco a un tercero (el documental) y convierte la crítica en invitación. No necesita cifras: un dato inventado no añade fuerza y, si te pregunta por él, te deja en evidencia."
             },
             {
               "scenario": "Tienes un jefe que hace «micromanagement» (controla cada detalle) y está asfixiando al equipo. Quieres sugerirle que dé más libertad.",
               "question": "¿Qué respuesta aplica bien «Índice Referencial»?",
               "options": [
-                "Jefe, ayer leía un caso de estudio de Google sobre productividad. Demostraron que cuando los directivos cambian el control de tareas diarias por autonomía orientada a metas, la productividad del equipo se dispara un 40%. Podríamos probar ese modelo piloto el próximo mes.",
+                "Jefe, leí sobre el Proyecto Oxygen de Google: estudiaron qué hacen sus mejores jefes, y uno de los rasgos era dar autonomía y no microgestionar. ¿Probamos un mes con objetivos semanales y menos revisiones diarias?",
                 "Jefe, usted nos está controlando demasiado y no nos deja trabajar tranquilos.",
-                "El equipo siente mucha presión por su supervisión constante, deberíamos cambiar eso."
+                "Le cito un estudio de Google que «demostró un +40% de productividad», aunque no sé si existe."
               ],
               "correct_index": 0,
-              "explanation": "Evitaste decirle «usted hace micromanagement». Al usar a «Google» como índice referencial, le presentaste un modelo aspiracional que él mismo querrá copiar por voluntad propia."
+              "explanation": "Hablas de un tercero real (el Proyecto Oxygen de Google existe y llegó a esa conclusión), no de «usted», y propones una prueba concreta. Si inflas la cita con una cifra inventada, basta una búsqueda para tumbar la propuesta."
             },
             {
               "scenario": "Tu hijo está postergando su tarea escolar por jugar videojuegos. Si le dices «eres un perezoso», se enojará.",
@@ -26680,12 +26680,12 @@
               "scenario": "Estás a punto de darle un presupuesto de diseño a un cliente. Quieres que el precio no le parezca caro.",
               "question": "¿Qué respuesta aplica bien «Sugestión de Causa y Efecto»?",
               "options": [
-                "Le voy a mostrar los números. Solo ver la cantidad de retorno de inversión garantizado que le puse en la segunda hoja, hará que el precio del servicio le parezca la ganga de su vida.",
-                "El precio es un poco alto, pero le prometo que vale la pena.",
-                "Aquí está el presupuesto, revíselo y me dice qué le parece."
+                "Le voy a mostrar los números. Ver en la segunda hoja cuánto le cuesta hoy no tener esto le ayudará a juzgar el precio con su propia cuenta, no con la mía.",
+                "Solo ver el retorno de inversión garantizado que le puse en la segunda hoja hará que el precio le parezca la ganga de su vida.",
+                "El precio es un poco alto, pero le prometo que vale la pena."
               ],
               "correct_index": 0,
-              "explanation": "Antes de que viera el número, sugestionaste su cerebro para que interpretara el precio como «la ganga de su vida» basándose en la hoja del ROI (A). Alteraste su percepción de valor."
+              "explanation": "Unes un hecho presente (mirar sus números) con un efecto razonable (juzgar mejor el precio). Prometer un retorno «garantizado» que nadie puede garantizar es una afirmación falsa que, si no se cumple, te puede costar el cliente o una reclamación."
             },
             {
               "scenario": "Quieres que tu equipo se sienta motivado al empezar la reunión.",
@@ -27692,59 +27692,59 @@
           ],
           "drills": [
             {
-              "scenario": "Tu pareja está muy alterada dándole vueltas a un problema. Necesitas que se relaje y te escuche.",
-              "question": "¿Qué respuesta aplica bien «Patrón de Confusión»?",
+              "scenario": "En plena discusión, tu pareja te suelta una frase enredada («lo que no pensaste es lo que piensas cuando evitas pensarlo...») y enseguida añade: «así que siéntate y relájate». Te quedas descolocado/a.",
+              "question": "¿Cómo respondes si reconoces un «Patrón de Confusión»?",
               "options": [
-                "Lo interesante de pensar en lo que no pensaste, es que te das cuenta de que la solución siempre estuvo detrás del pensamiento que estabas evitando. [Pausa]. Ven, siéntate a mi lado y relájate.",
-                "No entiendo por qué te pones así, es un problema menor y tiene solución.",
-                "Tienes que calmarte, si sigues así no vamos a llegar a ningún lado."
+                "Me tomo un segundo: «Me he perdido con esa frase, ¿me la explicas? Y sí, hablemos sentados». Pido claridad antes de seguir ninguna indicación.",
+                "Obedezco por inercia: si no la entendí, será que tiene razón.",
+                "Le contesto con otra frase todavía más enredada para ganar."
               ],
               "correct_index": 0,
-              "explanation": "La frase laberíntica colapsó su rumiación. En el segundo exacto de confusión («¿qué dijo?»), insertaste el comando «siéntate y relájate». Su cuerpo obedecerá por inercia."
+              "explanation": "La confusión funciona en el segundo en que tu mente busca sentido y acepta la primera instrucción clara que llega. Pedir que te lo expliquen neutraliza el efecto y devuelve la conversación al terreno de lo claro. Si alguien te confunde a propósito, no le pagues con la misma moneda: pide claridad."
             },
             {
-              "scenario": "Tu jefe está terco con una idea mala y no deja de repetir lo mismo. Quieres que se abra a tu sugerencia.",
-              "question": "¿Qué respuesta aplica bien «Patrón de Confusión»?",
+              "scenario": "Un vendedor te dice: «Lo que no compra hoy es lo que comprará mañana, cuando no comprar ya sea haber comprado...» y, sin pausa, te acerca el bolígrafo: «firme aquí y listo».",
+              "question": "¿Cómo respondes si reconoces un «Patrón de Confusión»?",
               "options": [
-                "Es curioso cómo a veces la respuesta correcta es incorrecta cuando la miramos desde el lado correcto de la perspectiva equivocada. [Pausa]. Miremos este gráfico un segundo con la mente en blanco.",
-                "Jefe, su idea no va a funcionar, escuche mi propuesta por favor.",
-                "Le propongo que dejemos su idea a un lado y probemos la mía."
+                "Le digo: «Me he perdido. ¿Me lo explica en una frase sencilla: qué incluye y cuánto cuesta en total?». Y no firmo nada hasta entenderlo.",
+                "Firmo: si no entendí la frase, seguro que él sabe lo que hace.",
+                "Me río y firmo para no parecer lento."
               ],
               "correct_index": 0,
-              "explanation": "El jefe no querrá admitir que no entendió la frase, así que su mente se quedará procesando en silencio. En ese vacío, obedece la instrucción de mirar tu gráfico."
+              "explanation": "Una frase enredada seguida de una orden clara («firme aquí») es el patrón clásico. Tu defensa: no actuar mientras estés confundido y pedir la versión simple. Si la oferta es buena, se puede explicar en una frase."
             },
             {
               "scenario": "Tu hijo está en medio de un berrinche incontrolable porque no quiere ir a la escuela.",
-              "question": "¿Qué respuesta aplica bien «Patrón de Confusión»?",
+              "question": "¿Qué uso de la sorpresa es honesto y útil aquí?",
               "options": [
-                "Si te das cuenta de que al no querer ir, ya fuiste en tu mente a donde no querías estar, entonces no estar ahí es lo mismo que haber ido. [Pausa]. Ponte los zapatos ahora.",
-                "Vas a ir a la escuela quieras o no, es tu obligación.",
-                "Si vas a la escuela te compro un helado en la tarde."
+                "Rompo el bucle con una pregunta absurda y amable («¿el perro también tiene que ir a la escuela hoy?») y, cuando se ríe, le ofrezco una elección real: «Te entiendo, hoy cuesta. ¿Te pones tú los zapatos o te ayudo?».",
+                "Le suelto un acertijo sin sentido y, mientras está confundido, le doy la orden para que obedezca sin darse cuenta.",
+                "Vas a ir a la escuela quieras o no, es tu obligación."
               ],
               "correct_index": 0,
-              "explanation": "El cerebro de un niño no puede sostener un berrinche emocional y resolver un acertijo lógico al mismo tiempo. Al confundirlo, el berrinche se apaga de golpe."
+              "explanation": "Una sorpresa juguetona interrumpe el berrinche sin engañar a nadie; después validas lo que siente y le das una elección de verdad. Usar la confusión para colar órdenes en un niño le enseña a obedecer sin entender, justo lo contrario de lo que quieres a largo plazo."
             },
             {
               "scenario": "Un amigo está a la defensiva y no quiere aceptar un consejo obvio que todo el grupo le está dando.",
-              "question": "¿Qué respuesta aplica bien «Patrón de Confusión»?",
+              "question": "¿Qué respuesta respeta a tu amigo?",
               "options": [
-                "A veces defender lo que sabes que no es verdad requiere más verdad que admitir la mentira que estás defendiendo. [Pausa]. Solo abre tu mente y escúchanos.",
-                "Todos te estamos diciendo lo mismo, deberías hacernos caso.",
+                "No quiero convencerte de nada. Solo te pido dos minutos para escuchar lo que vemos todos, y luego decides tú, sin presión.",
+                "A veces defender lo que sabes que no es verdad requiere más verdad que admitir la mentira... [pausa]. Solo abre tu mente y escúchanos.",
                 "Estás siendo muy terco, no quieres escuchar a nadie."
               ],
               "correct_index": 0,
-              "explanation": "Su ego estaba listo para pelear contra argumentos lógicos, pero lo atacaste con confusión lingüística. En el reseteo de su mente, aceptó el comando de «abrir su mente»."
+              "explanation": "Con alguien a la defensiva, la claridad y la libertad de elegir bajan la guardia mejor que cualquier truco. Si nota que le estás confundiendo a propósito, la confianza del grupo se rompe y tendrá un motivo real para no escuchar."
             },
             {
               "scenario": "El técnico de reparaciones te está dando una excusa incomprensible de por qué no puede arreglar tu internet hoy.",
-              "question": "¿Qué respuesta aplica bien «Patrón de Confusión»?",
+              "question": "Él te está confundiendo a ti. ¿Cómo respondes?",
               "options": [
-                "Entiendo que lo que no puede hacer es lo que debería hacer si pudiera hacerlo ahora. [Pausa]. Solo encuentre la manera y déjelo funcionando, por favor.",
-                "No me interesan sus excusas, necesito el internet hoy mismo.",
-                "Si no lo arregla hoy voy a presentar una queja formal con la compañía."
+                "Perdone, no le he entendido. ¿Me lo dice en una frase: qué falla, qué necesita para arreglarlo y cuándo puede volver?",
+                "Le devuelvo un enredo aún mayor («entiendo que lo que no puede hacer es lo que debería hacer si pudiera») y le ordeno que lo arregle.",
+                "Si no lo arregla hoy, presento una queja formal con la compañía."
               ],
               "correct_index": 0,
-              "explanation": "Le devolviste su excusa técnica enredada con un enredo psicológico mayor. Al saturar su mente, la instrucción «encuentre la manera» entra limpia al subconsciente."
+              "explanation": "Ante una explicación confusa, la mejor respuesta es pedir lo concreto: problema, necesidad y plazo. Devolver la confusión solo alarga la discusión; pedir claridad deja ver si hay una razón real o solo una excusa."
             },
             {
               "scenario": "Alguien te habla muy rápido, con frases enredadas, y de pronto dice: «Así que firma aquí».",
@@ -27995,23 +27995,23 @@
               "scenario": "Tu pareja está furiosa y no quiere hablar después de una discusión. Quieres abrir el diálogo rompiendo su silencio.",
               "question": "¿Qué respuesta aplica bien «Patrones de Lenguaje Hipnótico»?",
               "options": [
-                "Entiendo que estés en silencio. Pero cuanto más te guardas esas palabras para castigarme, más nos estamos alejando de la paz que ambos queríamos hoy. ¿Hablamos?",
-                "Si no me hablas, no vamos a solucionar nada, tú decides.",
-                "Ya háblame por favor, me siento muy mal cuando me ignoras."
+                "Entiendo que necesites silencio. Cuanto más nos demos un rato para calmarnos, más fácil nos será hablar bien. ¿Te parece si lo hablamos después de cenar?",
+                "Cuanto más te guardas esas palabras para castigarme, más nos alejamos de la paz. ¿Hablamos?",
+                "Si no me hablas, no vamos a solucionar nada; tú decides."
               ],
               "correct_index": 0,
-              "explanation": "Emparejaste su acción innegable («guardar silencio») con tu sugestión de que eso «aleja la paz». Su cerebro, al desear la paz, sentirá la necesidad compulsiva de romper el silencio."
+              "explanation": "El patrón «cuanto más X, más Y» es honesto cuando la relación es real: calmarse de verdad facilita hablar. Decirle que su silencio es «para castigarte» le atribuye una intención y le acusa, y eso alarga el silencio."
             },
             {
               "scenario": "Tu cliente está sobre-analizando cada coma de una propuesta y está paralizado por el análisis.",
               "question": "¿Qué respuesta aplica bien «Patrones de Lenguaje Hipnótico»?",
               "options": [
-                "Sé que usted es detallista. Y es fascinante cómo, cuanto más miramos estos datos intentando encontrar un error, más evidente se vuelve que este es el camino más seguro para la empresa. ¿Avanzamos?",
-                "No analice tanto la propuesta, los números son claros y no van a cambiar.",
-                "Si sigue retrasando la firma, vamos a perder el tiempo de implementación."
+                "Sé que usted es detallista, y me parece bien. Cuanto más concretas sean sus dudas, más rápido podremos resolverlas: ¿cuáles son las tres que más le preocupan? Las revisamos una a una.",
+                "Cuanto más miramos estos datos buscando un error, más evidente se vuelve que este es el camino más seguro. ¿Avanzamos?",
+                "No analice tanto, los números son claros y no van a cambiar."
               ],
               "correct_index": 0,
-              "explanation": "Convertiste su propio exceso de análisis (X) en la prueba irrefutable de que la propuesta es segura (Y). Usaste su propia resistencia como motor de avance."
+              "explanation": "Usas el patrón para algo cierto (dudas concretas se resuelven antes) y respetas su forma de decidir. Decir que «cuanto más analiza, más seguro es» es una correlación falsa: su análisis no prueba nada, y un cliente detallista lo notará."
             },
             {
               "scenario": "Tu hijo pequeño está peleando contra el sueño, moviéndose y diciendo «no tengo sueño».",
@@ -28906,12 +28906,12 @@
               "scenario": "Tienes que decirle a tu jefe que la sobrecarga de trabajo del equipo está destruyendo la calidad del producto.",
               "question": "¿Qué respuesta aplica bien «Uso de Citas»?",
               "options": [
-                "Leí un estudio de Harvard Business Review que comprobó que «los equipos sometidos a jornadas de 12 horas reducen su productividad creativa en un 50%». Me preocupa que nos esté pasando eso a nosotros, jefe.",
-                "Jefe, nos está explotando y por eso todo está saliendo mal últimamente. Necesitamos un respiro.",
-                "Yo no puedo trabajar bajo estas condiciones, es inhumano y la calidad va a seguir bajando."
+                "Hay un estudio del economista John Pencavel, de Stanford, que vio que a partir de unas 50 horas semanales la productividad por hora cae, y que trabajar 70 horas apenas rinde más que 55. Me preocupa que nos pase lo mismo: ¿lo miramos con los errores del último mes?",
+                "Me invento una cifra de Harvard («los equipos pierden un 50% de creatividad») porque nadie lo va a comprobar.",
+                "Jefe, nos está explotando y por eso todo sale mal. Necesitamos un respiro."
               ],
               "correct_index": 0,
-              "explanation": "Si lo dices tú, eres un «empleado quejumbroso». Si lo dice Harvard, es «inteligencia corporativa». El jefe no puede pelear contra los datos de Harvard."
+              "explanation": "Poner el mensaje en boca de un tercero funciona, y es legítimo, solo si la fuente es real. Este estudio existe y lo conectas con los datos de tu propio equipo. Una cita inventada se cae con una búsqueda, y con ella tu argumento."
             },
             {
               "scenario": "Quieres darle un consejo profundo a tu hijo sobre no rendirse, pero odia cuando te pones en modo «padre/madre sermoneador».",
@@ -29045,12 +29045,12 @@
               "scenario": "Tu pareja tiene el mal hábito de interrumpirte cuando cuentas una historia. Discutir sobre ello solo genera peleas.",
               "question": "¿Qué respuesta aplica bien «Establecimiento de Patrones»?",
               "options": [
-                "La próxima vez que te interrumpa, te quedas en silencio absoluto, lo/la miras sin expresión, dejas que hable solo/a y cuando termine, cambias de tema sin terminar tu historia original.",
-                "Le dices firmemente: «¡Déjame terminar de hablar por favor, siempre haces lo mismo!»",
-                "Hablas más fuerte y más rápido para que no pueda meter su voz por encima de la tuya."
+                "Cada vez que te interrumpa, levantas un dedo con una sonrisa: «Déjame terminar y te escucho». Terminas tu frase y luego le das la palabra. Siempre igual y sin enfado.",
+                "Cada vez que te interrumpa, te quedas en silencio absoluto, le miras sin expresión y luego cambias de tema sin terminar tu historia.",
+                "Le dices: «¡Déjame terminar, siempre haces lo mismo!»."
               ],
               "correct_index": 0,
-              "explanation": "Al quitarle la recompensa (tu atención o una pelea), y no terminar tu historia, su cerebro asocia la interrupción con un «silencio incómodo». En tres repeticiones, dejará de hacerlo."
+              "explanation": "Un patrón funciona si es constante y amable: la misma señal, la misma frase, la misma recompensa (le escuchas después). El silencio frío es un castigo; puede que deje de interrumpir, pero también dejará de sentirse a gusto contigo."
             },
             {
               "scenario": "Tu jefe acostumbra llamarte para «urgencias» que no lo son a la hora de la comida. Siempre le contestas de mala gana.",
@@ -29239,12 +29239,12 @@
               "scenario": "Un cliente furioso dice: «Todos los que trabajan en esta industria son unos estafadores buscando aprovecharse».",
               "question": "¿Qué respuesta aplica bien «Aplicar a Sí Mismo»?",
               "options": [
-                "Si asume que todos somos estafadores, supongo que el hecho de que usted esté tratando de negociar con estafadores significa que le gusta aprovecharse del caos. ¿O será que no todos lo somos y podemos negociar como gente civilizada?",
-                "Señor, no somos estafadores, somos profesionales honrados.",
-                "Si piensa eso, le invito a que se retire y busque otra empresa."
+                "Si todos en este sector fuéramos estafadores, usted no tendría forma de distinguir a uno honrado, y aun así está aquí comparando. Así que algún criterio tiene: ¿qué necesitaría ver por escrito para confiar en nosotros?",
+                "Si todos somos estafadores y usted negocia con estafadores, será que le gusta aprovecharse del caos. ¿O podemos hablar como gente civilizada?",
+                "Si piensa eso, puede retirarse y buscar otra empresa."
               ],
               "correct_index": 0,
-              "explanation": "Le demostraste que su lógica absolutista lo hace quedar mal a él mismo por estar ahí. La disonancia lo obligará a aceptar que exageró."
+              "explanation": "Aplicas su regla a sí misma (si todos fueran estafadores, comparar no serviría) sin insultarle, y lo llevas a lo útil: qué pruebas necesita. Devolverle el insulto gana el momento y pierde al cliente."
             },
             {
               "scenario": "Un compañero dice: «Las reuniones no sirven para nada».",
@@ -29389,12 +29389,12 @@
               "scenario": "Un usuario te dice: «No me voy a curar nunca de esta lesión en la rodilla, ya probé de todo».",
               "question": "¿Qué respuesta aplica bien «El Metamarco»?",
               "options": [
-                "Es lógico que piense que no se curará, porque hasta hoy ha tratado el síntoma con pastillas en lugar de tratar la raíz con biomecánica. Su creencia de que es incurable es solo el resultado de un diagnóstico incompleto.",
-                "Tiene que tener paciencia, el cuerpo se cura a su propio ritmo.",
-                "Hay muchas terapias nuevas que todavía no ha probado, no se rinda."
+                "Es lógico que piense que no se va a curar: ha probado mucho y no funcionó. Quizá la pregunta no es si se cura, sino si ya tiene un diagnóstico completo. ¿Le ha visto un traumatólogo o un fisioterapeuta especializado en rodilla?",
+                "No se cura porque ha tratado el síntoma con pastillas y no la raíz con biomecánica. Su creencia es solo fruto de un diagnóstico incompleto.",
+                "Tiene que tener paciencia, el cuerpo se cura a su ritmo."
               ],
               "correct_index": 0,
-              "explanation": "Su creencia («soy incurable») es invalidada pacíficamente al explicarle que nació de una premisa equivocada. Al darle el metamarco correcto, recupera la fe en su sanación."
+              "explanation": "El metamarco cambia la pregunta («¿tengo un diagnóstico completo?») sin que tú hagas de médico. Afirmar la causa de una lesión que no has examinado es dar un diagnóstico falso; lo honesto es llevarle a quien sí puede darlo."
             },
             {
               "scenario": "Tu padre dice: «Los videojuegos son una pérdida de tiempo».",
@@ -29806,12 +29806,12 @@
               "scenario": "Quieres cambiar un proceso antiguo en la empresa. El jefe está muy apegado al sistema viejo porque «él mismo lo creó hace 10 años».",
               "question": "¿Qué respuesta aplica bien «El Ciclo de Cambio de Creencias»?",
               "options": [
-                "Jefe, este sistema fue una obra maestra hace 10 años, fue lo que construyó el éxito de esta empresa. Merece ser enmarcado en el salón de la fama. Pero para los retos del 2024, necesitamos darle a su empresa un motor nuevo.",
+                "Jefe, este sistema fue una obra maestra hace 10 años: construyó el éxito de esta empresa y merece su lugar en el salón de la fama. Pero para los retos de hoy necesitamos darle un motor nuevo.",
                 "Jefe, el sistema viejo ya no sirve, es obsoleto y lento.",
                 "Si no cambiamos el sistema ahora, nos vamos a hundir pronto."
               ],
               "correct_index": 0,
-              "explanation": "Destruir su sistema es destruir su ego. Mandar su sistema al «salón de la fama» le da la victoria psicológica necesaria para abrirse a dudar y aceptar tu nuevo sistema."
+              "explanation": "Destruir su sistema es destruir su ego. Llevarlo al «salón de la fama» honra lo que logró y le permite soltarlo sin perder la cara, que es el paso que abre la duda en el ciclo de cambio de creencias."
             },
             {
               "scenario": "Tu hijo adolescente fue lastimado por sus amigos y ahora dice que «nunca más volverá a confiar en nadie».",
@@ -29839,12 +29839,12 @@
               "scenario": "Un cliente se niega a comprar por internet porque en 2010 le clonaron la tarjeta de crédito.",
               "question": "¿Qué respuesta aplica bien «El Ciclo de Cambio de Creencias»?",
               "options": [
-                "Su desconfianza es totalmente lógica, en 2010 el internet era el viejo oeste. Esa precaución salvó su dinero todos estos años. Hoy en día, los bancos asumen el 100% del fraude automático. Podemos dejar esa precaución para otros temas, aquí su dinero está blindado.",
-                "Señor, los sistemas de 2010 ya no existen, hoy todo está cifrado y seguro.",
-                "Si no compra por internet, se va a perder todos los descuentos de la tienda."
+                "Su desconfianza tiene sentido: le pasó de verdad y esa precaución le protegió. Hoy hay más herramientas: verificación en el móvil, tarjetas virtuales de un solo uso y avisos de cada cargo. Si quiere, probamos con una compra pequeña con tarjeta virtual y usted decide.",
+                "Hoy los bancos asumen el 100% del fraude, así que aquí su dinero está blindado.",
+                "Si no compra por internet, se va a perder todos los descuentos."
               ],
               "correct_index": 0,
-              "explanation": "Validaste su miedo y felicitaste su precaución («salvó su dinero»). Al hacer eso, bajó sus escudos y permitió que tu explicación sobre el blindaje actual penetrara su filtro crítico."
+              "explanation": "Validas la creencia (tuvo motivos) y le das información verdadera y una prueba pequeña que controla él. Prometer que «el banco asume el 100%» es falso en muchos casos; si algún día le pasa, la creencia volverá más fuerte y tú quedarás como mentiroso."
             },
             {
               "scenario": "Tu madre siempre ha creído que «pedir ayuda es de débiles» y ahora necesita ayuda en casa.",
@@ -30886,15 +30886,15 @@
               "explanation": "Incluir a extraños de inmediato en una dinámica o debate trivial asume que ya hay confianza de grupo. Es el antídoto contra el silencio incómodo."
             },
             {
-              "scenario": "Necesitas que el guardia de seguridad te deje pasar a una zona restringida en un evento. Es estricto.",
+              "scenario": "En un evento tienes la acreditación de prensa pendiente de recoger y necesitas saber cómo pasar a esa zona. El guardia es estricto y no sonríe a nadie.",
               "question": "¿Qué respuesta aplica bien «Rapport Asumido»?",
               "options": [
-                "[Caminas hacia él con actitud de colega, le ofreces una botella de agua que compraste]: ¡Maestro, qué jornada tan dura les tocó hoy con este sol! Oiga, necesito hacerle una consulta rápida sobre el acceso de allá, ¿me orienta?",
-                "Señor, por favor, solo voy a entrar un minuto, sea amable.",
-                "Mire, yo vengo con los organizadores, tiene que dejarme pasar."
+                "Te acercas con trato de colega: «¡Vaya jornada con este sol! Oiga, tengo la acreditación pendiente de recoger, ¿dónde la recojo para poder pasar?».",
+                "Le digo que vengo con los organizadores y que tiene que dejarme pasar.",
+                "Le ofrezco algo a cambio de que me deje pasar sin acreditación."
               ],
               "correct_index": 0,
-              "explanation": "La mayoría pelea con los guardias o les ruega (enemigos o víctimas). Tratarlo como «colega de jornada» con un gesto de humanidad, lo convierte en tu aliado."
+              "explanation": "El rapport asumido (tratarle como a un colega) abre la conversación, y lo usas para algo legítimo: saber cómo hacerlo bien. Mentir sobre los organizadores o «tener un detalle» para saltarte el acceso le pone a él en un compromiso y a ti en un problema."
             },
             {
               "scenario": "Empiezas en un trabajo nuevo y saludas a todos con formalidad y distancia.",
@@ -31328,12 +31328,12 @@
               "scenario": "Un amigo que estaba motivado para iniciar un negocio contigo te llama y dice: «Lo pensé y ya decidí que no voy a emprender, es muy riesgoso».",
               "question": "¿Qué respuesta aplica bien «Destructor de Decisiones»?",
               "options": [
-                "Hermano, ¿estabas solo en tu cuarto a oscuras sobre-pensando a las 2 AM cuando tomaste esa decisión? Las decisiones de madrugada nacen del miedo. Yo estoy hablando con mi amigo de día, a la luz del sol y con el plan maestro. No dejes que la sombra decida.",
-                "No seas miedoso, tenemos un gran plan, no te eches para atrás.",
-                "Si no quieres arriesgar no te preocupes, yo busco a otro socio."
+                "Gracias por decírmelo claro. ¿Lo decidiste con calma o en una mala noche? Si fue con calma, lo respeto y seguimos siendo amigos. Si fue por el miedo de un momento, mañana repasamos los números juntos y decides tú.",
+                "¿Estabas solo a las 2 de la mañana cuando lo decidiste? Las decisiones de madrugada nacen del miedo. No dejes que la sombra decida.",
+                "No seas miedoso, tenemos un gran plan, no te eches atrás."
               ],
               "correct_index": 0,
-              "explanation": "Demonizaste la decisión atándola al estado de vulnerabilidad (madrugada/soledad). Su ego preferirá alinearse con la «luz del sol y el plan maestro» que con su propio ataque de pánico nocturno."
+              "explanation": "Ayudarle a revisar desde qué estado decidió es útil; decidir tú que su «no» era miedo, no. Le preguntas, respetas la respuesta y solo ofreces repasar los datos. Con un socio, un «sí» arrancado a presión es el inicio de un mal negocio."
             },
             {
               "scenario": "Un cliente de alto nivel que estaba a punto de firmar te dice de pronto: «He decidido que nos quedaremos con el proveedor antiguo».",
@@ -32084,15 +32084,15 @@
               "explanation": "Dejó de ser una obligación aburrida y se convirtió en una demostración de su poder y nobleza. Los niños adoran asumir roles de superhéroes."
             },
             {
-              "scenario": "Tienes un amigo que prometió dejar el alcohol pero hoy está a punto de pedir una cerveza en una reunión.",
+              "scenario": "Un amigo te pidió que lo apoyaras porque quiere dejar el alcohol. Hoy, en una reunión, está a punto de pedir una cerveza.",
               "question": "¿Qué respuesta aplica bien «Marco de Identidad»?",
               "options": [
-                "Amigo, yo pensé que tú eras un tipo de palabra, que controlaba su destino y no se dejaba gobernar por un simple líquido. ¿Vas a romper esa imagen por una cerveza?",
-                "Oye, dijiste que ibas a dejar de beber, no pidas eso.",
-                "Recuerda que te hace mal para la salud, mejor pide un refresco."
+                "Oye, me pediste que te lo recordara. Tú eres de los que cumplen lo que se proponen. Si te apetece, pido dos sin alcohol y seguimos con la charla.",
+                "Pensé que eras un tipo de palabra y que no te dejabas gobernar por un simple líquido. ¿Vas a romper esa imagen por una cerveza?",
+                "No digo nada; no es asunto mío."
               ],
               "correct_index": 0,
-              "explanation": "Atacaste su identidad de «hombre de palabra y en control». El dolor de perder ese estatus frente a ti será más fuerte que el deseo químico de beber."
+              "explanation": "Apelas a la identidad que él mismo eligió («cumplo lo que me propongo») y le das una salida fácil, sin público ni vergüenza. Usar la identidad como arma («vas a romper tu imagen») avergüenza, y la vergüenza es uno de los mayores detonantes de recaída."
             },
             {
               "scenario": "Una cajera de supermercado parece no querer ayudarte a buscar un producto que no encuentras, argumentando que no es su pasillo.",
@@ -32226,12 +32226,12 @@
               "scenario": "Quieres que tus hijos se inscriban voluntariamente en una clase de defensa personal los fines de semana, pero son perezosos.",
               "question": "¿Qué respuesta aplica bien «Marcos de Selección Propia»?",
               "options": [
-                "Me dijeron que esta clase es nivel élite. El maestro no acepta niños que se quejan o que se rinden rápido. Yo creo que tal vez es muy duro para ustedes, mejor no los inscribo.",
-                "Tienen que ir a esta clase, es importante saber defenderse hoy en día.",
-                "Si van a la clase de defensa les doy un premio el domingo."
+                "La clase es exigente: el profe pide constancia y no está pensada para ir un día y dejarlo. Si alguno de los dos quiere comprometerse un mes, lo apuntamos; si no, no pasa nada.",
+                "Les digo que es una clase de élite que no acepta niños quejicas (no lo sé) y que mejor no los inscribo, para que me supliquen.",
+                "Tienen que ir a esta clase, es importante saber defenderse."
               ],
               "correct_index": 0,
-              "explanation": "Al decirles que «tal vez no califican», heriste su orgullo de forma táctica. Su necesidad de probarte lo contrario los hará suplicar que los inscribas."
+              "explanation": "La autoselección funciona cuando el filtro es real: describes de verdad lo que exige la clase y les das la decisión. Inventar exclusividad y fingir que no los quieres apuntar es psicología inversa con mentira incluida; los niños lo acaban notando."
             },
             {
               "scenario": "Estás organizando un viaje increíble al extranjero, pero requiere mucho ahorro y disciplina previa. Quieres armar tu grupo.",
@@ -32387,12 +32387,12 @@
               "scenario": "Un amigo no fue invitado a una cena grupal y está herido: «Eso significa que en realidad les caigo mal a todos».",
               "question": "¿Qué respuesta aplica bien «Marco de Significado»?",
               "options": [
-                "Que no te invitaran no significa que les caes mal. Significa que conocen tan bien tu energía que sabían que te ibas a aburrir mortalmente en una cena tan estirada, y te ahorraron el suplicio de ir por compromiso.",
-                "Seguro se les olvidó invitarte, no lo tomes tan personal.",
-                "No te invitaron porque esa cena era de la gente del trabajo, no significa que les caigas mal."
+                "No sabemos por qué no te invitaron, y «les caigo mal a todos» es la peor lectura posible de un solo dato. ¿Y si se lo preguntas a Marta, que es con quien más confianza tienes? Y este sábado hacemos algo nosotros.",
+                "No te invitaron porque saben que te habrías aburrido en una cena tan estirada; te ahorraron el suplicio.",
+                "Pues si no te invitan es que no te valoran. Olvídate de ellos."
               ],
               "correct_index": 0,
-              "explanation": "Tomaste el dolor de la exclusión y lo transformaste en un «acto de protección y conocimiento de su personalidad». Su ego herido sanará al instante al sentirse «incomprendido pero respetado»."
+              "explanation": "Cambias el significado sin inventar motivos: un solo hecho no prueba que «les cae mal a todos», y le das una forma de averiguarlo. Inventarle una explicación bonita alivia hoy, pero si la realidad es otra, le dejas peor preparado."
             },
             {
               "scenario": "Alguien en el tráfico te corta el paso bruscamente y te toca el claxon. Tu primer instinto es pensar «Significa que es un idiota agresivo».",
@@ -32804,45 +32804,45 @@
               "scenario": "Tu pareja te dice que no tiene tiempo de salir contigo porque está muy ocupado/a con sus cosas.",
               "question": "¿Qué respuesta aplica bien «Estatus de Celebridad y Autorización»?",
               "options": [
-                "Te entiendo. Mi tiempo también es oro. Avísame cuando tú estés listo/a para priorizar nuestra relación y con gusto revisamos mi agenda para ver si encajas.",
-                "Bueno, avísame cuando tengas tiempo para mí.",
-                "Entiendo, pero me duele que no me des un espacio."
+                "Entiendo que estés a tope. Yo también valoro mi tiempo, y quiero pasarlo contigo: ¿qué noche de esta semana nos guardamos los dos, sin móviles? Si esta no puede ser, la elegimos ya para la siguiente.",
+                "Mi tiempo también es oro. Avísame cuando estés listo/a para priorizar la relación y reviso mi agenda a ver si encajas.",
+                "Bueno, avísame cuando tengas tiempo para mí."
               ],
               "correct_index": 0,
-              "explanation": "Al mostrar que TÚ también tienes una agenda valiosa, dejas de ser la persona que ruega y pasas a ser el premio que debe ser ganado."
+              "explanation": "Valorar tu tiempo no es castigar al otro: propones algo concreto en vez de rogar o esperar. Tratar a tu pareja como un cliente que «quizá encaja en tu agenda» genera distancia y competencia, no deseo."
             },
             {
               "scenario": "Tu jefe te pide que hagas un trabajo extra que no te corresponde de forma grosera.",
               "question": "¿Qué respuesta aplica bien «Estatus de Celebridad y Autorización»?",
               "options": [
-                "Mi estándar de trabajo es muy alto. Si me asignas esto, tendré que dejar de lado la calidad de mi tarea principal. No sé si este es el uso más eficiente de mi estatus aquí. ¿Seguro quieres que tome esto?",
-                "Jefe, para hacer eso necesito una autorización oficial y una revisión de mis funciones.",
+                "Puedo hacerlo. Para no bajar la calidad de lo principal, necesito que me digas qué dejo para después: ¿el informe del jueves o la revisión de clientes?",
+                "Mi estándar es muy alto. No sé si esto es el uso más eficiente de mi estatus aquí. ¿Seguro que quieres que lo tome?",
                 "Lo haré esta vez, pero que no se repita porque estoy muy ocupado."
               ],
               "correct_index": 0,
-              "explanation": "No dijiste «no». Dijiste «¿estás seguro de que quieres desperdiciar mi talento en esto?». El jefe ahora debe convencerte de que el trabajo es valioso."
+              "explanation": "Tratas tu tiempo como valioso sin arrogancia: aceptas, pero haces visible el coste y le pides al jefe que priorice. Hablar de «mi estatus» ante un superior suena a soberbia y te gana un enemigo."
             },
             {
               "scenario": "Un familiar lejano te pide dinero prestado y te trata como si fuera tu obligación dárselo.",
               "question": "¿Qué respuesta aplica bien «Estatus de Celebridad y Autorización»?",
               "options": [
-                "No puedo. Mi capital es para mis proyectos de vida, no para rescatar malas planificaciones. No sé si tú eres el tipo de persona que invierte en sí misma, pero yo sí. Por eso, paso.",
-                "Ayúdame por favor, que te lo devolveré cuando pueda.",
-                "Lo siento, este mes no tengo dinero extra para prestar."
+                "No te voy a prestar dinero; es una norma que tengo con la familia para no estropear la relación. Si quieres, te ayudo a mirar otras opciones o a hacer un presupuesto.",
+                "Mi capital es para mis proyectos de vida, no para rescatar malas planificaciones. Yo sí invierto en mí mismo. Paso.",
+                "Te lo presto aunque no puedo, para que no se enfade."
               ],
               "correct_index": 0,
-              "explanation": "Al negar el préstamo basándote en que TÚ inviertes en ti mismo, te posicionas como alguien que construye, no como un cajero automático."
+              "explanation": "Un «no» firme y sin desprecio: das una norma clara (no es nada personal) y ofreces ayuda que no es dinero. Humillarle por su planificación no te da estatus; te da un familiar resentido."
             },
             {
               "scenario": "Un amigo que siempre te ignora, hoy te llama para que le arregles un problema técnico en su computadora.",
               "question": "¿Qué respuesta aplica bien «Estatus de Celebridad y Autorización»?",
               "options": [
-                "Estoy en un punto de mi carrera donde solo invierto mi tiempo en gente que aporta valor. Esta reparación toma mucho tiempo. ¿Qué hay para mí en este intercambio de valor?",
-                "Claro, llévala a mi casa y la reviso.",
-                "No sé nada de computadoras, llévala a un técnico."
+                "Ahora no puedo, esta semana voy liado. Te paso el contacto del técnico que uso. Y oye, me gustaría que no solo me escribas cuando algo se rompe: ¿quedamos un café?",
+                "Solo invierto mi tiempo en gente que aporta valor. ¿Qué hay para mí en este intercambio?",
+                "Claro, tráela cuando quieras y la reviso."
               ],
               "correct_index": 0,
-              "explanation": "Al exigir un «intercambio de valor», estableces que tu tiempo es escaso. Si el amigo se ofende, es que nunca valoró tu amistad, solo tu servicio gratis."
+              "explanation": "Pones un límite (no eres el técnico gratis) y nombras con calma lo que te molesta, dejando abierta la amistad. Convertir la amistad en un «intercambio de valor» es transaccional y la rompe por los dos lados."
             },
             {
               "scenario": "Un extraño te pide que te cambies de asiento en el cine porque «quiere ver mejor».",
@@ -34154,12 +34154,12 @@
               "scenario": "Tu pareja te culpa de sus emociones: «El tono de tu voz me hace sentir que no valgo nada para ti».",
               "question": "¿Qué respuesta aplica bien «Causa-Efecto»?",
               "options": [
-                "¿Cómo es que la vibración de mis cuerdas vocales puede entrar a tu mente y borrar mágicamente todo tu valor como persona? ¿No será que estás usando mi tono para confirmar una inseguridad tuya?",
-                "Perdón por mi tono, intentaré hablar más suave la próxima vez.",
-                "Mi tono es normal, eres tú quien siempre se toma todo a pecho."
+                "Me importa cómo te sientes y no quiero hablarte en un tono que te haga daño. A la vez, mi tono no decide tu valor: para mí vales mucho. ¿Qué tono escuchaste exactamente, para cuidarlo?",
+                "¿Cómo puede la vibración de mis cuerdas vocales borrar tu valor como persona? ¿No será que usas mi tono para confirmar una inseguridad tuya?",
+                "Mi tono es normal; eres tú quien se lo toma todo a pecho."
               ],
               "correct_index": 0,
-              "explanation": "No aceptaste la culpa por sus emociones. Al exponer lo absurdo de que una «voz» borre su «valor», la/lo obligas a mirar sus propias inseguridades."
+              "explanation": "Separas la causa del efecto («mi tono no decide tu valor») sin burlarte y sin desentenderte: te haces cargo de tu parte (el tono) y no de toda su emoción. Ridiculizar la frase y diagnosticarle inseguridad gana la discusión y pierde a la pareja."
             },
             {
               "scenario": "Un colega dice: «Que el jefe no me haya felicitado hoy me desmotivó por completo para trabajar».",
@@ -34196,14 +34196,14 @@
             },
             {
               "scenario": "Un cliente furioso grita: «¡La lentitud de su sistema me está provocando una crisis de estrés!»",
-              "question": "¿Qué respuesta aplica bien «Causa-Efecto»?",
+              "question": "¿Qué respuesta separa causa y efecto sin culpar al cliente?",
               "options": [
-                "Señor, comprendo que el sistema es muy lento hoy. Pero mi máquina no tiene el poder de obligar a su corazón a latir más rápido ni de generarle estrés. Ese daño se lo está haciendo usted mismo. Permítame ayudarle en paz.",
-                "Señor, le pido una disculpa, el sistema está fallando a nivel nacional.",
-                "Si se estresa es peor, tiene que calmarse para que lo atienda bien."
+                "Tiene razón, el sistema va lento hoy y es normal que eso estrese. Para que no pierda más tiempo aquí: déjeme su teléfono, lo dejo en proceso y le llamo yo en cuanto termine.",
+                "Mi máquina no tiene el poder de generarle estrés. Ese daño se lo está haciendo usted mismo. Permítame ayudarle en paz.",
+                "Si se estresa es peor; tiene que calmarse para que lo atienda."
               ],
               "correct_index": 0,
-              "explanation": "Validaste el problema técnico (sistema lento), pero te negaste a aceptar la responsabilidad por su falta de inteligencia emocional. Él tendrá que frenar su drama para no verse ridículo."
+              "explanation": "Con un cliente, la versión útil del patrón es romper el vínculo «lentitud = tengo que sufrir aquí»: le das otra salida (te llamamos). Decirle que el daño se lo hace él es técnicamente un «causa-efecto», pero ante un cliente enfadado suena a desprecio y escala el conflicto."
             },
             {
               "scenario": "Tu compañero dice: «El tráfico de la mañana me pone de mal humor todo el día».",
@@ -34626,12 +34626,12 @@
               "scenario": "Tu hijo quiere salirse del equipo de baloncesto porque falló un tiro importante y le da vergüenza volver.",
               "question": "¿Qué respuesta aplica bien «Casos de Estudio»?",
               "options": [
-                "¿Sabes qué le pasó a Michael Jordan en la secundaria? Lo sacaron del equipo por no ser «suficientemente bueno». Se encerró en su cuarto a llorar. Pero al día siguiente decidió que ese fracaso sería su motor. El resto es historia. Tú decides quién quieres ser mañana.",
-                "Tú me prometiste que ibas a terminar la temporada, así que vas a ir.",
+                "¿Sabías que a Michael Jordan, con 15 años, lo dejaron fuera del equipo principal de su instituto y tuvo que jugar en el junior? Él contó que se fue a casa a llorar. Ese año entrenó más que nadie. Un tiro fallado no decide quién eres; lo que hagas mañana, sí.",
+                "Tú me prometiste terminar la temporada, así que vas a ir.",
                 "No te preocupes, todos fallan tiros a veces, no es para tanto."
               ],
               "correct_index": 0,
-              "explanation": "En lugar de minimizar su dolor, lo validaste conectándolo con una leyenda del deporte. Le diste un marco narrativo donde «fallar» es el paso número uno para ser un genio."
+              "explanation": "Un caso real y bien contado: no lo «expulsaron del baloncesto», lo dejaron en el equipo junior, y eso ya basta para la lección. Contar la versión exacta importa: si tu hijo la busca y ve que exageraste, la historia pierde su fuerza."
             },
             {
               "scenario": "Tu amigo está ignorando un problema de salud serio porque «le da miedo ir al médico a que le den malas noticias».",
@@ -34776,12 +34776,12 @@
               "scenario": "Tu hijo se queja tirado en el sofá: «Limpiar mi cuarto el sábado es el peor castigo del mundo, es injusto».",
               "question": "¿Qué respuesta aplica bien «Cambio de Comparación»?",
               "options": [
-                "Acomodarte la cama te parece el peor castigo... ¿Comparado con qué? ¿Con tener que trabajar 8 horas en una mina para pagar el alquiler? Tienes suerte de que tu única preocupación en la vida sea doblar las sábanas de una cama segura.",
-                "Limpiar tu cuarto es tu obligación porque vives bajo mi techo.",
-                "Si lo limpias rápido te dejo salir a jugar con tus amigos."
+                "¿El peor castigo comparado con qué? ¿Con la semana pasada, que tardaste tres horas porque se acumuló todo? Si lo haces cada sábado son 20 minutos. Pon tu música y te cronometro.",
+                "¿Comparado con qué? ¿Con trabajar 8 horas en una mina? Tienes suerte de que tu única preocupación sea doblar sábanas.",
+                "Limpiar tu cuarto es tu obligación porque vives bajo mi techo."
               ],
               "correct_index": 0,
-              "explanation": "El drama adolescente se nutre de la falta de perspectiva del mundo real. Le bajaste los humos contrastando su «tragedia» con las realidades crudas de la adultez."
+              "explanation": "«¿Comparado con qué?» funciona mejor con una comparación de su propia vida (las 3 horas de la semana pasada frente a 20 minutos). Compararlo con una mina invalida lo que siente y le enseña que quejarse contigo no sirve, no que la tarea sea fácil."
             },
             {
               "scenario": "Un amigo que acaba de cumplir 35 años está deprimido: «Ya estoy muy viejo, se me pasó la vida, es demasiado tarde para cambiar de carrera».",
@@ -35098,12 +35098,12 @@
               "scenario": "Llamas a la aerolínea porque te cobraron un cargo extra oculto. Quieres que el operador (que no tiene la culpa) te ayude a borrarlo.",
               "question": "¿Qué respuesta aplica bien «Vilificación de Conductas»?",
               "options": [
-                "Sé que no es tu culpa, Carlos. Pero ¿no te parece ridículo cómo el sistema automático del banco añade estos cargos invisibles solo para complicarnos la vida a ambos? ¿Hay forma de borrarlo?",
+                "Sé que no es tu culpa, Carlos. ¿No te parece absurdo cómo el sistema de la aerolínea añade cargos que nadie ve al comprar? Nos complica la vida a los dos. ¿Hay forma de quitarlo?",
                 "¡Ustedes son unos ladrones! Exijo que me devuelvan ese dinero ahora mismo.",
                 "Por favor, ayúdame a quitar este cargo, no me parece justo."
               ],
               "correct_index": 0,
-              "explanation": "Salvaste a Carlos (el operador) y vilificaste al «sistema automático». Ahora Carlos no se defiende de ti, se alía contigo contra la máquina."
+              "explanation": "Salvas a Carlos y le pones nombre al enemigo común: el sistema de cargos ocultos, no la persona. Así deja de defenderse de ti y se pone de tu lado para buscar la solución."
             },
             {
               "scenario": "Hablas con un vecino que no conoces mientras esperáis al técnico de la luz, que lleva tres horas de retraso.",
@@ -36896,12 +36896,12 @@
               "scenario": "Un amigo está a punto de cancelar su boda. Confía en su prometida y en sí mismo, pero le aterra la idea estadística de que «el 50% de los matrimonios fracasan».",
               "question": "¿Qué respuesta aplica bien «Trinidad de la Confianza»?",
               "options": [
-                "El pilar roto es «El Plan» (La institución del matrimonio). Le dices: «Las estadísticas miden a los que no se esfuerzan. Ustedes han construido un plan de comunicación y respeto que la mayoría no tiene. Su diseño de relación es a prueba de balas».",
-                "Amigo, tú eres un gran tipo y ella es genial, todo va a salir perfecto.",
-                "Tienes que confiar en tus sentimientos y no dejarte llevar por el miedo."
+                "El pilar que falla es «el plan». Le dices: «Esa cifra es una media de todo el mundo, no una predicción sobre vosotros. Lo que sí podéis controlar: ¿habéis hablado de dinero, hijos y cómo resolvéis las peleas? Hacedlo antes de la boda, con ayuda si queréis».",
+                "Las estadísticas solo miden a los que no se esfuerzan. Vuestra relación es a prueba de balas.",
+                "Amigo, tú eres un gran tipo y ella es genial; todo va a salir perfecto."
               ],
               "correct_index": 0,
-              "explanation": "Su duda no era personal, era conceptual sobre el «Plan» (el matrimonio). Al separar su relación de la estadística general, reparaste su confianza en el sistema."
+              "explanation": "Detectas bien que su duda es sobre el plan (el matrimonio), no sobre él ni sobre ella. Pero lo reparas con verdad: una media no es un destino, y hay cosas concretas que sí puede hacer. Prometerle que su relación es «a prueba de balas» es una garantía que nadie puede dar."
             },
             {
               "scenario": "Un cliente potencial no quiere contratar tu servicio freelance. Le gusta tu portafolio (Tú) y tiene el dinero (Plan), pero dice: «No sé si mi empresa se adapte a esto».",
@@ -38213,12 +38213,12 @@
               "scenario": "Tu pareja te está contando una historia muy compleja sobre un problema con un amigo y tú te distrajiste. Quieres pedirle que repita sin que se enoje.",
               "question": "¿Qué respuesta aplica bien «Vulnerabilidad Táctica»?",
               "options": [
-                "Amor, perdóname de verdad, me duele un poco la cabeza hoy y mi capacidad de atención colapsó por un segundo. Esto es importante para ti, ¿me lo podrías repetir desde la parte de la fiesta para escucharte bien?",
-                "¿Me lo repites? Es que te enredaste mucho al contarlo.",
-                "Fingir que entendiste y decir «sí, tienes razón»."
+                "Amor, perdona: me distraje un momento y me perdí una parte. Es importante para ti y quiero escucharte bien. ¿Me lo cuentas otra vez desde lo de la fiesta?",
+                "Le digo que me duele la cabeza (no es verdad) para que no se enfade por haberme distraído.",
+                "Fingir que lo entendiste y decir «sí, tienes razón»."
               ],
               "correct_index": 0,
-              "explanation": "Al culpar a tu propia «debilidad» (dolor de cabeza/atención colapsada), eliminas el insulto de haberla/o ignorado. Tu pareja repetirá la historia sintiendo compasión en lugar de enojo."
+              "explanation": "La vulnerabilidad funciona por ser verdad: admitir un despiste pequeño y mostrar interés desarma el enfado. Fingir un dolor de cabeza es una excusa inventada; si se repite, tu pareja dejará de creer en tus «malos días» reales."
             },
             {
               "scenario": "Tienes que señalar un error grave que cometió el líder de otro equipo en una reunión cruzada. No quieres sonar arrogante.",
@@ -38235,12 +38235,12 @@
               "scenario": "Tu hijo se cierra y te miente sobre adónde fue ayer. Si lo acusas de mentiroso, se atrincherará más.",
               "question": "¿Qué respuesta aplica bien «Vulnerabilidad Táctica»?",
               "options": [
-                "Hijo, últimamente ando con mucha ansiedad y tal vez estoy imaginando cosas de padre paranoico. Pero tengo una confusión en la cabeza con lo de ayer, y esa confusión me asusta. ¿Podemos hablar de a dónde fuiste realmente para tranquilizar a este viejo?",
-                "Sé que me estás mintiendo, dime la verdad o te castigo.",
-                "Está bien, haré como que te creo por esta vez."
+                "Hijo, te soy sincero: lo de ayer no me cuadra y me preocupa. No quiero hacer de policía; quiero saber que estás bien. ¿Me cuentas dónde estuviste?",
+                "Finjo que ando con mucha ansiedad y que quizá imagino cosas de padre paranoico, para que me tenga lástima y confiese.",
+                "Sé que me estás mintiendo; dime la verdad o te castigo."
               ],
               "correct_index": 0,
-              "explanation": "Cuando los padres actúan como policías invencibles, los adolescentes actúan como criminales. Al mostrarte como un «padre vulnerable y asustado», activas su instinto protector y le facilitas confesar."
+              "explanation": "Muestras una vulnerabilidad real (tu preocupación) en vez de acusar, y eso le facilita hablar. Fingir ansiedad para sacarle la verdad es enseñarle exactamente lo que le pides que no haga: ocultar la verdad."
             },
             {
               "scenario": "Tienes que rechazar una invitación a un viaje costoso con tus amigos porque tus finanzas están mal, pero te da vergüenza.",
@@ -38257,12 +38257,12 @@
               "scenario": "Llegas a una ventanilla del gobierno y olvidaste un documento. El empleado tiene cara de odiar su vida y está a punto de rechazarte.",
               "question": "¿Qué respuesta aplica bien «Vulnerabilidad Táctica»?",
               "options": [
-                "[Te acercas luciendo exhausto, rebuscas tus bolsillos temblando ligeramente]. 'Señor, tengo que confesarle que soy un desastre. Llevo dos horas en el tráfico y me acabo de dar cuenta de que dejé el formulario azul. Sé que son las reglas, pero... ¿hay alguna magia que usted pueda hacer en el sistema para salvarme la vida hoy?'",
-                "Por favor, déjeme pasar así, es solo un papel, no sea burocrático.",
-                "Si no me ayuda llamo al gerente de la sucursal."
+                "Señor, me equivoqué: me dejé el formulario azul y llevo dos horas de tráfico. Sé que son las normas. ¿Hay forma de dejar el trámite iniciado y traerle el papel mañana, o de enviarlo por correo?",
+                "Me acerco fingiendo que tiemblo y le digo que soy un desastre, para darle pena.",
+                "Si no me ayuda, llamo al gerente de la sucursal."
               ],
               "correct_index": 0,
-              "explanation": "Los burócratas odian la arrogancia. Al presentarte como un «desastre exhausto» y otorgarle el poder de «hacer magia y salvar vidas», lo conviertes en un héroe. Él usará su autoridad para ayudarte a ti, su «víctima»."
+              "explanation": "Admitir tu error de verdad y respetar sus normas baja sus defensas; luego le pides una alternativa concreta que él sí puede dar. Fingir temblores es teatro: los funcionarios ven cientos al día y lo notan."
             },
             {
               "scenario": "Quieres que un proveedor te explique por qué la factura es más alta que el presupuesto.",
@@ -38835,12 +38835,12 @@
               "scenario": "Tu hijo adolescente quiere renunciar a las clases de guitarra y hace un berrinche: «¡Soy inútil para la música, mis dedos son torpes y lo odio todo!».",
               "question": "¿Qué respuesta aplica bien «El Efecto Péndulo»?",
               "options": [
-                "Tienes toda la razón. Probablemente no naciste con el gen de la música. Es más, dame la guitarra, la voy a poner en la basura hoy mismo porque está claro que es imposible para ti aprender. ¿La tiro de una vez?",
-                "Tú no eres inútil, la música requiere mucha práctica, sigue intentando.",
+                "Hoy te sale todo torpe y lo odias; a todo el mundo le pasa con un instrumento. Si quieres dejarlo, es tu decisión y no me voy a enfadar. ¿Lo dejamos una semana y luego decides con calma?",
+                "Tienes razón, no naciste para la música. Dame la guitarra, que la tiro a la basura ahora mismo. ¿La tiro?",
                 "No te voy a dejar renunciar porque ya pagué todo el semestre."
               ],
               "correct_index": 0,
-              "explanation": "Intentar animarlo lo hará discutir por qué es «inútil». Al darle la razón al 100% y amenazar con tirar la guitarra, su ego se rebelará contra tu afirmación y dirá: «¡No la tires, sí puedo aprender!»."
+              "explanation": "Soltar carrete es dejar de empujar: validas su frustración y le devuelves la decisión, sin presión. Amenazar con tirar la guitarra es psicología inversa con un golpe a su autoestima («no naciste para esto»); si te toma la palabra, pierde la guitarra y la confianza."
             },
             {
               "scenario": "Tu amigo acaba de conocer a alguien en Tinder ayer y te dice extasiado: «¡Hermano, es el amor de mi vida, me voy a casar con ella/él el próximo mes!».",
@@ -39446,12 +39446,12 @@
               "scenario": "Estás aplicando el «Efecto Péndulo» (dándole la razón en su negatividad) a un amigo, y se da cuenta: «¡Solo me estás dando la razón como a los locos para que me calle!».",
               "question": "¿Qué respuesta aplica bien «Desencuadre de Técnicas»?",
               "options": [
-                "Sí, lo estoy haciendo. Porque llevo 40 minutos intentando animarte y me rebotas todo. Darte la razón como a los locos era mi última carta para intentar sacarte de ese agujero porque ya no sé qué hacer para ayudarte. Tú dirás cómo seguimos.",
-                "No, te lo digo en serio, tienes razón en quejarte.",
-                "Bueno, si no quieres mi ayuda entonces no te vuelvo a escuchar."
+                "Tienes razón, me pillaste: te estaba dando la razón para ver si te desahogabas. Fue torpe. Lo que quiero de verdad es ayudarte y no sé cómo. ¿Qué necesitas ahora: que te escuche o que pensemos soluciones?",
+                "Sí, te daba la razón como a los locos. Llevo 40 minutos intentando animarte y me rebotas todo. Tú dirás cómo seguimos.",
+                "No, no, te lo digo en serio, tienes razón en quejarte."
               ],
               "correct_index": 0,
-              "explanation": "Al admitir la táctica desde la frustración de «querer ayudar y no saber cómo», lo sacas de su narcisismo quejumbroso y le haces ver el esfuerzo que su amistad te está costando hoy."
+              "explanation": "Cuando te pillan, lo que te salva es admitirlo sin excusas y mostrar tu intención real. Admitirlo culpándole a él («me rebotas todo») convierte su queja en una pelea; negarlo confirma que le estabas manipulando."
             },
             {
               "scenario": "El prospecto de cliente nota que le hiciste un «Cierre Condicional» y se ríe: «Jaja, esa es una técnica clásica de ventas para cerrarme hoy, ¿verdad?».",
@@ -42616,12 +42616,12 @@
               "scenario": "Estás ayudando a una persona mayor a usar su nuevo teléfono inteligente. Se siente inútil porque borró sus fotos sin querer.",
               "question": "¿Qué respuesta aplica bien «El Eslabón Perdido»?",
               "options": [
-                "Usted no borró las fotos por no saber usarlo. Las borró porque los que fabrican estos teléfonos escondieron el botón de seguridad. Fue un error de diseño de ellos, no suyo.",
-                "Tiene que tener más cuidado con los botones que presiona.",
-                "Esos teléfonos son muy complicados, no se sienta mal."
+                "Usted no es torpe: a casi todo el mundo le pasa al principio, porque borrar está a un solo toque. Y hay buena noticia: muchas veces las fotos quedan 30 días en la carpeta «Eliminado recientemente» o en la papelera. Vamos a mirarla juntos.",
+                "Las borró porque los fabricantes escondieron el botón de seguridad. Fue un error de ellos, no suyo.",
+                "Tiene que tener más cuidado con los botones que presiona."
               ],
               "correct_index": 0,
-              "explanation": "Culpaste al fabricante (el verdadero villano). Al quitarle la culpa a la persona mayor, eliminas su ansiedad tecnológica."
+              "explanation": "El eslabón perdido le quita la culpa con una explicación verdadera (es un error muy común) y le da la pieza que le faltaba (la papelera). Culpar a un «botón escondido» es inventar un villano, y además no le ayuda a recuperar nada."
             },
             {
               "scenario": "Tu amiga ha intentado mil dietas y cree que «no tiene fuerza de voluntad».",
@@ -42719,15 +42719,15 @@
           ],
           "drills": [
             {
-              "scenario": "Le estás contando a tu pareja sobre una conversación difícil que tuviste, pero notas que está mirando su celular distraídamente.",
+              "scenario": "Le estás contando a tu pareja una conversación difícil con tu hermano, que acabó de forma inesperada y en la que necesitas su consejo, pero está mirando el celular.",
               "question": "¿Qué respuesta aplica bien «Frases de Control de Enfoque»?",
               "options": [
-                "Oye, y si te dijera que la persona con la que hablé terminó confesándome algo que te involucra directamente a ti... te sorprenderías.",
-                "¿Me estás escuchando o le hablo a la pared?",
-                "Amor, por favor deja el teléfono, te estoy contando algo importante."
+                "Te vas a sorprender con cómo terminó esto... y necesito tu opinión, porque no sé qué hacer.",
+                "Le digo que esa persona me confesó algo que le involucra directamente (no es verdad), para que suelte el móvil.",
+                "¿Me estás escuchando o le hablo a la pared?"
               ],
               "correct_index": 0,
-              "explanation": "Combinaste «te sorprenderías» con un interés personal directo. Es neurológicamente imposible que siga mirando el teléfono después de escuchar eso."
+              "explanation": "«Te vas a sorprender» más una petición de ayuda real recupera la atención sin mentir: es verdad que el final sorprende y que necesitas su consejo. Un gancho falso que le afecta a él/ella funciona una vez y deja la sensación de haber sido manipulado/a."
             },
             {
               "scenario": "Estás en una reunión y todos están aburridos mirando sus pantallas. Tienes que dar los resultados del trimestre.",
@@ -42766,12 +42766,12 @@
               "scenario": "Estás intentando que el guardia te deje aparcar en una zona restringida solo por 5 minutos, pero te está ignorando.",
               "question": "¿Qué respuesta aplica bien «Frases de Control de Enfoque»?",
               "options": [
-                "Oficial, sé que esta zona está prohibida, pero ¿se sorprendería si le digo que traigo en el auto algo que se va a derretir en 3 minutos y va a arruinar todo el estacionamiento?",
-                "Oficial, por favor déjeme estacionar aquí, solo serán 5 minutos, se lo juro.",
-                "Voy a estacionar rápido y me voy, no le diré a nadie."
+                "Oficial, ¿le sorprendería si le digo que no le pido aparcar, solo bajar una caja pesada en la puerta? Me quedo al lado del coche con las luces puestas y en 3 minutos me voy.",
+                "¿Se sorprendería si le digo que llevo algo que se derrite en 3 minutos y va a arruinar todo el estacionamiento? (Es mentira).",
+                "Voy a estacionar rápido y me voy; no le diré a nadie."
               ],
               "correct_index": 0,
-              "explanation": "Los guardias están entrenados para decir que no a la excusa de «son 5 minutos». Pero la frase «¿se sorprendería si le digo que...» enciende su curiosidad humana por encima de su entrenamiento."
+              "explanation": "La frase de curiosidad («¿le sorprendería si...?») capta su atención, y lo que viene después es verdad y fácil de aceptar: una petición pequeña y controlada. Inventar una emergencia es mentir a quien hace su trabajo."
             },
             {
               "scenario": "Estás contando una historia y notas que tus amigos miran el móvil.",
@@ -44549,12 +44549,12 @@
               "scenario": "Tienes un amigo que siempre llega 1 hora tarde a todas sus citas contigo. Hablarlo lógicamente no sirve.",
               "question": "¿Qué respuesta aplica bien «Umbral de Percepción»?",
               "options": [
-                "La próxima vez lo citas media hora antes de la hora real, y la siguiente vez 45 minutos antes, ajustando su reloj mental sin decirle nada.",
-                "Le das un ultimátum: si vuelve a llegar tarde, no lo vuelves a invitar a salir.",
-                "Te resignas y empiezas a llegar 1 hora tarde tú también para no esperar."
+                "Le propones algo claro: «Esta vez te espero 15 minutos; si no llegas, empiezo sin ti». La siguiente vez, 10. Lo dices con buen tono y lo cumples.",
+                "Lo cito media hora antes de la hora real, y la siguiente 45 minutos antes, sin decirle nada.",
+                "Te resignas y empiezas a llegar una hora tarde tú también."
               ],
               "correct_index": 0,
-              "explanation": "En lugar de pelear contra su falta de respeto por el tiempo (que genera choque defensivo), manipulas la logística de fondo. Tú controlas el marco sin desgaste emocional."
+              "explanation": "El umbral de percepción te deja ajustar en pasos pequeños; aquí ajustas tu propio límite de espera, a la vista, sin pelea. Engañarle con la hora funciona hasta que lo descubre, y entonces el problema ya no es su impuntualidad sino tu engaño."
             },
             {
               "scenario": "Tienes que pedirle a un vecino que apenas conoces que te preste su cochera por un fin de semana entero porque tienes visitas.",
@@ -44827,12 +44827,12 @@
               "scenario": "Tienes una reunión clave y tu jefe no llega. Llevan 10 minutos esperando y él ni avisa.",
               "question": "¿Qué haces?",
               "options": [
-                "Al minuto 10, te levantas con calma, dejas una nota en su escritorio que dice: «Mi tiempo es tan valioso como el de la empresa. Volveré cuando usted esté listo para empezar» y te vas.",
-                "Espero otros 20 minutos por respeto a su tiempo, al final es el jefe.",
-                "Le escribes un mensaje cada 2 minutos preguntando si ya viene."
+                "Al minuto 10 le escribes: «Te espero hasta y cuarto; si no puedes, propongo pasarla a las 16:00». A y cuarto, si no ha llegado, vuelves a tu trabajo y confirmas la nueva hora.",
+                "Te levantas y le dejas una nota en el escritorio: «Mi tiempo es tan valioso como el de la empresa. Volveré cuando esté listo para empezar».",
+                "Le escribes cada dos minutos preguntando si ya viene."
               ],
               "correct_index": 0,
-              "explanation": "Si esperas más de 10 minutos, le dices: «Mi tiempo no vale nada». Al retirarte, le enseñas que tu tiempo tiene un precio y que no estás allí para ser ignorado."
+              "explanation": "Actuar sin vacilar es avisar de tu límite y cumplirlo, con una alternativa concreta. La nota desafiante dice lo mismo con soberbia y, ante un jefe, te cuesta mucho más de lo que ganas."
             },
             {
               "scenario": "Quieres que tu hijo adolescente empiece a gestionar su propia ropa para que aprenda responsabilidad.",
@@ -45266,45 +45266,45 @@
               "scenario": "Quieres planear una cita sorpresa muy aventurera (ej. escalar o ir a un escape room), pero tu pareja suele preferir planes tranquilos.",
               "question": "¿Qué respuesta aplica bien «Denegación, Desafío y Tensión»?",
               "options": [
-                "Planeé algo brutal para esta noche. Pero requiere mucha adrenalina e inteligencia bajo presión. La verdad, estoy dudando si llevarte, capaz y te abrumas y me arruinas el récord. Igual y mejor vamos al cine de siempre.",
-                "Amor, vamos al escape room, te prometo que no da tanto miedo y nos divertiremos.",
-                "Quiero ir a escalar hoy, me harías muy feliz si me acompañas."
+                "Planeé algo distinto para esta noche: un escape room. Te aviso de que es intenso y hay que pensar bajo presión. Si te apetece el reto, vamos; si hoy prefieres algo tranquilo, el cine también me vale.",
+                "Planeé algo brutal, pero estoy dudando si llevarte: capaz y te abrumas y me arruinas el récord. Mejor vamos al cine de siempre.",
+                "Te prometo que no da nada de miedo y nos vamos a divertir muchísimo."
               ],
               "correct_index": 0,
-              "explanation": "Al dudar de su capacidad y amenazar con volver al «cine de siempre» (Denegación), activaste su orgullo. Su respuesta automática será: «¿Qué dices? ¡Claro que puedo, vamos!»"
+              "explanation": "La tensión sana viene del reto real (es intenso) y de una elección libre, no de dudar de su capacidad. «Capaz y te abrumas» es empujar con un pequeño desprecio: puede que acepte por orgullo, pero entra a la cita molesto/a contigo."
             },
             {
               "scenario": "Tienes un compañero de trabajo que es talentoso pero muy flojo. Tienes una tarea importante que requiere precisión, y quieres que él la haga sin quejarse.",
               "question": "¿Qué respuesta aplica bien «Denegación, Desafío y Tensión»?",
               "options": [
-                "Tengo este reporte crítico de la directiva. Carlos, tú tienes talento, pero esto requiere un nivel de precisión obsesivo que la verdad no te he visto últimamente. Mejor se lo paso a Ana que es más detallista.",
-                "Carlos, necesito que hagas este reporte, por favor concéntrate y hazlo bien.",
-                "Carlos, si haces este reporte rápido te invito el almuerzo hoy."
+                "Carlos, tengo un reporte crítico para dirección que exige precisión total. Sé que tienes talento para esto; ¿te ves con tiempo y foco para hacerlo esta semana? Si no, se lo paso a Ana, sin problema.",
+                "Carlos, esto requiere una precisión que la verdad no te he visto últimamente. Mejor se lo paso a Ana, que es más detallista.",
+                "Carlos, si haces el reporte rápido te invito a comer."
               ],
               "correct_index": 0,
-              "explanation": "Compararlo con Ana y denegarle la tarea por «falta de precisión» lastima su ego laboral de forma táctica. Sentirá la necesidad de arrebatarte el reporte para probar su valor."
+              "explanation": "Planteas el reto con verdad (es exigente), reconoces su talento y le das una salida real. Compararlo con Ana para herir su orgullo puede funcionar hoy, pero crea rivalidad en el equipo y le enseña que con él solo funciona el pique."
             },
             {
               "scenario": "Tu hijo adolescente no quiere aprender a cocinar ni un huevo, siempre espera que le sirvan la comida.",
               "question": "¿Qué respuesta aplica bien «Denegación, Desafío y Tensión»?",
               "options": [
-                "Hoy voy a preparar mi platillo estrella. Iba a enseñarte la receta secreta, pero esto requiere paciencia y no quemar la cocina, cosas que tú todavía no dominas. Así que solo siéntate y espera a que el chef te sirva.",
-                "Tienes que aprender a cocinar para cuando vivas solo, ven a ayudarme.",
-                "Si me ayudas a cocinar hoy, te dejo salir con tus amigos en la noche."
+                "Hoy hago mi plato estrella. Es de los difíciles: hay que tener paciencia con el fuego. Si quieres aprenderlo, te enseño; si no, otro día.",
+                "Iba a enseñarte, pero esto requiere paciencia y no quemar la cocina, cosas que todavía no dominas. Siéntate y espera a que el chef te sirva.",
+                "Si me ayudas a cocinar, te dejo salir con tus amigos."
               ],
               "correct_index": 0,
-              "explanation": "Lo trataste como a un niño inútil («espera a que te sirva» y «no dominas»). La reactancia lo levantará de la silla para demostrarte que no es un inútil."
+              "explanation": "El reto (es difícil) y la elección (si quieres, te enseño) crean curiosidad sin humillar. Decirle que «no domina» ni lo básico es un empujón por orgullo que, si no se levanta, le deja con la etiqueta de inútil."
             },
             {
               "scenario": "Estás armando un viaje mochilero pesado. Un amigo tuyo, que es muy quejumbroso (pero quieres que vaya), pregunta de qué se trata.",
               "question": "¿Qué respuesta aplica bien «Denegación, Desafío y Tensión»?",
               "options": [
-                "Hermano, es una ruta de 3 días durmiendo en el suelo y caminando bajo el sol. Conociendo lo mucho que te gustan los hoteles caros y tu cama suave, definitivamente este viaje te destruiría. No estás hecho para esto.",
-                "Es un viaje de mochileros, va a ser duro pero la pasaremos bien, anímate a venir.",
-                "Vamos al bosque de viaje, te juro que no vamos a caminar tanto para que no te canses."
+                "Te soy sincero: son 3 días durmiendo en el suelo y caminando bajo el sol. Es duro y no es para todo el mundo. A mí me encantaría que vinieras; piénsalo y me dices.",
+                "Conociendo lo mucho que te gustan los hoteles caros, este viaje te destruiría. No estás hecho para esto.",
+                "Te juro que no vamos a caminar tanto, para que no te canses."
               ],
               "correct_index": 0,
-              "explanation": "Al decirle «no estás hecho para esto» le niegas la membresía al grupo de los «fuertes». La tensión que creas hará que ruegue por ir solo para callarte la boca."
+              "explanation": "Describes la dureza real (filtro honesto) y le dices que lo quieres en el viaje. «No estás hecho para esto» es psicología inversa con burla; y mentirle sobre lo que se camina garantiza tres días de quejas."
             },
             {
               "scenario": "Estás en una tienda y quieres pedirle al vendedor un descuento especial que normalmente no dan, pero él se ve apático.",
@@ -45725,12 +45725,12 @@
               "scenario": "Tomaste prestado el coche de tu pareja y accidentalmente le hiciste un rasguño muy pequeño en la puerta. Tienes que contárselo.",
               "question": "¿Qué respuesta aplica bien «La Ley de Contraste»?",
               "options": [
-                "Amor, siéntate. Tuvimos un accidente gravísimo en la autopista, el coche dio tres vueltas y quedó destruido... Mentira, estamos perfectos, pero le hice un rasguño pequeño a la puerta al aparcar.",
-                "Amor, rayé un poco la puerta de tu coche. Perdón.",
+                "Amor, lo siento: le hice un rasguño a la puerta de tu coche al aparcar. Me asusté pensando que era un golpe de chapa, pero lo vio el taller: es solo pintura, son 60 € y lo pago yo esta semana.",
+                "Amor, siéntate: tuvimos un accidente gravísimo y el coche quedó destruido... ¡Mentira! Solo es un rasguño en la puerta.",
                 "Alguien le hizo un rasguño a tu coche mientras estaba estacionado."
               ],
               "correct_index": 0,
-              "explanation": "Durante dos segundos su cerebro procesó pérdida total y tragedia. Al oír «un rasguño», la reacción no será enojo, sino el mayor alivio de su vida."
+              "explanation": "Contraste honesto: comparas dos cosas reales (el golpe de chapa que temías y la pintura que es) y llegas con la solución. Inventar un accidente falso, o culpar a un desconocido, es mentir: cuando se descubra, perderás su confianza, que vale mucho más que el rasguño."
             },
             {
               "scenario": "Tienes que informarle a tu jefe que se excedieron del presupuesto del proyecto en un 5%.",
@@ -45744,37 +45744,37 @@
               "explanation": "Usar bromas trágicas con el jefe es riesgoso, pero contrastar un 5% con un «posible 40%» hace que el sobrecosto se perciba como una victoria de gestión."
             },
             {
-              "scenario": "Quieres que tu padre te preste $100 dólares, pero es un poco tacaño.",
+              "scenario": "Quieres que tu padre te preste 100 € para terminar de pagar un curso, pero es algo tacaño.",
               "question": "¿Qué respuesta aplica bien «La Ley de Contraste»?",
               "options": [
-                "Papá, tengo un problema grave. Necesito pedirte $5,000 dólares para una deuda urgente que no puedo pagar... Uf, la cara que pusiste. No, tranquilo. ¿Me prestas $100 para el fin de semana?",
-                "Papá, ¿me prestas $100 dólares?",
-                "Si no me prestas $100 dólares, no podré salir con mis amigos."
+                "Papá, ¿me prestas 100 € hasta el día 5? El curso cuesta 600 y ya ahorré yo solo 500. Solo me falta esto y te lo devuelvo con la nómina.",
+                "Papá, tengo un problema grave: necesito 5.000 € para una deuda... Tranquilo, es broma. ¿Me prestas solo 100?",
+                "Papá, ¿me prestas 100 €?"
               ],
               "correct_index": 0,
-              "explanation": "Después de procesar la petición de $5,000, los $100 dólares parecen casi un regalo. Su instinto de protección de la billetera se relaja instantáneamente."
+              "explanation": "El contraste funciona con cifras reales: 100 frente a los 600 del curso (y los 500 que ya pusiste tú) hacen que la petición se vea pequeña y responsable. Inventar una deuda de 5.000 € para asustarlo es manipularlo, y la próxima vez que tengas un problema de verdad no te creerá."
             },
             {
               "scenario": "Le pediste un libro prestado a un amigo hace meses y accidentalmente le derramaste café, arruinando la portada.",
               "question": "¿Qué respuesta aplica bien «La Ley de Contraste»?",
               "options": [
-                "Oye, perdí el libro que me prestaste hace meses. Ya no lo encuentro en ninguna parte... No es cierto, lo tengo, pero le manché un poco la portada con café. Perdóname.",
-                "Amigo, se me manchó tu libro con café. Te compro uno nuevo.",
-                "Te devuelvo tu libro. Perdón por la mancha de café."
+                "Tengo que confesarte algo: le manché la portada a tu libro con café. El interior y tus apuntes están intactos. Ya pedí un ejemplar nuevo por si prefieres quedarte con el limpio.",
+                "Oye, perdí tu libro... No es cierto, lo tengo, pero le manché la portada con café.",
+                "Te devuelvo el libro sin decir nada y espero que no se fije en la mancha."
               ],
               "correct_index": 0,
-              "explanation": "Perder el libro significaba que la obra entera (sus apuntes, su posesión) desapareció. En contraste, una portada manchada es un mal menor fácilmente aceptable."
+              "explanation": "Contraste honesto: la portada manchada frente al interior intacto es una comparación verdadera, y ofrecer reponerlo cierra el daño. Fingir que lo perdiste para que la mancha parezca poco es jugar con su susto; esconderlo es peor todavía."
             },
             {
               "scenario": "Necesitas pedirle al de seguridad que te deje entrar al edificio 5 minutos después de la hora de cierre porque olvidaste las llaves de tu casa adentro.",
               "question": "¿Qué respuesta aplica bien «La Ley de Contraste»?",
               "options": [
-                "Oficial, cometí un error terrible. Olvidé el gas encendido en la estufa y tengo que romper la ventana para entrar... No, perdón, me asusté. Solo olvidé mis llaves en el escritorio. ¿Me deja subir 2 minutos a sacarlas?",
-                "Sé que ya cerró, pero déjeme entrar solo un momento por favor.",
+                "Sé que ya cerró y que su trabajo es no dejar pasar a nadie. No le pido quedarme: solo 2 minutos, acompañado si quiere, para coger las llaves de mi casa del escritorio. Si no, tendré que llamar a un cerrajero de urgencias.",
+                "Oficial, ¡me dejé el gas encendido arriba!... No, perdón, me asusté. Solo son las llaves. ¿Me deja subir?",
                 "Tengo derecho a entrar, yo trabajo en este edificio."
               ],
               "correct_index": 0,
-              "explanation": "Presentaste una emergencia de riesgo vital y daño a la propiedad primero. Subir por unas llaves resulta ser un enorme alivio para su turno de guardia."
+              "explanation": "Contrastas tu petición con la alternativa real (un cerrajero de urgencias) y la haces pequeña y vigilable: 2 minutos y acompañado. Inventar una fuga de gas a un vigilante es una falsa alarma: puede activar un protocolo de emergencia y te quita toda credibilidad."
             },
             {
               "scenario": "En una inmobiliaria te enseñan primero un piso viejo, oscuro y caro, y después uno normal a un precio algo alto. El segundo te parece una maravilla.",
@@ -46797,12 +46797,12 @@
               "scenario": "Tus suegros quieren darle dulces a tu hijo antes de cenar, algo que tienes estrictamente prohibido.",
               "question": "¿Qué respuesta aplica bien «Uso de Citas de Autoridad»?",
               "options": [
-                "El pediatra fue tajante en la última consulta: «Un gramo de azúcar antes de la cena le altera la insulina y le arruina el sueño profundo». Ayúdenme a seguir las reglas del doctor, por favor.",
-                "No le den dulces, yo soy el padre/madre y yo pongo las reglas aquí.",
-                "Bueno, denle un poquito nada más para que no llore."
+                "El pediatra nos pidió que no coma dulces antes de cenar, porque luego no prueba la comida. Ayúdenme a cumplirlo, por favor: después de la cena, un dulce con ustedes es perfecto.",
+                "El pediatra fue tajante: «un gramo de azúcar antes de cenar le altera la insulina y le arruina el sueño». (No lo dijo, pero así no protestan).",
+                "No le den dulces, yo soy el padre/madre y yo pongo las reglas aquí."
               ],
               "correct_index": 0,
-              "explanation": "Pelear contra ti es fácil para los suegros. Pelear contra el pediatra (y las amenazas de insulina y sueño) los convierte en «malos abuelos». Acatarán la orden."
+              "explanation": "La cita de autoridad funciona, y es legítima, solo si es real: repites lo que el pediatra dijo de verdad. Además das una salida (el dulce después de cenar). Inventar datos médicos se cae en cuanto los abuelos le pregunten al pediatra, y entonces dejarán de creerte en todo."
             },
             {
               "scenario": "Un amigo intenta convencerte de manejar después de haber bebido dos cervezas argumentando que «estás perfectamente bien».",
@@ -47086,34 +47086,34 @@
               "scenario": "Tienes un empleado muy rebelde que odia seguir los nuevos procesos de software de la empresa. Las órdenes directas lo ponen más terco.",
               "question": "¿Qué respuesta aplica bien «Hackeo de Reactancia»?",
               "options": [
-                "Carlos, este nuevo software es complicado y requiere mucha agilidad mental. De hecho, le dije a dirección que tal vez es muy avanzado para algunos veteranos. Si prefieres quedarte con el sistema viejo y manual, adelante, es tu decisión.",
-                "Carlos, si no empiezas a usar el nuevo software hoy mismo, tendré que pasarte un reporte a Recursos Humanos.",
-                "Por favor Carlos, intenta usar el sistema, es más fácil de lo que parece."
+                "Carlos, el sistema nuevo será obligatorio en marzo; eso no depende de mí. Lo que sí eliges tú es cómo aprenderlo: ¿prefieres que te forme Ana, hacerlo a tu ritmo con el manual o ser de los primeros en probarlo y decirnos qué falla?",
+                "Le cuento que le dije a dirección que «quizá es muy avanzado para los veteranos», para que se pique y lo aprenda.",
+                "Carlos, si no empiezas a usar el software hoy mismo, te paso un reporte a Recursos Humanos."
               ],
               "correct_index": 0,
-              "explanation": "Le dijiste sutilmente que «tal vez es muy avanzado para él». Su reactancia profesional arderá en deseos de dominar el software en 24 horas solo para probarte que estás equivocado."
+              "explanation": "La reactancia se calma devolviendo libertad real: el «qué» no se negocia, pero el «cómo» y el «cuándo» los elige él. Mentirle sobre lo que dijiste a dirección para herir su orgullo puede funcionar una vez, pero destruye la confianza del equipo cuando se sabe."
             },
             {
               "scenario": "Tu hijo adolescente se niega a limpiar el desastre que dejó en la sala después de traer a sus amigos.",
               "question": "¿Qué respuesta aplica bien «Hackeo de Reactancia»?",
               "options": [
-                "Dejas los productos de limpieza en la mesa y dices: «Necesito que alguien con fuerza deje esto impecable, pero seguro estás agotado de jugar. Déjalo así, yo asumo tu responsabilidad en la noche». Y te vas.",
-                "Limpia este chiquero ahora mismo o no hay salidas el próximo mes.",
-                "Te pones a limpiar frente a él suspirando para que le dé culpa y te ayude."
+                "Esto hay que dejarlo limpio antes de cenar. Tú decides cómo: ahora o después de tu serie, solo o con música a tope. ¿Qué eliges?",
+                "Dejo los productos en la mesa: «Seguro estás agotado; déjalo, yo asumo tu responsabilidad esta noche». Y me voy suspirando.",
+                "Limpia este chiquero ahora mismo o no hay salidas el próximo mes."
               ],
               "correct_index": 0,
-              "explanation": "Al decirle «yo asumo tu responsabilidad» lo tratas como un niño débil. El adolescente rebelde odia ser tratado como niño, así que limpiará furiosamente para demostrar su independencia."
+              "explanation": "Limpiar no es opcional, pero le das el control de cuándo y cómo: eso desactiva la rebeldía sin pelea. La frase «yo asumo tu responsabilidad» es un chantaje de culpa disfrazado; aunque limpie, aprende que en casa se manipula en vez de hablar claro."
             },
             {
               "scenario": "Un amigo tuyo cometió un error grave contigo. Sabes que es demasiado orgulloso para pedir perdón si se lo exiges.",
               "question": "¿Qué respuesta aplica bien «Hackeo de Reactancia»?",
               "options": [
-                "Mira, lo que pasó ayer me dolió. Iba a esperar que te disculparas, pero entiendo que para ti es muy difícil admitir cuando te equivocas por tu orgullo. Así que dejémoslo así, no te preocupes.",
-                "Exijo que me pidas una disculpa por lo que me hiciste, fue muy injusto.",
-                "Ya no somos amigos hasta que aprendas a pedir perdón."
+                "Lo de ayer me dolió y prefiero decírtelo a guardármelo. No te voy a exigir nada; cuando quieras hablarlo, aquí estoy.",
+                "Iba a esperar tu disculpa, pero entiendo que para ti es muy difícil admitir errores por tu orgullo. Así que déjalo, no te preocupes.",
+                "Exijo que me pidas perdón, fue muy injusto."
               ],
               "correct_index": 0,
-              "explanation": "Le pusiste la etiqueta de «orgulloso incapaz de admitir errores». Para demostrarte que NO es así (reactancia), tendrá que tragar saliva y pedirte la disculpa que tanto querías."
+              "explanation": "Una exigencia activa su reactancia; por eso nombras el daño sin exigir nada y dejas la puerta abierta. Llamarle «orgulloso» con tono comprensivo es un ataque pasivo-agresivo: puede forzar una disculpa, pero deja la amistad más dañada."
             },
             {
               "scenario": "Un conductor bloquea la salida de tu auto. Te acercas a pedirle que se mueva, pero él tiene actitud de «yo hago lo que quiero».",
@@ -47247,12 +47247,12 @@
               "scenario": "Quieres que tu hijo adolescente estudie 2 horas hoy para su examen. Si se lo pides, se quejará de que es mucho tiempo.",
               "question": "¿Qué respuesta aplica bien «Anclaje Numérico Extremo»?",
               "options": [
-                "Hijo, este examen es crucial. Sé de compañeros tuyos que están estudiando 6 horas diarias sin salir de su cuarto en todo el fin de semana. No te voy a pedir esa locura militar. Solo te pido 2 horas bien enfocadas hoy. ¿Aceptas el trato?",
-                "Tienes que estudiar 2 horas hoy sin distracciones, por favor.",
-                "Si estudias 2 horas te dejo salir mañana."
+                "Para este examen el profesor recomendó unas 6 horas de repaso en total. Si haces 2 hoy, te quedan dos sesiones cortas el resto de la semana. ¿Empiezas ahora o después de merendar?",
+                "Le digo que sus compañeros estudian 6 horas al día (no lo sé, pero suena bien), así que 2 horas le parecerán poco.",
+                "Tienes que estudiar 2 horas hoy sin distracciones, por favor."
               ],
               "correct_index": 0,
-              "explanation": "Las «2 horas» en el vacío suenan a prisión. Al introducir el ancla de «6 horas de locura militar», las 2 horas de estudio se convierten en un acto de piedad y libertad que aceptará de inmediato."
+              "explanation": "El ancla funciona igual de bien con un dato real: las 6 horas que pidió el profesor hacen que 2 hoy parezcan manejables. Inventar lo que hacen sus compañeros se descubre con un mensaje al grupo de clase, y la próxima vez no te creerá."
             },
             {
               "scenario": "Tienes que confesarle a un amigo que rompiste accidentalmente algo que te prestó (ej. una herramienta). Quieres minimizar su enojo.",
@@ -47534,14 +47534,14 @@
             },
             {
               "scenario": "Un cliente indeciso lleva reuniéndose contigo 4 veces, pidiendo ajustes, y hoy amanece diciendo: «Creo que mejor no haremos el proyecto».",
-              "question": "¿Qué respuesta aplica bien «Hackeo del Costo Hundido»?",
+              "question": "¿Qué respuesta es la más honesta, sabiendo cómo funciona el costo hundido?",
               "options": [
-                "Señor, llevamos 4 semanas esculpiendo este proyecto a su medida perfecta. Tanto usted como yo hemos invertido decenas de horas de nuestro valioso tiempo en esto para dejarlo impecable. Tirar todo este trabajo a la basura en la línea de meta no es rentable para ninguno. Firmemos esto y veamos los frutos de nuestro esfuerzo.",
-                "Entiendo señor, llámeme si cambia de opinión.",
+                "Entiendo. Antes de cerrarlo: lo que ya trabajamos no debería pesar en su decisión; lo que importa es si el proyecto le conviene desde hoy. ¿Qué cambió? Si es el presupuesto, tengo una versión reducida. Si no le conviene, le entrego lo hecho y lo dejamos aquí sin problema.",
+                "Llevamos 4 semanas y decenas de horas en esto; tirarlo a la basura en la línea de meta no es rentable para ninguno. Firmemos.",
                 "No puede hacerme esto después de todo lo que trabajé para usted."
               ],
               "correct_index": 0,
-              "explanation": "El cliente estaba olvidando su propio esfuerzo. Al enmarcar las «4 semanas» como una inversión de tiempo que ÉL también hizo, el costo hundido se activa en su mente y odiará la idea de haber perdido el tiempo por nada."
+              "explanation": "El costo hundido es un sesgo: las horas ya gastadas no hacen mejor el proyecto. Usarlo para presionar a un cliente que quiere irse puede cerrar una firma, pero deja un cliente atrapado y resentido. Lo honesto es separar el pasado de la decisión y averiguar la objeción real, que a menudo tiene solución."
             },
             {
               "scenario": "Tu hijo está armando una torre de Legos enorme, se equivoca en la última pieza y por furia quiere destruirla toda a patadas.",
@@ -48767,12 +48767,12 @@
               "scenario": "Un amigo quiere invertir en un negocio pero está paralizado por el miedo a perder sus ahorros.",
               "question": "¿Qué respuesta aplica bien «Trama Pobreza a Riqueza»?",
               "options": [
-                "Hermano, antes de montar mi primera empresa, pasé un mes sin dormir imaginando que me iba a quedar en la calle. El miedo casi me gana. Esa es la prueba de que el riesgo vale la pena. El terror es el peaje que pagas justo antes de cambiar tu vida.",
-                "Si no tomas riesgos nunca vas a salir de la pobreza, tienes que ser valiente.",
-                "Analiza bien los números y si todo cuadra, hazlo sin pensar en lo que pueda salir mal."
+                "Antes de montar mi primera empresa pasé un mes sin dormir por miedo a quedarme en la calle. Lo que me ayudó no fue ignorar el miedo, sino escucharlo: decidí cuánto podía perder sin hundirme y no puse ni un euro más. ¿Hacemos esa cuenta contigo?",
+                "Pasé un mes sin dormir de miedo. Ese miedo es la prueba de que el riesgo vale la pena: el terror es el peaje justo antes de cambiar tu vida.",
+                "Analiza bien los números y, si cuadran, hazlo sin pensar en lo que pueda salir mal."
               ],
               "correct_index": 0,
-              "explanation": "Al contarle que el «miedo a la quiebra» casi te derrota a ti también, le muestras que sentir terror no es una señal para detenerse, es el proceso normal de todo emprendedor."
+              "explanation": "Tu historia de vulnerabilidad conecta, pero la lección tiene que ser verdadera: el miedo no prueba que una inversión sea buena. Lo útil es contarle cómo gestionaste el riesgo y ofrecerle hacer lo mismo con sus números."
             },
             {
               "scenario": "Estás dando una charla a un grupo de personas en rehabilitación o terapia, buscando inspirarlos a no rendirse.",
@@ -48895,12 +48895,12 @@
               "scenario": "Tienes que convencer a un compañero de que te ayude a revisar 100 páginas de un documento de auditoría.",
               "question": "¿Qué respuesta aplica bien «Punto de Enganche y Temperatura Emocional»?",
               "options": [
-                "Sé que esto de la auditoría está pesado. Pero escuché que el jefe le va a dar un bono a los que saquen esto limpio esta semana. Si nos dividimos las 100 páginas hoy, mañana somos los héroes de la oficina. ¿Te sumas?",
-                "Amigo, necesito que me eches una mano con la auditoría, estoy tapado de trabajo.",
-                "El jefe mandó decir que todos tenemos que revisar las páginas de la auditoría obligatoriamente."
+                "Sé que la auditoría es un tostón. Si nos la repartimos hoy, mañana la entregamos antes que nadie y el viernes no la tenemos encima. Yo me quedo con las 50 páginas más densas y pago los cafés. ¿Te sumas?",
+                "Le digo que oí que el jefe dará un bono a quien la saque esta semana (no es cierto, pero lo motiva).",
+                "El jefe mandó decir que todos tenemos que revisarla obligatoriamente."
               ],
               "correct_index": 0,
-              "explanation": "Revisar hojas es aburrido. Convertirse en «el héroe de la oficina» y ganar un posible bono enciende el cerebro de supervivencia y ambición (Temperatura alta)."
+              "explanation": "Subes la temperatura emocional con beneficios reales: terminar antes, quitarse el peso y un reparto justo en el que tú haces la parte más pesada. Un bono inventado lo engancha hoy y te convierte mañana en «el que mintió»."
             },
             {
               "scenario": "Tu hijo no quiere estudiar historia. Tienes que convencerlo de que lea el capítulo sobre el Imperio Romano.",
