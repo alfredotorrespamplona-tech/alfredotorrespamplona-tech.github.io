@@ -74,6 +74,7 @@ const DEFAULT = {
     naturalVoice: '',        // '' = la de cada personaje
     autoListen: false,       // manos libres (LiveMode): escucha sola y envía tras una pausa
     teacher: true,           // v80: 🎓 profesor en español en las charlas
+    teacherLang: 'auto',     // v82: idioma del profesor: auto (según nivel) · es · mix · en
     whisperLive: true,       // v81: con Whisper, ver su texto mientras habla (gasta un poco más de Groq)
     haptics: true,           // vibrar al acertar, fallar, cumplir objetivos (HapticsManager)
     comedy: false,           // modo comedia: personajes más graciosos (SettingsUseComedyMode)

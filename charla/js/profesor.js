@@ -7,15 +7,33 @@
 //   niveles 5–6: le explica en inglés sencillo
 // Aquí solo la lógica (se prueba con node). La pantalla está en conversation.js.
 
-// Cómo habla el profesor en cada nivel.
-export function teacherMode(rankId = 1) {
+// v82: usted elige en qué idioma le explica (como el «idioma del tutor» de Praktika). «Según mi nivel» es lo de v80.
+export const TEACHER_LANGS = [
+  { id: 'auto', label: 'Según mi nivel', note: 'En español hasta el nivel 4; desde el 5, en inglés sencillo.' },
+  { id: 'es', label: 'Español', note: 'Siempre le explica en español.' },
+  { id: 'mix', label: 'Mitad y mitad', note: 'Se lo dice en inglés sencillo y luego lo repite en español.' },
+  { id: 'en', label: 'Inglés sencillo', note: 'Le explica en inglés sencillo; la traducción queda en la tarjeta por si la necesita.' },
+];
+export const teacherPref = p => (TEACHER_LANGS.some(x => x.id === p) ? p : 'auto');
+
+// Cómo habla el profesor: cuándo (según el nivel) y en qué idioma (según lo que usted eligió).
+export function teacherMode(rankId = 1, pref = 'auto') {
   const r = +rankId || 1;
-  if (r <= 2) return { lang: 'es', speakOn: 'any' };
-  if (r <= 4) return { lang: 'es', speakOn: 'important' };
-  return { lang: 'en', speakOn: 'important' };
+  const speakOn = r <= 2 ? 'any' : 'important';
+  const p = teacherPref(pref);
+  const lang = p === 'auto' ? (r <= 4 ? 'es' : 'en') : p;
+  return { lang, speakOn };
 }
-// En qué idioma pide el profesor su explicación a la IA.
-export const teacherLangName = rankId => (teacherMode(rankId).lang === 'en' ? 'simple English (short, easy words)' : 'Spanish');
+// En qué idioma pide el profesor su explicación a la IA, y si además pide la traducción al español.
+export const teacherLangName = (rankId, pref) => (teacherMode(rankId, pref).lang === 'es' ? 'Spanish' : 'simple English (short, easy words)');
+export const needsSpanish = (rankId, pref) => teacherMode(rankId, pref).lang !== 'es';
+
+// Lo que dice en voz alta, en orden: en «mitad y mitad», primero el inglés y luego la traducción en español.
+export function speechPlan(a, mode) {
+  if (!a) return [];
+  if (mode.lang === 'mix') return [...segments(a.teacher_say, 'en'), ...segments(a.teacher_say_es, 'es')];
+  return segments(a.teacher_say, mode.lang === 'en' ? 'en' : 'es');
+}
 
 const IMPORTANT = new Set(['WrongLanguage', 'ManyMistakes', 'SomeMistakes']);
 // ¿Habla el profesor después de esta frase? Solo si hay algo que corregir (y, desde el nivel 3, si es importante).

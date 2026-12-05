@@ -1227,4 +1227,9 @@ html { background: var(--bg); }
 .teacher-ask .text-input { flex: 1 1 100%; }
 .teacher-answer { display: grid; gap: 8px; }
 .teacher-answer p { margin: 0; }
+/* v82: idioma del profesor y traducción */
+.teacher-langs { display: flex; flex-wrap: wrap; gap: 6px; }
+.teacher-langs .chip[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.teacher-es { color: var(--muted); font-size: .95em; border-top: 1px dashed var(--line); padding-top: 6px; }
+.teacher-card > .tiny { justify-self: start; }
 .idea-btn.has-idea::after { content: ''; position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 2px var(--surface); }

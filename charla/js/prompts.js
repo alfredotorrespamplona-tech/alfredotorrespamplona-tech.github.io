@@ -5,7 +5,7 @@ import { whisperOn } from './whisper.js';
 import { seasonLine } from './seasons.js';
 import { rankById, facetForRank, relationshipStatus } from './data.js';
 import { AGE_GROUPS, GENDERS } from './lessons.js';
-import { teacherLangName } from './profesor.js';
+import { teacherLangName, needsSpanish } from './profesor.js';
 
 const LEARNER_LANG = 'Spanish';
 
@@ -109,7 +109,7 @@ export function openingUser() {
 }
 
 // ---- Análisis del turno (GetSpeechAnalysis + CoachInputFeedback) ----
-export function analysisMessages({ characterLine, learnerLine, rankId, strictness, mission, teacher = false }) {
+export function analysisMessages({ characterLine, learnerLine, rankId, strictness, mission, teacher = false, teacherLang = 'auto' }) {
   const rank = rankById(rankId);
   return [
     { role: 'system', content: `You are a friendly English coach for a ${LEARNER_LANG}-speaking learner (level ${rank.code}).
@@ -126,7 +126,8 @@ ${coachRules()}${knownErrorsText()}Return ONLY JSON:
  "better": "a more natural way a native would say it at this level",
  "explanation": "1–2 short sentences in ${LEARNER_LANG}: exactly which word or part failed, why (by what it is used for, never grammar labels) and the fix; quote English words in «»",
  "known_error": "the id of the learner's recurring error if this utterance repeats it, else empty"${teacher ? `,
- "teacher_say": "only if has_feedback: what a warm personal teacher says ALOUD right now, in ${teacherLangName(rankId)}, max 2 short sentences: what part of their sentence was wrong and how to say it correctly; quote the English words in «»; no grammar jargon; else empty"` : ''}}` },
+ "teacher_say": "only if has_feedback: what a warm personal teacher says ALOUD right now, in ${teacherLangName(rankId, teacherLang)}, max 2 short sentences: what part of their sentence was wrong and how to say it correctly; quote the English words in «»; no grammar jargon; else empty"${needsSpanish(rankId, teacherLang) ? `,
+ "teacher_say_es": "teacher_say translated into natural ${LEARNER_LANG}, keeping the English words in «» as they are; else empty"` : ''}` : ''}}` },
     { role: 'user', content: `Character said: "${characterLine}"\nLearner said: "${learnerLine}"` },
   ];
 }

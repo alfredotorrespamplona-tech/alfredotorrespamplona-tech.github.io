@@ -124,6 +124,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
 
   // v80: 🎓 Profesor en español (prender/apagar y preguntarle algo).
   const teacherOn = () => store.get().settings.teacher !== false;
+  const teacherLang = () => PR.teacherPref(store.get().settings.teacherLang);
   const teacherBtn = h('button.icon.teacher-toggle', { 'aria-label': 'Profesor en español', title: 'Profesor en español', 'aria-pressed': String(teacherOn()), class: teacherOn() ? 'on' : '', onclick: () => teacherSheet() }, '🎓');
   const transcriptBtn = h('button.icon', { 'aria-label': 'Ver la transcripción', title: 'Transcripción', onclick: () => openTranscript(scoring.buildTranscript(session), { character, learnerName: s.name, title: `${character.name} · ${mission.name}` }) }, '📜');
 
@@ -309,11 +310,17 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   async function teacherMoment(a, turn) {
     const rank = store.get().rank;
     if (!PR.shouldSpeak(a, rank)) return;
-    const mode = PR.teacherMode(rank);
+    const mode = PR.teacherMode(rank, teacherLang());
     const fix = a.corrected && a.corrected.trim().toLowerCase() !== turn.text.trim().toLowerCase() ? a.corrected : (a.better || '');
+    // v82: si le explicó en inglés, la traducción al español va debajo (en «inglés sencillo», al tocar).
+    const es = mode.lang !== 'es' && String(a.teacher_say_es || '').trim() ? a.teacher_say_es : '';
+    const esLine = es ? h('p.teacher-es', { html: richText(es) }) : null;
+    if (esLine && mode.lang === 'en') esLine.classList.add('hidden');
+    const esBtn = esLine && mode.lang === 'en' ? h('button.tiny', { onclick: e => { esLine.classList.remove('hidden'); e.currentTarget.remove(); } }, 'Ver en español') : null;
     const card = h('div.teacher-card', { role: 'note' },
       h('div.teacher-head', {}, h('b', {}, '🎓 Profesor')),
       h('p', { html: richText(a.teacher_say) }),
+      esLine, esBtn,
       fix ? h('div.teacher-fix', {}, h('small.muted', {}, mode.lang === 'en' ? 'Say it like this' : 'Dígalo así'), h('b', {}, fix),
         h('div.row', {},
           h('button.tiny', { 'aria-label': 'Escuchar', onclick: () => sayEn(fix) }, '🔊'),
@@ -322,14 +329,17 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     turn.els.push(card);
     scrollChat();
     setStatus('🎓 El profesor le explica…');
-    await teacherSpeak(a.teacher_say, mode.lang, () => !turn.removed);
+    avatar.setLevel(0);
+    for (const seg of PR.speechPlan(a, mode)) {
+      if (!alive || turn.removed) break;
+      try { await speak(seg.text, { lang: seg.lang, rate: seg.lang === 'en' ? 0.9 : 1 }); } catch { break; }
+    }
   }
 
   // 🎓 en la barra: prender o apagar el profesor y preguntarle algo en español.
   function teacherSheet() {
     listener.abort();
     const rank = store.get().rank;
-    const mode = PR.teacherMode(rank);
     const box = h('input', { type: 'checkbox', checked: teacherOn() ? true : null, onchange: e => {
       store.update(st => { st.settings.teacher = e.target.checked; });
       teacherBtn.classList.toggle('on', e.target.checked);
@@ -371,14 +381,25 @@ export function startConversation({ place, character, mission, onFinish, onExit,
         await teacherSpeak(r.answer || '', 'es', () => out.isConnected);
       } catch (e) { out.replaceChildren(h('p.bad', {}, e.message)); }
     }
+    // v82: en qué idioma le explica.
+    const when = PR.teacherMode(rank).speakOn === 'any'
+      ? 'Después de que usted habla, si algo se puede decir mejor, el profesor se lo explica en voz alta. Si lo dijo bien, no lo interrumpe.'
+      : 'Después de que usted habla, si el error es importante, el profesor se lo explica en voz alta. Los detalles quedan en el puntito junto a su frase.';
+    const langNote = h('small.muted');
+    const showNote = id => setText(langNote, PR.TEACHER_LANGS.find(x => x.id === id).note);
+    const langBtns = PR.TEACHER_LANGS.map(x => h('button.chip', { 'aria-pressed': String(x.id === teacherLang()), onclick: () => {
+      store.update(st => { st.settings.teacherLang = x.id; });
+      langBtns.forEach(b => b.setAttribute('aria-pressed', String(b === langBtns[PR.TEACHER_LANGS.indexOf(x)])));
+      showNote(x.id);
+    } }, x.label));
+    showNote(teacherLang());
     sheet(h('div.teacher-sheet', {},
       h('h3', {}, '🎓 Profesor en español'),
-      h('p.muted', {}, mode.lang === 'en'
-        ? 'En su nivel el profesor le explica en inglés sencillo, solo cuando el error es importante.'
-        : mode.speakOn === 'any'
-          ? 'Después de que usted habla, si algo se puede decir mejor, el profesor se lo explica en español en voz alta. Si lo dijo bien, no lo interrumpe.'
-          : 'Después de que usted habla, si el error es importante, el profesor se lo explica en español en voz alta. Los detalles quedan en el puntito junto a su frase.'),
+      h('p.muted', {}, when),
       h('label.check', {}, box, ' Profesor encendido en las charlas'),
+      h('h4', {}, 'Idioma del profesor'),
+      h('div.teacher-langs', { role: 'group', 'aria-label': 'Idioma del profesor' }, ...langBtns),
+      langNote,
       h('h4', {}, '🙋 Pregúntele al profesor'),
       h('small.muted', {}, 'Lo que quiera: cómo se dice algo, por qué se dice así, qué significa una palabra…'),
       h('div.teacher-ask', {}, ask, dictBtn, h('button.small.primary', { onclick: () => send() }, 'Preguntar')),
@@ -645,7 +666,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     const teach = teacherOn();
     // Con el profesor, el personaje no empieza a hablar hasta que el profesor diga lo suyo.
     const replyP = teach ? chatJson('reply', msgs, { maxTokens: 260 }).then(r => ({ r, early: null })) : fetchAndSpeak('reply', msgs, { maxTokens: 260 });
-    const analysisP = chatJson('analysis', P.analysisMessages({ characterLine: lastCharacterLine, learnerLine: text, rankId: s.rank, strictness: level().feedback === 'off' ? 'Relaxed' : level().strictness, mission, teacher: teach }), { temperature: 0.2, maxTokens: teach ? 420 : 320 })
+    const analysisP = chatJson('analysis', P.analysisMessages({ characterLine: lastCharacterLine, learnerLine: text, rankId: s.rank, strictness: level().feedback === 'off' ? 'Relaxed' : level().strictness, mission, teacher: teach, teacherLang: teacherLang() }), { temperature: 0.2, maxTokens: teach ? (PR.needsSpanish(s.rank, teacherLang()) ? 500 : 420) : 320 })
       .catch(() => null);
 
     let reply, early;
