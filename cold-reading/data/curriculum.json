@@ -18237,6 +18237,72 @@
               "explanation": "Captar cantidades de un vistazo se entrena: el ojo agrupa en bloques pequeños y suma. Contar uno a uno es lento y llama la atención."
             },
             {
+              "scenario": "Vas en el autobús y quieres practicar la vista sin que nadie lo note.",
+              "question": "¿Cuál es el mejor ejercicio?",
+              "options": [
+                "Hacerte una pregunta concreta («¿cuántas personas llevan algo rojo?»), mirar unos segundos, responder y comprobarlo.",
+                "Mirar a la gente fijamente para fijarte en todo.",
+                "Mirar por la ventana sin pensar en nada concreto."
+              ],
+              "correct_index": 0,
+              "explanation": "La vista se afina mirando con una pregunta y comprobando la respuesta, no mirando más rato."
+            },
+            {
+              "scenario": "Tu pareja te pregunta de qué color era el coche que casi os da un golpe. Dices «gris», pero ella dice «plateado con el capó más oscuro».",
+              "question": "¿Qué te enseña esto?",
+              "options": [
+                "Que describir con palabras exactas obliga a mirar mejor: la próxima vez nombra el color y lo que es distinto.",
+                "Que ella se lo inventa para tener razón.",
+                "Que los colores no se pueden recordar en momentos de tensión."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo que puedes nombrar con precisión lo ves mejor la próxima vez. «Gris» es una etiqueta vaga."
+            },
+            {
+              "scenario": "En un juego de «busca las 7 diferencias» siempre encuentras 5 y te atascas.",
+              "question": "¿Qué estrategia te ayuda a encontrar las que faltan?",
+              "options": [
+                "Recorrer las dos imágenes por zonas (cuadrante a cuadrante) comparando cada zona, en lugar de mirar el conjunto.",
+                "Mirar la imagen entera durante más tiempo.",
+                "Rendirte: las últimas diferencias son imposibles."
+              ],
+              "correct_index": 0,
+              "explanation": "Buscar lo distinto se entrena con orden: dividir y comparar por partes obliga al ojo a fijarse en cada zona."
+            },
+            {
+              "scenario": "Ves un grupo de pájaros posados en un cable y aciertas al momento que son 3, pero con 9 tienes que contarlos uno a uno.",
+              "question": "¿Qué te pasa?",
+              "options": [
+                "Es normal: de un vistazo se captan hasta 3 o 4 cosas; con más, ayuda agrupar en bloques y sumar.",
+                "Tienes un problema de vista.",
+                "Los pájaros se mueven demasiado para contarlos."
+              ],
+              "correct_index": 0,
+              "explanation": "Captar cantidades sin contar tiene un límite natural pequeño. Agrupar en bloques lo amplía y se mejora con práctica."
+            },
+            {
+              "scenario": "Llevas dos semanas haciendo un ejercicio de matices de color en el móvil, pero nunca miras la respuesta correcta cuando fallas.",
+              "question": "¿Qué cambias?",
+              "options": [
+                "Mirar siempre la solución tras cada intento: sin saber si acertaste, el cerebro no corrige.",
+                "Nada: lo importante es hacer muchos intentos.",
+                "Hacer el ejercicio más rápido para hacer más rondas."
+              ],
+              "correct_index": 0,
+              "explanation": "El aprendizaje perceptivo necesita respuesta inmediata. Sin comprobar, repites los mismos errores."
+            },
+            {
+              "scenario": "Un amigo dice que eres «poco observador» porque no notaste que había cambiado los cuadros del salón.",
+              "question": "¿Qué te ayudaría a notarlo la próxima vez?",
+              "options": [
+                "Entrar en los sitios con una pregunta («¿qué ha cambiado aquí?») en lugar de mirar en automático.",
+                "Memorizar cada habitación de cada casa que visitas.",
+                "Aceptar que hay gente que nace observadora y otra que no."
+              ],
+              "correct_index": 0,
+              "explanation": "El cerebro rellena con lo que espera ver. Una pregunta concreta le obliga a comparar con lo que había."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Afina la vista: ver más en menos tiempo».",
               "question": "¿Para qué sirve «Afina la vista: ver más en menos tiempo»?",
               "options": [
@@ -18246,78 +18312,6 @@
               ],
               "correct_index": 0,
               "explanation": "Ese es su propósito. Las otras opciones son de «Afina el olfato: el sentido que nadie entrena» y de «Afina el tacto: leer con las manos».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina la vista: ver más en menos tiempo» (carta 1).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina la vista: ver más en menos tiempo»?",
-              "options": [
-                "Tus ojos captan mucho más de lo que tu cerebro guarda. El cerebro tira casi todo y rellena el resto con lo que espera ver. Por eso dos personas miran la misma calle y ven cosas distintas.",
-                "Oír es automático; escuchar se entrena. Casi todo lo que suena a tu alrededor tu cerebro lo apaga para no cansarte. Escuchar bien es volver a encender lo que importa.",
-                "Sherlock, Jane y L no tienen sentidos especiales: tienen años de práctica. Lo que parece un don es entrenamiento repetido, con atención y con respuesta inmediata."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Afina el oído: escuchar lo que otros no oyen» y de «Tu plan de sentidos: de básico a avanzado».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Afina la vista: ver más en menos tiempo» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Mirar «mucho rato» sin una pregunta concreta.",
-                "AVANZADO · La persona en 10 segundos: mira a alguien 10 segundos (manos, zapatos, ropa, objetos) y escribe 5 detalles concretos sin volver a mirar. Después comprueba.",
-                "BÁSICO · Inventario de 60 segundos: mira una habitación durante 1 minuto, cierra los ojos y di en voz alta 15 cosas que había. Abre los ojos y comprueba qué se te pasó."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina la vista: ver más en menos tiempo» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina la vista: ver más en menos tiempo»?",
-              "options": [
-                "La buena noticia: el cerebro aprende a quedarse con más. Se llama aprendizaje perceptivo y funciona igual que un músculo: ratos cortos, todos los días, sabiendo al momento si acertaste y subiendo la dificultad poco a poco.",
-                "Hay una prueba sencilla, la de los dos puntos: con dos palillos juntos, ¿notas uno o dos? En la yema distingues puntos muy cercanos; en la espalda necesitas que estén mucho más separados. La atención y la práctica mejoran esa finura.",
-                "Hay un entrenamiento olfativo estudiado: oler cuatro olores muy distintos (floral, cítrico, especiado y resinoso, por ejemplo rosa, limón, clavo y eucalipto) unos 20 segundos cada uno, dos veces al día, durante semanas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Afina el tacto: leer con las manos» y de «Afina el olfato: el sentido que nadie entrena».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Afina la vista: ver más en menos tiempo».",
-              "question": "¿Cuándo se utiliza «Afina la vista: ver más en menos tiempo»?",
-              "options": [
-                "En la calle, en escenas y como entrenamiento diario.",
-                "Para practicar 10 minutos al día y medir tu progreso.",
-                "En lugares nuevos, de noche o al escuchar a personas."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Tu plan de sentidos: de básico a avanzado» y de «Afina el oído: escuchar lo que otros no oyen».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Afina la vista: ver más en menos tiempo».",
-              "question": "¿Qué paso forma parte de la misión de «Afina la vista: ver más en menos tiempo»?",
-              "options": [
-                "BÁSICO · Inventario de 60 segundos: mira una habitación durante 1 minuto, cierra los ojos y di en voz alta 15 cosas que había. Abre los ojos y comprueba qué se te pasó.",
-                "SEMANAS 3-4 (MEDIO): pasa a los ejercicios medios del sentido que te resulte más fácil y sigue en básico con los demás. Sube un juego de nivel solo con el 80 % de aciertos.",
-                "MEDIO · ¿Cuál está más frío?: toca tres objetos (metal, madera, plástico) a la misma temperatura y ordénalos por cuál parece más frío. Descubre por qué el metal engaña."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Tu plan de sentidos: de básico a avanzado» y de «Afina el tacto: leer con las manos».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina la vista: ver más en menos tiempo» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina la vista: ver más en menos tiempo»?",
-              "options": [
-                "Hay tres cosas que se entrenan por separado: distinguir matices (dos colores casi iguales), captar cantidades de un vistazo (cuántas personas hay sin contarlas una a una) y encontrar lo que es distinto entre muchas cosas parecidas.",
-                "Los catadores profesionales no tienen una lengua mágica: tienen método. Comen despacio, comparan dos cosas a la vez, limpian la boca con agua entre prueba y prueba y ponen nombre a lo que notan.",
-                "Un sentido cada vez: al principio aísla el sentido (ojos cerrados para el oído, el olfato y el tacto). Cuando ya es fácil, practícalo en la vida real, con ruido, prisa y gente."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Afina el gusto: comer como un catador» y de «Tu plan de sentidos: de básico a avanzado».",
               "review": true
             }
           ],
@@ -18394,6 +18388,72 @@
               "explanation": "La detección de vigilancia se basa en notar repeticiones y probarlas con un cambio tuyo. Si los pasos se adaptan a tu ritmo, la sospecha sube; si no, se descarta."
             },
             {
+              "scenario": "Estás en un restaurante ruidoso y quieres seguir lo que dice tu amiga sin perderte.",
+              "question": "¿Qué te ayuda más?",
+              "options": [
+                "Fijar la atención en su voz (su tono y ritmo) y mirarle los labios: el cerebro filtra mejor una sola voz si la eliges.",
+                "Intentar escuchar todas las conversaciones para no perderte nada.",
+                "Subir tú la voz para que ella también la suba."
+              ],
+              "correct_index": 0,
+              "explanation": "Es el efecto cóctel: el cerebro puede seguir una sola voz entre el ruido si le das una señal clara de cuál es."
+            },
+            {
+              "scenario": "Oyes un pitido en casa y no sabes si viene de delante o de detrás de ti.",
+              "question": "¿Qué haces para localizarlo?",
+              "options": [
+                "Girar un poco la cabeza: el cambio en lo que oye cada oído te dice la dirección.",
+                "Quedarte quieto con los ojos cerrados hasta que lo sepas.",
+                "Taparte un oído del todo."
+              ],
+              "correct_index": 0,
+              "explanation": "Los sonidos que vienen justo de delante o de detrás llegan casi igual a los dos oídos. Mover la cabeza deshace la duda."
+            },
+            {
+              "scenario": "Ves un relámpago y cuentas 6 segundos hasta oír el trueno.",
+              "question": "¿A qué distancia está la tormenta, más o menos?",
+              "options": [
+                "A unos 2 km: el sonido recorre aproximadamente 1 km cada 3 segundos.",
+                "A 6 km: un kilómetro por segundo.",
+                "Justo encima de ti."
+              ],
+              "correct_index": 0,
+              "explanation": "La luz llega casi al instante y el sonido va más lento. Contar los segundos es una forma de estimar distancias por el oído."
+            },
+            {
+              "scenario": "Tu madre te dice por teléfono que está «perfectamente», pero habla más bajo y más despacio que de costumbre y hace pausas largas.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Notas el cambio respecto a su forma normal de hablar y le preguntas con calma si le preocupa algo.",
+                "Te quedas con su palabra: si dice que está bien, está bien.",
+                "Le dices que sabes que miente."
+              ],
+              "correct_index": 0,
+              "explanation": "La voz se compara con su propia base. Un cambio es una señal para preguntar, no una prueba."
+            },
+            {
+              "scenario": "Trabajas en casa con auriculares y música todo el día, y quieres entrenar el oído.",
+              "question": "¿Qué te recomiendas?",
+              "options": [
+                "Quitarte los auriculares unos minutos al día y contar las capas de sonido que hay a tu alrededor.",
+                "Subir el volumen para escuchar más detalles de la música.",
+                "Cambiar a música sin letra."
+              ],
+              "correct_index": 0,
+              "explanation": "Practicar siempre con música tapa los sonidos del entorno. Escuchar se entrena con lo que suena de verdad a tu alrededor."
+            },
+            {
+              "scenario": "Por la noche oyes un golpe en la cocina y estás seguro de que alguien ha entrado.",
+              "question": "¿Qué es lo más sensato antes de concluir?",
+              "options": [
+                "Escuchar unos segundos más: ¿se repite?, ¿hay pasos?, ¿puede ser algo que se ha caído o la nevera?",
+                "Gritar para asustar al intruso.",
+                "Dar por hecho que es un ladrón y llamar a todo el vecindario."
+              ],
+              "correct_index": 0,
+              "explanation": "Un solo sonido es una pista, no una conclusión. Lo que se repite, cambia o tiene patrón dice mucho más."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Afina el oído: escuchar lo que otros no oyen».",
               "question": "¿Para qué sirve «Afina el oído: escuchar lo que otros no oyen»?",
               "options": [
@@ -18403,78 +18463,6 @@
               ],
               "correct_index": 0,
               "explanation": "Ese es su propósito. Las otras opciones son de «Afina la vista: ver más en menos tiempo» y de «Afina el tacto: leer con las manos».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina el oído: escuchar lo que otros no oyen» (carta 1).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina el oído: escuchar lo que otros no oyen»?",
-              "options": [
-                "Oír es automático; escuchar se entrena. Casi todo lo que suena a tu alrededor tu cerebro lo apaga para no cansarte. Escuchar bien es volver a encender lo que importa.",
-                "Sherlock, Jane y L no tienen sentidos especiales: tienen años de práctica. Lo que parece un don es entrenamiento repetido, con atención y con respuesta inmediata.",
-                "Gardner llamó inteligencia corporal-cinestésica a la de bailarines, cirujanos, deportistas y artesanos: usar el cuerpo con precisión para resolver problemas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Tu plan de sentidos: de básico a avanzado» y de «Inteligencia corporal: piensa y siente con el cuerpo».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Afina el oído: escuchar lo que otros no oyen» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Practicar siempre con música o auriculares puestos.",
-                "AVANZADO · Leer los pasos: sin mirar, adivina quién viene por el pasillo (calzado, peso, prisa, ritmo). Comprueba al verlo.",
-                "MEDIO · Dirección y distancia: con los ojos cerrados, señala con la mano de dónde viene cada sonido y di a cuántos metros crees que está. Luego compruébalo."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina el oído: escuchar lo que otros no oyen» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina el oído: escuchar lo que otros no oyen»?",
-              "options": [
-                "El oído se entrena en cuatro cosas: separar capas (cuántos sonidos hay a la vez), saber de dónde vienen, notar diferencias pequeñas de tono o ritmo, y seguir una sola voz entre el ruido (el «efecto cóctel»).",
-                "Hay un entrenamiento olfativo estudiado: oler cuatro olores muy distintos (floral, cítrico, especiado y resinoso, por ejemplo rosa, limón, clavo y eucalipto) unos 20 segundos cada uno, dos veces al día, durante semanas.",
-                "Hay una prueba sencilla, la de los dos puntos: con dos palillos juntos, ¿notas uno o dos? En la yema distingues puntos muy cercanos; en la espalda necesitas que estén mucho más separados. La atención y la práctica mejoran esa finura."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Afina el olfato: el sentido que nadie entrena» y de «Afina el tacto: leer con las manos».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Afina el oído: escuchar lo que otros no oyen».",
-              "question": "¿Cuándo se utiliza «Afina el oído: escuchar lo que otros no oyen»?",
-              "options": [
-                "En lugares nuevos, de noche o al escuchar a personas.",
-                "Para practicar 10 minutos al día y medir tu progreso.",
-                "En la calle, en escenas y como entrenamiento diario."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Tu plan de sentidos: de básico a avanzado» y de «Afina la vista: ver más en menos tiempo».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Afina el oído: escuchar lo que otros no oyen».",
-              "question": "¿Qué paso forma parte de la misión de «Afina el oído: escuchar lo que otros no oyen»?",
-              "options": [
-                "BÁSICO · Capas de sonido: cierra los ojos 2 minutos y cuenta cuántos sonidos distintos hay, del más cercano al más lejano. Meta: 8 o más.",
-                "Antes de algo que te pone nervioso: suelta hombros y mandíbula, planta los pies y haz tres exhalaciones más largas que la inhalación.",
-                "MEDIO · Contar sin contar: al entrar en una sala, mira 2 segundos y di cuántas personas hay. Luego cuéntalas de verdad. Apunta tu error."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Inteligencia corporal: piensa y siente con el cuerpo» y de «Afina la vista: ver más en menos tiempo».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina el oído: escuchar lo que otros no oyen» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina el oído: escuchar lo que otros no oyen»?",
-              "options": [
-                "Patrick Jane escucha la voz igual que mira la cara: primero cómo habla alguien normalmente (su base) y luego los cambios: más rápido, más agudo, pausas nuevas, muletillas que antes no había.",
-                "Un sentido cada vez: al principio aísla el sentido (ojos cerrados para el oído, el olfato y el tacto). Cuando ya es fácil, practícalo en la vida real, con ruido, prisa y gente.",
-                "El tacto también capta temperatura, peso y vibración. Un vaso que está más frío de lo normal, una mano que tiembla un poco al saludar o un brazo que se tensa son datos."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Tu plan de sentidos: de básico a avanzado» y de «Afina el tacto: leer con las manos».",
               "review": true
             }
           ],
@@ -18552,6 +18540,72 @@
               "explanation": "Un olor es una pista, no una conclusión. Como L, guarda varias explicaciones y busca algo que las separe (dedos amarillos, mechero, si sale a fumar)."
             },
             {
+              "scenario": "Entras en casa y notas un olor parecido a huevo podrido cerca de la cocina de gas.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Abres ventanas, no enciendes luces ni aparatos, sales y llamas al servicio de emergencias del gas.",
+                "Enciendes la luz para buscar el origen del olor.",
+                "Esperas a ver si el olor se va solo."
+              ],
+              "correct_index": 0,
+              "explanation": "Al gas se le añade un olor fuerte justo para que lo notes. Aquí el olfato sirve para protegerte: actuar rápido y sin chispas."
+            },
+            {
+              "scenario": "Quieres comparar tres perfumes en una tienda y al tercero ya te huelen todos igual.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Paras, respiras aire limpio o hueles tu propia muñeca, y vuelves con la nariz descansada.",
+                "Sigues oliendo con más fuerza para notar las diferencias.",
+                "Eliges el primero: fue el único que olías bien."
+              ],
+              "correct_index": 0,
+              "explanation": "El olfato se cansa en segundos. Hay que oler en tandas cortas y descansar entre medias."
+            },
+            {
+              "scenario": "Un olor a pan recién hecho te recuerda de golpe a la casa de tu abuela, con todo detalle.",
+              "question": "¿Por qué el olfato hace eso?",
+              "options": [
+                "Porque el olfato está muy unido a la memoria y las emociones: los olores despiertan recuerdos con mucha fuerza.",
+                "Porque tu abuela vivía encima de una panadería.",
+                "Es casualidad: el olor no tiene nada que ver con los recuerdos."
+              ],
+              "correct_index": 0,
+              "explanation": "Los olores evocan recuerdos con emoción. Por eso ponerles nombre te ayuda a guardarlos y reconocerlos."
+            },
+            {
+              "scenario": "Hueles un vino y solo sabes decir que «huele bien».",
+              "question": "¿Cómo lo describirías como un experto?",
+              "options": [
+                "Buscando familias concretas: ¿fruta (cuál), flores, madera, especias? Y poniendo una palabra a cada una.",
+                "Oliéndolo durante un minuto seguido para sacar todos los olores.",
+                "Leyendo la etiqueta y repitiendo lo que dice."
+              ],
+              "correct_index": 0,
+              "explanation": "Sin palabra no hay recuerdo. Las familias de olores te dan un vocabulario para nombrar lo que notas."
+            },
+            {
+              "scenario": "Una compañera llega a la oficina oliendo a hospital (desinfectante) varios días seguidos.",
+              "question": "¿Qué haces con esa pista?",
+              "options": [
+                "La tomas como una pista con varias explicaciones (visita a alguien, trabaja con limpieza, cuida a un familiar) y no la comentas.",
+                "Le preguntas delante de todos si está enferma.",
+                "Concluyes que está enferma y se lo cuentas a los demás."
+              ],
+              "correct_index": 0,
+              "explanation": "Un olor da una pista, nunca una conclusión. Y lo que deduces de la salud de alguien no se comenta."
+            },
+            {
+              "scenario": "Has tenido un resfriado fuerte y semanas después todavía hueles muy poco.",
+              "question": "¿Qué entrenamiento tiene base?",
+              "options": [
+                "Oler cada día, con atención, cuatro olores distintos (rosa, limón, clavo, eucalipto) unos 20 segundos cada uno, durante semanas, y consultarlo con el médico si no mejora.",
+                "Oler cosas muy fuertes, como lejía, para «despertar» la nariz.",
+                "No hacer nada: el olfato no se puede entrenar."
+              ],
+              "correct_index": 0,
+              "explanation": "El entrenamiento olfativo se usa para ayudar a recuperar el olfato. Los olores irritantes como la lejía pueden dañar."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Afina el olfato: el sentido que nadie entrena».",
               "question": "¿Para qué sirve «Afina el olfato: el sentido que nadie entrena»?",
               "options": [
@@ -18561,78 +18615,6 @@
               ],
               "correct_index": 0,
               "explanation": "Ese es su propósito. Las otras opciones son de «Afina el oído: escuchar lo que otros no oyen» y de «Afina el tacto: leer con las manos».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina el olfato: el sentido que nadie entrena» (carta 1).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina el olfato: el sentido que nadie entrena»?",
-              "options": [
-                "El olfato es el sentido que menos usamos con atención, y por eso es el que más se puede mejorar. El problema casi nunca es la nariz: es que no tenemos palabras para lo que olemos.",
-                "Tus ojos captan mucho más de lo que tu cerebro guarda. El cerebro tira casi todo y rellena el resto con lo que espera ver. Por eso dos personas miran la misma calle y ven cosas distintas.",
-                "Oír es automático; escuchar se entrena. Casi todo lo que suena a tu alrededor tu cerebro lo apaga para no cansarte. Escuchar bien es volver a encender lo que importa."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Afina la vista: ver más en menos tiempo» y de «Afina el oído: escuchar lo que otros no oyen».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Afina el olfato: el sentido que nadie entrena» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Oler demasiado tiempo seguido: el olfato se cansa y deja de notar.",
-                "MEDIO · Mezclas: pide que te mezclen dos especias. Intenta reconocer las dos por separado.",
-                "MEDIO · Huella de una sala: al entrar en un lugar, en los primeros 5 segundos nombra 3 olores (por ejemplo: café, lejía, humedad). Después ya no los notarás."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina el olfato: el sentido que nadie entrena» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina el olfato: el sentido que nadie entrena»?",
-              "options": [
-                "Hay un entrenamiento olfativo estudiado: oler cuatro olores muy distintos (floral, cítrico, especiado y resinoso, por ejemplo rosa, limón, clavo y eucalipto) unos 20 segundos cada uno, dos veces al día, durante semanas.",
-                "La buena noticia: el cerebro aprende a quedarse con más. Se llama aprendizaje perceptivo y funciona igual que un músculo: ratos cortos, todos los días, sabiendo al momento si acertaste y subiendo la dificultad poco a poco.",
-                "El oído se entrena en cuatro cosas: separar capas (cuántos sonidos hay a la vez), saber de dónde vienen, notar diferencias pequeñas de tono o ritmo, y seguir una sola voz entre el ruido (el «efecto cóctel»)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Afina la vista: ver más en menos tiempo» y de «Afina el oído: escuchar lo que otros no oyen».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Afina el olfato: el sentido que nadie entrena».",
-              "question": "¿Cuándo se utiliza «Afina el olfato: el sentido que nadie entrena»?",
-              "options": [
-                "Al cocinar, en casa, en escenas o como ejercicio diario.",
-                "En lugares nuevos, de noche o al escuchar a personas.",
-                "Para practicar 10 minutos al día y medir tu progreso."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Afina el oído: escuchar lo que otros no oyen» y de «Tu plan de sentidos: de básico a avanzado».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Afina el olfato: el sentido que nadie entrena».",
-              "question": "¿Qué paso forma parte de la misión de «Afina el olfato: el sentido que nadie entrena»?",
-              "options": [
-                "BÁSICO · Los cuatro frascos: prepara cuatro olores (rosa o perfume floral, limón, clavo, eucalipto o menta). Huele cada uno 20 segundos pensando en su nombre y en un recuerdo. Mañana y noche.",
-                "En una conversación tranquila, imita durante 10 segundos y con discreción la postura de la otra persona. Pregúntate qué te transmite y compáralo luego con lo que te cuente.",
-                "MEDIO · La voz de base: escucha 1 minuto a alguien que conoces y anota su velocidad, tono y muletillas. Otro día, nota qué cambia cuando habla de algo que le preocupa."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Inteligencia corporal: piensa y siente con el cuerpo» y de «Afina el oído: escuchar lo que otros no oyen».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina el olfato: el sentido que nadie entrena» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina el olfato: el sentido que nadie entrena»?",
-              "options": [
-                "Sherlock decía que un buen investigador debe distinguir decenas de perfumes. Un olor cuenta dónde ha estado alguien: tabaco, gasolina, hospital, cocina, humedad, perro, suavizante.",
-                "Patrick Jane escucha la voz igual que mira la cara: primero cómo habla alguien normalmente (su base) y luego los cambios: más rápido, más agudo, pausas nuevas, muletillas que antes no había.",
-                "Un sentido cada vez: al principio aísla el sentido (ojos cerrados para el oído, el olfato y el tacto). Cuando ya es fácil, practícalo en la vida real, con ruido, prisa y gente."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Afina el oído: escuchar lo que otros no oyen» y de «Tu plan de sentidos: de básico a avanzado».",
               "review": true
             }
           ],
@@ -18709,6 +18691,72 @@
               "explanation": "La atención lenta y con palabras precisas es lo que entrena cualquier sentido. Más sal solo tapa el resto de sabores."
             },
             {
+              "scenario": "Te lavas los dientes y justo después bebes zumo de naranja: te sabe amargo y raro.",
+              "question": "¿Qué ha pasado?",
+              "options": [
+                "La pasta de dientes altera durante un rato cómo notas el dulce y el amargo; es un efecto pasajero.",
+                "El zumo estaba caducado.",
+                "Tienes un problema en la lengua."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo que hay en la boca cambia el gusto. Por eso los catadores limpian la boca con agua entre prueba y prueba."
+            },
+            {
+              "scenario": "Un refresco te sabe empalagoso cuando está caliente y bien cuando está muy frío.",
+              "question": "¿Por qué?",
+              "options": [
+                "La temperatura cambia cómo notas el sabor: en frío el dulce se nota menos.",
+                "Al calentarse se le añade azúcar.",
+                "Es solo una impresión: la temperatura no influye."
+              ],
+              "correct_index": 0,
+              "explanation": "El catador anota la temperatura porque cambia la percepción del sabor. Probar dos cosas a temperaturas distintas no es justo."
+            },
+            {
+              "scenario": "Tu amigo dice que el picante es «el sexto sabor».",
+              "question": "¿Qué le explicas?",
+              "options": [
+                "Que el picante no es un sabor de la lengua sino una sensación de ardor (el cuerpo lo nota como calor o dolor).",
+                "Que tiene razón: el picante es un sabor como el dulce.",
+                "Que el picante es una mezcla de salado y ácido."
+              ],
+              "correct_index": 0,
+              "explanation": "La lengua distingue cinco sabores: dulce, salado, ácido, amargo y umami. El picante es una sensación, no un sabor."
+            },
+            {
+              "scenario": "En un experimento conocido, catadores describieron un vino blanco teñido de rojo con palabras de vino tinto.",
+              "question": "¿Qué demuestra?",
+              "options": [
+                "Que lo que esperas (aquí, por el color) cambia lo que crees notar: por eso se cata a ciegas.",
+                "Que los catadores no saben nada de vino.",
+                "Que el colorante cambió el sabor del vino."
+              ],
+              "correct_index": 0,
+              "explanation": "Probar sabiendo qué es (o creyendo saberlo) cambia lo que notas. La cata a ciegas evita ese sesgo."
+            },
+            {
+              "scenario": "Vas a cocinar para alguien y la salsa «le falta algo», pero no sabes qué.",
+              "question": "¿Cómo lo averiguas como un catador?",
+              "options": [
+                "Pruebas despacio y repasas los cinco sabores: ¿falta sal, ácido (limón), dulce o umami (queso, tomate)?",
+                "Añades un poco de todo lo que tengas.",
+                "La sirves así: esas cosas no se pueden saber."
+              ],
+              "correct_index": 0,
+              "explanation": "Separar el sabor en sus partes te dice qué falta. Describir es mejor que quedarse en «bueno» o «malo»."
+            },
+            {
+              "scenario": "Te han dicho que la punta de la lengua solo nota el dulce y el fondo solo el amargo.",
+              "question": "¿Qué hay de cierto?",
+              "options": [
+                "Es un mito: todas las zonas de la lengua notan los cinco sabores, aunque con pequeñas diferencias.",
+                "Es cierto: por eso los catadores mueven el vino por la boca.",
+                "Es cierto solo para el salado."
+              ],
+              "correct_index": 0,
+              "explanation": "El «mapa de la lengua» viene de una mala traducción de un estudio antiguo. Los receptores están repartidos por toda la lengua."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Afina el gusto: comer como un catador».",
               "question": "¿Para qué sirve «Afina el gusto: comer como un catador»?",
               "options": [
@@ -18718,78 +18766,6 @@
               ],
               "correct_index": 0,
               "explanation": "Ese es su propósito. Las otras opciones son de «Inteligencia corporal: piensa y siente con el cuerpo» y de «Tu plan de sentidos: de básico a avanzado».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina el gusto: comer como un catador» (carta 1).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina el gusto: comer como un catador»?",
-              "options": [
-                "El gusto de la lengua solo distingue cinco sabores: dulce, salado, ácido, amargo y umami (el sabor «a caldo», de tomate maduro o queso curado). Casi todo lo demás que llamas «sabor» es olor que sube por detrás de la nariz.",
-                "Tus ojos captan mucho más de lo que tu cerebro guarda. El cerebro tira casi todo y rellena el resto con lo que espera ver. Por eso dos personas miran la misma calle y ven cosas distintas.",
-                "Oír es automático; escuchar se entrena. Casi todo lo que suena a tu alrededor tu cerebro lo apaga para no cansarte. Escuchar bien es volver a encender lo que importa."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Afina la vista: ver más en menos tiempo» y de «Afina el oído: escuchar lo que otros no oyen».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Afina el gusto: comer como un catador» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Probar sabiendo qué es: tu expectativa cambia lo que notas.",
-                "AVANZADO · El triángulo: que te preparen tres vasos, dos iguales y uno con una diferencia pequeña (un poco más de azúcar). Encuentra el distinto. Cada semana, diferencias más pequeñas.",
-                "MEDIO · La nariz tapada: con la nariz tapada, prueba trozos pequeños de manzana, pera y patata cruda. Luego destápala. Nota cuánto sabor aporta el olfato."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina el gusto: comer como un catador» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina el gusto: comer como un catador»?",
-              "options": [
-                "Haz la prueba: tápate la nariz y come un trozo de manzana y otro de cebolla cruda. Se parecen mucho más de lo que crees. Por eso entrenar el gusto también entrena el olfato.",
-                "El cuerpo ayuda a entender a otros. Cuando imitamos sin darnos cuenta la postura o el gesto de alguien (el «efecto camaleón»",
-                "Las reglas del aprendizaje perceptivo son pocas: practicar poco y a menudo (10 minutos al día valen más que una hora el domingo), saber al momento si acertaste, y subir la dificultad solo cuando aciertas 8 de cada 10."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Inteligencia corporal: piensa y siente con el cuerpo» y de «Tu plan de sentidos: de básico a avanzado».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Afina el gusto: comer como un catador».",
-              "question": "¿Cuándo se utiliza «Afina el gusto: comer como un catador»?",
-              "options": [
-                "En cada comida, despacio, como entrenamiento.",
-                "Para practicar 10 minutos al día y medir tu progreso.",
-                "Al cocinar, en casa, en escenas o como ejercicio diario."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Tu plan de sentidos: de básico a avanzado» y de «Afina el olfato: el sentido que nadie entrena».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Afina el gusto: comer como un catador».",
-              "question": "¿Qué paso forma parte de la misión de «Afina el gusto: comer como un catador»?",
-              "options": [
-                "BÁSICO · Los cinco sabores: prueba azúcar (dulce), sal (salado), limón (ácido), café solo o pomelo (amargo) y tomate maduro o queso curado (umami). Agua entre cada uno. Nota en qué parte de la boca y cuánto dura.",
-                "AVANZADO · Lectura muscular: un amigo esconde un objeto en la sala; tú tomas su muñeca con suavidad y le pides que piense en el lugar. Sigue los pequeños tirones (ver la técnica de Jane «Leer los músculos»).",
-                "SEMANAS 5-8 (AVANZADO): ejercicios avanzados en la vida real (café con ruido, la calle, una comida). Dos días a la semana, haz el escaneo de 5 sentidos al entrar en un lugar nuevo."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Afina el tacto: leer con las manos» y de «Tu plan de sentidos: de básico a avanzado».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina el gusto: comer como un catador» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina el gusto: comer como un catador»?",
-              "options": [
-                "Los catadores profesionales no tienen una lengua mágica: tienen método. Comen despacio, comparan dos cosas a la vez, limpian la boca con agua entre prueba y prueba y ponen nombre a lo que notan.",
-                "Patrick Jane escucha la voz igual que mira la cara: primero cómo habla alguien normalmente (su base) y luego los cambios: más rápido, más agudo, pausas nuevas, muletillas que antes no había.",
-                "Sherlock decía que un buen investigador debe distinguir decenas de perfumes. Un olor cuenta dónde ha estado alguien: tabaco, gasolina, hospital, cocina, humedad, perro, suavizante."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Afina el oído: escuchar lo que otros no oyen» y de «Afina el olfato: el sentido que nadie entrena».",
               "review": true
             }
           ],
@@ -18866,6 +18842,72 @@
               "explanation": "La finura del tacto cambia según la zona: las yemas distinguen puntos muy juntos y la espalda no. Por eso se entrena con las manos."
             },
             {
+              "scenario": "Hay un incendio en el edificio y tienes que decidir si abrir la puerta de tu habitación.",
+              "question": "¿Cómo usas el tacto para decidir?",
+              "options": [
+                "Tocas la puerta y el pomo con el dorso de la mano: si están calientes, no la abres, porque puede haber fuego al otro lado.",
+                "Abres la puerta de golpe para salir cuanto antes.",
+                "Agarras el pomo con fuerza con la palma."
+              ],
+              "correct_index": 0,
+              "explanation": "El tacto capta la temperatura. El dorso de la mano lo nota sin arriesgar la palma, que necesitas para escapar."
+            },
+            {
+              "scenario": "Te dan un billete en una tienda y algo en él te parece raro.",
+              "question": "¿Qué haces para comprobarlo con el tacto?",
+              "options": [
+                "Pasas la yema por las zonas en relieve y comparas la textura del papel con un billete que sepas que es auténtico.",
+                "Lo arrugas con fuerza para ver si se rompe.",
+                "Lo miras a contraluz y no lo tocas."
+              ],
+              "correct_index": 0,
+              "explanation": "Los billetes tienen relieve y un papel especial. Comparar con suavidad con uno auténtico es tacto entrenado."
+            },
+            {
+              "scenario": "Sientes que el móvil vibra en tu bolsillo, lo sacas y no hay ninguna notificación.",
+              "question": "¿Qué te ha pasado?",
+              "options": [
+                "El cerebro, que espera la vibración, la «rellena»: igual que con la vista, notas lo que esperas.",
+                "El móvil está roto.",
+                "Tienes un problema en los nervios de la pierna."
+              ],
+              "correct_index": 0,
+              "explanation": "Las vibraciones fantasma son muy comunes. El tacto también se deja llevar por las expectativas."
+            },
+            {
+              "scenario": "Para un juego de lectura muscular, quieres tomar la muñeca de un amigo mientras piensa en un objeto de la sala.",
+              "question": "¿Qué haces primero?",
+              "options": [
+                "Le pides permiso y le explicas el juego; luego tomas su muñeca con suavidad, sin apretar.",
+                "Le agarras la muñeca con fuerza sin avisar, para que no se prepare.",
+                "Lo haces con un desconocido para que el resultado sea más real."
+              ],
+              "correct_index": 0,
+              "explanation": "Tocar a alguien siempre requiere su permiso. Además, apretar fuerte borra los pequeños movimientos que quieres notar."
+            },
+            {
+              "scenario": "Buscas las llaves a oscuras en un bolso lleno de cosas.",
+              "question": "¿Cómo las encuentras mejor con el tacto?",
+              "options": [
+                "Moviendo los dedos despacio y con poca presión, buscando la forma fría, dura y dentada del metal.",
+                "Apretando todo con la mano llena hasta que algo pinche.",
+                "Volcando el bolso: el tacto no sirve para esto."
+              ],
+              "correct_index": 0,
+              "explanation": "Explorar con suavidad deja que las yemas distingan forma, temperatura y textura."
+            },
+            {
+              "scenario": "Al saludar a un candidato, notas su mano fría y húmeda.",
+              "question": "¿Qué haces con ese dato?",
+              "options": [
+                "Lo tomas como posible señal de nervios y le ayudas a relajarse, sin concluir nada sobre su capacidad.",
+                "Concluyes que miente en su currículum.",
+                "Le preguntas si está enfermo."
+              ],
+              "correct_index": 0,
+              "explanation": "El tacto da datos (temperatura, humedad), pero un dato no es una conclusión. Nervios no es mentira."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Afina el tacto: leer con las manos».",
               "question": "¿Para qué sirve «Afina el tacto: leer con las manos»?",
               "options": [
@@ -18875,78 +18917,6 @@
               ],
               "correct_index": 0,
               "explanation": "Ese es su propósito. Las otras opciones son de «Afina el olfato: el sentido que nadie entrena» y de «Afina la vista: ver más en menos tiempo».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina el tacto: leer con las manos» (carta 1).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina el tacto: leer con las manos»?",
-              "options": [
-                "Las yemas de los dedos tienen muchísimos sensores. Por eso distinguen diferencias de textura que los ojos no ven. Pero casi nunca les prestamos atención: tocamos sin sentir.",
-                "Oír es automático; escuchar se entrena. Casi todo lo que suena a tu alrededor tu cerebro lo apaga para no cansarte. Escuchar bien es volver a encender lo que importa.",
-                "El olfato es el sentido que menos usamos con atención, y por eso es el que más se puede mejorar. El problema casi nunca es la nariz: es que no tenemos palabras para lo que olemos."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Afina el oído: escuchar lo que otros no oyen» y de «Afina el olfato: el sentido que nadie entrena».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Afina el tacto: leer con las manos» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Apretar fuerte en vez de explorar con suavidad.",
-                "BÁSICO · Monedas a ciegas: con los ojos cerrados, distingue las monedas por tamaño, peso y borde.",
-                "MEDIO · ¿Cuál está más frío?: toca tres objetos (metal, madera, plástico) a la misma temperatura y ordénalos por cuál parece más frío. Descubre por qué el metal engaña."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina el tacto: leer con las manos» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina el tacto: leer con las manos»?",
-              "options": [
-                "Hay una prueba sencilla, la de los dos puntos: con dos palillos juntos, ¿notas uno o dos? En la yema distingues puntos muy cercanos; en la espalda necesitas que estén mucho más separados. La atención y la práctica mejoran esa finura.",
-                "El oído se entrena en cuatro cosas: separar capas (cuántos sonidos hay a la vez), saber de dónde vienen, notar diferencias pequeñas de tono o ritmo, y seguir una sola voz entre el ruido (el «efecto cóctel»).",
-                "Hay un entrenamiento olfativo estudiado: oler cuatro olores muy distintos (floral, cítrico, especiado y resinoso, por ejemplo rosa, limón, clavo y eucalipto) unos 20 segundos cada uno, dos veces al día, durante semanas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Afina el oído: escuchar lo que otros no oyen» y de «Afina el olfato: el sentido que nadie entrena».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Afina el tacto: leer con las manos».",
-              "question": "¿Cuándo se utiliza «Afina el tacto: leer con las manos»?",
-              "options": [
-                "Al manipular objetos o con los ojos cerrados como ejercicio.",
-                "En lugares nuevos, de noche o al escuchar a personas.",
-                "Al cocinar, en casa, en escenas o como ejercicio diario."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Afina el oído: escuchar lo que otros no oyen» y de «Afina el olfato: el sentido que nadie entrena».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Afina el tacto: leer con las manos».",
-              "question": "¿Qué paso forma parte de la misión de «Afina el tacto: leer con las manos»?",
-              "options": [
-                "BÁSICO · La bolsa misteriosa: que alguien meta 8 objetos pequeños en una bolsa de tela. Identifícalos solo con la mano, sin mirar.",
-                "CADA SEMANA: anota en el diario tu mejor nivel en cada juego y un ejemplo real en el que un sentido te dio una pista.",
-                "MEDIO · Contar sin contar: al entrar en una sala, mira 2 segundos y di cuántas personas hay. Luego cuéntalas de verdad. Apunta tu error."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Tu plan de sentidos: de básico a avanzado» y de «Afina la vista: ver más en menos tiempo».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Afina el tacto: leer con las manos» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Afina el tacto: leer con las manos»?",
-              "options": [
-                "El tacto también capta temperatura, peso y vibración. Un vaso que está más frío de lo normal, una mano que tiembla un poco al saludar o un brazo que se tensa son datos.",
-                "Sherlock decía que un buen investigador debe distinguir decenas de perfumes. Un olor cuenta dónde ha estado alguien: tabaco, gasolina, hospital, cocina, humedad, perro, suavizante.",
-                "Un sentido cada vez: al principio aísla el sentido (ojos cerrados para el oído, el olfato y el tacto). Cuando ya es fácil, practícalo en la vida real, con ruido, prisa y gente."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Afina el olfato: el sentido que nadie entrena» y de «Tu plan de sentidos: de básico a avanzado».",
               "review": true
             }
           ],
@@ -19032,6 +19002,61 @@
               "explanation": "El cerebro automatiza lo que repites. Si repites errores rápido, automatizas errores."
             },
             {
+              "scenario": "En una reunión quieres conectar con un cliente imitando su postura.",
+              "question": "¿Cómo lo haces bien?",
+              "options": [
+                "Con discreción y algo de retraso: adoptas una postura parecida unos segundos después, sin copiar cada gesto.",
+                "Copias cada movimiento al instante para que se note la conexión.",
+                "Haces lo contrario de lo que hace él para destacar."
+              ],
+              "correct_index": 0,
+              "explanation": "La imitación funciona cuando no se nota. Copiar cada gesto al momento parece una burla y rompe la confianza."
+            },
+            {
+              "scenario": "Antes de hablar en público notas el corazón acelerado y los hombros pegados a las orejas.",
+              "question": "¿Qué haces con tu cuerpo?",
+              "options": [
+                "Sueltas los hombros y la mandíbula y haces varias respiraciones con la exhalación más larga que la inhalación.",
+                "Respiras muy rápido para coger energía.",
+                "Tensas todo el cuerpo para que no se note el temblor."
+              ],
+              "correct_index": 0,
+              "explanation": "Controlar el cuerpo calma la mente: una exhalación larga y unos hombros sueltos le dicen al cerebro «estoy a salvo»."
+            },
+            {
+              "scenario": "Quieres entrenar la propiocepción (saber dónde está tu cuerpo sin mirar).",
+              "question": "¿Qué ejercicio sencillo sirve?",
+              "options": [
+                "Ponerte a la pata coja con los ojos cerrados unos segundos, junto a una pared por seguridad, y alargar el tiempo poco a poco.",
+                "Mirarte en el espejo mientras haces ejercicio.",
+                "Correr rápido para que el cuerpo aprenda solo."
+              ],
+              "correct_index": 0,
+              "explanation": "Sin la vista, el equilibrio depende de saber dónde está cada parte del cuerpo. Es un entrenamiento directo y medible."
+            },
+            {
+              "scenario": "En una negociación tensa notas un nudo en el estómago justo cuando el otro te hace una oferta «generosa».",
+              "question": "¿Qué haces con esa sensación?",
+              "options": [
+                "La tomas como una señal para frenar y revisar la oferta con calma, sin decidir en caliente.",
+                "La ignoras: en los negocios solo cuenta la lógica.",
+                "Rechazas la oferta de inmediato porque tu cuerpo lo dice."
+              ],
+              "correct_index": 0,
+              "explanation": "Notar lo que pasa dentro (interocepción) da pistas. Es una alarma para mirar mejor, no una decisión."
+            },
+            {
+              "scenario": "Un amigo aprende a tocar la guitarra y siempre practica la canción entera a toda velocidad, con errores.",
+              "question": "¿Qué le recomiendas?",
+              "options": [
+                "Practicar despacio los trozos difíciles hasta que salgan sin error, y luego subir la velocidad poco a poco.",
+                "Tocar más rápido para que los errores se noten menos.",
+                "Tocar la canción entera cien veces seguidas."
+              ],
+              "correct_index": 0,
+              "explanation": "El cuerpo automatiza lo que repite, también los errores. Despacio y bien primero, rápido después."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Inteligencia corporal: piensa y siente con el cuerpo».",
               "question": "¿Para qué sirve «Inteligencia corporal: piensa y siente con el cuerpo»?",
               "options": [
@@ -19041,66 +19066,6 @@
               ],
               "correct_index": 0,
               "explanation": "Ese es su propósito. Las otras opciones son de «Afina el gusto: comer como un catador» y de «Tu plan de sentidos: de básico a avanzado».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Inteligencia corporal: piensa y siente con el cuerpo» (carta 1).",
-              "question": "¿Cuál de estas ideas pertenece a «Inteligencia corporal: piensa y siente con el cuerpo»?",
-              "options": [
-                "Gardner llamó inteligencia corporal-cinestésica a la de bailarines, cirujanos, deportistas y artesanos: usar el cuerpo con precisión para resolver problemas.",
-                "Sherlock, Jane y L no tienen sentidos especiales: tienen años de práctica. Lo que parece un don es entrenamiento repetido, con atención y con respuesta inmediata.",
-                "Oír es automático; escuchar se entrena. Casi todo lo que suena a tu alrededor tu cerebro lo apaga para no cansarte. Escuchar bien es volver a encender lo que importa."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Tu plan de sentidos: de básico a avanzado» y de «Afina el oído: escuchar lo que otros no oyen».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Inteligencia corporal: piensa y siente con el cuerpo» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Tomar lo que notas al imitar como una certeza sobre el otro: es una pista que hay que comprobar.",
-                "Aprende un movimiento nuevo (un nudo, un juego de manos o un paso de baile) practicándolo muy despacio cinco días. Apunta cuándo deja de exigirte pensar.",
-                "En una conversación tranquila, imita durante 10 segundos y con discreción la postura de la otra persona. Pregúntate qué te transmite y compáralo luego con lo que te cuente."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Inteligencia corporal: piensa y siente con el cuerpo» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Inteligencia corporal: piensa y siente con el cuerpo»?",
-              "options": [
-                "El cuerpo ayuda a entender a otros. Cuando imitamos sin darnos cuenta la postura o el gesto de alguien (el «efecto camaleón»",
-                "Haz la prueba: tápate la nariz y come un trozo de manzana y otro de cebolla cruda. Se parecen mucho más de lo que crees. Por eso entrenar el gusto también entrena el olfato.",
-                "El oído se entrena en cuatro cosas: separar capas (cuántos sonidos hay a la vez), saber de dónde vienen, notar diferencias pequeñas de tono o ritmo, y seguir una sola voz entre el ruido (el «efecto cóctel»)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Afina el gusto: comer como un catador» y de «Afina el oído: escuchar lo que otros no oyen».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Inteligencia corporal: piensa y siente con el cuerpo».",
-              "question": "¿Cuándo se utiliza «Inteligencia corporal: piensa y siente con el cuerpo»?",
-              "options": [
-                "Bajo presión, al hablar en público o para entender cómo se siente alguien.",
-                "Al cocinar, en casa, en escenas o como ejercicio diario.",
-                "Al manipular objetos o con los ojos cerrados como ejercicio."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Afina el olfato: el sentido que nadie entrena» y de «Afina el tacto: leer con las manos».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Inteligencia corporal: piensa y siente con el cuerpo».",
-              "question": "¿Qué paso forma parte de la misión de «Inteligencia corporal: piensa y siente con el cuerpo»?",
-              "options": [
-                "Escáner corporal de 2 minutos al día: recorre de los pies a la cabeza y nombra dónde notas tensión, calor o nada. Apunta cuándo te tensas sin saber por qué.",
-                "MEDIO · La nariz tapada: con la nariz tapada, prueba trozos pequeños de manzana, pera y patata cruda. Luego destápala. Nota cuánto sabor aporta el olfato.",
-                "MEDIO · Dirección y distancia: con los ojos cerrados, señala con la mano de dónde viene cada sonido y di a cuántos metros crees que está. Luego compruébalo."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Afina el gusto: comer como un catador» y de «Afina el oído: escuchar lo que otros no oyen».",
               "review": true
             }
           ],
@@ -19180,6 +19145,72 @@
               "explanation": "Primero se aísla el sentido y luego se lleva a situaciones reales, que es donde Sherlock lo usa."
             },
             {
+              "scenario": "Empiezas tu plan de sentidos con mucha ilusión y quieres entrenar vista, oído, olfato, gusto y tacto desde el primer día.",
+              "question": "¿Qué te recomiendas?",
+              "options": [
+                "Empezar con un solo sentido unos días y añadir otro cuando ya tengas el hábito.",
+                "Hacer los cinco cada día durante una hora para avanzar rápido.",
+                "Entrenar solo cuando tengas ganas."
+              ],
+              "correct_index": 0,
+              "explanation": "Querer todo a la vez agota y se abandona. Un sentido cada vez, 10 minutos al día, crea el hábito."
+            },
+            {
+              "scenario": "Llevas un mes de práctica y sientes que no avanzas, pero no has anotado nada.",
+              "question": "¿Qué cambias?",
+              "options": [
+                "Empiezas un diario: ejercicio, nivel y aciertos. Así ves tu progreso real y sabes cuándo subir de nivel.",
+                "Lo dejas: si no lo notas, no funciona.",
+                "Cambias de ejercicio cada día para no aburrirte."
+              ],
+              "correct_index": 0,
+              "explanation": "Sin registro no ves el progreso y lo dejas. Un diario sencillo convierte la sensación en datos."
+            },
+            {
+              "scenario": "En el ejercicio de oído aciertas 9 de cada 10 en tu habitación silenciosa desde hace una semana.",
+              "question": "¿Cuál es el siguiente paso?",
+              "options": [
+                "Subir la dificultad: practicarlo con ruido de fondo o en un sitio real, como una cafetería.",
+                "Seguir igual en tu habitación para no perder la racha.",
+                "Pasar directamente al nivel más difícil de todos."
+              ],
+              "correct_index": 0,
+              "explanation": "Cuando aciertas 8 de cada 10, toca subir un poco la dificultad. El objetivo es usarlo en la vida real."
+            },
+            {
+              "scenario": "Entras en una tienda nueva y quieres practicar todo lo aprendido.",
+              "question": "¿Cómo combinas los sentidos?",
+              "options": [
+                "En pocos segundos tomas un dato de cada sentido (qué ves, oyes, hueles, notas) y luego piensas qué explicaciones tiene.",
+                "Te centras solo en la vista, que es el sentido más fiable.",
+                "Te quedas un rato largo con cada sentido por separado."
+              ],
+              "correct_index": 0,
+              "explanation": "El último paso es combinar sentidos y razonar como L: ¿qué explicaciones hay para lo que noté?"
+            },
+            {
+              "scenario": "Has faltado una semana a tu entrenamiento por un viaje y al volver fallas más que antes.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Bajas un nivel unos días para afianzar y vuelves a subir cuando aciertes 8 de cada 10.",
+                "Abandonas: ya has perdido todo lo que habías ganado.",
+                "Sigues en el nivel más alto aunque falles mucho."
+              ],
+              "correct_index": 0,
+              "explanation": "Bajar un nivel no es retroceder: afianza la base. La constancia importa más que una racha perfecta."
+            },
+            {
+              "scenario": "Tu amiga dice que Sherlock y Patrick Jane nacieron con sentidos especiales y que tú nunca llegarás a eso.",
+              "question": "¿Qué le respondes?",
+              "options": [
+                "Que lo que parece un don es práctica: atención, repetición diaria y saber al momento si aciertas.",
+                "Que tiene razón: la percepción es genética y no se puede mejorar.",
+                "Que solo los detectives profesionales pueden entrenar los sentidos."
+              ],
+              "correct_index": 0,
+              "explanation": "El aprendizaje perceptivo demuestra que los sentidos mejoran con práctica breve, frecuente y con respuesta inmediata."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Tu plan de sentidos: de básico a avanzado».",
               "question": "¿Para qué sirve «Tu plan de sentidos: de básico a avanzado»?",
               "options": [
@@ -19189,78 +19220,6 @@
               ],
               "correct_index": 0,
               "explanation": "Ese es su propósito. Las otras opciones son de «Afina el gusto: comer como un catador» y de «Afina el tacto: leer con las manos».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Tu plan de sentidos: de básico a avanzado» (carta 1).",
-              "question": "¿Cuál de estas ideas pertenece a «Tu plan de sentidos: de básico a avanzado»?",
-              "options": [
-                "Sherlock, Jane y L no tienen sentidos especiales: tienen años de práctica. Lo que parece un don es entrenamiento repetido, con atención y con respuesta inmediata.",
-                "Oír es automático; escuchar se entrena. Casi todo lo que suena a tu alrededor tu cerebro lo apaga para no cansarte. Escuchar bien es volver a encender lo que importa.",
-                "Gardner llamó inteligencia corporal-cinestésica a la de bailarines, cirujanos, deportistas y artesanos: usar el cuerpo con precisión para resolver problemas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Afina el oído: escuchar lo que otros no oyen» y de «Inteligencia corporal: piensa y siente con el cuerpo».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Tu plan de sentidos: de básico a avanzado» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Querer entrenar todos los sentidos a la vez desde el primer día.",
-                "SI TE ESTANCAS: baja un nivel dos días y vuelve a subir. El estancamiento es normal; abandonar es lo que te para.",
-                "SEMANAS 5-8 (AVANZADO): ejercicios avanzados en la vida real (café con ruido, la calle, una comida). Dos días a la semana, haz el escaneo de 5 sentidos al entrar en un lugar nuevo."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Tu plan de sentidos: de básico a avanzado» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Tu plan de sentidos: de básico a avanzado»?",
-              "options": [
-                "Las reglas del aprendizaje perceptivo son pocas: practicar poco y a menudo (10 minutos al día valen más que una hora el domingo), saber al momento si acertaste, y subir la dificultad solo cuando aciertas 8 de cada 10.",
-                "El oído se entrena en cuatro cosas: separar capas (cuántos sonidos hay a la vez), saber de dónde vienen, notar diferencias pequeñas de tono o ritmo, y seguir una sola voz entre el ruido (el «efecto cóctel»).",
-                "Hay una prueba sencilla, la de los dos puntos: con dos palillos juntos, ¿notas uno o dos? En la yema distingues puntos muy cercanos; en la espalda necesitas que estén mucho más separados. La atención y la práctica mejoran esa finura."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Afina el oído: escuchar lo que otros no oyen» y de «Afina el tacto: leer con las manos».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Tu plan de sentidos: de básico a avanzado».",
-              "question": "¿Cuándo se utiliza «Tu plan de sentidos: de básico a avanzado»?",
-              "options": [
-                "Para practicar 10 minutos al día y medir tu progreso.",
-                "En la calle, en escenas y como entrenamiento diario.",
-                "En lugares nuevos, de noche o al escuchar a personas."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Afina la vista: ver más en menos tiempo» y de «Afina el oído: escuchar lo que otros no oyen».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Tu plan de sentidos: de básico a avanzado».",
-              "question": "¿Qué paso forma parte de la misión de «Tu plan de sentidos: de básico a avanzado»?",
-              "options": [
-                "SEMANAS 1-2 (BÁSICO): cada día un sentido distinto, 10 minutos, con los ejercicios básicos. Juega también a los juegos de vista y oído del Gimnasio de los sentidos.",
-                "AVANZADO · La persona en 10 segundos: mira a alguien 10 segundos (manos, zapatos, ropa, objetos) y escribe 5 detalles concretos sin volver a mirar. Después comprueba.",
-                "MEDIO · La nariz tapada: con la nariz tapada, prueba trozos pequeños de manzana, pera y patata cruda. Luego destápala. Nota cuánto sabor aporta el olfato."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Afina la vista: ver más en menos tiempo» y de «Afina el gusto: comer como un catador».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Tu plan de sentidos: de básico a avanzado» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Tu plan de sentidos: de básico a avanzado»?",
-              "options": [
-                "Un sentido cada vez: al principio aísla el sentido (ojos cerrados para el oído, el olfato y el tacto). Cuando ya es fácil, practícalo en la vida real, con ruido, prisa y gente.",
-                "Patrick Jane escucha la voz igual que mira la cara: primero cómo habla alguien normalmente (su base) y luego los cambios: más rápido, más agudo, pausas nuevas, muletillas que antes no había.",
-                "Los catadores profesionales no tienen una lengua mágica: tienen método. Comen despacio, comparan dos cosas a la vez, limpian la boca con agua entre prueba y prueba y ponen nombre a lo que notan."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Afina el oído: escuchar lo que otros no oyen» y de «Afina el gusto: comer como un catador».",
               "review": true
             }
           ],
