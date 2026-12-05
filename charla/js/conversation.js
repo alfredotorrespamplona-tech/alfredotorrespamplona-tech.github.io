@@ -4,7 +4,7 @@ import { chatJson, LlmError, partialField, firstSentence } from './llm.js';
 import * as P from './prompts.js';
 import { Avatar } from './avatar.js';
 import { Listener, speak, stopSpeaking, canListen, msPerWord } from './speech.js';
-import { levelSettings } from './data.js';
+import { levelSettings, SETTING_OPTIONS } from './data.js';
 import * as scoring from './scoring.js';
 import { h, mount, sheet, closeSheet, toast, spinner, richText, placeBackground, setText, buzz } from './ui.js';
 import { openWordExplorer } from './words.js';
@@ -309,8 +309,8 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   }
   async function teacherMoment(a, turn) {
     const rank = store.get().rank;
-    if (!PR.shouldSpeak(a, rank)) return;
-    const mode = PR.teacherMode(rank, teacherLang());
+    if (!PR.shouldSpeak(a, rank, level().feedback)) return;
+    const mode = PR.teacherMode(rank, teacherLang(), level().feedback);
     const fix = a.corrected && a.corrected.trim().toLowerCase() !== turn.text.trim().toLowerCase() ? a.corrected : (a.better || '');
     // v82: si le explicó en inglés, la traducción al español va debajo (en «inglés sencillo», al tocar).
     const es = mode.lang !== 'es' && String(a.teacher_say_es || '').trim() ? a.teacher_say_es : '';
@@ -382,9 +382,17 @@ export function startConversation({ place, character, mission, onFinish, onExit,
       } catch (e) { out.replaceChildren(h('p.bad', {}, e.message)); }
     }
     // v82: en qué idioma le explica.
-    const when = PR.teacherMode(rank).speakOn === 'any'
-      ? 'Después de que usted habla, si algo se puede decir mejor, el profesor se lo explica en voz alta. Si lo dijo bien, no lo interrumpe.'
-      : 'Después de que usted habla, si el error es importante, el profesor se lo explica en voz alta. Los detalles quedan en el puntito junto a su frase.';
+    const when = 'Después de que usted habla, si algo se puede decir mejor, el profesor se lo explica en voz alta. Si lo dijo bien, no lo interrumpe.';
+    // v83: cómo lo corrige (es el mismo ajuste «Corrección» de su nivel).
+    const styleNote = h('small.muted');
+    const showStyle = k => setText(styleNote, PR.FEEDBACK_NOTES[k] + ' (Si cambia de nivel, vuelve a la de ese nivel.)');
+    const styleOpts = SETTING_OPTIONS.feedback.options;
+    const styleBtns = styleOpts.map(o => h('button.chip', { 'aria-pressed': String(o.key === level().feedback), onclick: () => {
+      store.update(st => { st.levelCustom = { ...(st.levelCustom || {}), feedback: o.key }; });
+      styleBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(styleOpts[i].key === o.key)));
+      showStyle(o.key);
+    } }, o.label));
+    showStyle(level().feedback);
     const langNote = h('small.muted');
     const showNote = id => setText(langNote, PR.TEACHER_LANGS.find(x => x.id === id).note);
     const langBtns = PR.TEACHER_LANGS.map(x => h('button.chip', { 'aria-pressed': String(x.id === teacherLang()), onclick: () => {
@@ -397,6 +405,9 @@ export function startConversation({ place, character, mission, onFinish, onExit,
       h('h3', {}, '🎓 Profesor en español'),
       h('p.muted', {}, when),
       h('label.check', {}, box, ' Profesor encendido en las charlas'),
+      h('h4', {}, 'Cómo lo corrige'),
+      h('div.teacher-langs', { role: 'group', 'aria-label': 'Cómo lo corrige' }, ...styleBtns),
+      styleNote,
       h('h4', {}, 'Idioma del profesor'),
       h('div.teacher-langs', { role: 'group', 'aria-label': 'Idioma del profesor' }, ...langBtns),
       langNote,

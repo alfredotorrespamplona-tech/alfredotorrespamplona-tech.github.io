@@ -114,7 +114,7 @@ export function analysisMessages({ characterLine, learnerLine, rankId, strictnes
   return [
     { role: 'system', content: `You are a friendly English coach for a ${LEARNER_LANG}-speaking learner (level ${rank.code}).
 Evaluate ONLY the learner's last utterance (transcribed from speech, so ignore capitalization and punctuation).${whisperOn() ? ' The transcript is word-for-word (Whisper): grammar mistakes in it are really the learner’s own.' : ''}
-Feedback strictness: ${strictness} (Relaxed = only mention errors that block understanding; Balanced = clear grammar/vocabulary errors; Strict = also unnatural phrasing).
+Feedback strictness: ${strictness} (Relaxed = gently mention only errors that block understanding or that matter for this scenario's task; Balanced = errors that matter for the scenario plus clear grammar/vocabulary errors expected at this level; Strict = every mistake regardless of level, also unnatural phrasing).
 Judge against what is expected at ${rank.code}.
 Scenario: ${mission.name}.
 ${coachRules()}${knownErrorsText()}Return ONLY JSON:

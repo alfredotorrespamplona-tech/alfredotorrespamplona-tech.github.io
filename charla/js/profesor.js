@@ -16,10 +16,18 @@ export const TEACHER_LANGS = [
 ];
 export const teacherPref = p => (TEACHER_LANGS.some(x => x.id === p) ? p : 'auto');
 
-// Cómo habla el profesor: cuándo (según el nivel) y en qué idioma (según lo que usted eligió).
-export function teacherMode(rankId = 1, pref = 'auto') {
+// v83: cómo lo corrige (el ajuste «Corrección» de su nivel, ahora también en la hoja 🎓). Como el estilo de Praktika.
+export const FEEDBACK_NOTES = {
+  off: 'No le corrige nada y el profesor no habla: solo conversa.',
+  relaxed: 'Solo lo que impide entenderle o lo que la misión le pide. El profesor habla solo si el error es importante.',
+  balanced: 'Lo de la misión y los errores claros de su nivel. El profesor habla según su nivel.',
+  strict: 'Todo, también lo que suena poco natural. El profesor le dice cualquier detalle.',
+};
+
+// Cómo habla el profesor: cuándo (según el nivel y el estilo de corrección) y en qué idioma (lo que usted eligió).
+export function teacherMode(rankId = 1, pref = 'auto', feedback = 'balanced') {
   const r = +rankId || 1;
-  const speakOn = r <= 2 ? 'any' : 'important';
+  const speakOn = feedback === 'strict' ? 'any' : feedback === 'relaxed' ? 'important' : r <= 2 ? 'any' : 'important';
   const p = teacherPref(pref);
   const lang = p === 'auto' ? (r <= 4 ? 'es' : 'en') : p;
   return { lang, speakOn };
@@ -37,10 +45,11 @@ export function speechPlan(a, mode) {
 
 const IMPORTANT = new Set(['WrongLanguage', 'ManyMistakes', 'SomeMistakes']);
 // ¿Habla el profesor después de esta frase? Solo si hay algo que corregir (y, desde el nivel 3, si es importante).
-export function shouldSpeak(a, rankId) {
+export function shouldSpeak(a, rankId, feedback = 'balanced') {
+  if (feedback === 'off') return false;
   if (!a || !a.has_feedback || !String(a.teacher_say || '').trim()) return false;
   if (a.grammar === 'Perfect') return false;
-  const { speakOn } = teacherMode(rankId);
+  const { speakOn } = teacherMode(rankId, 'auto', feedback);
   return speakOn === 'any' ? true : IMPORTANT.has(a.grammar);
 }
 
