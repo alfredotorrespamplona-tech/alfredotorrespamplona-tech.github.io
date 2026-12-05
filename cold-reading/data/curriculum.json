@@ -19209,6 +19209,50 @@
               "explanation": "Los cisnes negros son datos que cambian la negociación. Las prisas del otro son información valiosa."
             },
             {
+              "scenario": "Vas a negociar el precio de una furgoneta usada. Tu objetivo es pagar 8.000 €.",
+              "question": "¿Cuál es tu primera oferta según el método Ackerman?",
+              "options": [
+                "El 65 % de tu objetivo: unos 5.200 €, y luego subes al 85 %, 95 % y 100 %.",
+                "8.000 € directamente, para no perder el tiempo.",
+                "Lo que pida el vendedor menos 100 €."
+              ],
+              "correct_index": 0,
+              "explanation": "Ackerman fija el objetivo antes y empieza al 65 %, con subidas cada vez más pequeñas."
+            },
+            {
+              "scenario": "Ya has subido a 7.600 € (el 95 %). El vendedor sigue pidiendo más.",
+              "question": "¿Cómo haces tu última oferta?",
+              "options": [
+                "Una cifra exacta, como 7.985 €, y añades algo que no es dinero: «Y me la llevo hoy mismo».",
+                "Una cifra redonda: 8.000 €.",
+                "Subes a 9.000 € para cerrar."
+              ],
+              "correct_index": 0,
+              "explanation": "Las cifras exactas parecen calculadas y finales. Lo no monetario ayuda a cerrar sin subir más."
+            },
+            {
+              "scenario": "Un proveedor no quiere bajar el precio y repite: «Tengo que facturarlo este mes».",
+              "question": "¿Qué puede ser esa frase?",
+              "options": [
+                "Un «cisne negro»: información oculta (quizá tiene un objetivo de ventas) que puedes usar para proponer pagar este mes a cambio de mejor precio.",
+                "Una frase sin importancia.",
+                "Una amenaza que debes ignorar."
+              ],
+              "correct_index": 0,
+              "explanation": "Los cisnes negros son datos escondidos que cambian la negociación. Escucha lo que se repite."
+            },
+            {
+              "scenario": "Sabes que el vendedor de una bici te está aplicando el método Ackerman: sus rebajas son cada vez más pequeñas y su última cifra es muy exacta.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Comparas con tu propio límite y precios de mercado: si la cifra encaja, cierras; si no, puedes irte.",
+                "Asumes que es imposible que baje más y pagas lo que sea.",
+                "Le acusas de manipularte."
+              ],
+              "correct_index": 0,
+              "explanation": "Reconocer la técnica no te obliga a nada. Decide con tus datos y tu límite."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Regatear como el FBI: el método Ackerman y los cisnes negros».",
               "question": "¿Para qué sirve «Regatear como el FBI: el método Ackerman y los cisnes negros»?",
               "options": [
@@ -19230,54 +19274,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Cialdini III: autoridad y escasez» y de «Escucha activa: que el otro se sienta escuchado de verdad».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Regatear como el FBI: el método Ackerman y los cisnes negros» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Abrir con una oferta ridícula: no ancla, ofende y rompe la relación.",
-                "Calcula tus cuatro ofertas Ackerman (65 %, 85 %, 95 % y 100 %) y haz que la última sea una cifra exacta. Piensa qué extra no monetario puedes añadir.",
-                "Elige algo que vayas a comprar o negociar. Investiga el precio de mercado y fija tu objetivo por escrito antes de hablar con nadie."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Regatear como el FBI: el método Ackerman y los cisnes negros» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Regatear como el FBI: el método Ackerman y los cisnes negros»?",
-              "options": [
-                "La cifra final, exacta y no redonda. Un precio redondo (5.000 €) parece inventado y negociable; uno exacto (4.865 €) parece calculado con cuidado y es más creíble.",
-                "Comodidad primero. Según Hughes, la mayor parte de lo que transmitimos al conocer a alguien es no verbal: postura relajada, manos visibles, ritmo pausado, no invadir su espacio.",
-                "Las toallas del hotel. Noah Goldstein, Robert Cialdini y Vladas Griskevicius (2008) probaron carteles para que los huéspedes reutilizaran las toallas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Chase Hughes: comodidad, autoridad y acuerdos de identidad» y de «Cialdini II: prueba social y unidad».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Regatear como el FBI: el método Ackerman y los cisnes negros».",
-              "question": "¿Cuándo se utiliza «Regatear como el FBI: el método Ackerman y los cisnes negros»?",
-              "options": [
-                "Cuando hay dinero o condiciones sobre la mesa y la otra parte puede ceder. No sirve si el precio es fijo o si la relación importa mucho más que el ahorro.",
-                "Al dar o recibir una crítica, pedir disculpas, hablar de dinero o de un reparto injusto, poner un límite, una ruptura o cualquier tema que llevas tiempo evitando.",
-                "En cualquier desacuerdo en el que ambos tengáis que seguir tratándoos: repartos, horarios, contratos, conflictos de equipo, compras importantes o separaciones."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Harvard IV: conversaciones difíciles» y de «Harvard I: negocia por intereses, no por posiciones».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Regatear como el FBI: el método Ackerman y los cisnes negros».",
-              "question": "¿Qué paso forma parte de la misión de «Regatear como el FBI: el método Ackerman y los cisnes negros»?",
-              "options": [
-                "Elige algo que vayas a comprar o negociar. Investiga el precio de mercado y fija tu objetivo por escrito antes de hablar con nadie.",
-                "Cuenta la misma propuesta a dos personas: a una con cifras y a otra con la historia de una persona concreta. Compara las reacciones.",
-                "Repasa tus últimas compras grandes: ¿hubo algún precio o condición que cambió después de que dijeras que sí? Escribe qué harías hoy."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Persuadir con historias: una persona vale más que mil cifras» y de «Secuencias del «sí»: pie en la puerta, bola baja y «pero eres libre»».",
               "review": true
             }
           ],
@@ -19367,6 +19363,50 @@
               "explanation": "Solo un 10-15 % de la gente es muy hipnotizable y ni siquiera eso equivale a obedecer contra su voluntad."
             },
             {
+              "scenario": "Tu hija tiene miedo antes de una vacuna. Le dices: «Estás aquí sentada, me estás mirando, notas tu mano en la mía… y puedes empezar a respirar más despacio».",
+              "question": "¿Qué técnica estás usando?",
+              "options": [
+                "Acompasar y guiar: dices cosas que ella comprueba que son ciertas y luego la guías hacia la calma.",
+                "Una orden directa.",
+                "Un doble vínculo."
+              ],
+              "correct_index": 0,
+              "explanation": "Erickson: primero verdades comprobables, después la sugerencia. Usado para calmar, es ético."
+            },
+            {
+              "scenario": "Un vendedor te dice: «¿Prefieres que te lo enviemos el lunes o el martes?», cuando aún no has decidido comprar.",
+              "question": "¿Qué te está haciendo?",
+              "options": [
+                "Un doble vínculo: las dos opciones dan por hecho que compras. Puedes responder «Aún no he decidido si lo compro».",
+                "Darte libertad total.",
+                "Preguntarte por tu agenda."
+              ],
+              "correct_index": 0,
+              "explanation": "Detectar la elección falsa te devuelve la tercera opción: no comprar."
+            },
+            {
+              "scenario": "Quieres ayudar a un amigo nervioso antes de un examen.",
+              "question": "¿Qué frase usa el lenguaje vago de Erickson de forma ética?",
+              "options": [
+                "«No sé si te vas a dar cuenta ahora o dentro de un rato de lo mucho que ya sabes».",
+                "«Vas a suspender si no te relajas».",
+                "«Tranquilo, no pasa nada»."
+              ],
+              "correct_index": 0,
+              "explanation": "La frase vaga deja que el otro la complete con su experiencia y presupone algo positivo y real."
+            },
+            {
+              "scenario": "Un curso promete: «Con hipnosis conversacional harás que cualquiera te dé su dinero sin darse cuenta».",
+              "question": "¿Qué piensas?",
+              "options": [
+                "Que es falso y poco ético: el lenguaje sugestivo puede ayudar a calmar o motivar, pero no controla la voluntad de nadie.",
+                "Que vale la pena apuntarse.",
+                "Que funciona si lo practicas mucho."
+              ],
+              "correct_index": 0,
+              "explanation": "Las promesas de control mental son marketing. Además, usarlo para quitar dinero es manipulación."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Hipnosis conversacional: el lenguaje de Milton Erickson».",
               "question": "¿Para qué sirve «Hipnosis conversacional: el lenguaje de Milton Erickson»?",
               "options": [
@@ -19388,54 +19428,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Secuencias del «sí»: pie en la puerta, bola baja y «pero eres libre»» y de «Cialdini I: reciprocidad y concesiones».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Hipnosis conversacional: el lenguaje de Milton Erickson» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Creer que estos patrones son magia o control mental: son herramientas de sugestión de efecto modesto y variable.",
-                "Practica una orden escondida amable («y puedes… tomártelo con calma… cuando quieras») con alguien de confianza que sepa lo que estás practicando, y luego pregúntale qué notó.",
-                "Prepara una metáfora corta: la historia de alguien que superó algo parecido a lo que le preocupa a un amigo. Cuéntala sin dar consejos directos."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Hipnosis conversacional: el lenguaje de Milton Erickson» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Hipnosis conversacional: el lenguaje de Milton Erickson»?",
-              "options": [
-                "Acompasar y guiar. Primero dices 2 o 3 cosas que el otro puede comprobar que son ciertas («estás sentado», «llevas un rato escuchándome», «es tarde») y luego una sugerencia («…y puedes empezar a relajarte»).",
-                "Una persona, no una multitud. Deborah Small, George Loewenstein y Paul Slovic (2007) pidieron donaciones de dos formas: con la historia de Rokia, una niña de Malí de siete años con nombre y foto, o con cifras sobre millones de personas con…",
-                "Comodidad primero. Según Hughes, la mayor parte de lo que transmitimos al conocer a alguien es no verbal: postura relajada, manos visibles, ritmo pausado, no invadir su espacio."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Persuadir con historias: una persona vale más que mil cifras» y de «Chase Hughes: comodidad, autoridad y acuerdos de identidad».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Hipnosis conversacional: el lenguaje de Milton Erickson».",
-              "question": "¿Cuándo se utiliza «Hipnosis conversacional: el lenguaje de Milton Erickson»?",
-              "options": [
-                "Para tranquilizar a alguien nervioso, contar una historia que inspire, dar ánimos o en terapia y coaching con consentimiento. Para defenderte: en ventas agresivas, seminarios de «gurús» o discursos manipuladores.",
-                "Antes de una presentación, una petición, una entrevista o una venta. Para defenderte: encuestas que empiezan con preguntas sobre ti, tiendas con música y olores pensados, webs de compra y cualquier «pregunta rápida»",
-                "En campañas, normas de un grupo, ventas y equipos. Para defenderte: reseñas, «el más vendido», colas, seguidores, emergencias en las que nadie actúa y grupos que te dicen «uno de los nuestros no haría eso»."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Pre-suasión: lo que pasa justo antes de pedir» y de «Cialdini II: prueba social y unidad».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Hipnosis conversacional: el lenguaje de Milton Erickson».",
-              "question": "¿Qué paso forma parte de la misión de «Hipnosis conversacional: el lenguaje de Milton Erickson»?",
-              "options": [
-                "Escribe cinco frases de acompasar (cosas verificables de una situación cotidiana) seguidas de una sugerencia útil, por ejemplo para calmar a un amigo antes de un examen.",
-                "Piensa en la persona más difícil con la que tratas. Escribe qué juego suele usar (gritar, cerrarse, meter prisa) y qué harás para subir al balcón la próxima vez.",
-                "Elige una conversación que llevas tiempo evitando. Escribe las tres conversaciones: qué pasó según tú y según el otro, qué sientes y qué parte de tu identidad está en juego."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Harvard III: supera el no con gente difícil» y de «Harvard IV: conversaciones difíciles».",
               "review": true
             }
           ],
@@ -19680,6 +19672,50 @@
               "explanation": "La autoridad de una persona no sustituye a la evidencia. Separa lo comprobado de lo espectacular."
             },
             {
+              "scenario": "Vas a pedir a un vecino que baje la música por las noches. Es la primera vez que habláis.",
+              "question": "¿Qué haces primero según Chase Hughes?",
+              "options": [
+                "Que se sienta cómodo: tono tranquilo, saludas, no invades su espacio, y luego haces la petición.",
+                "Le exiges que baje la música.",
+                "Llamas a la policía directamente."
+              ],
+              "correct_index": 0,
+              "explanation": "Hughes: primero comodidad, después la petición. Una persona incómoda se defiende."
+            },
+            {
+              "scenario": "En una reunión, alguien te interrumpe con un comentario cortante.",
+              "question": "¿Qué muestra autoridad sobre ti mismo?",
+              "options": [
+                "Hacer una pausa, respirar, mirar con calma y responder despacio, sin entrar en el tono del otro.",
+                "Contestarle más fuerte.",
+                "Callarte y mirar al suelo."
+              ],
+              "correct_index": 0,
+              "explanation": "La autoridad que propone Hughes es control de ti, no dominio sobre el otro."
+            },
+            {
+              "scenario": "Tu compañera de equipo dice a menudo que es «muy detallista». Quieres que revise los datos del informe final.",
+              "question": "¿Cómo usas un acuerdo de identidad?",
+              "options": [
+                "«Tú que eres tan detallista, ¿te importaría echar un ojo a los datos antes de enviarlo?».",
+                "«Revisa esto, que siempre se te escapa algo».",
+                "«Revísalo porque te toca»."
+              ],
+              "correct_index": 0,
+              "explanation": "Conectar la petición con cómo se ve la persona hace que quiera ser coherente con ello."
+            },
+            {
+              "scenario": "Un vendedor te dice: «Se nota que eres una persona que sabe invertir en lo bueno, no de los que miran solo el precio».",
+              "question": "¿Qué te conviene hacer?",
+              "options": [
+                "Notar que te pone una etiqueta para que la defiendas, y decidir por tus necesidades, no por la etiqueta.",
+                "Comprar lo más caro para estar a la altura.",
+                "Enfadarte con el vendedor."
+              ],
+              "correct_index": 0,
+              "explanation": "Los acuerdos de identidad también se usan para vender. Separar la etiqueta de la compra te protege."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Chase Hughes: comodidad, autoridad y acuerdos de identidad».",
               "question": "¿Para qué sirve «Chase Hughes: comodidad, autoridad y acuerdos de identidad»?",
               "options": [
@@ -19701,54 +19737,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Pre-suasión: lo que pasa justo antes de pedir» y de «Cialdini IV: simpatía, el «sí» a quien nos cae bien».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Chase Hughes: comodidad, autoridad y acuerdos de identidad» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Confundir autoridad con dominar o humillar al otro: genera resistencia y deja de ser influencia.",
-                "Practica la autoridad sobre ti: en tres conversaciones, no te justifiques más de una vez y aguanta un silencio sin rellenarlo.",
-                "Busca en un discurso o anuncio una frase de identidad («la gente como tú…», «los que de verdad quieren a su familia…») y escribe qué intenta conseguir."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Chase Hughes: comodidad, autoridad y acuerdos de identidad» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Chase Hughes: comodidad, autoridad y acuerdos de identidad»?",
-              "options": [
-                "Comodidad primero. Según Hughes, la mayor parte de lo que transmitimos al conocer a alguien es no verbal: postura relajada, manos visibles, ritmo pausado, no invadir su espacio.",
-                "La cifra final, exacta y no redonda. Un precio redondo (5.000 €) parece inventado y negociable; uno exacto (4.865 €) parece calculado con cuidado y es más creíble.",
-                "Lo que está en el foco parece importante y causal. Shelley Taylor y Susan Fiske (1975) pusieron a observadores frente a una conversación entre dos personas."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Regatear como el FBI: el método Ackerman y los cisnes negros» y de «Pre-suasión: lo que pasa justo antes de pedir».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Chase Hughes: comodidad, autoridad y acuerdos de identidad».",
-              "question": "¿Cuándo se utiliza «Chase Hughes: comodidad, autoridad y acuerdos de identidad»?",
-              "options": [
-                "En una presentación, al liderar un equipo, al pedir un cambio de hábito, en entrevistas y negociaciones. También para entender por qué ciertos líderes, vendedores o sectas consiguen tanto compromiso.",
-                "Antes de una presentación, una petición, una entrevista o una venta. Para defenderte: encuestas que empiezan con preguntas sobre ti, tiendas con música y olores pensados, webs de compra y cualquier «pregunta rápida»",
-                "Para tranquilizar a alguien nervioso, contar una historia que inspire, dar ánimos o en terapia y coaching con consentimiento. Para defenderte: en ventas agresivas, seminarios de «gurús» o discursos manipuladores."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Pre-suasión: lo que pasa justo antes de pedir» y de «Hipnosis conversacional: el lenguaje de Milton Erickson».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Chase Hughes: comodidad, autoridad y acuerdos de identidad».",
-              "question": "¿Qué paso forma parte de la misión de «Chase Hughes: comodidad, autoridad y acuerdos de identidad»?",
-              "options": [
-                "Antes de tu próxima reunión o cita, escribe en una frase el objetivo de la conversación (por ejemplo: «que salga con ganas de probar el proyecto»).",
-                "Durante una semana, cada vez que alguien te cuente un logro o un problema, resiste la tentación de contar el tuyo. Haz una pregunta sobre lo suyo.",
-                "Cada vez que alguien te cuente algo largo, haz un resumen con tus palabras y termina con «¿es así?». Fíjate si te responde «eso es» o te corrige."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «El mapa de necesidades: qué busca cada persona al hablar» y de «Escucha activa: que el otro se sienta escuchado de verdad».",
               "review": true
             }
           ],
@@ -19837,6 +19825,50 @@
               "explanation": "Dar en exceso justo lo que alguien necesita es una técnica de captación clásica."
             },
             {
+              "scenario": "Un compañero repite en cada reunión que «ya lo había dicho él hace meses».",
+              "question": "¿Qué necesidad puede haber detrás?",
+              "options": [
+                "Sentirse importante y reconocido: si le das crédito real cuando acierta, suele dejar de repetirlo.",
+                "Ganas de molestar.",
+                "Ninguna necesidad."
+              ],
+              "correct_index": 0,
+              "explanation": "Dar con honestidad lo que la persona necesita suele calmar el comportamiento."
+            },
+            {
+              "scenario": "Tu madre te cuenta con detalle lo mal que durmió y lo que le duele la espalda.",
+              "question": "¿Qué necesita probablemente?",
+              "options": [
+                "Sentirse comprendida en su dolor: escucharla y validarla antes de dar consejos.",
+                "Que le recomiendes un colchón enseguida.",
+                "Que le digas que tú estás peor."
+              ],
+              "correct_index": 0,
+              "explanation": "Si das soluciones antes de validar, la persona siente que no la escuchas."
+            },
+            {
+              "scenario": "Un cliente corrige constantemente detalles técnicos de tu presentación.",
+              "question": "¿Qué necesidad podría estar mostrando y cómo respondes?",
+              "options": [
+                "Sentirse inteligente: le agradeces la precisión y le pides su opinión en un punto técnico real.",
+                "Le dices que no interrumpa.",
+                "Ignoras sus comentarios."
+              ],
+              "correct_index": 0,
+              "explanation": "Darle un espacio honesto para aportar convierte al crítico en aliado."
+            },
+            {
+              "scenario": "Una persona que acabas de conocer adivina siempre lo que necesitas oír y te da justo esa aprobación, una y otra vez.",
+              "question": "¿Qué te conviene notar?",
+              "options": [
+                "Que alguien puede usar tus necesidades para ganarse tu confianza rápido; mira si sus actos coinciden con sus palabras.",
+                "Que es tu alma gemela.",
+                "Nada: es muy simpática."
+              ],
+              "correct_index": 0,
+              "explanation": "Conocer el mapa de necesidades también sirve para protegerte de quien lo usa para manipular."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «El mapa de necesidades: qué busca cada persona al hablar».",
               "question": "¿Para qué sirve «El mapa de necesidades: qué busca cada persona al hablar»?",
               "options": [
@@ -19858,54 +19890,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Harvard I: negocia por intereses, no por posiciones» y de «Harvard III: supera el no con gente difícil».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «El mapa de necesidades: qué busca cada persona al hablar» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Superar la historia del otro con la tuya: le quitas la necesidad que buscaba satisfacer.",
-                "Durante una semana, cada vez que alguien te cuente un logro o un problema, resiste la tentación de contar el tuyo. Haz una pregunta sobre lo suyo.",
-                "Piensa en cinco personas cercanas y escribe qué necesidad parece predominar en cada una y qué frases te lo hacen pensar."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «El mapa de necesidades: qué busca cada persona al hablar» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «El mapa de necesidades: qué busca cada persona al hablar»?",
-              "options": [
-                "Cómo se detectan. Escucha de qué habla la persona y cómo. Significancia: cifras, logros, contactos importantes («el mes pasado facturamos…»).",
-                "Basta con los símbolos. Títulos («doctor»), ropa (traje, uniforme, bata) y adornos (coches, despachos) activan la obediencia.",
-                "Nos gusta quien se parece a nosotros. Jerry Burger y colaboradores (2004) pidieron a estudiantes que revisaran un ensayo."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Cialdini III: autoridad y escasez» y de «Cialdini IV: simpatía, el «sí» a quien nos cae bien».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «El mapa de necesidades: qué busca cada persona al hablar».",
-              "question": "¿Cuándo se utiliza «El mapa de necesidades: qué busca cada persona al hablar»?",
-              "options": [
-                "Al conocer a alguien, con clientes, jefes, compañeros o familiares difíciles, y cuando una conversación se tuerce sin motivo aparente.",
-                "Con un jefe autoritario, un cliente agresivo, un familiar que se cierra en banda, un vecino conflictivo o una negociación que se ha vuelto una pelea.",
-                "Cuando hay dinero o condiciones sobre la mesa y la otra parte puede ceder. No sirve si el precio es fijo o si la relación importa mucho más que el ahorro."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Harvard III: supera el no con gente difícil» y de «Regatear como el FBI: el método Ackerman y los cisnes negros».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «El mapa de necesidades: qué busca cada persona al hablar».",
-              "question": "¿Qué paso forma parte de la misión de «El mapa de necesidades: qué busca cada persona al hablar»?",
-              "options": [
-                "Piensa en cinco personas cercanas y escribe qué necesidad parece predominar en cada una y qué frases te lo hacen pensar.",
-                "Guarda el móvil fuera de la vista durante una conversación entera y no des ningún consejo hasta que la otra persona te lo pida.",
-                "Practica la autoridad sobre ti: en tres conversaciones, no te justifiques más de una vez y aguanta un silencio sin rellenarlo."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Escucha activa: que el otro se sienta escuchado de verdad» y de «Chase Hughes: comodidad, autoridad y acuerdos de identidad».",
               "review": true
             }
           ],
@@ -19995,6 +19979,50 @@
               "explanation": "Juzgamos comparando. Tu referencia debería ser tu presupuesto, no el precio que te pusieron delante."
             },
             {
+              "scenario": "En una tienda, un yogur dice «95 % sin grasa» y otro «5 % de grasa». Son iguales.",
+              "question": "¿Por qué eliges el primero sin pensar?",
+              "options": [
+                "Por el encuadre: el mismo dato en positivo parece mejor. Dale la vuelta para ver que son idénticos.",
+                "Porque el primero es más sano.",
+                "Porque el segundo tiene más grasa."
+              ],
+              "correct_index": 0,
+              "explanation": "Ante cualquier dato, reformúlalo al revés para ver si te sigue pareciendo igual."
+            },
+            {
+              "scenario": "Quieres convencer a tu equipo de ahorrar en papel. Puedes decir «ahorraremos 300 € al año» o «perdemos 300 € al año en papel que nadie lee».",
+              "question": "¿Qué marco suele motivar más a actuar?",
+              "options": [
+                "El de la pérdida: «perdemos 300 € al año», que es igual de verdadero.",
+                "El de la ganancia siempre.",
+                "Ninguno: lo importante es la cifra."
+              ],
+              "correct_index": 0,
+              "explanation": "La aversión a la pérdida hace que lo que perdemos pese más. Úsalo solo con datos reales."
+            },
+            {
+              "scenario": "Un banco anuncia un préstamo con «solo 9 € al día».",
+              "question": "¿Qué haces para ver el dato completo?",
+              "options": [
+                "Calcular el total: 9 € al día son unos 3.300 € al año, y ver los años del préstamo.",
+                "Pensar que 9 € es poco y firmar.",
+                "Preguntar si te regalan algo."
+              ],
+              "correct_index": 0,
+              "explanation": "Dividir en cantidades pequeñas es un encuadre. Mira siempre el total."
+            },
+            {
+              "scenario": "Tienes que contar a un cliente que el envío se retrasa una semana.",
+              "question": "¿Qué encuadre es honesto?",
+              "options": [
+                "«El envío llegará el día 20. Hemos esperado una semana más para garantizar que la pieza llegue sin defectos», si es verdad.",
+                "«Ha habido un pequeño cambio», sin dar la fecha.",
+                "«La culpa es del cliente anterior»."
+              ],
+              "correct_index": 0,
+              "explanation": "Encuadrar es elegir qué parte de la verdad destacas, nunca ocultarla."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Encuadre y contraste: la misma verdad contada de otra forma».",
               "question": "¿Para qué sirve «Encuadre y contraste: la misma verdad contada de otra forma»?",
               "options": [
@@ -20016,54 +20044,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Chris Voss: preguntas calibradas y el poder del «no»» y de «Harvard IV: conversaciones difíciles».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Encuadre y contraste: la misma verdad contada de otra forma» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Creer que existe una forma «neutra» de contar algo: siempre hay un marco; elígelo con honestidad.",
-                "Busca tres titulares con cifras y reescríbelos con el marco contrario (de ganancia a pérdida o al revés). Fíjate en cómo cambia tu reacción.",
-                "Durante una semana, cada vez que leas un porcentaje en un anuncio, calcula el número contrario y el número absoluto."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Encuadre y contraste: la misma verdad contada de otra forma» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Encuadre y contraste: la misma verdad contada de otra forma»?",
-              "options": [
-                "Ganar o perder. Perder nos duele más o menos el doble de lo que nos alegra ganar lo mismo (aversión a la pérdida, Kahneman y Tversky, 1979).",
-                "Cómo se detectan. Escucha de qué habla la persona y cómo. Significancia: cifras, logros, contactos importantes («el mes pasado facturamos…»).",
-                "Basta con los símbolos. Títulos («doctor»), ropa (traje, uniforme, bata) y adornos (coches, despachos) activan la obediencia."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «El mapa de necesidades: qué busca cada persona al hablar» y de «Cialdini III: autoridad y escasez».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Encuadre y contraste: la misma verdad contada de otra forma».",
-              "question": "¿Cuándo se utiliza «Encuadre y contraste: la misma verdad contada de otra forma»?",
-              "options": [
-                "Al presentar una propuesta, un precio, un riesgo médico o una mala noticia. Para defenderte: ante ofertas, titulares, encuestas, discursos políticos y cualquier cifra con adjetivos.",
-                "En cualquier desacuerdo en el que ambos tengáis que seguir tratándoos: repartos, horarios, contratos, conflictos de equipo, compras importantes o separaciones.",
-                "Antes de cualquier negociación con dinero o condiciones: ofertas de trabajo, subidas de sueldo, compraventas, alquileres, contratos con clientes o proveedores."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Harvard I: negocia por intereses, no por posiciones» y de «Harvard II: tu MAAN, tu límite y la zona de acuerdo».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Encuadre y contraste: la misma verdad contada de otra forma».",
-              "question": "¿Qué paso forma parte de la misión de «Encuadre y contraste: la misma verdad contada de otra forma»?",
-              "options": [
-                "Busca tres titulares con cifras y reescríbelos con el marco contrario (de ganancia a pérdida o al revés). Fíjate en cómo cambia tu reacción.",
-                "Antes de tu próxima reunión o cita, escribe en una frase el objetivo de la conversación (por ejemplo: «que salga con ganas de probar el proyecto»).",
-                "Prepara una metáfora corta: la historia de alguien que superó algo parecido a lo que le preocupa a un amigo. Cuéntala sin dar consejos directos."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Chase Hughes: comodidad, autoridad y acuerdos de identidad» y de «Hipnosis conversacional: el lenguaje de Milton Erickson».",
               "review": true
             }
           ],
@@ -20154,6 +20134,50 @@
               "explanation": "Lo que se imagina se siente y se recuerda. Un detalle concreto vale más que muchos adjetivos."
             },
             {
+              "scenario": "Quieres convencer a tu ayuntamiento de poner un paso de cebra. Tienes datos de tráfico y la historia de una vecina mayor que tarda tres minutos en cruzar.",
+              "question": "¿Qué usas primero?",
+              "options": [
+                "La historia de la vecina, con nombre y detalles, y luego los datos que la respaldan.",
+                "Solo una tabla de datos.",
+                "Una queja general sobre el tráfico."
+              ],
+              "correct_index": 0,
+              "explanation": "La historia hace que se sienta el problema; los datos confirman que no es un caso aislado."
+            },
+            {
+              "scenario": "Presentas una app nueva a tus compañeros y empiezas con: «La app optimiza los procesos de registro».",
+              "question": "¿Cómo lo cambias con storytelling?",
+              "options": [
+                "«El lunes, Marta perdió una hora rellenando tres formularios. Con esta app lo hizo en cinco minutos».",
+                "Añades más términos técnicos.",
+                "Lees el manual de la app."
+              ],
+              "correct_index": 0,
+              "explanation": "Una persona concreta, un problema y un cambio: la estructura básica de una historia que persuade."
+            },
+            {
+              "scenario": "Un anuncio cuenta la historia de una persona que «se hizo rica en seis meses» con un curso.",
+              "question": "¿Qué te preguntas?",
+              "options": [
+                "«¿Cuántas personas hicieron el curso y no ganaron nada?». Una historia no es una estadística.",
+                "«¿Cómo me apunto?».",
+                "«¿Qué ropa llevaba?»."
+              ],
+              "correct_index": 0,
+              "explanation": "Las historias emocionan y bajan la guardia. Pide los datos de la mayoría."
+            },
+            {
+              "scenario": "Quieres que tu hijo entienda por qué es importante ponerse el casco en la bici.",
+              "question": "¿Qué funciona mejor?",
+              "options": [
+                "Contarle algo real, como que a tu amigo el casco le salvó de una lesión en una caída.",
+                "Darle porcentajes de accidentes.",
+                "Decirle «porque lo digo yo»."
+              ],
+              "correct_index": 0,
+              "explanation": "Una historia cercana y real se recuerda mucho más que una orden o una cifra."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Persuadir con historias: una persona vale más que mil cifras».",
               "question": "¿Para qué sirve «Persuadir con historias: una persona vale más que mil cifras»?",
               "options": [
@@ -20175,54 +20199,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Cialdini III: autoridad y escasez» y de «Regatear como el FBI: el método Ackerman y los cisnes negros».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Persuadir con historias: una persona vale más que mil cifras» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Contar una historia sin problema ni cambio: aburre y no mueve a nadie.",
-                "Mira un anuncio que te emocione y escribe la historia que cuenta y el dato que no te da.",
-                "Cuenta la misma propuesta a dos personas: a una con cifras y a otra con la historia de una persona concreta. Compara las reacciones."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Persuadir con historias: una persona vale más que mil cifras» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Persuadir con historias: una persona vale más que mil cifras»?",
-              "options": [
-                "Una persona, no una multitud. Deborah Small, George Loewenstein y Paul Slovic (2007) pidieron donaciones de dos formas: con la historia de Rokia, una niña de Malí de siete años con nombre y foto, o con cifras sobre millones de personas con…",
-                "La conversación del «qué pasó». Tres trampas: 1) creer que la verdad es solo tuya (cada uno tiene información distinta e interpreta distinto: explora su historia en vez de corregirla); 2) suponer las intenciones del otro por el impacto que…",
-                "La cifra final, exacta y no redonda. Un precio redondo (5.000 €) parece inventado y negociable; uno exacto (4.865 €) parece calculado con cuidado y es más creíble."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Harvard IV: conversaciones difíciles» y de «Regatear como el FBI: el método Ackerman y los cisnes negros».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Persuadir con historias: una persona vale más que mil cifras».",
-              "question": "¿Cuándo se utiliza «Persuadir con historias: una persona vale más que mil cifras»?",
-              "options": [
-                "Cuando quieres que alguien recuerde algo, cambie de opinión sin sentirse atacado o actúe. Para defenderte: ante anuncios, campañas, discursos políticos y testimonios que te emocionan antes de darte información.",
-                "En una presentación, al liderar un equipo, al pedir un cambio de hábito, en entrevistas y negociaciones. También para entender por qué ciertos líderes, vendedores o sectas consiguen tanto compromiso.",
-                "Antes de una presentación, una petición, una entrevista o una venta. Para defenderte: encuestas que empiezan con preguntas sobre ti, tiendas con música y olores pensados, webs de compra y cualquier «pregunta rápida»"
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Chase Hughes: comodidad, autoridad y acuerdos de identidad» y de «Pre-suasión: lo que pasa justo antes de pedir».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Persuadir con historias: una persona vale más que mil cifras».",
-              "question": "¿Qué paso forma parte de la misión de «Persuadir con historias: una persona vale más que mil cifras»?",
-              "options": [
-                "Elige una idea que quieras transmitir esta semana y conviértela en una historia de un minuto con la espina: personaje, problema, lucha y cambio.",
-                "Cuando alguien te dé una primera cifra, practica no responder a ella: vuelve a tu referencia de mercado y pregunta cómo ha llegado a ese número.",
-                "Durante una semana, cada vez que veas «últimas unidades» o una cuenta atrás, espera 24 horas antes de comprar y anota si lo seguías queriendo."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Regatear como el FBI: el método Ackerman y los cisnes negros» y de «Cialdini III: autoridad y escasez».",
               "review": true
             }
           ],
@@ -20661,6 +20637,50 @@
               "explanation": "La escasez sube el deseo y baja la reflexión. Muchas veces estos avisos son exagerados."
             },
             {
+              "scenario": "Vas a presentar un plan de entrenamiento a un grupo de personas que no te conocen. Eres fisioterapeuta con diez años de experiencia.",
+              "question": "¿Cómo usas tu autoridad de forma ética?",
+              "options": [
+                "Mencionas brevemente tu experiencia real antes de dar las recomendaciones.",
+                "Te inventas un título más impresionante.",
+                "No dices nada para parecer humilde."
+              ],
+              "correct_index": 0,
+              "explanation": "Cialdini: muestra tu autoridad real antes del mensaje para que se escuche con atención."
+            },
+            {
+              "scenario": "Tu producto es más caro que el de la competencia, pero dura el doble.",
+              "question": "¿Cómo ganas credibilidad?",
+              "options": [
+                "Admitiendo primero el punto débil: «No somos los más baratos», y luego: «pero duramos el doble».",
+                "Escondiendo el precio hasta el final.",
+                "Diciendo que es el más barato del mercado."
+              ],
+              "correct_index": 0,
+              "explanation": "Reconocer una debilidad hace creíble lo que viene después."
+            },
+            {
+              "scenario": "Una tienda online muestra una cuenta atrás: «La oferta termina en 10 minutos». Recargas la página y la cuenta vuelve a empezar.",
+              "question": "¿Qué está pasando?",
+              "options": [
+                "Escasez falsa: no hay urgencia real. Decide sin prisa.",
+                "Una oferta de verdad que se ha renovado.",
+                "Un error de la web que te favorece."
+              ],
+              "correct_index": 0,
+              "explanation": "La escasez fabricada es manipulación. Si la urgencia se reinicia, es mentira."
+            },
+            {
+              "scenario": "Tienes las últimas tres plazas de un taller que de verdad se llenan cada mes.",
+              "question": "¿Cómo comunicas la escasez con ética?",
+              "options": [
+                "«Quedan tres plazas para este mes; el siguiente taller es en junio», que es verdad.",
+                "«¡Últimas plazas para siempre!».",
+                "Decir que queda una aunque queden tres."
+              ],
+              "correct_index": 0,
+              "explanation": "La escasez real y bien explicada informa; la inventada engaña."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Cialdini III: autoridad y escasez».",
               "question": "¿Para qué sirve «Cialdini III: autoridad y escasez»?",
               "options": [
@@ -20682,54 +20702,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Escucha activa: que el otro se sienta escuchado de verdad» y de «Regatear como el FBI: el método Ackerman y los cisnes negros».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Cialdini III: autoridad y escasez» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Presumir de tu autoridad tú mismo: suena a arrogancia; mejor que otro la presente o que se vea.",
-                "Durante una semana, cada vez que veas «últimas unidades» o una cuenta atrás, espera 24 horas antes de comprar y anota si lo seguías queriendo.",
-                "Guarda en el móvil los números oficiales de tu banco y de la policía y decide ahora: si me llaman, cuelgo y llamo yo."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Cialdini III: autoridad y escasez» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Cialdini III: autoridad y escasez»?",
-              "options": [
-                "Basta con los símbolos. Títulos («doctor»), ropa (traje, uniforme, bata) y adornos (coches, despachos) activan la obediencia.",
-                "Nos gusta quien se parece a nosotros. Jerry Burger y colaboradores (2004) pidieron a estudiantes que revisaran un ensayo.",
-                "Cómo se detectan. Escucha de qué habla la persona y cómo. Significancia: cifras, logros, contactos importantes («el mes pasado facturamos…»)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Cialdini IV: simpatía, el «sí» a quien nos cae bien» y de «El mapa de necesidades: qué busca cada persona al hablar».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Cialdini III: autoridad y escasez».",
-              "question": "¿Cuándo se utiliza «Cialdini III: autoridad y escasez»?",
-              "options": [
-                "En presentaciones, ventas, reuniones y propuestas. Para defenderte: llamadas de «bancos» o «policías», expertos que hablan fuera de su campo, cuentas atrás, «últimas unidades» y ofertas que «caducan hoy».",
-                "En cualquier conversación importante: un conflicto con tu pareja, una negociación, una entrevista, un cliente enfadado o un amigo que lo está pasando mal. Sobre todo al principio, antes de dar tu opinión.",
-                "En una presentación, al liderar un equipo, al pedir un cambio de hábito, en entrevistas y negociaciones. También para entender por qué ciertos líderes, vendedores o sectas consiguen tanto compromiso."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Escucha activa: que el otro se sienta escuchado de verdad» y de «Chase Hughes: comodidad, autoridad y acuerdos de identidad».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Cialdini III: autoridad y escasez».",
-              "question": "¿Qué paso forma parte de la misión de «Cialdini III: autoridad y escasez»?",
-              "options": [
-                "Antes de tu próxima presentación, pide a alguien que te presente mencionando tu experiencia real, en lugar de decirla tú.",
-                "Busca un cartel o mensaje que anuncie lo que hace la mayoría equivocada y reescríbelo destacando lo que hace bien la mayoría.",
-                "Reescribe una frase abstracta de tu trabajo o tus estudios con tres detalles concretos que se puedan ver, oír o tocar."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Cialdini II: prueba social y unidad» y de «Persuadir con historias: una persona vale más que mil cifras».",
               "review": true
             }
           ],
@@ -20821,6 +20793,50 @@
               "explanation": "Efran y Patterson: el atractivo influye sin que lo notemos. Puntuar cada criterio por separado ayuda."
             },
             {
+              "scenario": "Empiezas en un club de lectura nuevo y quieres caer bien a los demás miembros de forma honesta.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Buscar gustos que de verdad compartes y comentar con sinceridad lo que te gusta de sus ideas.",
+                "Fingir que te gustan todos los libros que ellos dicen.",
+                "Hablar solo de ti."
+              ],
+              "correct_index": 0,
+              "explanation": "Semejanzas reales y halagos sinceros: así funciona la simpatía sin manipular."
+            },
+            {
+              "scenario": "Un vendedor de seguros te ha caído tan bien en diez minutos que estás a punto de firmar.",
+              "question": "¿Qué te preguntas?",
+              "options": [
+                "«¿Firmaría este seguro si me lo ofreciera alguien que me cae indiferente?». Separa a la persona de la oferta.",
+                "«¿Cómo no voy a confiar en alguien tan majo?».",
+                "«¿Le invito a un café?»."
+              ],
+              "correct_index": 0,
+              "explanation": "Cialdini aconseja notar cuando alguien te gusta demasiado rápido y centrarte en el producto."
+            },
+            {
+              "scenario": "Tienes que trabajar en un proyecto con un compañero con quien no te llevas bien.",
+              "question": "¿Qué aumenta la simpatía entre los dos?",
+              "options": [
+                "Colaborar hacia un objetivo común: «Si sacamos esto juntos, nos libramos de la revisión del viernes».",
+                "Competir para ver quién lo hace mejor.",
+                "Hablar mal de él con otros."
+              ],
+              "correct_index": 0,
+              "explanation": "La cooperación crea simpatía. Un «nosotros» con un objetivo compartido acerca."
+            },
+            {
+              "scenario": "Un candidato a un puesto de trabajo es muy guapo y encantador, pero sus respuestas técnicas son flojas.",
+              "question": "¿Qué te conviene hacer como entrevistador?",
+              "options": [
+                "Puntuar sus respuestas con criterios fijos escritos antes, para que el encanto no tape el contenido.",
+                "Contratarlo porque cae bien.",
+                "Rechazarlo por ser demasiado simpático."
+              ],
+              "correct_index": 0,
+              "explanation": "El efecto halo hace que alguien atractivo parezca más competente. Los criterios fijos lo corrigen."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Cialdini IV: simpatía, el «sí» a quien nos cae bien».",
               "question": "¿Para qué sirve «Cialdini IV: simpatía, el «sí» a quien nos cae bien»?",
               "options": [
@@ -20842,54 +20858,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Harvard II: tu MAAN, tu límite y la zona de acuerdo» y de «Chase Hughes: comodidad, autoridad y acuerdos de identidad».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Cialdini IV: simpatía, el «sí» a quien nos cae bien» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Inventar semejanzas o elogios falsos: cuando se descubre, la simpatía se convierte en desconfianza.",
-                "Ensaya la pregunta de defensa: «¿Aceptaría esto si me lo propusiera alguien que no me cae ni bien ni mal?».",
-                "Plantea un pequeño problema común con un compañero difícil y resolvedlo juntos. Observa si cambia vuestra relación."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Cialdini IV: simpatía, el «sí» a quien nos cae bien» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Cialdini IV: simpatía, el «sí» a quien nos cae bien»?",
-              "options": [
-                "Nos gusta quien se parece a nosotros. Jerry Burger y colaboradores (2004) pidieron a estudiantes que revisaran un ensayo.",
-                "Mejora tu MAAN ANTES de negociar. Busca otras ofertas, otros compradores, otros proveedores, o calcula lo que harías tú solo.",
-                "1) Separa a las personas del problema. Todo negociador es primero una persona con emociones, orgullo y miedo a quedar mal."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Harvard II: tu MAAN, tu límite y la zona de acuerdo» y de «Harvard I: negocia por intereses, no por posiciones».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Cialdini IV: simpatía, el «sí» a quien nos cae bien».",
-              "question": "¿Cuándo se utiliza «Cialdini IV: simpatía, el «sí» a quien nos cae bien»?",
-              "options": [
-                "Al conocer a alguien, en entrevistas, ventas, equipos nuevos y negociaciones. Para defenderte: vendedores encantadores, reuniones de venta entre amigos y personas que descubren muchas «casualidades» contigo de golpe.",
-                "Antes de una presentación, una petición, una entrevista o una venta. Para defenderte: encuestas que empiezan con preguntas sobre ti, tiendas con música y olores pensados, webs de compra y cualquier «pregunta rápida»",
-                "En cualquier conversación importante: un conflicto con tu pareja, una negociación, una entrevista, un cliente enfadado o un amigo que lo está pasando mal. Sobre todo al principio, antes de dar tu opinión."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Pre-suasión: lo que pasa justo antes de pedir» y de «Escucha activa: que el otro se sienta escuchado de verdad».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Cialdini IV: simpatía, el «sí» a quien nos cae bien».",
-              "question": "¿Qué paso forma parte de la misión de «Cialdini IV: simpatía, el «sí» a quien nos cae bien»?",
-              "options": [
-                "En tus próximas tres conversaciones con alguien nuevo, busca dos semejanzas reales (lugar, afición, experiencia) y nómbralas.",
-                "Repasa una relación que se enfrió: ¿le quitaste sin querer alguna necesidad (le corregiste en público, superaste su historia)?",
-                "Elige el momento: no pidas algo importante cuando el otro está pensando en un problema distinto. Espera a que su atención esté libre."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «El mapa de necesidades: qué busca cada persona al hablar» y de «Pre-suasión: lo que pasa justo antes de pedir».",
               "review": true
             }
           ],
@@ -20980,6 +20948,50 @@
               "explanation": "Lo que está en el foco parece lo importante. Dirige la atención con un hecho verdadero."
             },
             {
+              "scenario": "Antes de pedir a tu jefe un curso de formación, le comentas un artículo sobre cómo la formación reduce la rotación de personal.",
+              "question": "¿Qué estás haciendo?",
+              "options": [
+                "Pre-suasión: preparas su atención en un tema relacionado justo antes de la petición.",
+                "Cambiar de tema.",
+                "Presumir de que lees."
+              ],
+              "correct_index": 0,
+              "explanation": "Lo que la persona piensa justo antes de oír la petición cambia cómo la recibe."
+            },
+            {
+              "scenario": "Una web de muebles pone de fondo nubes suaves en su página de sofás.",
+              "question": "¿Qué busca?",
+              "options": [
+                "Que pienses en comodidad antes de ver los sofás, para que te fijes más en lo cómodos que son.",
+                "Que la página sea bonita, sin más.",
+                "Que pienses en el tiempo."
+              ],
+              "correct_index": 0,
+              "explanation": "Es un estudio clásico de pre-suasión: el fondo dirigía la atención a la comodidad o al precio."
+            },
+            {
+              "scenario": "Quieres que tus hijos colaboren más en casa. Antes de pedirles que pongan la mesa, les preguntas: «¿Sois un equipo que se ayuda?».",
+              "question": "¿Por qué funciona?",
+              "options": [
+                "Porque activa su idea de ser un equipo justo antes de pedir ayuda, y quieren ser coherentes con ella.",
+                "Porque les obligas.",
+                "Porque es una pregunta difícil."
+              ],
+              "correct_index": 0,
+              "explanation": "Una pregunta previa bien elegida abre la puerta a la petición."
+            },
+            {
+              "scenario": "Al entrar a una tienda, te preguntan: «¿Te consideras una persona aventurera?». Dices que sí y te enseñan un viaje caro.",
+              "question": "¿Qué te conviene hacer?",
+              "options": [
+                "Notar la pregunta como preparación y decidir el viaje según tu presupuesto, no según la etiqueta.",
+                "Comprar el viaje para ser coherente.",
+                "Salir corriendo de la tienda."
+              ],
+              "correct_index": 0,
+              "explanation": "Reconocer la pre-suasión te devuelve el control de la decisión."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Pre-suasión: lo que pasa justo antes de pedir».",
               "question": "¿Para qué sirve «Pre-suasión: lo que pasa justo antes de pedir»?",
               "options": [
@@ -21001,54 +21013,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Chase Hughes: comodidad, autoridad y acuerdos de identidad» y de «Cialdini IV: simpatía, el «sí» a quien nos cae bien».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Pre-suasión: lo que pasa justo antes de pedir» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Preparar el momento con una asociación falsa: es manipulación y se desmorona al descubrirse.",
-                "Durante una semana, cuando una encuesta o un vendedor empiece preguntándote cómo eres, anota qué te pidió después.",
-                "Antes de cualquier compra grande, cambia de contexto: sal del sitio y decide al día siguiente."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Pre-suasión: lo que pasa justo antes de pedir» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Pre-suasión: lo que pasa justo antes de pedir»?",
-              "options": [
-                "Lo que está en el foco parece importante y causal. Shelley Taylor y Susan Fiske (1975) pusieron a observadores frente a una conversación entre dos personas.",
-                "Funciona aunque no lo pidieras y aunque no te caiga bien quien da. Dennis Regan (1971) hizo que un ayudante invitara a un refresco a algunos participantes.",
-                "La cifra final, exacta y no redonda. Un precio redondo (5.000 €) parece inventado y negociable; uno exacto (4.865 €) parece calculado con cuidado y es más creíble."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Cialdini I: reciprocidad y concesiones» y de «Regatear como el FBI: el método Ackerman y los cisnes negros».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Pre-suasión: lo que pasa justo antes de pedir».",
-              "question": "¿Cuándo se utiliza «Pre-suasión: lo que pasa justo antes de pedir»?",
-              "options": [
-                "Antes de una presentación, una petición, una entrevista o una venta. Para defenderte: encuestas que empiezan con preguntas sobre ti, tiendas con música y olores pensados, webs de compra y cualquier «pregunta rápida»",
-                "Cuando te piden algo que no puedes dar, cuando el otro tiene más poder que tú (un jefe, un proveedor, un cliente), en conflictos familiares o cuando una conversación se ha atascado en «sí, pero…».",
-                "Cuando quieres que alguien recuerde algo, cambie de opinión sin sentirse atacado o actúe. Para defenderte: ante anuncios, campañas, discursos políticos y testimonios que te emocionan antes de darte información."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Chris Voss: preguntas calibradas y el poder del «no»» y de «Persuadir con historias: una persona vale más que mil cifras».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Pre-suasión: lo que pasa justo antes de pedir».",
-              "question": "¿Qué paso forma parte de la misión de «Pre-suasión: lo que pasa justo antes de pedir»?",
-              "options": [
-                "Antes de tu próxima petición importante, escribe una pregunta de apertura verdadera que lleve al otro a pensar en algo que encaje con lo que vas a pedir.",
-                "Prepara una propuesta para alguien en dos versiones (lo que gana si acepta y lo que pierde si no) y decide cuál es más honesta y útil para esa persona.",
-                "Elige una idea que quieras transmitir esta semana y conviértela en una historia de un minuto con la espina: personaje, problema, lucha y cambio."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Encuadre y contraste: la misma verdad contada de otra forma» y de «Persuadir con historias: una persona vale más que mil cifras».",
               "review": true
             }
           ],
@@ -21138,6 +21102,50 @@
               "explanation": "Busca lo que vale poco para ti y mucho para el otro: los tiempos de cada uno son distintos y combinables."
             },
             {
+              "scenario": "Dos hermanos discuten por el único ordenador de casa: los dos lo quieren de 6 a 8 de la tarde.",
+              "question": "¿Qué preguntas para buscar los intereses?",
+              "options": [
+                "«¿Para qué lo necesitáis?». Quizá uno tiene que entregar un trabajo y el otro quiere jugar con sus amigos.",
+                "«¿Quién lo pidió primero?».",
+                "«Si discutís, nadie lo usa»."
+              ],
+              "correct_index": 0,
+              "explanation": "Debajo de la posición («lo quiero ahora») está el interés, y ahí suele haber solución."
+            },
+            {
+              "scenario": "Un vecino se queja porque tu árbol tapa su luz. Tú no quieres cortarlo.",
+              "question": "¿Qué opción nace de los intereses?",
+              "options": [
+                "Podar las ramas que dan sombra a su ventana, manteniendo el árbol: él gana luz y tú conservas el árbol.",
+                "Cortar el árbol entero.",
+                "Ignorar la queja."
+              ],
+              "correct_index": 0,
+              "explanation": "Inventar varias opciones permite que los dos ganen."
+            },
+            {
+              "scenario": "En una reunión, una compañera te ataca: «Tus ideas siempre complican todo».",
+              "question": "¿Cómo separas a la persona del problema?",
+              "options": [
+                "«Entiendo que te preocupa la complejidad. ¿Qué parte te parece más difícil de aplicar?».",
+                "«Tú sí que complicas todo».",
+                "Te callas y te ofendes."
+              ],
+              "correct_index": 0,
+              "explanation": "Harvard: suave con la persona, firme con el problema."
+            },
+            {
+              "scenario": "Tu casero quiere subirte el alquiler 100 € y tú no puedes pagarlo.",
+              "question": "¿Qué criterio objetivo podrías usar?",
+              "options": [
+                "El índice oficial de precios de alquiler de la zona, o lo que piden pisos similares.",
+                "Tu opinión de que es mucho.",
+                "Lo que paga tu amigo en otra ciudad."
+              ],
+              "correct_index": 0,
+              "explanation": "Decidir con criterios objetivos evita la pelea de voluntades."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Harvard I: negocia por intereses, no por posiciones».",
               "question": "¿Para qué sirve «Harvard I: negocia por intereses, no por posiciones»?",
               "options": [
@@ -21159,54 +21167,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «El mapa de necesidades: qué busca cada persona al hablar» y de «Chris Voss: preguntas calibradas y el poder del «no»».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Harvard I: negocia por intereses, no por posiciones» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Discutir posiciones durante horas sin preguntar nunca «¿para qué?».",
-                "Elige un desacuerdo actual. Escribe la posición de cada parte y debajo, para cada una, al menos dos intereses (el «para qué»).",
-                "Busca un criterio objetivo (precio de mercado, norma, caso parecido) que podáis aceptar los dos y propónlo."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Harvard I: negocia por intereses, no por posiciones» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Harvard I: negocia por intereses, no por posiciones»?",
-              "options": [
-                "1) Separa a las personas del problema. Todo negociador es primero una persona con emociones, orgullo y miedo a quedar mal.",
-                "Mejora tu MAAN ANTES de negociar. Busca otras ofertas, otros compradores, otros proveedores, o calcula lo que harías tú solo.",
-                "Nos gusta quien se parece a nosotros. Jerry Burger y colaboradores (2004) pidieron a estudiantes que revisaran un ensayo."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Harvard II: tu MAAN, tu límite y la zona de acuerdo» y de «Cialdini IV: simpatía, el «sí» a quien nos cae bien».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Harvard I: negocia por intereses, no por posiciones».",
-              "question": "¿Cuándo se utiliza «Harvard I: negocia por intereses, no por posiciones»?",
-              "options": [
-                "En cualquier desacuerdo en el que ambos tengáis que seguir tratándoos: repartos, horarios, contratos, conflictos de equipo, compras importantes o separaciones.",
-                "Antes de cualquier negociación con dinero o condiciones: ofertas de trabajo, subidas de sueldo, compraventas, alquileres, contratos con clientes o proveedores.",
-                "Al conocer a alguien, con clientes, jefes, compañeros o familiares difíciles, y cuando una conversación se tuerce sin motivo aparente."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Harvard II: tu MAAN, tu límite y la zona de acuerdo» y de «El mapa de necesidades: qué busca cada persona al hablar».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Harvard I: negocia por intereses, no por posiciones».",
-              "question": "¿Qué paso forma parte de la misión de «Harvard I: negocia por intereses, no por posiciones»?",
-              "options": [
-                "Elige un desacuerdo actual. Escribe la posición de cada parte y debajo, para cada una, al menos dos intereses (el «para qué»).",
-                "Repasa una relación que se enfrió: ¿le quitaste sin querer alguna necesidad (le corregiste en público, superaste su historia)?",
-                "La próxima vez que te pidan algo imposible, prueba con calma: «¿Cómo se supone que voy a hacer eso?». Anota qué responde el otro."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «El mapa de necesidades: qué busca cada persona al hablar» y de «Chris Voss: preguntas calibradas y el poder del «no»».",
               "review": true
             }
           ],
@@ -21297,6 +21257,50 @@
               "explanation": "Cuando un tema está bloqueado, otros que valen distinto para cada parte pueden crear valor."
             },
             {
+              "scenario": "Vas a pedir un aumento. Antes de la reunión tienes una oferta por escrito de otra empresa por un 15 % más.",
+              "question": "¿Qué es esa oferta en términos de Harvard?",
+              "options": [
+                "Tu MAAN: tu mejor alternativa si no hay acuerdo. Te da poder y tranquilidad.",
+                "Una amenaza que debes usar a gritos.",
+                "Algo irrelevante."
+              ],
+              "correct_index": 0,
+              "explanation": "Conocer y mejorar tu MAAN antes de negociar te permite decir que no sin miedo."
+            },
+            {
+              "scenario": "Llevas horas negociando la compra de un coche y estás a punto de aceptar algo que supera tu límite.",
+              "question": "¿Qué te protege?",
+              "options": [
+                "Haber escrito tu límite antes y respetarlo: si no se alcanza, te vas.",
+                "Aceptar para no haber perdido el tiempo.",
+                "Pedir otra hora más."
+              ],
+              "correct_index": 0,
+              "explanation": "Fijar el límite por escrito protege de decisiones por cansancio."
+            },
+            {
+              "scenario": "Vendes tu moto. El comprador dice: «Si no me la dejas en 2.000 €, me compro otra».",
+              "question": "¿Qué intentas estimar?",
+              "options": [
+                "Su MAAN real: si de verdad hay otra moto igual por ese precio o si es un farol.",
+                "Nada: bajas el precio.",
+                "Si el comprador es simpático."
+              ],
+              "correct_index": 0,
+              "explanation": "Estimar la alternativa del otro te dice cuánto poder tiene de verdad."
+            },
+            {
+              "scenario": "Te ofrecen un contrato de proveedor por debajo de lo que te cuesta producir.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Comparar con tu MAAN: si tienes otros clientes o puedes buscarlos, rechazas. Es mejor no acuerdo que un mal acuerdo.",
+                "Firmar para no perder al cliente.",
+                "Firmar y bajar la calidad sin decirlo."
+              ],
+              "correct_index": 0,
+              "explanation": "Si el acuerdo es peor que tu alternativa, no hay acuerdo."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Harvard II: tu MAAN, tu límite y la zona de acuerdo».",
               "question": "¿Para qué sirve «Harvard II: tu MAAN, tu límite y la zona de acuerdo»?",
               "options": [
@@ -21318,54 +21322,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Pre-suasión: lo que pasa justo antes de pedir» y de «Chase Hughes: comodidad, autoridad y acuerdos de identidad».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Harvard II: tu MAAN, tu límite y la zona de acuerdo» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Negociar sin saber qué harás si no hay acuerdo: aceptarás cualquier cosa por miedo.",
-                "Antes de tu próxima negociación, escribe tu MAAN concreta (qué harás si no hay acuerdo) y una forma de mejorarla esta semana.",
-                "Haz una lista de todos los temas negociables (no solo el precio) y prepara dos ofertas en paquete que para ti valgan lo mismo."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Harvard II: tu MAAN, tu límite y la zona de acuerdo» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Harvard II: tu MAAN, tu límite y la zona de acuerdo»?",
-              "options": [
-                "Mejora tu MAAN ANTES de negociar. Busca otras ofertas, otros compradores, otros proveedores, o calcula lo que harías tú solo.",
-                "1) Separa a las personas del problema. Todo negociador es primero una persona con emociones, orgullo y miedo a quedar mal.",
-                "Cómo se detectan. Escucha de qué habla la persona y cómo. Significancia: cifras, logros, contactos importantes («el mes pasado facturamos…»)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Harvard I: negocia por intereses, no por posiciones» y de «El mapa de necesidades: qué busca cada persona al hablar».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Harvard II: tu MAAN, tu límite y la zona de acuerdo».",
-              "question": "¿Cuándo se utiliza «Harvard II: tu MAAN, tu límite y la zona de acuerdo»?",
-              "options": [
-                "Antes de cualquier negociación con dinero o condiciones: ofertas de trabajo, subidas de sueldo, compraventas, alquileres, contratos con clientes o proveedores.",
-                "En cualquier desacuerdo en el que ambos tengáis que seguir tratándoos: repartos, horarios, contratos, conflictos de equipo, compras importantes o separaciones.",
-                "Con un jefe autoritario, un cliente agresivo, un familiar que se cierra en banda, un vecino conflictivo o una negociación que se ha vuelto una pelea."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Harvard I: negocia por intereses, no por posiciones» y de «Harvard III: supera el no con gente difícil».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Harvard II: tu MAAN, tu límite y la zona de acuerdo».",
-              "question": "¿Qué paso forma parte de la misión de «Harvard II: tu MAAN, tu límite y la zona de acuerdo»?",
-              "options": [
-                "Antes de tu próxima negociación, escribe tu MAAN concreta (qué harás si no hay acuerdo) y una forma de mejorarla esta semana.",
-                "Piensa en algo grande que quieras pedir a alguien. Diseña un primer paso pequeño y real que tenga sentido por sí mismo.",
-                "Practica la autoridad sobre ti: en tres conversaciones, no te justifiques más de una vez y aguanta un silencio sin rellenarlo."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Secuencias del «sí»: pie en la puerta, bola baja y «pero eres libre»» y de «Chase Hughes: comodidad, autoridad y acuerdos de identidad».",
               "review": true
             }
           ],
@@ -21455,6 +21411,50 @@
               "explanation": "A menudo el «no» es por la cara y no por el contenido. Ayúdale a decir que sí sin perderla."
             },
             {
+              "scenario": "Un cliente te grita por teléfono porque su pedido llegó roto.",
+              "question": "¿Qué es «subir al balcón»?",
+              "options": [
+                "Hacer una pausa interna, no responder al grito y ver la situación desde fuera antes de contestar.",
+                "Gritarle más alto.",
+                "Colgar el teléfono."
+              ],
+              "correct_index": 0,
+              "explanation": "Ury: lo primero es no reaccionar. Tu reacción es lo que el otro controla."
+            },
+            {
+              "scenario": "Tu socia dice: «Tu idea es ridícula, no la voy a apoyar».",
+              "question": "¿Cómo te pones de su lado?",
+              "options": [
+                "«Parece que te preocupa algo importante del plan. Cuéntame qué ves que no funciona».",
+                "«La ridícula eres tú».",
+                "«Pues lo hago yo solo»."
+              ],
+              "correct_index": 0,
+              "explanation": "Escuchar y reconocer su punto desarma el ataque."
+            },
+            {
+              "scenario": "Tu jefe se niega a tu propuesta porque «siempre lo hemos hecho así».",
+              "question": "¿Cómo replanteas su negativa?",
+              "options": [
+                "Con una pregunta: «¿Qué tendría que cumplir un cambio para que te pareciera seguro probarlo?».",
+                "«Eso es de dinosaurios».",
+                "Aceptar y no volver a proponer nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Replantear convierte la posición en un problema que resolver juntos."
+            },
+            {
+              "scenario": "Un compañero no quiere aceptar tu solución porque supondría reconocer que se equivocó.",
+              "question": "¿Qué es «tender un puente de oro»?",
+              "options": [
+                "Hacer que pueda decir sí sin quedar mal: «Con la información que teníamos, tu plan tenía sentido; ahora hay datos nuevos».",
+                "Recordarle que se equivocó.",
+                "Pedirle que se disculpe en público."
+              ],
+              "correct_index": 0,
+              "explanation": "Ury: la gente no cede si siente que pierde la cara. Ayúdale a ganar."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Harvard III: supera el no con gente difícil».",
               "question": "¿Para qué sirve «Harvard III: supera el no con gente difícil»?",
               "options": [
@@ -21476,54 +21476,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Encuadre y contraste: la misma verdad contada de otra forma» y de «El mapa de necesidades: qué busca cada persona al hablar».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Harvard III: supera el no con gente difícil» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Reaccionar al ataque (contraatacar, ceder o romper): el otro toma el control.",
-                "Piensa en la persona más difícil con la que tratas. Escribe qué juego suele usar (gritar, cerrarse, meter prisa) y qué harás para subir al balcón la próxima vez.",
-                "Cambia tres «sí, pero…» por «sí, y…» esta semana."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Harvard III: supera el no con gente difícil» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Harvard III: supera el no con gente difícil»?",
-              "options": [
-                "1) No reacciones: sube al balcón. Ante un ataque, lo natural es contraatacar, ceder o romper.",
-                "Habla poco. La regla del 80/20 que usan los negociadores: escucha el 75-80 % del tiempo y habla el 20-25 %.",
-                "Preguntas calibradas: empiezan por «cómo» o «qué», nunca por «por qué» (suena a reproche)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Escucha activa: que el otro se sienta escuchado de verdad» y de «Chris Voss: preguntas calibradas y el poder del «no»».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Harvard III: supera el no con gente difícil».",
-              "question": "¿Cuándo se utiliza «Harvard III: supera el no con gente difícil»?",
-              "options": [
-                "Con un jefe autoritario, un cliente agresivo, un familiar que se cierra en banda, un vecino conflictivo o una negociación que se ha vuelto una pelea.",
-                "Cuando hay dinero o condiciones sobre la mesa y la otra parte puede ceder. No sirve si el precio es fijo o si la relación importa mucho más que el ahorro.",
-                "En cualquier desacuerdo en el que ambos tengáis que seguir tratándoos: repartos, horarios, contratos, conflictos de equipo, compras importantes o separaciones."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Regatear como el FBI: el método Ackerman y los cisnes negros» y de «Harvard I: negocia por intereses, no por posiciones».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Harvard III: supera el no con gente difícil».",
-              "question": "¿Qué paso forma parte de la misión de «Harvard III: supera el no con gente difícil»?",
-              "options": [
-                "Piensa en la persona más difícil con la que tratas. Escribe qué juego suele usar (gritar, cerrarse, meter prisa) y qué harás para subir al balcón la próxima vez.",
-                "Durante una semana, cada vez que alguien te cuente un logro o un problema, resiste la tentación de contar el tuyo. Haz una pregunta sobre lo suyo.",
-                "Esta semana, haz tres favores pequeños, útiles y personalizados a personas distintas sin pedir nada. Anota cómo cambia la relación en las semanas siguientes."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «El mapa de necesidades: qué busca cada persona al hablar» y de «Cialdini I: reciprocidad y concesiones».",
               "review": true
             }
           ],
@@ -21614,6 +21566,50 @@
               "explanation": "Reconocer que se toca tu identidad te permite escuchar la crítica sin que sea un terremoto."
             },
             {
+              "scenario": "Tu amigo no vino a tu cumpleaños y estás dolido. Crees que «no le importas».",
+              "question": "¿Qué separa la intención del impacto?",
+              "options": [
+                "Decirle cómo te sentiste (impacto) y preguntarle qué pasó, sin suponer su intención.",
+                "Decirle: «Está claro que no te importo».",
+                "No volver a invitarle sin decir nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Tú conoces tu impacto, no su intención. Pregunta antes de juzgar."
+            },
+            {
+              "scenario": "Tu compañero de piso y tú discutís porque la cocina siempre está sucia, y cada uno culpa al otro.",
+              "question": "¿Qué cambia la culpa por la contribución?",
+              "options": [
+                "«Creo que los dos hemos contribuido: yo dejo platos por la noche y tú no limpias los fines de semana. ¿Qué cambiamos?».",
+                "«La culpa es tuya, punto».",
+                "«Me voy del piso»."
+              ],
+              "correct_index": 0,
+              "explanation": "Hablar de lo que aportó cada uno abre la solución; la culpa la cierra."
+            },
+            {
+              "scenario": "Tienes que decirle a tu socio que su trabajo de este mes no ha sido bueno.",
+              "question": "¿Cómo empiezas por la «tercera historia»?",
+              "options": [
+                "Describiendo la diferencia como la vería un observador neutral: «Veo que tenemos ideas distintas sobre cómo fue el mes; ¿lo vemos juntos?».",
+                "«Has hecho un trabajo horrible».",
+                "No le dices nada y esperas."
+              ],
+              "correct_index": 0,
+              "explanation": "La tercera historia no es la tuya ni la suya: es la de un observador justo."
+            },
+            {
+              "scenario": "Tu jefa te dice que tu presentación fue confusa y sientes que «eres un desastre».",
+              "question": "¿Qué te ayuda con la conversación de identidad?",
+              "options": [
+                "Separar el hecho (una presentación confusa) de quién eres: «Esta presentación no salió bien; puedo mejorarla».",
+                "Concluir que no vales para el puesto.",
+                "Negar que fuera confusa."
+              ],
+              "correct_index": 0,
+              "explanation": "Las conversaciones difíciles también tocan nuestra identidad. Un fallo no define quién eres."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Harvard IV: conversaciones difíciles».",
               "question": "¿Para qué sirve «Harvard IV: conversaciones difíciles»?",
               "options": [
@@ -21635,54 +21631,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Encuadre y contraste: la misma verdad contada de otra forma» y de «Pre-suasión: lo que pasa justo antes de pedir».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Harvard IV: conversaciones difíciles» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Discutir solo los hechos y dejar fuera los sentimientos y la identidad, que acaban saboteando la conversación.",
-                "Elige una conversación que llevas tiempo evitando. Escribe las tres conversaciones: qué pasó según tú y según el otro, qué sientes y qué parte de tu identidad está en juego.",
-                "Cuando alguien te cuente cómo le afectó algo tuyo, reconoce primero el impacto antes de explicar tu intención."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Repasa las cartas de «Harvard IV: conversaciones difíciles» (carta 2).",
-              "question": "¿Cuál de estas ideas pertenece a «Harvard IV: conversaciones difíciles»?",
-              "options": [
-                "La conversación del «qué pasó». Tres trampas: 1) creer que la verdad es solo tuya (cada uno tiene información distinta e interpreta distinto: explora su historia en vez de corregirla); 2) suponer las intenciones del otro por el impacto que…",
-                "Una persona, no una multitud. Deborah Small, George Loewenstein y Paul Slovic (2007) pidieron donaciones de dos formas: con la historia de Rokia, una niña de Malí de siete años con nombre y foto, o con cifras sobre millones de personas con…",
-                "Acompasar y guiar. Primero dices 2 o 3 cosas que el otro puede comprobar que son ciertas («estás sentado», «llevas un rato escuchándome», «es tarde») y luego una sugerencia («…y puedes empezar a relajarte»)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 2 de esta técnica. Las otras opciones son de «Persuadir con historias: una persona vale más que mil cifras» y de «Hipnosis conversacional: el lenguaje de Milton Erickson».",
-              "review": true
-            },
-            {
-              "scenario": "Tienes que decidir si es buen momento para usar «Harvard IV: conversaciones difíciles».",
-              "question": "¿Cuándo se utiliza «Harvard IV: conversaciones difíciles»?",
-              "options": [
-                "Al dar o recibir una crítica, pedir disculpas, hablar de dinero o de un reparto injusto, poner un límite, una ruptura o cualquier tema que llevas tiempo evitando.",
-                "Cuando hay dinero o condiciones sobre la mesa y la otra parte puede ceder. No sirve si el precio es fijo o si la relación importa mucho más que el ahorro.",
-                "En cualquier desacuerdo en el que ambos tengáis que seguir tratándoos: repartos, horarios, contratos, conflictos de equipo, compras importantes o separaciones."
-              ],
-              "correct_index": 0,
-              "explanation": "Ese es su momento. Las otras opciones son de «Regatear como el FBI: el método Ackerman y los cisnes negros» y de «Harvard I: negocia por intereses, no por posiciones».",
-              "review": true
-            },
-            {
-              "scenario": "Preparas la misión de campo de «Harvard IV: conversaciones difíciles».",
-              "question": "¿Qué paso forma parte de la misión de «Harvard IV: conversaciones difíciles»?",
-              "options": [
-                "Elige una conversación que llevas tiempo evitando. Escribe las tres conversaciones: qué pasó según tú y según el otro, qué sientes y qué parte de tu identidad está en juego.",
-                "Practica una orden escondida amable («y puedes… tomártelo con calma… cuando quieras») con alguien de confianza que sepa lo que estás practicando, y luego pregúntale qué notó.",
-                "Durante una semana, cada vez que alguien te cuente un logro o un problema, resiste la tentación de contar el tuyo. Haz una pregunta sobre lo suyo."
-              ],
-              "correct_index": 0,
-              "explanation": "Es el paso 1 de su misión. Las otras opciones son de «Hipnosis conversacional: el lenguaje de Milton Erickson» y de «El mapa de necesidades: qué busca cada persona al hablar».",
               "review": true
             }
           ],
@@ -46300,6 +46248,39 @@
               "explanation": "Presentaste una emergencia de riesgo vital y daño a la propiedad primero. Subir por unas llaves resulta ser un enorme alivio para su turno de guardia."
             },
             {
+              "scenario": "En una inmobiliaria te enseñan primero un piso viejo, oscuro y caro, y después uno normal a un precio algo alto. El segundo te parece una maravilla.",
+              "question": "¿Qué ha pasado?",
+              "options": [
+                "La ley de contraste: el primero hace que el segundo parezca mejor de lo que es. Valóralo por sí mismo.",
+                "Que el segundo piso es realmente una ganga.",
+                "Que tienes buen ojo para los pisos."
+              ],
+              "correct_index": 0,
+              "explanation": "Evaluamos por comparación con lo que acabamos de ver. Para defenderte, compara con otras opciones reales."
+            },
+            {
+              "scenario": "Tienes que decirle a tu jefe que el proyecto se retrasa dos días.",
+              "question": "¿Cómo usas el contraste sin mentir?",
+              "options": [
+                "Le das el contexto real: «Con la avería del proveedor, podía haber sido un mes; lo hemos dejado en dos días».",
+                "Le dices que el proyecto se ha cancelado y luego que era broma.",
+                "No le dices nada hasta el último día."
+              ],
+              "correct_index": 0,
+              "explanation": "El contraste honesto usa comparaciones reales. Inventar un desastre falso es manipular y daña la confianza."
+            },
+            {
+              "scenario": "Un vendedor te dice: «Este sofá costaba 3.000 €, pero hoy te lo dejo en 900 €».",
+              "question": "¿Qué te preguntas?",
+              "options": [
+                "«¿Cuánto vale de verdad un sofá así en otras tiendas?». El precio inicial puede ser solo un contraste.",
+                "«¿Cómo lo pago antes de que cambie de idea?».",
+                "Nada: es un descuento enorme."
+              ],
+              "correct_index": 0,
+              "explanation": "Un precio inflado al lado hace que el real parezca barato. Compara con el mercado, no con el número que te dan."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «La Ley de Contraste».",
               "question": "¿Para qué sirve «La Ley de Contraste»?",
               "options": [
@@ -46321,42 +46302,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Uso de Figuras Aspiracionales» y de «El Marco del «Porque»».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «La Ley de Contraste» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «Amor, rayé un poco la puerta de tu coche. Perdón.»",
-                "Úsala una vez esta semana en una conversación de poco riesgo. Recuerda: Menciona el peor escenario posible (o haz una petición ridículamente enorme).",
-                "Escribe tres frases tuyas con «La Ley de Contraste»: una para casa, una para el trabajo y una con amigos."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «La Ley de Contraste» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «La Ley de Contraste»?",
-              "options": [
-                "«Me echaron de la universidad... ¡No es broma! Pero sí reprobé matemáticas.»",
-                "«Descuentos sin autorización son causal de despido»",
-                "«Me encantaría, pero tengo otros compromisos hoy. Que lo disfruten.»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «Uso de Citas de Autoridad» y de «Mantenimiento de Autoridad».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «La Ley de Contraste» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «La Ley de Contraste»?",
-              "options": [
-                "Cómo se usa. Menciona el peor escenario posible (o haz una petición ridículamente enorme). Haz una pausa para que asimilen el horror, y luego revela la verdad (que es mucho más suave).",
-                "Cómo se usa. Transfiere la culpa de la exigencia: «A mí me encantaría hacerlo a tu manera, pero como bien dice nuestro Director Financiero: sin contrato no hay servicio. Mis manos están atadas».",
-                "Cómo se usa. Cuando alguien te presione para hacer algo que no quieres, usa oraciones de máximo 6 palabras. Mantén contacto visual relajado. No te disculpes más de una vez."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Uso de Citas de Autoridad» y de «Mantenimiento de Autoridad».",
               "review": true
             }
           ],
@@ -46453,6 +46398,39 @@
               "explanation": "Le diste al operador la oportunidad de identificarse como un «solucionador excepcional». Su necesidad de coherencia lo motivará a romper reglas menores para ayudarte."
             },
             {
+              "scenario": "En la calle, un encuestador te pregunta: «¿Te consideras una persona solidaria?». Dices que sí. Entonces te pide una donación mensual.",
+              "question": "¿Qué técnica usa?",
+              "options": [
+                "Compromiso y coherencia: tu «sí» inicial te empuja a ser coherente con la petición grande.",
+                "Escasez.",
+                "Prueba social."
+              ],
+              "correct_index": 0,
+              "explanation": "Para defenderte: ser solidario no te obliga a decir sí a esta petición concreta."
+            },
+            {
+              "scenario": "Quieres que tu hijo lea más. Siempre dice que le encantan las aventuras.",
+              "question": "¿Cómo usas la coherencia de forma honesta?",
+              "options": [
+                "«Tú que eres tan aventurero, ¿te animas con este libro de exploradores?».",
+                "«Si no lees, eres un vago».",
+                "«Tienes que leer porque lo digo yo»."
+              ],
+              "correct_index": 0,
+              "explanation": "Conectar la petición con un rasgo real que la persona ya reconoce en sí misma, sin forzarla."
+            },
+            {
+              "scenario": "Aceptaste ayudar a un amigo «solo una tarde» con su mudanza. Ahora te pide toda la semana: «Ya que empezaste…».",
+              "question": "¿Qué haces?",
+              "options": [
+                "Notas la escalada y decides sobre la nueva petición como si fuera la primera: «Te ayudé la tarde, la semana no puedo».",
+                "Aceptas: ya empezaste y no quieres parecer incoherente.",
+                "Dejas de hablarle."
+              ],
+              "correct_index": 0,
+              "explanation": "La pregunta de Cialdini: «Sabiendo lo que sé ahora, ¿volvería a aceptar?»."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Compromiso y Coherencia».",
               "question": "¿Para qué sirve «Compromiso y Coherencia»?",
               "options": [
@@ -46474,42 +46452,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Uso de Figuras Aspiracionales» y de «La Ley del Espejo».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Compromiso y Coherencia» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «Hoy te toca limpiar el baño, yo hice todo lo demás.»",
-                "Observa la reacción: ¿la otra persona se abrió, se cerró o no notó nada? Anótalo en una línea.",
-                "Úsala una vez esta semana en una conversación de poco riesgo. Recuerda: Haz una pregunta inicial inofensiva para que la persona confirme un rasgo positivo («¿Te consideras alguien de mente abierta?»)."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «Compromiso y Coherencia» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «Compromiso y Coherencia»?",
-              "options": [
-                "«¿Tú siempre has sido el aventurero de la relación, verdad? (Sí). Genial, porque tengo una idea para las vacaciones que requiere tu lado más atrevido.»",
-                "«Sé que Carlos (el líder informal) y yo estamos de acuerdo en que este equipo merece mejores resultados. ¿Cómo podemos nosotros superar este reto juntos?»",
-                "«¿Te imaginas a Kobe Bryant dudando de tirar a la canasta en el último segundo por miedo a fallar? Tú tienes esa misma mentalidad, tira.»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «Influencia Uno a Muchos» y de «Uso de Figuras Aspiracionales».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Compromiso y Coherencia» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Compromiso y Coherencia»?",
-              "options": [
-                "Cómo se usa. Haz una pregunta inicial inofensiva para que la persona confirme un rasgo positivo («¿Te consideras alguien de mente abierta?»). Una vez que diga «Sí», haz tu propuesta real.",
-                "Cómo se usa. Transfiere la culpa de la exigencia: «A mí me encantaría hacerlo a tu manera, pero como bien dice nuestro Director Financiero: sin contrato no hay servicio. Mis manos están atadas».",
-                "Cómo se usa. No digas «Cálmate». Di la instrucción absurda: «Veo que te tiemblan las manos. Te reto a que las hagas temblar el doble. Haz que tiemblen tanto que tires los papeles. ¡Esfuérzate más!»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Uso de Citas de Autoridad» y de «Intención Paradójica».",
               "review": true
             }
           ],
@@ -46606,6 +46548,39 @@
               "explanation": "Subordinaste la «regla estricta» al valor de la «compasión humana». La mayoría de las personas romperán una regla menor si sienten que están sirviendo a un bien mayor."
             },
             {
+              "scenario": "Tu hermana y tú discutís en el hospital sobre quién se queda esta noche con vuestro padre.",
+              "question": "¿Qué frase usa la jerarquía de criterios?",
+              "options": [
+                "«¿No es más importante que papá esté acompañado y que nosotros no nos peleemos?».",
+                "«Siempre me toca a mí, como de costumbre».",
+                "«Haz lo que quieras»."
+              ],
+              "correct_index": 0,
+              "explanation": "Subordinar el detalle a un valor que ambos comparten desactiva la pelea."
+            },
+            {
+              "scenario": "Un compañero usa la frase «¿No es más importante el equipo que tus horarios?» cada vez que quiere que trabajes más horas.",
+              "question": "¿Qué te conviene notar?",
+              "options": [
+                "Que usa un valor real para tapar una petición concreta: puedes valorar el equipo y aun así poner límites a tus horas.",
+                "Que tiene razón siempre.",
+                "Que no le importas."
+              ],
+              "correct_index": 0,
+              "explanation": "La técnica puede usarse para presionar. Separar el valor de la petición te protege."
+            },
+            {
+              "scenario": "Tu pareja y tú discutís por el color de las cortinas mientras preparáis la casa para la llegada del bebé.",
+              "question": "¿Cómo aplicas la técnica?",
+              "options": [
+                "Haces una pausa: «¿No es más importante que lleguemos tranquilos al parto que el color de las cortinas?».",
+                "Insistes hasta que ceda.",
+                "Le dices que tiene mal gusto."
+              ],
+              "correct_index": 0,
+              "explanation": "No discutas el detalle: súbelo a lo que de verdad importa a los dos."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Jerarquía de Criterios».",
               "question": "¿Para qué sirve «Jerarquía de Criterios»?",
               "options": [
@@ -46627,42 +46602,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «El Marco del «Porque»» y de «La Ley de Contraste».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Jerarquía de Criterios» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «Pero son para tu familia también, deberías agradecerme.»",
-                "Úsala una vez esta semana en una conversación de poco riesgo. Recuerda: No discutas el detalle.",
-                "Escribe tres frases tuyas con «Jerarquía de Criterios»: una para casa, una para el trabajo y una con amigos."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «Jerarquía de Criterios» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «Jerarquía de Criterios»?",
-              "options": [
-                "«¿No es mucho más importante que estemos por fin juntos y sanos esta noche, en lugar de arruinar la velada por 15 minutos de tráfico?»",
-                "«¿Me ayudas con este trámite hoy? Porque si lo terminamos antes del viernes, los dos nos ahorramos una segunda visita de tres horas.»",
-                "«Estás nervioso. Quiero que intentes ponerte tan rojo como un tomate en los próximos 10 segundos. Fureza la sangre a tu cara. ¡Vamos, ponte más rojo!»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «El Marco del «Porque»» y de «Intención Paradójica».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Jerarquía de Criterios» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Jerarquía de Criterios»?",
-              "options": [
-                "Cómo se usa. No discutas el detalle. Haz una pausa y pregunta: «¿No es más importante [Valor Supremo] que [Problema Actual]?»",
-                "Cómo se usa. Para retener: «Llevamos 3 meses perfeccionando esto, no lo tires a la basura a 5 metros de la meta».",
-                "Cómo se usa. Añade «porque...» al final de tu solicitud. El cerebro consciente baja la guardia al escuchar esa palabra, asumiendo que la solicitud está justificada."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Hackeo del Costo Hundido» y de «El Marco del «Porque»».",
               "review": true
             }
           ],
@@ -46759,6 +46698,39 @@
               "explanation": "No solo justificaste; te mostraste vulnerable y con un toque de humor. El «porque» bajó sus defensas y te humanizó ante un completo extraño."
             },
             {
+              "scenario": "En la cola de la fotocopiadora, alguien dice: «¿Me dejas pasar porque tengo que hacer fotocopias?».",
+              "question": "¿Por qué funciona aunque la razón sea obvia?",
+              "options": [
+                "Porque la palabra «porque» activa una respuesta automática: parece que hay un motivo, aunque no añada nada.",
+                "Porque la razón es muy buena.",
+                "Porque la gente es amable siempre."
+              ],
+              "correct_index": 0,
+              "explanation": "El experimento clásico de Langer mostró que un «porque» casi vacío funciona en peticiones pequeñas."
+            },
+            {
+              "scenario": "Quieres que tu equipo entregue los informes el jueves en lugar del viernes.",
+              "question": "¿Cómo usas el «porque» con honestidad?",
+              "options": [
+                "«¿Podéis entregarlo el jueves? Porque así tengo el viernes para revisarlo y no os devuelvo cambios el lunes».",
+                "«Entregadlo el jueves».",
+                "«Entregadlo el jueves porque sí»."
+              ],
+              "correct_index": 0,
+              "explanation": "Un motivo real y que beneficia a los dos es la versión ética del marco del porque."
+            },
+            {
+              "scenario": "Un vendedor te dice: «Deberías firmar hoy porque es lo mejor para ti».",
+              "question": "¿Qué te preguntas?",
+              "options": [
+                "Si el «porque» trae una razón real o solo suena a razón: «¿Qué cambia exactamente si firmo hoy?».",
+                "Nada: te ha dado un motivo.",
+                "Si el vendedor es simpático."
+              ],
+              "correct_index": 0,
+              "explanation": "Ante peticiones importantes, exige que el «porque» contenga datos, no solo la palabra."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «El Marco del «Porque»».",
               "question": "¿Para qué sirve «El Marco del «Porque»»?",
               "options": [
@@ -46780,42 +46752,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «La Ley de Contraste» y de «Jerarquía de Criterios».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «El Marco del «Porque»» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «¿Me acompañas a la reunión familiar del sábado? Es importante para mí.»",
-                "Observa la reacción: ¿la otra persona se abrió, se cerró o no notó nada? Anótalo en una línea.",
-                "Úsala una vez esta semana en una conversación de poco riesgo. Recuerda: Añade «porque...» al final de tu solicitud."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «El Marco del «Porque»» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «El Marco del «Porque»»?",
-              "options": [
-                "«¿Me ayudas con este trámite hoy? Porque si lo terminamos antes del viernes, los dos nos ahorramos una segunda visita de tres horas.»",
-                "«Digital: $50. SOLO Física: $120 (Señuelo). Física + Digital: $120. (La gente elige la última creyendo que es una oferta increíble).»",
-                "«¿No es mucho más importante que estemos por fin juntos y sanos esta noche, en lugar de arruinar la velada por 15 minutos de tráfico?»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «El Efecto Señuelo» y de «Jerarquía de Criterios».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «El Marco del «Porque»» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «El Marco del «Porque»»?",
-              "options": [
-                "Cómo se usa. Añade «porque...» al final de tu solicitud. El cerebro consciente baja la guardia al escuchar esa palabra, asumiendo que la solicitud está justificada.",
-                "Cómo se usa. Cuando alguien te presione para hacer algo que no quieres, usa oraciones de máximo 6 palabras. Mantén contacto visual relajado. No te disculpes más de una vez.",
-                "Cómo se usa. Construye 3 opciones: 1. Barata/Básica. 2. El Señuelo (Caro y malo). 3. Tu Meta Real (Mismo precio que el señuelo, pero con el triple de valor)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Mantenimiento de Autoridad» y de «El Efecto Señuelo».",
               "review": true
             }
           ],
@@ -46912,6 +46848,39 @@
               "explanation": "Validaste la ira de la multitud (Pacing grupal), vilificaste a la aerolínea (Enemigo común para unir a la tribu) y redirigiste su energía hacia un objetivo egoísta pero útil: «salir de aquí». Calmaste a la tribu entera."
             },
             {
+              "scenario": "En la reunión de padres del colegio, todos miran a una madre concreta antes de votar cualquier propuesta.",
+              "question": "¿Qué te dice eso si quieres proponer una excursión?",
+              "options": [
+                "Que es la líder informal: hablar antes con ella y ganarte su apoyo facilitará que el grupo acepte.",
+                "Que debes ignorarla.",
+                "Que debes convencer a los padres uno por uno."
+              ],
+              "correct_index": 0,
+              "explanation": "Identifica a quién mira el grupo y usa el «nosotros»."
+            },
+            {
+              "scenario": "Presentas un cambio a tu equipo y dices: «Yo he decidido que vamos a cambiar el método».",
+              "question": "¿Qué cambiarías?",
+              "options": [
+                "Usar el «nosotros» y apoyarte en lo que el grupo ya valora: «Hemos visto que perdemos tiempo; probemos este método».",
+                "Repetirlo más alto.",
+                "Enviar un correo con la orden."
+              ],
+              "correct_index": 0,
+              "explanation": "Con un grupo, el «yo contra todos» genera resistencia; el «nosotros» suma."
+            },
+            {
+              "scenario": "En un grupo de WhatsApp, alguien muy influyente apoya una idea y en minutos todos dicen «yo también».",
+              "question": "¿Qué haces si no estás de acuerdo?",
+              "options": [
+                "Pensar tu opinión antes de leer las reacciones y decirla con calma: el grupo copia al líder, no siempre piensa.",
+                "Decir «yo también» para no destacar.",
+                "Salir del grupo."
+              ],
+              "correct_index": 0,
+              "explanation": "Conocer la dinámica tribal te ayuda a no dejarte llevar por ella."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Influencia Uno a Muchos».",
               "question": "¿Para qué sirve «Influencia Uno a Muchos»?",
               "options": [
@@ -46933,42 +46902,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Hackeo del Costo Hundido» y de «Mantenimiento de Autoridad».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Influencia Uno a Muchos» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «Yo opino que deberíamos ir a la montaña este año, la playa ya aburre.»",
-                "Observa la reacción: ¿la otra persona se abrió, se cerró o no notó nada? Anótalo en una línea.",
-                "Repasa el ejemplo «Sé que Carlos (el líder informal) y yo estamos de acuerdo en que este equipo merece mejores resultados. ¿Cómo podemos nosotros superar este reto juntos?» y señala qué parte hace el trabajo."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «Influencia Uno a Muchos» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «Influencia Uno a Muchos»?",
-              "options": [
-                "«Sé que Carlos (el líder informal) y yo estamos de acuerdo en que este equipo merece mejores resultados. ¿Cómo podemos nosotros superar este reto juntos?»",
-                "«Tengo un hambre atroz. Filtré las opciones a dos cosas que sé que nos encantan: O pedimos sushi del lugar de siempre, o pedimos las hamburguesas nuevas. ¿A o B?»",
-                "«¿Te imaginas a Kobe Bryant dudando de tirar a la canasta en el último segundo por miedo a fallar? Tú tienes esa misma mentalidad, tira.»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «La Paradoja de la Elección» y de «Uso de Figuras Aspiracionales».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Influencia Uno a Muchos» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Influencia Uno a Muchos»?",
-              "options": [
-                "Cómo se usa. No trates de convencer a todos uno por uno. Identifica a quién miran los demás cuando hablas. Dirígete a esa persona, gana su asentimiento visual, y usa «Nosotros» en lugar de «Yo».",
-                "Cómo se usa. No digas «Cálmate». Di la instrucción absurda: «Veo que te tiemblan las manos. Te reto a que las hagas temblar el doble. Haz que tiemblen tanto que tires los papeles. ¡Esfuérzate más!»",
-                "Cómo se usa. Transfiere la culpa de la exigencia: «A mí me encantaría hacerlo a tu manera, pero como bien dice nuestro Director Financiero: sin contrato no hay servicio. Mis manos están atadas»."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Intención Paradójica» y de «Uso de Citas de Autoridad».",
               "review": true
             }
           ],
@@ -47065,6 +46998,39 @@
               "explanation": "No justificaste por qué lo tienes. No pediste disculpas. Informaste un hecho (está ocupado) y desviaste su atención. Su instinto de intimidación colapsará ante tu absoluta falta de miedo."
             },
             {
+              "scenario": "Un vendedor por teléfono insiste por tercera vez en que contrates una tarifa.",
+              "question": "¿Qué respuesta mantiene tu autoridad?",
+              "options": [
+                "«No me interesa. Gracias. Adiós.» Corta, tranquila y sin excusas.",
+                "Explicarle con detalle tu situación económica.",
+                "Decir «quizá más adelante» para no ser borde."
+              ],
+              "correct_index": 0,
+              "explanation": "Frases de pocas palabras y sin sobreexplicar. Cada excusa es algo que el otro puede rebatir."
+            },
+            {
+              "scenario": "Tu suegra insiste en que lleves a los niños a su casa todos los domingos, y tú quieres algunos domingos libres.",
+              "question": "¿Cómo pones el límite?",
+              "options": [
+                "«Este domingo nos quedamos en casa. El siguiente vamos encantados». Sin disculparte más de una vez.",
+                "Inventar una enfermedad.",
+                "Dar una lista larga de razones."
+              ],
+              "correct_index": 0,
+              "explanation": "Sostener un límite con calma no necesita justificarse una y otra vez."
+            },
+            {
+              "scenario": "Te das cuenta de que, cuando dices que no, te disculpas cuatro o cinco veces y das muchas explicaciones.",
+              "question": "¿Qué efecto tiene?",
+              "options": [
+                "Que pierdes autoridad: parece que dudas y el otro insiste más.",
+                "Que pareces más educado y el otro lo respeta más.",
+                "Ninguno."
+              ],
+              "correct_index": 0,
+              "explanation": "El sobreexplicacionismo abre la puerta a la negociación de tu «no»."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Mantenimiento de Autoridad».",
               "question": "¿Para qué sirve «Mantenimiento de Autoridad»?",
               "options": [
@@ -47086,42 +47052,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Uso de Figuras Aspiracionales» y de «La Ley del Espejo».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Mantenimiento de Autoridad» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «Es que de verdad me cae muy mal al estómago ese ingrediente, me inflama mucho, perdóname.»",
-                "Úsala una vez esta semana en una conversación de poco riesgo. Recuerda: Cuando alguien te presione para hacer algo que no quieres, usa oraciones de máximo 6 palabras.",
-                "Escribe tres frases tuyas con «Mantenimiento de Autoridad»: una para casa, una para el trabajo y una con amigos."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «Mantenimiento de Autoridad» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «Mantenimiento de Autoridad»?",
-              "options": [
-                "«Me encantaría, pero tengo otros compromisos hoy. Que lo disfruten.»",
-                "«Me echaron de la universidad... ¡No es broma! Pero sí reprobé matemáticas.»",
-                "«Descuentos sin autorización son causal de despido»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «La Ley de Contraste» y de «Uso de Citas de Autoridad».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Mantenimiento de Autoridad» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Mantenimiento de Autoridad»?",
-              "options": [
-                "Cómo se usa. Cuando alguien te presione para hacer algo que no quieres, usa oraciones de máximo 6 palabras. Mantén contacto visual relajado. No te disculpes más de una vez.",
-                "Cómo se usa. En medio de una duda o resistencia, pregunta: «¿Qué crees que haría [Ídolo] en esta situación exacta?» o «Esta decisión me recuerda a la filosofía de [Figura]...».",
-                "Cómo se usa. Transfiere la culpa de la exigencia: «A mí me encantaría hacerlo a tu manera, pero como bien dice nuestro Director Financiero: sin contrato no hay servicio. Mis manos están atadas»."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Uso de Figuras Aspiracionales» y de «Uso de Citas de Autoridad».",
               "review": true
             }
           ],
@@ -47218,6 +47148,39 @@
               "explanation": "Invocaste a las «figuras fundadoras» del lugar. Generaste un orgullo tribal irresistible; negarse a ayudar ahora equivaldría a traicionar a sus propios ancestros."
             },
             {
+              "scenario": "Tu sobrina quiere dejar la natación tras perder una carrera. Admira mucho a una nadadora famosa.",
+              "question": "¿Cómo usas la figura aspiracional?",
+              "options": [
+                "«¿Sabes cuántas carreras perdió ella antes de ganar? ¿Qué crees que haría ahora?».",
+                "«Si lo dejas, eres una perdedora».",
+                "«Haz lo que quieras»."
+              ],
+              "correct_index": 0,
+              "explanation": "Invocar a alguien que la persona admira inspira sin presionar."
+            },
+            {
+              "scenario": "Un vendedor de un curso de inversión te dice: «Esto es lo que haría Warren Buffett».",
+              "question": "¿Qué te preguntas?",
+              "options": [
+                "Si de verdad eso es lo que hace o recomienda esa persona, o solo se usa su nombre para convencerte.",
+                "Nada: si lo haría Buffett, es bueno.",
+                "Cuánto cuesta el curso."
+              ],
+              "correct_index": 0,
+              "explanation": "Usar el nombre de un ídolo es fácil. Comprueba si la figura respalda de verdad la idea."
+            },
+            {
+              "scenario": "Un amigo duda si aceptar un trabajo con más responsabilidad. Admira mucho a su antiguo entrenador.",
+              "question": "¿Qué pregunta le ayuda?",
+              "options": [
+                "«¿Qué te diría tu entrenador si te viera dudando ahora?».",
+                "«¿Por qué eres tan cobarde?».",
+                "«Yo que tú no lo aceptaría»."
+              ],
+              "correct_index": 0,
+              "explanation": "La pregunta le deja llegar a su propia respuesta desde un modelo que respeta."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Uso de Figuras Aspiracionales».",
               "question": "¿Para qué sirve «Uso de Figuras Aspiracionales»?",
               "options": [
@@ -47239,42 +47202,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Compromiso y Coherencia» y de «Malentendido Intencional».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Uso de Figuras Aspiracionales» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «Yo te apoyo, si fracasas no pasa nada, yo pago las cuentas.»",
-                "Repasa el ejemplo «¿Te imaginas a Kobe Bryant dudando de tirar a la canasta en el último segundo por miedo a fallar? Tú tienes esa misma mentalidad, tira.» y señala qué parte hace el trabajo.",
-                "Escribe tres frases tuyas con «Uso de Figuras Aspiracionales»: una para casa, una para el trabajo y una con amigos."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «Uso de Figuras Aspiracionales» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «Uso de Figuras Aspiracionales»?",
-              "options": [
-                "«¿Te imaginas a Kobe Bryant dudando de tirar a la canasta en el último segundo por miedo a fallar? Tú tienes esa misma mentalidad, tira.»",
-                "«¿No es mucho más importante que estemos por fin juntos y sanos esta noche, en lugar de arruinar la velada por 15 minutos de tráfico?»",
-                "«Estás nervioso. Quiero que intentes ponerte tan rojo como un tomate en los próximos 10 segundos. Fureza la sangre a tu cara. ¡Vamos, ponte más rojo!»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «Jerarquía de Criterios» y de «Intención Paradójica».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Uso de Figuras Aspiracionales» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Uso de Figuras Aspiracionales»?",
-              "options": [
-                "Cómo se usa. En medio de una duda o resistencia, pregunta: «¿Qué crees que haría [Ídolo] en esta situación exacta?» o «Esta decisión me recuerda a la filosofía de [Figura]...».",
-                "Cómo se usa. Cuando alguien te presione para hacer algo que no quieres, usa oraciones de máximo 6 palabras. Mantén contacto visual relajado. No te disculpes más de una vez.",
-                "Cómo se usa. Termina tus peticiones con: «Pero claro, eres totalmente libre de elegir», o dile que no es capaz de hacerlo: «Necesito a alguien muy bueno para esto, mejor lo hago yo»."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Mantenimiento de Autoridad» y de «Hackeo de Reactancia».",
               "review": true
             }
           ],
@@ -47371,6 +47298,39 @@
               "explanation": "No apelaste a su empatía (que a veces no tienen), apelaste a las «Reglas Sagradas» del evento. Al citar los términos exactos, se sentirá amenazado de estar rompiendo el protocolo y te dejará pasar."
             },
             {
+              "scenario": "Un cliente te pide que le entregues el trabajo sin firmar el contrato, «que ya lo firmamos luego».",
+              "question": "¿Cómo dices que no con una cita de autoridad?",
+              "options": [
+                "«Me encantaría, pero nuestra política es clara: sin contrato firmado no empezamos. Así nos protegemos los dos».",
+                "«No me fío de ti».",
+                "Aceptas para no perder el cliente."
+              ],
+              "correct_index": 0,
+              "explanation": "Transferir el «no» a una norma real quita tensión personal."
+            },
+            {
+              "scenario": "Un compañero te dice que «el director ha dicho» que tienes que hacer su parte del trabajo. No hay ningún correo del director.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Pedir confirmación directa: «Perfecto, ¿me reenvías el correo del director o se lo pregunto yo?».",
+                "Hacer el trabajo sin preguntar.",
+                "Ignorarle sin decir nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Las citas de autoridad pueden inventarse. Si no hay fuente, pide la fuente."
+            },
+            {
+              "scenario": "Tu amigo quiere conducir tras beber «solo un par de cervezas».",
+              "question": "¿Qué cita de autoridad ayuda?",
+              "options": [
+                "«Lo dicen la ley y los médicos: con alcohol, los reflejos fallan. No voy a subirme, y tú tampoco deberías conducir».",
+                "«Haz lo que quieras».",
+                "«Bueno, si solo son dos…»."
+              ],
+              "correct_index": 0,
+              "explanation": "Apoyarse en una norma clara hace el «no» más fácil de aceptar."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Uso de Citas de Autoridad».",
               "question": "¿Para qué sirve «Uso de Citas de Autoridad»?",
               "options": [
@@ -47392,42 +47352,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Anclaje Numérico Extremo» y de «Malentendido Intencional».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Uso de Citas de Autoridad» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «No quiero darte mi contraseña, tienes que confiar en mí y respetar mi privacidad.»",
-                "Repasa el ejemplo «El manual de auditoría de la empresa lo dice claro: Descuentos sin autorización son causal de despido. Me encantaría ayudarte, pero mi puesto está en la línea.» y señala qué parte hace el trabajo.",
-                "Observa la reacción: ¿la otra persona se abrió, se cerró o no notó nada? Anótalo en una línea."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «Uso de Citas de Autoridad» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «Uso de Citas de Autoridad»?",
-              "options": [
-                "«Descuentos sin autorización son causal de despido»",
-                "«Armamos un viaje y cuesta X. ¿Te animas a venir?»",
-                "«Me encantaría, pero tengo otros compromisos hoy. Que lo disfruten.»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «La Ley del Espejo» y de «Mantenimiento de Autoridad».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Uso de Citas de Autoridad» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Uso de Citas de Autoridad»?",
-              "options": [
-                "Cómo se usa. Transfiere la culpa de la exigencia: «A mí me encantaría hacerlo a tu manera, pero como bien dice nuestro Director Financiero: sin contrato no hay servicio. Mis manos están atadas».",
-                "Cómo se usa. No digas «Cálmate». Di la instrucción absurda: «Veo que te tiemblan las manos. Te reto a que las hagas temblar el doble. Haz que tiemblen tanto que tires los papeles. ¡Esfuérzate más!»",
-                "Cómo se usa. Escucha el insulto. Mantén contacto visual, sonríe con pura gratitud y di: «¡Vaya, muchas gracias por notarlo!» o «Qué detalle tan amable de tu parte decírmelo»."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Intención Paradójica» y de «Malentendido Intencional».",
               "review": true
             }
           ],
@@ -47524,6 +47448,39 @@
               "explanation": "Literalmente estabas negociando contra ti mismo antes de conocer al comprador. Publicar con neutralidad permite que el mercado hable, no tus inseguridades."
             },
             {
+              "scenario": "Vas a vender tus servicios y piensas: «A mí me parecería caro, seguro que al cliente también».",
+              "question": "¿Qué estás haciendo?",
+              "options": [
+                "Proyectar tus límites en el cliente: presenta el precio con neutralidad y deja que decida él.",
+                "Ser realista.",
+                "Ponerte en su lugar correctamente."
+              ],
+              "correct_index": 0,
+              "explanation": "La ley del espejo: no decidas por el otro según tus miedos."
+            },
+            {
+              "scenario": "No invitas a un amigo a una boda en el extranjero porque «seguro que no puede pagarlo».",
+              "question": "¿Qué sería lo neutral?",
+              "options": [
+                "Invitarle con la información (fecha, coste aproximado) y dejar que él decida si puede.",
+                "No decirle nada para no incomodarle.",
+                "Ofrecerle pagárselo todo sin preguntar."
+              ],
+              "correct_index": 0,
+              "explanation": "Presentar la propuesta sin tus miedos deja al otro su propia decisión."
+            },
+            {
+              "scenario": "Tu hijo saca un 7 y tú, que eras muy perfeccionista, sientes que es un fracaso.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Separar tu exigencia de la suya: preguntarle cómo se siente él con el 7 antes de opinar.",
+                "Decirle que es un fracaso.",
+                "Castigarle."
+              ],
+              "correct_index": 0,
+              "explanation": "Proyectar tus propias inseguridades sobre otros distorsiona cómo los ves."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «La Ley del Espejo».",
               "question": "¿Para qué sirve «La Ley del Espejo»?",
               "options": [
@@ -47545,42 +47502,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Compromiso y Coherencia» y de «Malentendido Intencional».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «La Ley del Espejo» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «Le digo: «Sé que estás súper cansado y no quieres salir, pero pensé en un viaje, aunque sé que dirás que no».»",
-                "Escribe tres frases tuyas con «La Ley del Espejo»: una para casa, una para el trabajo y una con amigos.",
-                "Observa la reacción: ¿la otra persona se abrió, se cerró o no notó nada? Anótalo en una línea."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «La Ley del Espejo» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «La Ley del Espejo»?",
-              "options": [
-                "«Armamos un viaje y cuesta X. ¿Te animas a venir?»",
-                "«Descuentos sin autorización son causal de despido»",
-                "«Me encantaría, pero tengo otros compromisos hoy. Que lo disfruten.»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «Uso de Citas de Autoridad» y de «Mantenimiento de Autoridad».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «La Ley del Espejo» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «La Ley del Espejo»?",
-              "options": [
-                "Cómo se usa. Detecta cuando estés diciendo «No le voy a proponer esto porque seguro piensa que...». Pausa. Calla tu miedo y presenta la propuesta con total neutralidad, dejando que ELLOS decidan su propio límite.",
-                "Cómo se usa. Termina tus peticiones con: «Pero claro, eres totalmente libre de elegir», o dile que no es capaz de hacerlo: «Necesito a alguien muy bueno para esto, mejor lo hago yo».",
-                "Cómo se usa. No digas «Cálmate». Di la instrucción absurda: «Veo que te tiemblan las manos. Te reto a que las hagas temblar el doble. Haz que tiemblen tanto que tires los papeles. ¡Esfuérzate más!»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Hackeo de Reactancia» y de «Intención Paradójica».",
               "review": true
             }
           ],
@@ -47677,6 +47598,39 @@
               "explanation": "A un extraño agresivo, una orden le genera reactancia violenta. Al decirle «nadie puede obligarlo, usted decide», satisfaces su necesidad de poder. Se moverá sintiéndose un rey benevolente."
             },
             {
+              "scenario": "Cada vez que tu madre te dice «tienes que abrigarte», te apetece salir en manga corta.",
+              "question": "¿Qué te está pasando?",
+              "options": [
+                "Reactancia: cuando sientes que te quitan la libertad de elegir, te rebelas aunque la idea sea buena.",
+                "Que tienes calor.",
+                "Que tu madre se equivoca."
+              ],
+              "correct_index": 0,
+              "explanation": "Reconocer la reactancia en ti te ayuda a decidir por lo que te conviene, no por llevar la contraria."
+            },
+            {
+              "scenario": "Quieres que tu compañero de piso pruebe a cocinar los martes.",
+              "question": "¿Qué frase evita la reactancia?",
+              "options": [
+                "«Se me ocurría que podríamos turnarnos los martes, pero tú decides si te encaja».",
+                "«A partir de ahora cocinas tú los martes».",
+                "«Tienes que cocinar, no es justo»."
+              ],
+              "correct_index": 0,
+              "explanation": "Recordar la libertad de elegir reduce la resistencia."
+            },
+            {
+              "scenario": "Un vendedor te dice: «Este coche quizá es demasiado para ti; mejor te enseño uno más sencillo».",
+              "question": "¿Qué técnica podría estar usando?",
+              "options": [
+                "Hackear tu reactancia: al decirte que no es para ti, provoca que lo quieras más.",
+                "Ser honesto sobre tu presupuesto.",
+                "Prueba social."
+              ],
+              "correct_index": 0,
+              "explanation": "Si notas ganas de demostrar que sí puedes, para: decide por lo que necesitas."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Hackeo de Reactancia».",
               "question": "¿Para qué sirve «Hackeo de Reactancia»?",
               "options": [
@@ -47698,42 +47652,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «El Efecto Señuelo» y de «La Ley del Espejo».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Hackeo de Reactancia» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «Tienes que ir conmigo, todas las parejas de mis compañeros van a ir y me harás quedar mal.»",
-                "Repasa el ejemplo «Iba a pedirte que limpies la cocina, pero sé que estás muy cansado. Mejor lo hago yo en la noche, descansa.» y señala qué parte hace el trabajo.",
-                "Observa la reacción: ¿la otra persona se abrió, se cerró o no notó nada? Anótalo en una línea."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «Hackeo de Reactancia» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «Hackeo de Reactancia»?",
-              "options": [
-                "«Iba a pedirte que limpies la cocina, pero sé que estás muy cansado. Mejor lo hago yo en la noche, descansa.»",
-                "«Digital: $50. SOLO Física: $120 (Señuelo). Física + Digital: $120. (La gente elige la última creyendo que es una oferta increíble).»",
-                "«¿Te imaginas a Kobe Bryant dudando de tirar a la canasta en el último segundo por miedo a fallar? Tú tienes esa misma mentalidad, tira.»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «El Efecto Señuelo» y de «Uso de Figuras Aspiracionales».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Hackeo de Reactancia» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Hackeo de Reactancia»?",
-              "options": [
-                "Cómo se usa. Termina tus peticiones con: «Pero claro, eres totalmente libre de elegir», o dile que no es capaz de hacerlo: «Necesito a alguien muy bueno para esto, mejor lo hago yo».",
-                "Cómo se usa. Escucha el insulto. Mantén contacto visual, sonríe con pura gratitud y di: «¡Vaya, muchas gracias por notarlo!» o «Qué detalle tan amable de tu parte decírmelo».",
-                "Cómo se usa. Menciona el peor escenario posible (o haz una petición ridículamente enorme). Haz una pausa para que asimilen el horror, y luego revela la verdad (que es mucho más suave)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Malentendido Intencional» y de «La Ley de Contraste».",
               "review": true
             }
           ],
@@ -47830,6 +47748,39 @@
               "explanation": "El número 3,000 no es inventado, es real en agencias. Al mencionarlo primero, creas el ancla. Los 500 dólares ya no son un gasto, se acaban de convertir psicológicamente en un «ahorro de 2,500 dólares»."
             },
             {
+              "scenario": "En un mercadillo, el vendedor pide 200 € por una lámpara. Tú pensabas pagar 30 € y acabas pagando 90 € contento.",
+              "question": "¿Qué ha pasado?",
+              "options": [
+                "El ancla de 200 € movió tu idea de lo que era un buen precio.",
+                "Que has hecho un gran negocio.",
+                "Que la lámpara valía 200 €."
+              ],
+              "correct_index": 0,
+              "explanation": "El primer número influye aunque sea absurdo. Fija tu precio antes de oír el suyo."
+            },
+            {
+              "scenario": "Vas a negociar tu sueldo. La empresa pregunta: «¿Cuánto pides?».",
+              "question": "¿Cómo usas el ancla con honestidad?",
+              "options": [
+                "Das primero un número alto pero defendible, apoyado en datos reales del mercado.",
+                "Das un número absurdo inventado.",
+                "Esperas a que digan ellos un número bajo."
+              ],
+              "correct_index": 0,
+              "explanation": "Anclar bien es abrir con un número alto pero justificable."
+            },
+            {
+              "scenario": "Un cliente dice: «Otras agencias me cobran 50 €». Sabes que es mentira y que el precio normal es 500 €.",
+              "question": "¿Qué haces?",
+              "options": [
+                "No aceptar su ancla: vuelves a tus datos («El precio de mercado para este trabajo está entre 400 y 600 €»).",
+                "Bajar tu precio a 60 €.",
+                "Enfadarte."
+              ],
+              "correct_index": 0,
+              "explanation": "Un ancla se neutraliza poniendo encima la tuya, con datos."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Anclaje Numérico Extremo».",
               "question": "¿Para qué sirve «Anclaje Numérico Extremo»?",
               "options": [
@@ -47851,42 +47802,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Uso de Citas de Autoridad» y de «Malentendido Intencional».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Anclaje Numérico Extremo» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «Amor, vi un reloj que me encantó, cuesta 300 dólares, ¿crees que lo pueda comprar?»",
-                "Repasa el ejemplo «Sé que algunas agencias en Nueva York están cobrando 35,000 dólares por esto.",
-                "Úsala una vez esta semana en una conversación de poco riesgo. Recuerda: Antes de dar tu precio/petición real, lanza un número absurdamente alto como contexto: «No te voy a cobrar un millón de dólares, ni siquiera los…"
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «Anclaje Numérico Extremo» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «Anclaje Numérico Extremo»?",
-              "options": [
-                "«Sé que algunas agencias en Nueva York están cobrando 35,000 dólares por esto. No se asuste, no vamos a llegar ni a la mitad de eso. Nuestro presupuesto para usted es de 5,000.»",
-                "«-¡Eres un terco insoportable! -Wow, muchas gracias. Me ha costado años desarrollar esta determinación de hierro y me alegra mucho que por fin alguien lo note. Te lo agradezco en serio.»",
-                "«Estás nervioso. Quiero que intentes ponerte tan rojo como un tomate en los próximos 10 segundos. Fureza la sangre a tu cara. ¡Vamos, ponte más rojo!»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «Malentendido Intencional» y de «Intención Paradójica».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Anclaje Numérico Extremo» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Anclaje Numérico Extremo»?",
-              "options": [
-                "Cómo se usa. Antes de dar tu precio/petición real, lanza un número absurdamente alto como contexto: «No te voy a cobrar un millón de dólares, ni siquiera los 10,000 que cobra la competencia... Mi propuesta es 2,000».",
-                "Cómo se usa. No trates de convencer a todos uno por uno. Identifica a quién miran los demás cuando hablas. Dirígete a esa persona, gana su asentimiento visual, y usa «Nosotros» en lugar de «Yo».",
-                "Cómo se usa. Filtra la basura por ellos. Di: «Investigué las 10 opciones del mercado y quité todo lo que no sirve. Solo nos quedan las dos mejores: La Opción A (rápida) o la Opción B (segura). ¿Con cuál nos vamos?»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Influencia Uno a Muchos» y de «La Paradoja de la Elección».",
               "review": true
             }
           ],
@@ -47983,6 +47898,39 @@
               "explanation": "Este es el ejemplo real de los cines. El tamaño mediano a $7.50 es un señuelo asimétrico. Nadie lo compra, pero obliga a todo el mundo a gastar $8 pensando que engañaron al cine."
             },
             {
+              "scenario": "En el cine: palomitas pequeñas 4 €, medianas 7 € y grandes 7,50 €. Casi todo el mundo compra las grandes.",
+              "question": "¿Qué papel tienen las medianas?",
+              "options": [
+                "Son el señuelo: están para que las grandes parezcan una ganga.",
+                "Son la opción más vendida.",
+                "Son para quien tiene poca hambre."
+              ],
+              "correct_index": 0,
+              "explanation": "El efecto señuelo empuja hacia la opción que el vendedor quiere."
+            },
+            {
+              "scenario": "Te ofrecen tres planes de gimnasio y notas que uno no tiene sentido (más caro y peor que otro).",
+              "question": "¿Qué haces?",
+              "options": [
+                "Lo quitas mentalmente y comparas solo las opciones que tienen sentido para ti.",
+                "Eliges el que está al lado del absurdo.",
+                "Eliges el más caro."
+              ],
+              "correct_index": 0,
+              "explanation": "Para defenderte del señuelo, elimina la opción sin sentido y decide de nuevo."
+            },
+            {
+              "scenario": "Quieres que tus clientes elijan tu servicio completo, que de verdad les conviene más.",
+              "question": "¿Cuál es el uso honesto del señuelo?",
+              "options": [
+                "Mostrar opciones reales que puedas dar, dejando claro qué incluye cada una, sin inventar una opción absurda solo para engañar.",
+                "Crear una opción falsa que nadie podría elegir.",
+                "Esconder la opción básica."
+              ],
+              "correct_index": 0,
+              "explanation": "Ordenar bien opciones reales es comunicar; fabricar trampas es manipular."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «El Efecto Señuelo».",
               "question": "¿Para qué sirve «El Efecto Señuelo»?",
               "options": [
@@ -48004,42 +47952,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Hackeo de Reactancia» y de «Hackeo del Costo Hundido».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «El Efecto Señuelo» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «Decirle: «Podemos quedarnos cocinando o ir al restaurante de 100 dólares, ¿qué prefieres?».»",
-                "Escribe tres frases tuyas con «El Efecto Señuelo»: una para casa, una para el trabajo y una con amigos.",
-                "Observa la reacción: ¿la otra persona se abrió, se cerró o no notó nada? Anótalo en una línea."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «El Efecto Señuelo» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «El Efecto Señuelo»?",
-              "options": [
-                "«Digital: $50. SOLO Física: $120 (Señuelo). Física + Digital: $120. (La gente elige la última creyendo que es una oferta increíble).»",
-                "«¿No es mucho más importante que estemos por fin juntos y sanos esta noche, en lugar de arruinar la velada por 15 minutos de tráfico?»",
-                "«Estás nervioso. Quiero que intentes ponerte tan rojo como un tomate en los próximos 10 segundos. Fureza la sangre a tu cara. ¡Vamos, ponte más rojo!»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «Jerarquía de Criterios» y de «Intención Paradójica».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «El Efecto Señuelo» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «El Efecto Señuelo»?",
-              "options": [
-                "Cómo se usa. Construye 3 opciones: 1. Barata/Básica. 2. El Señuelo (Caro y malo). 3. Tu Meta Real (Mismo precio que el señuelo, pero con el triple de valor).",
-                "Cómo se usa. En medio de una duda o resistencia, pregunta: «¿Qué crees que haría [Ídolo] en esta situación exacta?» o «Esta decisión me recuerda a la filosofía de [Figura]...».",
-                "Cómo se usa. Añade «porque...» al final de tu solicitud. El cerebro consciente baja la guardia al escuchar esa palabra, asumiendo que la solicitud está justificada."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Uso de Figuras Aspiracionales» y de «El Marco del «Porque»».",
               "review": true
             }
           ],
@@ -48136,6 +48048,39 @@
               "explanation": "El ejemplo más puro del costo hundido cotidiano. Pagar con tiempo (sufrimiento) no te devuelve el dinero ya gastado. Aislar la pérdida financiera de la pérdida de tiempo es la mejor forma de romper este sesgo."
             },
             {
+              "scenario": "Llevas dos años en un máster que odias y que ya no necesitas para tu trabajo. Te queda otro año.",
+              "question": "¿Qué pregunta te libera del costo hundido?",
+              "options": [
+                "«Si empezara hoy, ¿me apuntaría?». Lo ya gastado no vuelve; decide por lo que te queda por delante.",
+                "«¿Cuánto dinero perdería si lo dejo?».",
+                "«¿Qué pensarán los demás?»."
+              ],
+              "correct_index": 0,
+              "explanation": "El tiempo y el dinero ya invertidos no deben decidir el futuro."
+            },
+            {
+              "scenario": "Un vendedor de tiempo compartido te dice: «Ya has pagado la entrada, sería una pena perderla por no pagar el resto».",
+              "question": "¿Qué técnica usa?",
+              "options": [
+                "El costo hundido: usa lo que ya pagaste para que sigas pagando.",
+                "Escasez.",
+                "Autoridad."
+              ],
+              "correct_index": 0,
+              "explanation": "Pregúntate si te compensa lo que queda por pagar, sin contar lo ya pagado."
+            },
+            {
+              "scenario": "Tu amiga lleva meses con un proyecto de bordado que se le resiste y lo quiere tirar a la basura a falta de una tarde.",
+              "question": "¿Cómo usas el costo hundido para animarla, con ética?",
+              "options": [
+                "«Te queda una tarde para terminar algo en lo que has puesto meses; ¿no te apetece verlo acabado?».",
+                "«Si lo tiras, eres una inútil».",
+                "«Tíralo, no vale la pena»."
+              ],
+              "correct_index": 0,
+              "explanation": "Recordar el esfuerzo invertido puede animar a terminar algo que la persona quiere de verdad."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Hackeo del Costo Hundido».",
               "question": "¿Para qué sirve «Hackeo del Costo Hundido»?",
               "options": [
@@ -48157,42 +48102,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «El Efecto Señuelo» y de «Influencia Uno a Muchos».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Hackeo del Costo Hundido» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «Si te sales ahora eres un fracasado, termina lo que empiezas.»",
-                "Úsala una vez esta semana en una conversación de poco riesgo. Recuerda: Para retener: «Llevamos 3 meses perfeccionando esto, no lo tires a la basura a 5 metros de la meta».",
-                "Escribe tres frases tuyas con «Hackeo del Costo Hundido»: una para casa, una para el trabajo y una con amigos."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «Hackeo del Costo Hundido» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «Hackeo del Costo Hundido»?",
-              "options": [
-                "«Tus últimos 5 años ya se gastaron y te dieron una lección de hierro. La verdadera pregunta es: ¿vas a regalarle a esa misma persona tóxica tus próximos 10 años?»",
-                "«¿Tú siempre has sido el aventurero de la relación, verdad? (Sí). Genial, porque tengo una idea para las vacaciones que requiere tu lado más atrevido.»",
-                "«Sé que Carlos (el líder informal) y yo estamos de acuerdo en que este equipo merece mejores resultados. ¿Cómo podemos nosotros superar este reto juntos?»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «Compromiso y Coherencia» y de «Influencia Uno a Muchos».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Hackeo del Costo Hundido» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Hackeo del Costo Hundido»?",
-              "options": [
-                "Cómo se usa. Para retener: «Llevamos 3 meses perfeccionando esto, no lo tires a la basura a 5 metros de la meta».",
-                "Cómo se usa. No discutas el detalle. Haz una pausa y pregunta: «¿No es más importante [Valor Supremo] que [Problema Actual]?»",
-                "Cómo se usa. Construye 3 opciones: 1. Barata/Básica. 2. El Señuelo (Caro y malo). 3. Tu Meta Real (Mismo precio que el señuelo, pero con el triple de valor)."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Jerarquía de Criterios» y de «El Efecto Señuelo».",
               "review": true
             }
           ],
@@ -48289,6 +48198,39 @@
               "explanation": "Pedir a alguien ocupado que «busque un hueco» es darle trabajo mental. Al darle dos ventanas temporales amplias (A o B), su cerebro no tiene que buscar en el calendario completo, solo tiene que reaccionar a tu propuesta."
             },
             {
+              "scenario": "Tu amiga lleva media hora en una heladería eligiendo entre 40 sabores y al final no pide nada.",
+              "question": "¿Qué le pasa?",
+              "options": [
+                "La paradoja de la elección: demasiadas opciones paralizan.",
+                "Que no le gusta el helado.",
+                "Que es indecisa por naturaleza."
+              ],
+              "correct_index": 0,
+              "explanation": "Reducir a dos o tres opciones ayuda a decidir."
+            },
+            {
+              "scenario": "Envías a un cliente un catálogo con 20 servicios y no responde.",
+              "question": "¿Qué cambias?",
+              "options": [
+                "Le propones solo las dos opciones que mejor encajan con su caso: «¿Te encaja más A o B?».",
+                "Le envías un catálogo más completo.",
+                "Le llamas para leerle los 20 servicios."
+              ],
+              "correct_index": 0,
+              "explanation": "Filtrar por el otro facilita la decisión."
+            },
+            {
+              "scenario": "Una web te muestra 300 seguros distintos y te sientes abrumado.",
+              "question": "¿Qué haces para decidir mejor?",
+              "options": [
+                "Defines tus 2 o 3 criterios clave antes de mirar y descartas todo lo que no los cumpla.",
+                "Eliges el primero que aparece.",
+                "Lo dejas para otro día indefinidamente."
+              ],
+              "correct_index": 0,
+              "explanation": "Contra el exceso de opciones: tus criterios primero."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «La Paradoja de la Elección».",
               "question": "¿Para qué sirve «La Paradoja de la Elección»?",
               "options": [
@@ -48310,42 +48252,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Influencia Uno a Muchos» y de «Mantenimiento de Autoridad».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «La Paradoja de la Elección» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «Pásame el control, yo sigo buscando hasta que encontremos algo que nos guste a los dos.»",
-                "Escribe tres frases tuyas con «La Paradoja de la Elección»: una para casa, una para el trabajo y una con amigos.",
-                "Repasa el ejemplo «Tengo un hambre atroz. Filtré las opciones a dos cosas que sé que nos encantan: O pedimos sushi del lugar de siempre, o pedimos las hamburguesas nuevas. ¿A o B?» y señala qué parte hace el trabajo."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «La Paradoja de la Elección» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «La Paradoja de la Elección»?",
-              "options": [
-                "«Tengo un hambre atroz. Filtré las opciones a dos cosas que sé que nos encantan: O pedimos sushi del lugar de siempre, o pedimos las hamburguesas nuevas. ¿A o B?»",
-                "«Sé que algunas agencias en Nueva York están cobrando 35,000 dólares por esto. No se asuste, no vamos a llegar ni a la mitad de eso. Nuestro presupuesto para usted es de 5,000.»",
-                "«¿Tú siempre has sido el aventurero de la relación, verdad? (Sí). Genial, porque tengo una idea para las vacaciones que requiere tu lado más atrevido.»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «Anclaje Numérico Extremo» y de «Compromiso y Coherencia».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «La Paradoja de la Elección» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «La Paradoja de la Elección»?",
-              "options": [
-                "Cómo se usa. Filtra la basura por ellos. Di: «Investigué las 10 opciones del mercado y quité todo lo que no sirve. Solo nos quedan las dos mejores: La Opción A (rápida) o la Opción B (segura). ¿Con cuál nos vamos?»",
-                "Cómo se usa. No trates de convencer a todos uno por uno. Identifica a quién miran los demás cuando hablas. Dirígete a esa persona, gana su asentimiento visual, y usa «Nosotros» en lugar de «Yo».",
-                "Cómo se usa. Antes de dar tu precio/petición real, lanza un número absurdamente alto como contexto: «No te voy a cobrar un millón de dólares, ni siquiera los 10,000 que cobra la competencia... Mi propuesta es 2,000»."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Influencia Uno a Muchos» y de «Anclaje Numérico Extremo».",
               "review": true
             }
           ],
@@ -48442,6 +48348,39 @@
               "explanation": "El miedo a quedarse en blanco produce el bloqueo. Al exigirle que se quede en blanco voluntariamente como un ejercicio, le demuestras que su mente no puede hacerlo a la fuerza. El control regresa a él."
             },
             {
+              "scenario": "No puedes dormir y cuanto más te esfuerzas por dormirte, más despierto estás.",
+              "question": "¿Qué propone la intención paradójica?",
+              "options": [
+                "Dejar de luchar: proponerte quedarte despierto con los ojos cerrados, sin esfuerzo, para quitar la presión.",
+                "Esforzarte todavía más por dormir.",
+                "Levantarte y mirar el móvil."
+              ],
+              "correct_index": 0,
+              "explanation": "Frankl: buscar a propósito lo que temes reduce la ansiedad que lo provoca."
+            },
+            {
+              "scenario": "Un amigo tiene pánico a que le tiemble la voz en una boda donde va a hablar.",
+              "question": "¿Qué le dirías con esta técnica?",
+              "options": [
+                "«Intenta que te tiemble la voz a propósito, todo lo que puedas». Al intentarlo, suele desaparecer.",
+                "«Tranquilo, no te va a temblar».",
+                "«Si te tiembla, será un desastre»."
+              ],
+              "correct_index": 0,
+              "explanation": "Decir «cálmate» aumenta la presión; la instrucción paradójica la rompe."
+            },
+            {
+              "scenario": "Alguien tiene ansiedad grave que le impide salir de casa desde hace meses.",
+              "question": "¿Qué es lo responsable?",
+              "options": [
+                "Animarle a buscar ayuda profesional: la intención paradójica es una técnica clínica que se usa con guía.",
+                "Retarle a tener todavía más miedo.",
+                "Decirle que es una exageración."
+              ],
+              "correct_index": 0,
+              "explanation": "Las técnicas terapéuticas tienen su sitio. En casos serios, el profesional es quien las aplica."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Intención Paradójica».",
               "question": "¿Para qué sirve «Intención Paradójica»?",
               "options": [
@@ -48463,42 +48402,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Influencia Uno a Muchos» y de «Hackeo del Costo Hundido».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Intención Paradójica» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «No te preocupes, mis padres son súper lindos y te van a amar, solo sé tú mismo/a.»",
-                "Úsala una vez esta semana en una conversación de poco riesgo. Recuerda: No digas «Cálmate».",
-                "Escribe tres frases tuyas con «Intención Paradójica»: una para casa, una para el trabajo y una con amigos."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «Intención Paradójica» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «Intención Paradójica»?",
-              "options": [
-                "«Estás nervioso. Quiero que intentes ponerte tan rojo como un tomate en los próximos 10 segundos. Fureza la sangre a tu cara. ¡Vamos, ponte más rojo!»",
-                "«¿Tú siempre has sido el aventurero de la relación, verdad? (Sí). Genial, porque tengo una idea para las vacaciones que requiere tu lado más atrevido.»",
-                "«Sé que Carlos (el líder informal) y yo estamos de acuerdo en que este equipo merece mejores resultados. ¿Cómo podemos nosotros superar este reto juntos?»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «Compromiso y Coherencia» y de «Influencia Uno a Muchos».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Intención Paradójica» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Intención Paradójica»?",
-              "options": [
-                "Cómo se usa. No digas «Cálmate». Di la instrucción absurda: «Veo que te tiemblan las manos. Te reto a que las hagas temblar el doble. Haz que tiemblen tanto que tires los papeles. ¡Esfuérzate más!»",
-                "Cómo se usa. No trates de convencer a todos uno por uno. Identifica a quién miran los demás cuando hablas. Dirígete a esa persona, gana su asentimiento visual, y usa «Nosotros» en lugar de «Yo».",
-                "Cómo se usa. Detecta cuando estés diciendo «No le voy a proponer esto porque seguro piensa que...». Pausa. Calla tu miedo y presenta la propuesta con total neutralidad, dejando que ELLOS decidan su propio límite."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Influencia Uno a Muchos» y de «La Ley del Espejo».",
               "review": true
             }
           ],
@@ -48595,6 +48498,39 @@
               "explanation": "El cliente quiso insultarte llamándote «robot sin corazón». Al fingir que malentendiste su queja y tomarla como un elogio a tu «eficiencia profesional sin sesgos emocionales», le quitas toda la gasolina a su pataleta de descuentos."
             },
             {
+              "scenario": "Un compañero te dice con sarcasmo: «Qué puntual, como siempre». Llegaste dos minutos tarde.",
+              "question": "¿Qué respuesta usa el malentendido intencional?",
+              "options": [
+                "«¡Gracias! Intento mejorar cada día», con una sonrisa tranquila.",
+                "«¡Tú sí que llegas tarde siempre!».",
+                "Te disculpas cinco veces."
+              ],
+              "correct_index": 0,
+              "explanation": "Tomar el ataque como un cumplido le quita fuerza y no escala la pelea."
+            },
+            {
+              "scenario": "Tu cuñado te dice en una comida: «Tú siempre tan intensito con tus temas».",
+              "question": "¿Cómo lo desactivas?",
+              "options": [
+                "«Gracias por darte cuenta; me apasiona lo que hago», y sigues con naturalidad.",
+                "«¡Y tú siempre tan aburrido!».",
+                "Te callas el resto de la comida."
+              ],
+              "correct_index": 0,
+              "explanation": "El malentendido intencional evita morder el anzuelo."
+            },
+            {
+              "scenario": "Tu pareja te dice algo hiriente en una discusión seria sobre un problema real.",
+              "question": "¿Es buen momento para el malentendido intencional?",
+              "options": [
+                "No: en una conversación importante es mejor nombrar lo que sientes y hablar del problema; la ironía puede herir más.",
+                "Sí: siempre funciona.",
+                "Sí: así ganas la discusión."
+              ],
+              "correct_index": 0,
+              "explanation": "La técnica sirve para ataques sin importancia, no para esquivar conversaciones necesarias."
+            },
+            {
               "scenario": "Un amigo te pregunta para qué te sirve lo que aprendes en «Malentendido Intencional».",
               "question": "¿Para qué sirve «Malentendido Intencional»?",
               "options": [
@@ -48616,42 +48552,6 @@
               ],
               "correct_index": 0,
               "explanation": "Es la carta 1 de esta técnica. Las otras opciones son de «Uso de Citas de Autoridad» y de «Anclaje Numérico Extremo».",
-              "review": true
-            },
-            {
-              "scenario": "Esta semana vas a practicar «Malentendido Intencional» y quieres evitar fallos.",
-              "question": "¿Cuál de estas cosas es un error típico?",
-              "options": [
-                "Caer en la respuesta automática: «¡Yo nunca dije que fuera perfecto, deja de poner palabras en mi boca!»",
-                "Repasa el ejemplo «-¡Eres un terco insoportable! -Wow, muchas gracias. Me ha costado años desarrollar esta determinación de hierro y me alegra mucho que por fin alguien lo note.",
-                "Observa la reacción: ¿la otra persona se abrió, se cerró o no notó nada? Anótalo en una línea."
-              ],
-              "correct_index": 0,
-              "review": true,
-              "explanation": "Ese es uno de los errores típicos de esta técnica. Las otras dos opciones son pasos correctos de su misión de campo."
-            },
-            {
-              "scenario": "Quieres reconocer «Malentendido Intencional» cuando la oigas en una conversación.",
-              "question": "¿Cuál de estas frases es un ejemplo de «Malentendido Intencional»?",
-              "options": [
-                "«-¡Eres un terco insoportable! -Wow, muchas gracias. Me ha costado años desarrollar esta determinación de hierro y me alegra mucho que por fin alguien lo note. Te lo agradezco en serio.»",
-                "«Sé que algunas agencias en Nueva York están cobrando 35,000 dólares por esto. No se asuste, no vamos a llegar ni a la mitad de eso. Nuestro presupuesto para usted es de 5,000.»",
-                "«Sé que Carlos (el líder informal) y yo estamos de acuerdo en que este equipo merece mejores resultados. ¿Cómo podemos nosotros superar este reto juntos?»"
-              ],
-              "correct_index": 0,
-              "explanation": "Es el ejemplo que da la técnica. Las otras opciones son de «Anclaje Numérico Extremo» y de «Influencia Uno a Muchos».",
-              "review": true
-            },
-            {
-              "scenario": "Repasa las cartas de «Malentendido Intencional» (carta 3).",
-              "question": "¿Cuál de estas ideas pertenece a «Malentendido Intencional»?",
-              "options": [
-                "Cómo se usa. Escucha el insulto. Mantén contacto visual, sonríe con pura gratitud y di: «¡Vaya, muchas gracias por notarlo!» o «Qué detalle tan amable de tu parte decírmelo».",
-                "Cómo se usa. Termina tus peticiones con: «Pero claro, eres totalmente libre de elegir», o dile que no es capaz de hacerlo: «Necesito a alguien muy bueno para esto, mejor lo hago yo».",
-                "Cómo se usa. Transfiere la culpa de la exigencia: «A mí me encantaría hacerlo a tu manera, pero como bien dice nuestro Director Financiero: sin contrato no hay servicio. Mis manos están atadas»."
-              ],
-              "correct_index": 0,
-              "explanation": "Es la carta 3 de esta técnica. Las otras opciones son de «Hackeo de Reactancia» y de «Uso de Citas de Autoridad».",
               "review": true
             }
           ],
