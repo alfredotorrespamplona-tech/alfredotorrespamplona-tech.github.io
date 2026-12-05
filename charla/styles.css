@@ -1214,4 +1214,17 @@ html { background: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .idea-pop { animation: none; } }
 /* v77: el 💡 se marca cuando ya hay una sugerencia para su respuesta (no se abre sola) */
 .idea-btn { position: relative; }
+/* v80: 🎓 Profesor en español */
+.teacher-toggle.on { background: var(--brand-50); color: var(--brand-ink); border-color: var(--brand); }
+.teacher-card { align-self: stretch; margin: 2px 4px 10px; padding: 10px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--good); box-shadow: var(--shadow-sm); display: grid; gap: 6px; text-align: left; }
+.teacher-card p { margin: 0; }
+.teacher-head { display: flex; align-items: center; gap: 6px; color: var(--good); }
+.teacher-fix { display: grid; gap: 4px; padding: 8px 10px; border-radius: 12px; background: var(--good-50); }
+.teacher-fix .row { display: flex; gap: 6px; flex-wrap: wrap; }
+.teacher-sheet { display: grid; gap: 10px; }
+.teacher-sheet h3, .teacher-sheet h4 { margin: 0; }
+.teacher-ask { display: flex; gap: 6px; flex-wrap: wrap; }
+.teacher-ask .text-input { flex: 1 1 100%; }
+.teacher-answer { display: grid; gap: 8px; }
+.teacher-answer p { margin: 0; }
 .idea-btn.has-idea::after { content: ''; position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 2px var(--surface); }

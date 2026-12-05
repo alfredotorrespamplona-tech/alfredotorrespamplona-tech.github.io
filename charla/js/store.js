@@ -73,6 +73,7 @@ const DEFAULT = {
     voiceEngine: 'phone',    // 'phone' (voz del sistema, inmediata) o 'natural' (Kokoro, más bonita pero lenta)
     naturalVoice: '',        // '' = la de cada personaje
     autoListen: false,       // manos libres (LiveMode): escucha sola y envía tras una pausa
+    teacher: true,           // v80: 🎓 profesor en español en las charlas
     haptics: true,           // vibrar al acertar, fallar, cumplir objetivos (HapticsManager)
     comedy: false,           // modo comedia: personajes más graciosos (SettingsUseComedyMode)
     oneCharacter: true,      // una sola compañera (Amy, dibujada, con labios sincronizados) en todas las charlas

@@ -5,6 +5,7 @@ import { whisperOn } from './whisper.js';
 import { seasonLine } from './seasons.js';
 import { rankById, facetForRank, relationshipStatus } from './data.js';
 import { AGE_GROUPS, GENDERS } from './lessons.js';
+import { teacherLangName } from './profesor.js';
 
 const LEARNER_LANG = 'Spanish';
 
@@ -108,7 +109,7 @@ export function openingUser() {
 }
 
 // ---- Análisis del turno (GetSpeechAnalysis + CoachInputFeedback) ----
-export function analysisMessages({ characterLine, learnerLine, rankId, strictness, mission }) {
+export function analysisMessages({ characterLine, learnerLine, rankId, strictness, mission, teacher = false }) {
   const rank = rankById(rankId);
   return [
     { role: 'system', content: `You are a friendly English coach for a ${LEARNER_LANG}-speaking learner (level ${rank.code}).
@@ -124,7 +125,8 @@ ${coachRules()}${knownErrorsText()}Return ONLY JSON:
  "corrected": "the learner sentence with minimal corrections (same meaning)",
  "better": "a more natural way a native would say it at this level",
  "explanation": "1–2 short sentences in ${LEARNER_LANG}: exactly which word or part failed, why (by what it is used for, never grammar labels) and the fix; quote English words in «»",
- "known_error": "the id of the learner's recurring error if this utterance repeats it, else empty"}` },
+ "known_error": "the id of the learner's recurring error if this utterance repeats it, else empty"${teacher ? `,
+ "teacher_say": "only if has_feedback: what a warm personal teacher says ALOUD right now, in ${teacherLangName(rankId)}, max 2 short sentences: what part of their sentence was wrong and how to say it correctly; quote the English words in «»; no grammar jargon; else empty"` : ''}}` },
     { role: 'user', content: `Character said: "${characterLine}"\nLearner said: "${learnerLine}"` },
   ];
 }
@@ -140,6 +142,18 @@ ${said ? `The learner already answered the last line with: "${said}". Give ONE o
 Their length, vocabulary and grammar must match this level: ${rank.prompt}
 Return ONLY JSON: {"suggestions": [{"text": "English reply", "translation": "${LEARNER_LANG} translation"}]}` },
     { role: 'user', content: historyText(history) },
+  ];
+}
+
+// ---- v80: «Pregúntele al profesor» (el aprendiz pregunta en español, en medio de la charla) ----
+export function teacherAskMessages({ question, history, rankId }) {
+  const rank = rankById(rankId);
+  return [
+    { role: 'system', content: `You are the learner's warm personal English teacher (they speak ${LEARNER_LANG}, level ${rank.code}). They paused a role-play to ask you something.
+Answer in ${LEARNER_LANG}, like a good teacher talking: 1–3 short sentences, clear, no grammar jargon (explain by what things are used for). Quote English words in «».
+If they ask how to say something, give the natural spoken English for this level and situation (${rank.prompt}).
+Return ONLY JSON: {"answer": "your spoken answer in ${LEARNER_LANG}", "english": "the English sentence or words to use (empty if not needed)", "translation": "its ${LEARNER_LANG} meaning (empty if none)"}` },
+    { role: 'user', content: (history?.length ? historyText(history) + '\n\n' : '') + `Learner asks the teacher: "${question}"` },
   ];
 }
 

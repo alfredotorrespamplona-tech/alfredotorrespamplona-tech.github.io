@@ -16,6 +16,7 @@ import * as tutorial from './tutorial.js';
 import { sendToWorkshop } from './workshop.js';
 import { stealStart } from './tecnicas.js';
 import { framesGuide } from './tecnicasscreen.js';
+import * as PR from './profesor.js';
 
 // Si se queda callado, el personaje retoma (una vez por turno; después solo se marca «¡Su turno!»).
 const NUDGES = ["Take your time. I'm listening!", 'No rush. What do you think?', 'Are you still there? Your turn!', "Go ahead, I'm all ears."];
@@ -108,9 +109,9 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   // v76: mantener presionado para hablar y soltar para enviar (no se envía solo por una pausa).
   // Un toque corto deja el micrófono abierto: se envía al tocarlo otra vez. Con teclado (Enter/espacio), igual.
   const micBtn = h('button.mic.hold', { 'aria-label': 'Hablar: mantenga presionado y suelte para enviar',
-    onclick: e => { if (e.detail === 0) toggleMic(); },
+    onclick: e => { if (e.detail === 0 && Date.now() - lastPointerAt > 1000) toggleMic(); },   // solo teclado
     oncontextmenu: e => e.preventDefault(),
-    onpointerdown: e => micDown(e), onpointerup: e => micUp(e), onpointercancel: e => micUp(e) }, '🎤');
+    onpointerdown: e => micDown(e), onpointerup: e => micUp(e), onpointercancel: e => micCancel(e) }, '🎤');
   const keyBtn = h('button.round', { 'aria-label': 'Escribir', onclick: () => toggleKeyboard() }, '⌨️');
   const hintBtn = h('button.round.idea-btn', { 'aria-label': 'Mostrar sugerencia', title: 'Mostrar sugerencia', onclick: () => showSuggestions() }, '💡');
   const endBtn = h('button.round', { 'aria-label': 'Terminar', onclick: () => finish() }, '🏁');
@@ -121,6 +122,9 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     h('button.small.primary', { onclick: () => sendTyped() }, 'Enviar'));
   const controls = h('div.controls', {}, hintBtn, keyBtn, micBtn, endBtn);
 
+  // v80: 🎓 Profesor en español (prender/apagar y preguntarle algo).
+  const teacherOn = () => store.get().settings.teacher !== false;
+  const teacherBtn = h('button.icon.teacher-toggle', { 'aria-label': 'Profesor en español', title: 'Profesor en español', 'aria-pressed': String(teacherOn()), class: teacherOn() ? 'on' : '', onclick: () => teacherSheet() }, '🎓');
   const transcriptBtn = h('button.icon', { 'aria-label': 'Ver la transcripción', title: 'Transcripción', onclick: () => openTranscript(scoring.buildTranscript(session), { character, learnerName: s.name, title: `${character.name} · ${mission.name}` }) }, '📜');
 
   const screen = h('div.screen.convo', {},
@@ -128,6 +132,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
       h('button.icon', { 'aria-label': 'Salir', onclick: () => exit() }, '✕'),
       missionChip,
       transcriptBtn,
+      teacherBtn,
       h('span.timer', {}, '')),
     objList,
     stage,
@@ -290,6 +295,97 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     };
   }
 
+  // ---------- 🎓 Profesor en español (v80) ----------
+  // Después de que usted habla, si hay algo que corregir, el profesor se lo dice en voz alta (en español hasta el
+  // nivel 4; en inglés sencillo desde el 5) y deja una tarjeta con la frase bien dicha. Luego sigue el personaje.
+  const sayEn = text => speak(text, { lang: 'en', rate: 0.9 });
+  async function teacherSpeak(text, lang, stillOk = () => true) {
+    avatar.setLevel(0);
+    for (const seg of PR.segments(text, lang)) {
+      if (!alive || !stillOk()) break;
+      try { await speak(seg.text, { lang: seg.lang, rate: seg.lang === 'en' ? 0.9 : 1 }); } catch { break; }
+    }
+  }
+  async function teacherMoment(a, turn) {
+    const rank = store.get().rank;
+    if (!PR.shouldSpeak(a, rank)) return;
+    const mode = PR.teacherMode(rank);
+    const fix = a.corrected && a.corrected.trim().toLowerCase() !== turn.text.trim().toLowerCase() ? a.corrected : (a.better || '');
+    const card = h('div.teacher-card', { role: 'note' },
+      h('div.teacher-head', {}, h('b', {}, '🎓 Profesor')),
+      h('p', { html: richText(a.teacher_say) }),
+      fix ? h('div.teacher-fix', {}, h('small.muted', {}, mode.lang === 'en' ? 'Say it like this' : 'Dígalo así'), h('b', {}, fix),
+        h('div.row', {},
+          h('button.tiny', { 'aria-label': 'Escuchar', onclick: () => sayEn(fix) }, '🔊'),
+          h('button.tiny', { onclick: () => practicePronunciation(fix) }, '🎤 Repítalo'))) : null);
+    chat.appendChild(card);
+    turn.els.push(card);
+    scrollChat();
+    setStatus('🎓 El profesor le explica…');
+    await teacherSpeak(a.teacher_say, mode.lang, () => !turn.removed);
+  }
+
+  // 🎓 en la barra: prender o apagar el profesor y preguntarle algo en español.
+  function teacherSheet() {
+    listener.abort();
+    const rank = store.get().rank;
+    const mode = PR.teacherMode(rank);
+    const box = h('input', { type: 'checkbox', checked: teacherOn() ? true : null, onchange: e => {
+      store.update(st => { st.settings.teacher = e.target.checked; });
+      teacherBtn.classList.toggle('on', e.target.checked);
+      teacherBtn.setAttribute('aria-pressed', String(e.target.checked));
+    } });
+    const ask = h('input.text-input', { placeholder: 'Pregunte en español: ¿cómo digo que…?', enterkeyhint: 'send' });
+    ask.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+    const heard = h('small.muted');
+    const out = h('div.teacher-answer');
+    let dl = null;
+    const dictBtn = h('button.small', { onclick: () => dictate() }, '🎤 Dictar');
+    async function dictate() {
+      if (dl?.active) { dl.stop(); return; }
+      stopSpeaking();
+      dl = new Listener();
+      setText(dictBtn, '⏹ Listo');
+      try {
+        const r = await dl.start({ lang: 'es-MX', pauseMs: 2500, firstWordMs: 15000, onInterim: t => { heard.textContent = t; } });
+        if (r.text) ask.value = r.text;
+      } catch (e) { toast(e.message, 'bad'); }
+      heard.textContent = '';
+      setText(dictBtn, '🎤 Dictar');
+      if (ask.value.trim()) send();
+    }
+    async function send() {
+      const q = ask.value.trim();
+      if (!q) { toast('Escriba o dicte su pregunta en español.'); return; }
+      stopSpeaking();
+      out.replaceChildren(spinner('El profesor está pensando…'));
+      try {
+        const r = await chatJson('teacher_ask', P.teacherAskMessages({ question: q, history: session.history, rankId: rank }), { temperature: 0.3, maxTokens: 300 });
+        out.replaceChildren(...[
+          h('p.teacher-q', {}, h('small.muted', {}, 'Usted preguntó: '), q),
+          r.answer ? h('p', { html: richText(r.answer) }) : null,
+          r.english ? h('div.teacher-fix', {}, h('b', {}, r.english), r.translation ? h('small.muted', {}, r.translation) : null,
+            h('div.row', {},
+              h('button.tiny', { 'aria-label': 'Escuchar', onclick: () => sayEn(r.english) }, '🔊'),
+              h('button.tiny', { onclick: () => practicePronunciation(r.english) }, '🎤 Practicar'))) : null].filter(Boolean));
+        await teacherSpeak(r.answer || '', 'es', () => out.isConnected);
+      } catch (e) { out.replaceChildren(h('p.bad', {}, e.message)); }
+    }
+    sheet(h('div.teacher-sheet', {},
+      h('h3', {}, '🎓 Profesor en español'),
+      h('p.muted', {}, mode.lang === 'en'
+        ? 'En su nivel el profesor le explica en inglés sencillo, solo cuando el error es importante.'
+        : mode.speakOn === 'any'
+          ? 'Después de que usted habla, si algo se puede decir mejor, el profesor se lo explica en español en voz alta. Si lo dijo bien, no lo interrumpe.'
+          : 'Después de que usted habla, si el error es importante, el profesor se lo explica en español en voz alta. Los detalles quedan en el puntito junto a su frase.'),
+      h('label.check', {}, box, ' Profesor encendido en las charlas'),
+      h('h4', {}, '🙋 Pregúntele al profesor'),
+      h('small.muted', {}, 'Lo que quiera: cómo se dice algo, por qué se dice así, qué significa una palabra…'),
+      h('div.teacher-ask', {}, ask, dictBtn, h('button.small.primary', { onclick: () => send() }, 'Preguntar')),
+      heard, out),
+      { onClose: () => { dl?.abort(); stopSpeaking(); } });
+  }
+
   // Si repite un error de su bitácora, se lo dice con el ejemplo correcto que ya tenía anotado.
   function knownError(id) {
     const b = id && findError(id);
@@ -421,6 +517,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     { el: keyBtn, text: '⌨️ Si prefiere, puede escribir en vez de hablar.' },
     { el: transcriptBtn, text: '📜 Aquí ve toda la charla escrita, con las correcciones.' },
     { el: endBtn, text: '🏁 Cuando quiera terminar, toque aquí: puede despedirse del personaje y luego verá su puntaje y qué mejorar.' },
+    { el: teacherBtn, text: '🎓 Profesor en español: después de que usted habla, si algo se puede decir mejor, se lo explica en voz alta. Aquí lo apaga o le pregunta lo que quiera.' },
   ];
 
   // WaitInConversation: pide un momento para pensar; el personaje espera sin gastar tokens.
@@ -545,8 +642,10 @@ export function startConversation({ place, character, mission, onFinish, onExit,
 
     const msgs = baseMessages();
     const s = store.get();
-    const replyP = fetchAndSpeak('reply', msgs, { maxTokens: 260 });
-    const analysisP = chatJson('analysis', P.analysisMessages({ characterLine: lastCharacterLine, learnerLine: text, rankId: s.rank, strictness: level().feedback === 'off' ? 'Relaxed' : level().strictness, mission }), { temperature: 0.2, maxTokens: 320 })
+    const teach = teacherOn();
+    // Con el profesor, el personaje no empieza a hablar hasta que el profesor diga lo suyo.
+    const replyP = teach ? chatJson('reply', msgs, { maxTokens: 260 }).then(r => ({ r, early: null })) : fetchAndSpeak('reply', msgs, { maxTokens: 260 });
+    const analysisP = chatJson('analysis', P.analysisMessages({ characterLine: lastCharacterLine, learnerLine: text, rankId: s.rank, strictness: level().feedback === 'off' ? 'Relaxed' : level().strictness, mission, teacher: teach }), { temperature: 0.2, maxTokens: teach ? 420 : 320 })
       .catch(() => null);
 
     let reply, early;
@@ -580,6 +679,14 @@ export function startConversation({ place, character, mission, onFinish, onExit,
     const turn = { text, durationMs, delayMs, usedSuggestion, analysis: null, points: null, objectivesCompleted: newly.length,
       historyIndex, newly, affectionDelta, els: [learnerEl], freshWords: [], removed: false };
     session.turns.push(turn);
+    if (teach) {
+      setStatus('🎓 El profesor revisa su frase…');
+      const a = await analysisP;
+      if (turn.removed || !alive) { busy = false; return; }
+      await teacherMoment(a, turn);
+      if (turn.removed || !alive) { busy = false; return; }
+      setStatus('');
+    }
     busy = false;
     // v77: la sugerencia nunca sale sola: el 💡 se marca y la ventanita se abre solo si usted lo toca.
     hintBtn.classList.toggle('has-idea', !session.finished);
@@ -624,25 +731,37 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   }
 
   // ---------- Micrófono ----------
-  let holdAt = 0;
+  // v80: en Android, mantener el dedo encima a veces dispara «pointercancel» (el teléfono cree que es un toque largo)
+  // y antes eso cortaba la grabación al medio segundo: no se oía nada y no salía texto. Ahora solo SOLTAR envía;
+  // si el teléfono cancela el toque, sigue grabando y se envía al soltar el dedo (o al tocar 🎤 otra vez).
+  let holdAt = 0, lastPointerAt = 0;
+  const winUp = e => micUp(e);
   function micDown(e) {
     if (e.button > 0) return;
     e.preventDefault();
+    lastPointerAt = Date.now();
     if (handsFree()) { toggleMic(); return; }
     try { micBtn.setPointerCapture(e.pointerId); } catch {}
     if (listener.active) { holdAt = 0; listener.stop(); return; }   // estaba abierto por un toque: enviar
     holdAt = Date.now();
+    globalThis.addEventListener?.('pointerup', winUp, true);
+    globalThis.addEventListener?.('touchend', winUp, true);
     toggleMic({ hold: true });
   }
   function micUp(e) {
+    lastPointerAt = Date.now();
     if (!holdAt) return;
     const held = Date.now() - holdAt;
     holdAt = 0;
+    globalThis.removeEventListener?.('pointerup', winUp, true);
+    globalThis.removeEventListener?.('touchend', winUp, true);
     if (!listener.active) return;
     // Toque corto: queda escuchando hasta que lo toque otra vez.
-    if (held < TAP_MS && e.type !== 'pointercancel') { setInterimHint('Escuchando… toque 🎤 otra vez para enviar'); return; }
+    if (held < TAP_MS) { setInterimHint('Escuchando… toque 🎤 otra vez para enviar'); return; }
     listener.stop();
   }
+  // El teléfono canceló el toque (no es que usted soltara): se sigue grabando; se envía al soltar o al tocar 🎤.
+  function micCancel() { lastPointerAt = Date.now(); }
   let setInterimHint = () => {};
 
   async function toggleMic({ hold = false } = {}) {
@@ -674,7 +793,10 @@ export function startConversation({ place, character, mission, onFinish, onExit,
       // No dijo nada: el personaje no lo apura con «no le entendí»; el micrófono queda listo para cuando quiera.
       if (!text && leftCount === leftBefore) {
         micBtn.classList.add('pulse');
-        turnStatus('🎤 Tómese su tiempo. Mantenga presionado el micrófono cuando esté listo.');
+        const talked = Date.now() - (listenStartedAt || Date.now()) > 1500;
+        turnStatus(talked
+          ? '🎤 No alcancé a entender lo que dijo. Mantenga presionado el micrófono, hable cerca y suéltelo al terminar.'
+          : '🎤 Tómese su tiempo. Mantenga presionado el micrófono cuando esté listo.');
         armNudge();
         return;
       }

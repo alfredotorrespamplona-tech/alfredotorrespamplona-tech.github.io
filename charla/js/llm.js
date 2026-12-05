@@ -421,14 +421,14 @@ async function demo(task, messages) {
       const k = BITACORA.flatMap(b => b.wrong.map((w, i) => ({ b, i, w }))).find(x => n(x.w) === n(said));
       if (k) {
         const right = k.b.right[k.i] || k.b.right[0];
-        return { grammar: 'SomeMistakes', appropriateness: 'Mostly', has_feedback: true, corrected: right, better: right, explanation: '(demo) Después de «if» va «had» + la forma terminada del verbo, y del otro lado «would have».', learner_move: 'Attempted', known_error: k.b.id };
+        return { grammar: 'SomeMistakes', appropriateness: 'Mostly', has_feedback: true, corrected: right, better: right, explanation: '(demo) Después de «if» va «had» + la forma terminada del verbo, y del otro lado «would have».', teacher_say: `(demo) Ojo, ese error ya lo tiene anotado. Se dice «${right}».`, learner_move: 'Attempted', known_error: k.b.id };
       }
       // Demo: una revisión mínima de concordancia para poder probar la bitácora sin IA.
       let fixed = said;
       for (const [re, to] of [[/\b(I|you|we|they) has\b/gi, '$1 have'], [/\b(he|she|it) don't\b/gi, "$1 doesn't"], [/\b(he|she|it) have\b/gi, '$1 has']]) fixed = fixed.replace(re, to);
-      if (fixed !== said) return { grammar: 'SomeMistakes', appropriateness: 'Mostly', has_feedback: true, corrected: fixed, better: fixed, explanation: "(demo) Concordancia: I/you/we/they van con have y don't; he/she/it con has y doesn't.", learner_move: 'Attempted' };
+      if (fixed !== said) return { grammar: 'SomeMistakes', appropriateness: 'Mostly', has_feedback: true, corrected: fixed, better: fixed, explanation: "(demo) Concordancia: I/you/we/they van con have y don't; he/she/it con has y doesn't.", teacher_say: `(demo) Casi. Con esa persona se dice «${fixed}».`, learner_move: 'Attempted' };
       return hasEs
-        ? { grammar: 'WrongLanguage', appropriateness: 'Somewhat', has_feedback: true, corrected: "I'd like a coffee, please.", better: "Could I get a coffee, please?", explanation: 'Intenta decirlo en inglés: «I would like…» es la forma amable de pedir.', learner_move: 'Attempted' }
+        ? { grammar: 'WrongLanguage', appropriateness: 'Somewhat', has_feedback: true, corrected: "I'd like a coffee, please.", better: "Could I get a coffee, please?", explanation: 'Intenta decirlo en inglés: «I would like…» es la forma amable de pedir.', teacher_say: '(demo) Lo dijo en español. Para pedir algo con amabilidad diga «I would like a coffee, please».', learner_move: 'Attempted' }
         : { grammar: 'MostlyCorrect', appropriateness: 'Fully', has_feedback: true, corrected: said.replace(/^i /i, 'I '), better: "I'd like a large latte, please.", explanation: 'Muy bien. Para sonar más natural puedes usar «I\'d like…» en vez de «I want…».', learner_move: 'Attempted' };
     }
     case 'explain': return { es: 'Si hubiera sabido, te habría llamado.', pieces: [
@@ -441,6 +441,7 @@ async function demo(task, messages) {
       ? { ok: false, reason: 'Ese tema no se puede practicar aquí. Pruebe con otra situación.' }
       : { ok: true, name: 'Devolver unos zapatos', icon: '👟', role: 'vendedor de la zapatería', description: 'Devuelve unos zapatos que te quedaron pequeños.', instruction: 'You work at a shoe store. The learner wants to return shoes that are too small. Ask for the receipt; the exact size is sold out, so offer another model or a refund.', objectives: [{ id: 'explain', text: 'Explain the problem' }, { id: 'receipt', text: 'Answer about the receipt' }, { id: 'choose', text: 'Choose a refund or an exchange' }], expressions: ["They're too small.", 'Here is the receipt.', "I'd prefer a refund."] };
     case 'custom_suggestion': return { text: 'Can I pay by card?', translation: '¿Puedo pagar con tarjeta?' };
+    case 'teacher_ask': return { answer: '(demo) Para decir que llegó tarde por el tráfico, diga «I was late because of the traffic». «because of» va antes de una cosa, no de una frase.', english: 'I was late because of the traffic.', translation: 'Llegué tarde por el tráfico.' };
     case 'translate': return { translation: '(demo) Traducción al español de la frase.' };
     case 'word': return { word: 'latte', phonetic: '/ˈlɑː.teɪ/', category: 'Noun', definition: 'A coffee drink made with espresso and steamed milk.', translation: 'café con leche (latte)', example: "I'll have a latte, please.", conjugation: '', level: 'A2', formality: 'neutral', usefulness: 'high' };
     case 'session_feedback': return { coach: '¡Buen trabajo! Pediste tu desayuno y te hiciste entender. Practica «I\'d like…» para pedir con más cortesía.', memory: 'The learner ordered breakfast and seemed friendly.', backstory: 'I grew up in a small town near the coast. My grandma had a bakery, and I spent every summer there.', vocab_suggestions: [{ text: "I'd like", translation: 'me gustaría', type: 'Phrase' }, { text: 'to go', translation: 'para llevar', type: 'Phrase' }] };

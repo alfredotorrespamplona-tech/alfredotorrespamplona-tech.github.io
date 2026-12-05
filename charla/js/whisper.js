@@ -189,7 +189,7 @@ export class WhisperListener {
         const blob = new Blob(chunks, { type: mime.type || 'audio/webm' });
         const kept = keepAudio ? { audio: blob, recordedMs, speechMs: plan.durationMs } : {};
         if (!transcribeAudio) return resolve({ text: '', durationMs: plan.durationMs, ...kept });
-        onInterim?.('⏳ Pasando su voz a texto…');
+        onInterim?.('⏳ Escribiendo lo que dijo…');
         try {
           const text = cleanTranscript(await toText(blob, { lang, ext: mime.ext }), plan.ghostMs);
           resolve({ text, durationMs: text ? plan.durationMs : 0, whisper: true, ...kept });
@@ -234,7 +234,7 @@ export class WhisperListener {
           // Medidor en cero todo el rato: no oye (pasa en algunos Android). Se graba hasta que toque «Listo».
           if (an && !deaf && !firstSpeechAt && el > DEAF_MS && maxLevel < DEAF_LEVEL) deaf = true;
           if (deaf) {
-            onInterim?.(`🎤 Grabando ${clock(el)}  ·  ${hold ? 'suelte el botón cuando termine' : 'hable y toque ⏹ (o el micrófono) cuando termine'}`);
+            onInterim?.(`🎤 Grabando ${clock(el)}  ·  ${hold ? 'suelte el botón y le muestro su texto' : 'hable y toque ⏹ (o el micrófono) cuando termine'}`);
             if (el > maxMs) close();
             return;
           }
@@ -244,7 +244,7 @@ export class WhisperListener {
             if (++run >= SPEECH_FRAMES && !firstSpeechAt) firstSpeechAt = now - SPEECH_FRAMES * tick;
             if (run >= SPEECH_FRAMES || firstSpeechAt) lastSpeechAt = now;
           } else run = 0;
-          onInterim?.(`🎤 Grabando ${clock(el)} ${meter(level)}  ·  ${hold ? 'suelte el botón cuando termine' : firstSpeechAt ? 'al callarse se pasa a texto (o toque ⏹)' : 'hable cuando quiera y toque ⏹ al terminar'}`);
+          onInterim?.(`🎤 Grabando ${clock(el)} ${meter(level)}  ·  ${hold ? 'suelte el botón y le muestro su texto' : firstSpeechAt ? 'al callarse se pasa a texto (o toque ⏹)' : 'hable cuando quiera y toque ⏹ al terminar'}`);
           if (el > maxMs) close();
           else if (firstSpeechAt && now - lastSpeechAt > pauseMs) close();
           else if (!firstSpeechAt && el > firstWordMs) { if (maxLevel < DEAF_LEVEL) deaf = true; else close(); }
