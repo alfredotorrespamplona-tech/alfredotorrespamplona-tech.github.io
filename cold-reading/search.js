@@ -9,6 +9,7 @@ const SRCH_VIEWS = [
   { view: "calib", icon: "cal_game", name: "Juego de calibración", kw: "calibracion seguridad porcentaje probabilidad brier confianza exceso prediccion" },
   { view: "memory", icon: "sh_mind_palace", name: "Gimnasio de memoria", kw: "memoria palacio mental recordar kim caras numeros nombres" },
   { view: "senses", icon: "pillar_senses", name: "Gimnasio de los sentidos", kw: "sentidos vista oido olfato gusto tacto colores sonidos" },
+  { view: "imagery", icon: "comet", name: "Gimnasio de imaginación", kw: "imaginacion imaginar visualizacion visualizar creativa dragon escenas sesiones guiadas viveza afantasia" },
   { view: "simulator", icon: "detective", name: "Casos", kw: "casos crimen pistas simulador detective reales practica" },
   { view: "verbal", icon: "speech", name: "Laboratorio verbal", kw: "frases trampa palabras declaraciones lenguaje verbal mentira" },
   { view: "flash", icon: "bolt", name: "Flash de microseñales", kw: "flash microexpresiones rapido 200 ms escenas" },

@@ -1036,3 +1036,38 @@ button.mem-cell { cursor: pointer; }
 @media (min-width: 961px) { .home-fab { left: auto; right: 22px; bottom: 84px; } }
 @media print { .home-fab { display: none !important; } }
 @media (max-width: 960px) { #workspace { padding-bottom: 76px; } }
+
+/* ---------- Gimnasio de imaginación ---------- */
+.img-trend { border-color: color-mix(in srgb, var(--pc) 45%, var(--border)); margin-bottom: 16px; }
+.img-trend-row, .img-rate-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; align-items: center; padding: 6px 0; }
+.img-trend-name { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.img-trend-name .ico { width: 28px; height: 28px; }
+.img-trend-bar { margin: 0; height: 10px; }
+.img-trend-bar i { background: var(--pc); }
+.img-trend-val { font-family: var(--mono); font-weight: 800; min-width: 70px; text-align: right; }
+.img-trend-val small.up { color: var(--ok); }
+.img-trend-val small.down { color: var(--warn); }
+.img-levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 6px 0 14px; }
+.img-levels .sen-tab small:first-of-type { color: var(--text); font-size: 12px; text-align: center; }
+.img-mod > summary { cursor: pointer; list-style: none; gap: 10px; }
+.img-mod > summary::-webkit-details-marker { display: none; }
+.img-mod > summary .ico { width: 28px; height: 28px; vertical-align: middle; }
+.img-mod[open] > summary { margin-bottom: 4px; }
+.img-player { border-color: color-mix(in srgb, var(--pc) 55%, var(--border)); text-align: center; padding: 26px 22px; }
+.img-step { font-size: 22px; line-height: 1.5; font-weight: 700; min-height: 5.2em; margin: 14px auto; max-width: 640px; }
+.img-bar { display: block; max-width: 520px; margin: 0 auto 6px; }
+.img-bar i { background: var(--pc); transition: width 0.9s linear; }
+.img-time { font-family: var(--mono); color: var(--text-dim); min-height: 1.4em; margin-bottom: 10px; }
+.img-ctrl { justify-content: center; }
+.img-player.done .img-step { color: var(--pc); }
+.img-rate { border-color: color-mix(in srgb, var(--pc) 45%, var(--border)); }
+.img-rate-row { grid-template-columns: 150px 1fr; }
+.img-rate-btns { display: flex; gap: 6px; }
+.img-rate-btn { flex: 1; min-width: 0; padding: 10px 0; text-align: center; font-weight: 900; }
+.img-rate textarea { width: 100%; margin: 10px 0; }
+@media (max-width: 720px) {
+  .img-levels { grid-template-columns: repeat(3, 1fr); }
+  .img-trend-row { grid-template-columns: 110px 1fr auto; }
+  .img-rate-row { grid-template-columns: 1fr; gap: 4px; }
+  .img-step { font-size: 19px; }
+}

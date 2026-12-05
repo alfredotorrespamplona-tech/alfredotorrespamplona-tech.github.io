@@ -197,6 +197,7 @@ function go(view, extra = {}) {
     state.arenaTimer = null;
   }
   memClear();
+  if (typeof imgHush === "function") imgHush();
   document.onkeydown = null;
   state.activeView = view;
   Object.assign(state, extra);
@@ -506,7 +507,8 @@ const QUEST_POOL = [
   { id: "flash", icon: "bolt", text: "Acierta 3 flash de microseñales", target: 3, xp: 30 },
   { id: "mission", icon: "map", text: "Completa la misión de campo de una técnica", target: 1, xp: 40 },
   { id: "memory", icon: "sh_mind_palace", text: "Supera 2 juegos del Gimnasio de memoria", target: 2, xp: 40 },
-  { id: "senses", icon: "pillar_senses", text: "Haz 2 ejercicios o juegos de los sentidos", target: 2, xp: 40 }
+  { id: "senses", icon: "pillar_senses", text: "Haz 2 ejercicios o juegos de los sentidos", target: 2, xp: 40 },
+  { id: "imagery", icon: "comet", text: "Haz 1 sesión guiada o ejercicio de imaginación", target: 1, xp: 40 }
 ];
 const CHEST_XP = 100;
 
@@ -569,7 +571,10 @@ const ACHIEVEMENTS = [
   { id: "sen_all", icon: "pillar_senses", name: "Cinco sentidos", desc: "Un ejercicio práctico de cada sentido", test: p => SEN_SENSES.every(s => Object.entries(p.senses?.field || {}).some(([k, v]) => k.startsWith(`${s.id}_`) && v.done > 0)) },
   { id: "calib5", icon: "cal_game", name: "Bien calibrado", desc: "Completa 5 rondas de calibración", test: p => (p.calib?.rounds || 0) >= 5 },
   { id: "calib_sharp", icon: "l_confidence", name: "Superpronosticador", desc: "Brier por debajo de 0,12 en una ronda", test: p => p.calib?.best_brier !== null && p.calib?.best_brier !== undefined && p.calib.best_brier < 0.12 },
-  { id: "sen_sharp", icon: "se_sight", name: "Sentidos afilados", desc: "Nivel avanzado (8) en un juego de los sentidos", test: p => Object.values(p.senses?.games || {}).some(g => (g.level || 1) >= 8) }
+  { id: "sen_sharp", icon: "se_sight", name: "Sentidos afilados", desc: "Nivel avanzado (8) en un juego de los sentidos", test: p => Object.values(p.senses?.games || {}).some(g => (g.level || 1) >= 8) },
+  { id: "img_first", icon: "comet", name: "Primera visión", desc: "Completa una sesión guiada de imaginación", test: p => (p.imagery?.sessions || []).length >= 1 },
+  { id: "img_dragon", icon: "flame", name: "Jinete de dragón", desc: "Completa la sesión «Vuela en un dragón»", test: p => (p.imagery?.sessions || []).some(s => s.id === "dragon") },
+  { id: "img_ten", icon: "sparkles", name: "Imaginación entrenada", desc: "10 sesiones guiadas de imaginación", test: p => (p.imagery?.sessions || []).length >= 10 }
 ];
 const ACHIEVEMENT_XP = 50;
 
@@ -954,6 +959,7 @@ const VIEWS = {
   flash: renderFlashTestView,
   memory: renderMemoryView,
   senses: renderSensesView,
+  imagery: renderImageryView,
   calib: renderCalibView,
   search: renderSearchView,
   silent: renderSilentLabView,
@@ -1069,6 +1075,11 @@ function renderHomeView(ws) {
         <span class="t-badge">5 sentidos</span>
         <span class="t-ico">${ico("pillar_senses")}</span>
         <span><span class="t-name">Sentidos</span><br><span class="t-sub">Vista, oído, olfato, gusto y tacto</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#5ad1e6" data-go="imagery">
+        <span class="t-badge">${(state.progress.imagery?.sessions || []).length} sesiones</span>
+        <span class="t-ico">${ico("comet")}</span>
+        <span><span class="t-name">Imaginación</span><br><span class="t-sub">Visualiza con todos los sentidos: del limón al dragón</span></span>
       </button>
       <button class="play-tile" style="--tc:#9b6bff" data-go="calib">
         <span class="t-badge">${(state.progress.calib?.rounds || 0)} rondas</span>
@@ -1315,6 +1326,7 @@ function stageHook(body, mod, pillar, ws) {
             <button class="btn-secondary" id="cta-mission">${ico("map")} Misión de campo</button>
             ${memGameForModule(mod.id) ? `<button class="btn-secondary" id="cta-memory">${ico(memGameForModule(mod.id).icon)} Entrénalo: ${esc(memGameForModule(mod.id).name)}</button>` : ""}
             ${senForModule(mod.id) ? `<button class="btn-secondary" id="cta-senses">${ico("pillar_senses")} Entrénalo: Gimnasio de los sentidos</button>` : ""}
+            ${imgForModule(mod.id) ? `<button class="btn-secondary" id="cta-imagery">${ico("comet")} Entrénalo: Gimnasio de imaginación</button>` : ""}
             <button class="btn-secondary" id="cta-ai">${ico("ai_lab")} Pregúntale a la IA</button>
             ${CAL_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-calib">${ico("cal_game")} Entrénalo: Juego de calibración</button>` : ""}
             ${BREATH_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-breath">${ico("cl_calm_pressure")} Respira conmigo (4-4-6)</button>` : ""}
@@ -1337,6 +1349,8 @@ function stageHook(body, mod, pillar, ws) {
   if (memBtn) memBtn.onclick = () => { sfx("click"); go("memory", { memGameId: memGameForModule(mod.id).id, memCircuit: null }); };
   const senBtn = document.getElementById("cta-senses");
   if (senBtn) senBtn.onclick = () => { sfx("click"); go("senses", { senFocus: senForModule(mod.id) }); };
+  const imgBtn = document.getElementById("cta-imagery");
+  if (imgBtn) imgBtn.onclick = () => { sfx("click"); go("imagery", { imgOpen: mod.id }); };
   const calBtn = document.getElementById("cta-calib");
   if (calBtn) calBtn.onclick = () => { sfx("click"); go("calib"); };
   const breathBtn = document.getElementById("cta-breath");
