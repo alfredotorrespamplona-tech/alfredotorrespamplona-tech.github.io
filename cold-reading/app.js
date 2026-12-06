@@ -195,6 +195,7 @@ function go(view, extra = {}) {
   }
   memClear();
   if (typeof imgHush === "function") imgHush();
+  if (typeof vzHush === "function") vzHush();
   document.onkeydown = null;
   state.activeView = view;
   Object.assign(state, extra);
@@ -645,7 +646,8 @@ const QUEST_POOL = [
   { id: "memory", icon: "sh_mind_palace", text: "Supera 2 juegos del Gimnasio de memoria", target: 2, xp: 40 },
   { id: "senses", icon: "pillar_senses", text: "Haz 2 ejercicios o juegos de los sentidos", target: 2, xp: 40 },
   { id: "imagery", icon: "pillar_imagery", text: "Haz 1 sesión guiada o ejercicio de imaginación", target: 1, xp: 40 },
-  { id: "reprog", icon: "pillar_reprog", text: "Haz 1 test, ejercicio o día del programa de reprogramación", target: 1, xp: 40 }
+  { id: "reprog", icon: "pillar_reprog", text: "Haz 1 test, ejercicio o día del programa de reprogramación", target: 1, xp: 40 },
+  { id: "voice", icon: "sound", text: "Haz 1 toma, partitura, ejercicio o día del reto de voz", target: 1, xp: 40 }
 ];
 const CHEST_XP = 100;
 
@@ -715,7 +717,10 @@ const ACHIEVEMENTS = [
   { id: "img_rot5", icon: "im_mental_rotation", name: "Mente que gira", desc: "Nivel 5 en «Gira la figura»", test: p => (p.imagery?.rot?.best || 1) >= 5 },
   { id: "rp_tests", icon: "clipboard", name: "Me conozco", desc: "Haz los seis tests de reprogramación", test: p => Object.keys(p.reprog?.tests || {}).length >= 6 },
   { id: "rp_alterego", icon: "rp_ae_intro", name: "Identidad secreta", desc: "Ponle nombre a tu alter ego", test: p => !!(p.reprog?.ae?.nombre || "").trim() },
-  { id: "rp_program", icon: "medal", name: "Seis semanas", desc: "Completa los 42 días del programa de reprogramación", test: p => Object.values(p.reprog?.program?.done || {}).filter(Boolean).length >= 42 }
+  { id: "rp_program", icon: "medal", name: "Seis semanas", desc: "Completa los 42 días del programa de reprogramación", test: p => Object.values(p.reprog?.program?.done || {}).filter(Boolean).length >= 42 },
+  { id: "vz_first", icon: "se_hearing", name: "Me escucho", desc: "Analiza tu voz por primera vez", test: p => (p.voice?.sessions || []).length >= 1 },
+  { id: "vz_scores", icon: "sound", name: "Partitura viva", desc: "Practica 20 partituras de voz distintas", test: p => Object.keys(p.voice?.scores || {}).length >= 20 },
+  { id: "vz_28", icon: "medal", name: "Voz nueva", desc: "Completa los 28 días del reto de voz", test: p => Object.values(p.voice?.plan?.done || {}).filter(Boolean).length >= 28 }
 ];
 const ACHIEVEMENT_XP = 50;
 
@@ -1104,6 +1109,7 @@ const VIEWS = {
   senses: renderSensesView,
   imagery: renderImageryView,
   reprog: renderReprogView,
+  voice: renderVoiceView,
   calib: renderCalibView,
   search: renderSearchView,
   silent: renderSilentLabView,
@@ -1229,6 +1235,11 @@ function renderHomeView(ws) {
         <span class="t-badge">${Object.keys(state.progress.reprog?.tests || {}).length}/6 tests</span>
         <span class="t-ico">${ico("pillar_reprog")}</span>
         <span><span class="t-name">Reprogramación</span><br><span class="t-sub">Tests, alter ego, programa de 6 semanas y agente de IA</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#ff7a59" data-go="voice">
+        <span class="t-badge">${(state.progress.voice?.sessions || []).length} tomas</span>
+        <span class="t-ico">${ico(state.curriculum.pillars.find(p => p.id === "voice")?.icon || "sound")}</span>
+        <span><span class="t-name">Voz</span><br><span class="t-sub">Analiza tu voz con el micrófono, partituras y ritmo</span></span>
       </button>
       <button class="play-tile" style="--tc:#9b6bff" data-go="calib">
         <span class="t-badge">${(state.progress.calib?.rounds || 0)} rondas</span>
@@ -1521,6 +1532,7 @@ function stageHook(body, mod, pillar, ws) {
             ${senForModule(mod.id) ? `<button class="btn-secondary" id="cta-senses">${ico("pillar_senses")} Entrénalo: Gimnasio de los sentidos</button>` : ""}
             ${imgForModule(mod.id) ? `<button class="btn-secondary" id="cta-imagery">${ico("pillar_imagery")} Entrénalo: Gimnasio de imaginación</button>` : ""}
             ${rpForModule(mod.id) ? `<button class="btn-secondary" id="cta-reprog">${ico("pillar_reprog")} Entrénalo: Laboratorio de reprogramación</button>` : ""}
+            ${typeof vzForModule === "function" && vzForModule(mod.id) ? `<button class="btn-secondary" id="cta-voice">${ico(pillar.icon)} Entrénalo: Laboratorio de voz</button>` : ""}
             <button class="btn-secondary" id="cta-ai">${ico("ai_lab")} Pregúntale a la IA</button>
             ${CAL_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-calib">${ico("cal_game")} Entrénalo: Juego de calibración</button>` : ""}
             ${BREATH_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-breath">${ico("cl_calm_pressure")} Respira conmigo (4-4-6)</button>` : ""}
@@ -1534,7 +1546,9 @@ function stageHook(body, mod, pillar, ws) {
         </div>
       </div>
     </div>
+    ${typeof vzModuleScoresHtml === "function" ? vzModuleScoresHtml(mod) : ""}
   `;
+  if (typeof vzBindScores === "function" && mod.scores?.length) vzBindScores(body);
   document.getElementById("cta-drill").onclick = () => setStage(mod, "drill", ws);
   document.getElementById("cta-cards").onclick = () => setStage(mod, "cards", ws);
   document.getElementById("cta-mission").onclick = () => setStage(mod, "mission", ws);
@@ -1551,6 +1565,12 @@ function stageHook(body, mod, pillar, ws) {
     const lv = rpLevels().findIndex(g => g.mods.some(m => m.id === mod.id));
     const ae = RP_AE.find(s => s.mod === mod.id);
     go("reprog", ae ? { rpTab: "ae", rpAeOpen: ae.n } : /^rp_(tests|program)$/.test(mod.id) ? { rpTab: mod.id === "rp_tests" ? "tests" : "program" } : { rpTab: "field", rpLevel: Math.max(0, lv), rpFieldOpen: mod.id });
+  };
+  const vzBtn = document.getElementById("cta-voice");
+  if (vzBtn) vzBtn.onclick = () => {
+    sfx("click");
+    const tab = mod.id === "vz_scenarios" ? "scen" : mod.id === "vz_28_days" ? "plan" : /^vz_(baseline|read_voice)$/.test(mod.id) ? "analyzer" : /^vz_(rhythm_pulse|speed)$/.test(mod.id) ? "rhythm" : mod.scores?.length ? "scores" : "field";
+    go("voice", { vzTab: tab, vzScoreMod: tab === "scores" ? mod.id : null });
   };
   const calBtn = document.getElementById("cta-calib");
   if (calBtn) calBtn.onclick = () => { sfx("click"); go("calib"); };
