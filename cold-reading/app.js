@@ -645,7 +645,7 @@ const QUEST_POOL = [
   { id: "memory", icon: "sh_mind_palace", text: "Supera 2 juegos del Gimnasio de memoria", target: 2, xp: 40 },
   { id: "senses", icon: "pillar_senses", text: "Haz 2 ejercicios o juegos de los sentidos", target: 2, xp: 40 },
   { id: "imagery", icon: "pillar_imagery", text: "Haz 1 sesión guiada o ejercicio de imaginación", target: 1, xp: 40 },
-  { id: "reprog", icon: "crown", text: "Haz 1 test, ejercicio o día del programa de reprogramación", target: 1, xp: 40 }
+  { id: "reprog", icon: "pillar_reprog", text: "Haz 1 test, ejercicio o día del programa de reprogramación", target: 1, xp: 40 }
 ];
 const CHEST_XP = 100;
 
@@ -714,7 +714,7 @@ const ACHIEVEMENTS = [
   { id: "img_ten", icon: "sparkles", name: "Imaginación entrenada", desc: "10 sesiones guiadas de imaginación", test: p => (p.imagery?.sessions || []).length >= 10 },
   { id: "img_rot5", icon: "im_mental_rotation", name: "Mente que gira", desc: "Nivel 5 en «Gira la figura»", test: p => (p.imagery?.rot?.best || 1) >= 5 },
   { id: "rp_tests", icon: "clipboard", name: "Me conozco", desc: "Haz los seis tests de reprogramación", test: p => Object.keys(p.reprog?.tests || {}).length >= 6 },
-  { id: "rp_alterego", icon: "crown", name: "Identidad secreta", desc: "Ponle nombre a tu alter ego", test: p => !!(p.reprog?.ae?.nombre || "").trim() },
+  { id: "rp_alterego", icon: "rp_ae_intro", name: "Identidad secreta", desc: "Ponle nombre a tu alter ego", test: p => !!(p.reprog?.ae?.nombre || "").trim() },
   { id: "rp_program", icon: "medal", name: "Seis semanas", desc: "Completa los 42 días del programa de reprogramación", test: p => Object.values(p.reprog?.program?.done || {}).filter(Boolean).length >= 42 }
 ];
 const ACHIEVEMENT_XP = 50;
@@ -1227,7 +1227,7 @@ function renderHomeView(ws) {
       </button>
       <button class="play-tile" style="--tc:#f5b93b" data-go="reprog">
         <span class="t-badge">${Object.keys(state.progress.reprog?.tests || {}).length}/6 tests</span>
-        <span class="t-ico">${ico("crown")}</span>
+        <span class="t-ico">${ico("pillar_reprog")}</span>
         <span><span class="t-name">Reprogramación</span><br><span class="t-sub">Tests, alter ego, programa de 6 semanas y agente de IA</span></span>
       </button>
       <button class="play-tile" style="--tc:#9b6bff" data-go="calib">
@@ -1520,7 +1520,7 @@ function stageHook(body, mod, pillar, ws) {
             ${memGameForModule(mod.id) ? `<button class="btn-secondary" id="cta-memory">${ico(memGameForModule(mod.id).icon)} Entrénalo: ${esc(memGameForModule(mod.id).name)}</button>` : ""}
             ${senForModule(mod.id) ? `<button class="btn-secondary" id="cta-senses">${ico("pillar_senses")} Entrénalo: Gimnasio de los sentidos</button>` : ""}
             ${imgForModule(mod.id) ? `<button class="btn-secondary" id="cta-imagery">${ico("pillar_imagery")} Entrénalo: Gimnasio de imaginación</button>` : ""}
-            ${rpForModule(mod.id) ? `<button class="btn-secondary" id="cta-reprog">${ico("crown")} Entrénalo: Laboratorio de reprogramación</button>` : ""}
+            ${rpForModule(mod.id) ? `<button class="btn-secondary" id="cta-reprog">${ico("pillar_reprog")} Entrénalo: Laboratorio de reprogramación</button>` : ""}
             <button class="btn-secondary" id="cta-ai">${ico("ai_lab")} Pregúntale a la IA</button>
             ${CAL_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-calib">${ico("cal_game")} Entrénalo: Juego de calibración</button>` : ""}
             ${BREATH_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-breath">${ico("cl_calm_pressure")} Respira conmigo (4-4-6)</button>` : ""}

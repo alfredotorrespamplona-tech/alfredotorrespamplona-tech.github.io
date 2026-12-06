@@ -222,7 +222,7 @@ const RP_MODES = {
     instruction: "Sesión guiada. Si no lo ha dicho, pregunta qué quiere trabajar hoy (una sola cosa). Con 3 preguntas como mucho, elige UNA técnica del pilar adecuada a su nivel, di en una frase por qué y pide su sí. Pide el 0-10, guía la técnica paso a paso esperando su respuesta en cada paso, vuelve a medir y cierra con un plan si-entonces." },
   test: { label: "Hazme un test", icon: "clipboard", placeholder: "Elige arriba qué test quieres hacer conversando.",
     instruction: "" },
-  alterego: { label: "Crea mi alter ego", icon: "crown", placeholder: "Cuéntame en qué terreno quieres tu alter ego, o di «sigue» para continuar donde lo dejamos.",
+  alterego: { label: "Crea mi alter ego", icon: "rp_ae_intro", placeholder: "Cuéntame en qué terreno quieres tu alter ego, o di «sigue» para continuar donde lo dejamos.",
     instruction: "" },
   hipnosis: { label: "Guion de autohipnosis", icon: "scroll", placeholder: "¿Qué quieres reforzar con la autohipnosis?",
     instruction: "Guion de autohipnosis personalizado. Pregunta de una en una: la meta (concreta y con fecha), la sugestión con sus palabras (primera persona, presente, positiva, 15 palabras o menos; ayúdale a pulirla) y la duración (5-15 min). Luego escribe el guion completo para leer o grabar: las dos declaraciones de seguridad, inducción por fijación ocular, una profundización breve, la sugestión repetida y sugestiones de apoyo en presente con sus palabras, un ensayo con todos los sentidos de la persona que quiere ser (o de su alter ego si lo tiene) en su momento de impacto, y un regreso claro (manos, pies, ojos, hora). Pon [pausa 10 s] donde convenga. Hasta 650 palabras. Recuerda: no conducir y consultar a un profesional si hay epilepsia, enfermedad mental, depresión clínica o trauma." },
@@ -382,12 +382,12 @@ function renderReprogView(ws) {
   const aeFilled = RP_AE_KEYS.filter(k => (d.ae[k] || "").trim()).length;
   const w = rpWeek();
   const tabs = [
-    ["agent", "ai_lab", "Agente IA"], ["tests", "clipboard", `Tests ${nTests}/6`], ["ae", "crown", `Alter ego ${aeFilled}/${RP_AE_KEYS.length}`],
+    ["agent", "ai_lab", "Agente IA"], ["tests", "clipboard", `Tests ${nTests}/6`], ["ae", "rp_ae_intro", `Alter ego ${aeFilled}/${RP_AE_KEYS.length}`],
     ["program", "calendar", w ? `Programa · semana ${w}` : "Programa 6 semanas"], ["field", "map", "Ejercicios"]
   ];
   ws.innerHTML = `
     <section class="mem-hero">
-      <div class="mem-hero-ico">${ico("crown")}</div>
+      <div class="mem-hero-ico">${ico("pillar_reprog")}</div>
       <div>
         <span class="level-pill">Laboratorio de reprogramación · ${rpPillar()?.modules.length || 0} técnicas · de principiante a avanzado</span>
         <h2>Reprograma tu mente para la abundancia</h2>
@@ -428,7 +428,7 @@ function rpRepaint() {
   const nTests = RP_TESTS.filter(t => rpLast(t.id)).length;
   const aeFilled = RP_AE_KEYS.filter(k => (d.ae[k] || "").trim()).length;
   const lab = { tests: `Tests ${nTests}/6`, ae: `Alter ego ${aeFilled}/${RP_AE_KEYS.length}` };
-  Object.entries(lab).forEach(([id, t]) => { const b = document.querySelector(`[data-rptab="${id}"] span`); if (b) b.innerHTML = `${ico(id === "tests" ? "clipboard" : "crown")} ${esc(t)}`; });
+  Object.entries(lab).forEach(([id, t]) => { const b = document.querySelector(`[data-rptab="${id}"] span`); if (b) b.innerHTML = `${ico(id === "tests" ? "clipboard" : "rp_ae_intro")} ${esc(t)}`; });
 }
 
 /* Lleva una petición al agente: cambia de modo, abre la pestaña y envía. */
@@ -465,10 +465,10 @@ function rpPaintAgent() {
              { label: "Bloqueo con el dinero", icon: "gem", prompt: "Quiero trabajar una creencia que me bloquea con el dinero." }],
     test: [{ label: "Empezar este test", icon: "clipboard", prompt: () => `Hazme el test «${(RP_TESTS.find(t => t.id === state.rpTestAi) || RP_TESTS[0]).name}».` },
            { label: "Explícame mis resultados", icon: "chart", prompt: "Explícame mis resultados de los tests con sencillez: qué patrones ves, qué es lo más importante y por qué técnica empezarías. Recuerda que son orientativos." }],
-    alterego: [{ label: "Empezar o seguir mi alter ego", icon: "crown", prompt: "Vamos con mi alter ego. Sigue por la primera etapa que me falte." },
+    alterego: [{ label: "Empezar o seguir mi alter ego", icon: "rp_ae_intro", prompt: "Vamos con mi alter ego. Sigue por la primera etapa que me falte." },
                { label: "Revisa mi lienzo", icon: "search", prompt: "Revisa mi lienzo del alter ego: qué está bien, qué es vago y qué conducta de 2 minutos haría esta semana." }],
     hipnosis: [{ label: "Guion para cobrar lo que valgo", icon: "gem", prompt: "Quiero un guion de autohipnosis para sentirme tranquilo al cobrar lo que vale mi trabajo." },
-               { label: "Guion con mi alter ego", icon: "crown", prompt: "Quiero un guion de autohipnosis para activar a mi alter ego antes de mi momento de impacto." }],
+               { label: "Guion con mi alter ego", icon: "rp_ae_intro", prompt: "Quiero un guion de autohipnosis para activar a mi alter ego antes de mi momento de impacto." }],
     revision: [{ label: "Empezar la revisión", icon: "calendar", prompt: "Empezamos la revisión semanal." }],
     libre: [{ label: "¿La ley de la atracción funciona?", icon: "question", prompt: "¿La ley de la atracción funciona? ¿Qué sí tiene apoyo para cambiar mi relación con el dinero?" },
             { label: "Diferencia entre víctima y daño real", icon: "pillar_defense", prompt: "¿Cuál es la diferencia entre haber sufrido un daño real y quedarse en la mentalidad de víctima?" }]
@@ -573,7 +573,7 @@ function rpPaintAe() {
   const name = (d.ae.nombre || "").trim();
   host.innerHTML = `
     <div class="card rp-ae-sum">
-      <h3>${ico("crown")} ${name ? esc(name) : "Tu alter ego"}</h3>
+      <h3>${ico("rp_ae_intro")} ${name ? esc(name) : "Tu alter ego"}</h3>
       ${name || d.ae.terreno ? `
         <p class="muted small">${d.ae.terreno ? `<b>Terreno:</b> ${esc(d.ae.terreno)}<br>` : ""}${d.ae.mision ? `<b>Misión:</b> ${esc(d.ae.mision)}<br>` : ""}${d.ae.activacion ? `<b>Activación:</b> ${esc(d.ae.activacion)}<br>` : ""}${d.ae.si_entonces ? `<b>Si-entonces:</b> ${esc(d.ae.si_entonces)}` : ""}</p>` :
         `<p class="muted small">Construye tu alter ego en 7 etapas. Puedes escribir aquí o pedirle al agente que te pregunte etapa por etapa: lo que acordéis se guarda solo en este lienzo.</p>`}
@@ -763,7 +763,7 @@ function rpAskNote(exId, btn) {
     track("reprog");
     reward(true, btn, { base: 25 });
     await persistProgress();
-    toast("Ejercicio hecho", "Reprogramación · +XP", "quest", "crown");
+    toast("Ejercicio hecho", "Reprogramación · +XP", "quest", "pillar_reprog");
     const y = window.scrollY;
     rpPaintField();
     window.scrollTo(0, y);

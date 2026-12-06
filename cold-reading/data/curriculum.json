@@ -55359,7 +55359,7 @@
             "M. C. Green y T. C. Brock, «The role of transportation in the persuasiveness of public narratives», Journal of Personality and Social Psychology (2000)",
             "D. A. Small, G. Loewenstein y P. Slovic, «Sympathy and callousness: The impact of deliberative thought on donations to identifiable and statistical victims», Organizational Behavior and Human Decision Processes (2007)"
           ],
-          "icon": "pe_storytelling",
+          "icon": "im_vivid_words",
           "drills": [
             {
               "scenario": "Escribes: «Fue un viaje precioso, todo era muy bonito y especial».",
@@ -55511,7 +55511,7 @@
             "K. J. Gilhooly, «Incubation and intuition in creative problem solving», Frontiers in Psychology (2016)",
             "U. Wagner, S. Gais, H. Haider, R. Verleger y J. Born, «Sleep inspires insight», Nature (2004)"
           ],
-          "icon": "bulb",
+          "icon": "im_incubation",
           "drills": [
             {
               "scenario": "Quieres tener una buena idea para un proyecto y te vas a la ducha sin haber pensado en él.",
@@ -56568,7 +56568,7 @@
             "T. F. Pettigrew y L. R. Tropp, «A meta-analytic test of intergroup contact theory», Journal of Personality and Social Psychology (2006)",
             "T. Eyal, M. Steffel y N. Epley, «Perspective mistaking: Accurately understanding the mind of another requires getting perspective, not taking perspective», Journal of Personality and Social Psychology (2018)"
           ],
-          "icon": "pe_active_listening",
+          "icon": "im_imagined_contact",
           "drills": [
             {
               "scenario": "Un compañero te cuenta que lo han despedido.",
@@ -56721,7 +56721,7 @@
             "L. Iyadurai y colaboradores, «Preventing intrusive memories after trauma via a brief intervention involving Tetris computer game play in the emergency department: A proof-of-concept randomized controlled trial», Molecular Psychiatry (2018)",
             "B. Krakow y colaboradores, «Imagery rehearsal therapy for chronic nightmares in sexual assault survivors with posttraumatic stress disorder: A randomized controlled trial», JAMA (2001)"
           ],
-          "icon": "cl_fear_f3",
+          "icon": "im_intrusive",
           "drills": [
             {
               "scenario": "Después de ver un accidente en la calle, la escena te vuelve a la cabeza varias veces ese día.",
@@ -56872,7 +56872,7 @@
             "G. L. Moseley, «Graded motor imagery is effective for long-standing complex regional pain syndrome: A randomised controlled trial», Pain (2004)",
             "R. E. Barclay y colaboradores, «Mental practice for treating upper extremity deficits in individuals with hemiparesis after stroke», Cochrane Database of Systematic Reviews (2020)"
           ],
-          "icon": "heart",
+          "icon": "im_health",
           "drills": [
             {
               "scenario": "Una página web dice que visualizar cada día cómo tus defensas destruyen un tumor puede curarlo.",
@@ -57174,7 +57174,7 @@
             "R. Keogh, J. Bergmann y J. Pearson, «Cortical excitability controls the strength of mental imagery», eLife (2020)",
             "R. Keogh y J. Pearson, «The blind mind», Cortex (2018): en la afantasía la imagen casi no influye en la rivalidad"
           ],
-          "icon": "brain",
+          "icon": "im_neuro_deep",
           "drills": [
             {
               "scenario": "Imaginas una manzana y te sale una idea vaga, sin detalles.",
@@ -57324,7 +57324,7 @@
             "P. J. Lang, M. Kozak, G. Miller, D. Levin y A. McLean, «Emotional imagery: conceptual structure and pattern of somato-visceral response», Psychophysiology (1980): los guiones con respuestas y el entrenamiento en notarlas aumentan la reacción física",
             "P. Holmes y D. Collins, «The PETTLEP approach to motor imagery», Journal of Applied Sport Psychology (2001)"
           ],
-          "icon": "heart",
+          "icon": "im_bio_scripts",
           "drills": [
             {
               "scenario": "Tu guion dice: «Estoy en el escenario y hay mucha gente».",
@@ -57474,7 +57474,7 @@
             "W. Bainbridge y otros, «Quantifying aphantasia through drawing», Cortex (2021): el dibujo de memoria refleja la imagen visual",
             "M. Fahle y T. Poggio (eds.), «Perceptual Learning» (2002): la práctica con respuesta inmediata afina la percepción"
           ],
-          "icon": "notebook",
+          "icon": "im_lecoq",
           "drills": [
             {
               "scenario": "Quieres empezar con el método Lecoq.",
@@ -57624,7 +57624,7 @@
             "S. M. Kosslyn, «Image and Mind» (1980): límites de las imágenes completas y su mantenimiento",
             "A. Lutz y otros, «Attention regulation and monitoring in meditation», Trends in Cognitive Sciences (2008)"
           ],
-          "icon": "sparkles",
+          "icon": "im_construct_hold",
           "drills": [
             {
               "scenario": "Empiezas a practicar construir y sostener.",
@@ -57775,7 +57775,7 @@
             "E. Maguire, E. Valentine, J. Wilding y N. Kapur, «Routes to remembering: the brains behind superior memory», Nature Neuroscience (2003)",
             "Pilar I de este programa: el palacio mental de Sherlock"
           ],
-          "icon": "eye",
+          "icon": "im_eidetic",
           "drills": [
             {
               "scenario": "Un curso promete «activar tu memoria fotográfica dormida».",
@@ -57925,7 +57925,7 @@
             "M. Hegarty, «Mental animation: inferring motion from static displays of mechanical systems», Journal of Experimental Psychology: Learning, Memory, and Cognition (1992)",
             "N. Tesla, «My Inventions» (1919) y T. Grandin, «Thinking in Pictures» (1995): relatos personales de simulación mental"
           ],
-          "icon": "pj_feedback_loop",
+          "icon": "im_mechanical",
           "drills": [
             {
               "scenario": "Intentas imaginar una máquina compleja funcionando entera y te pierdes.",
@@ -58075,7 +58075,7 @@
             "G. Bower, «Imagery as a relational organizer in associative learning», Journal of Verbal Learning and Verbal Behavior (1970): las imágenes interactivas mejoran mucho el recuerdo",
             "R. Atkinson y M. Raugh, «An application of the mnemonic keyword method to the acquisition of a Russian vocabulary», Journal of Experimental Psychology: Human Learning and Memory (1975)"
           ],
-          "icon": "books",
+          "icon": "im_dual_coding",
           "drills": [
             {
               "scenario": "Tienes que recordar el par «perro – paraguas».",
@@ -58226,7 +58226,7 @@
             "J. Peters y C. Büchel, «Episodic future thinking reduces reward delay discounting», Neuron (2010)",
             "G. Oettingen, «Rethinking Positive Thinking» (2014)"
           ],
-          "icon": "ladder",
+          "icon": "im_future_self",
           "drills": [
             {
               "scenario": "Te cuesta ahorrar porque tu yo de dentro de 30 años te parece un extraño.",
@@ -58376,7 +58376,7 @@
             "D. Aspy, P. Delfabbro, M. Proeve y P. Mohr, «Reality testing and the mnemonic induction of lucid dreams», Dreaming (2017)",
             "K. Konkoly y otros, «Real-time dialogue between experimenters and dreamers during REM sleep», Current Biology (2021)"
           ],
-          "icon": "crown",
+          "icon": "im_lucid",
           "drills": [
             {
               "scenario": "¿Qué es un sueño lúcido?",
@@ -58526,7 +58526,7 @@
             "W. Chase y H. Simon, «Perception in chess», Cognitive Psychology (1973): los expertos recuerdan patrones con sentido, no posiciones al azar",
             "M. Blajenkova, M. Kozhevnikov y M. Motes, Applied Cognitive Psychology (2006): imaginación de objetos frente a imaginación espacial"
           ],
-          "icon": "pj_game_tells",
+          "icon": "im_schematic",
           "drills": [
             {
               "scenario": "Un jugador de ajedrez juega a ciegas varias partidas a la vez.",
@@ -58649,7 +58649,7 @@
       "id": "reprog",
       "name": "Pilar XVII: Reprogramación mental y abundancia",
       "description": "Técnicas de reprogramación mental, de principiante a avanzado, para dejar la mentalidad de víctima y de esclavo, revisar tus guiones de dinero y empezar a actuar desde la abundancia: reestructuración cognitiva, defusión, PNL (submodalidades, swish, anclas), sugestiones, autohipnosis, identidad y el alter ego paso a paso. Con niveles de evidencia honestos y un Laboratorio con tests, programa de 6 semanas y un agente de IA.",
-      "icon": "crown",
+      "icon": "pillar_reprog",
       "color": "#f5b93b",
       "modules": [
         {
@@ -58687,7 +58687,7 @@
             "Cerebro hipnosis · wiki/coaching/ruta-de-creencias-limitantes (el orden de trabajo: primero lo de mayor evidencia y después la PNL)",
             "Cerebro hipnosis · wiki/supremacia-mental/m01-autosugestion-creencia-y-placebo (qué se sostiene del placebo y las expectativas y qué no)"
           ],
-          "icon": "brain",
+          "icon": "rp_what_is",
           "drills": [
             {
               "scenario": "Un curso promete «reprogramar tu subconsciente para el dinero en 21 días escuchando un audio mientras duermes».",
@@ -58838,7 +58838,7 @@
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-el-herrero-o-el-martillo-preguntas-que-empoderan-y-locus-de-control (el control con límites: lo que sí controlas y lo que no, sin culparte por lo segundo)",
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-el-poder-de-la-realidad-correcta-circunstancia-frente-a-eleccion (dos columnas: circunstancia y elección)"
           ],
-          "icon": "warning",
+          "icon": "rp_victim_map",
           "drills": [
             {
               "scenario": "Una amiga te cuenta que su jefe la acosa y que no sabe qué hacer.",
@@ -58990,7 +58990,7 @@
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-el-herrero-o-el-martillo-preguntas-que-empoderan-y-locus-de-control (el locus de control interno sin culpar de todo a la persona)",
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-no-le-debes-nada-a-nadie-limites-impacto-y-volumen (límites y elección)"
           ],
-          "icon": "lock",
+          "icon": "rp_slave_mind",
           "drills": [
             {
               "scenario": "Después de varios rechazos, dejas de enviar currículos aunque ahora haya más ofertas.",
@@ -59141,7 +59141,7 @@
             "I. Senay, D. Albarracín y K. Noguchi, «Motivating goal-directed behavior through introspective self-talk: The role of the interrogative form of simple future tense», Psychological Science (2010): preguntarse «¿lo haré?» motivó más que afirmar «lo haré»",
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-el-herrero-o-el-martillo-preguntas-que-empoderan-y-locus-de-control (preguntas de control, balance honesto y tres preguntas diarias; versión sin preguntas que hunden)"
           ],
-          "icon": "pe_voss_calibrated",
+          "icon": "rp_locus",
           "drills": [
             {
               "scenario": "Llevas una hora pensando «¿por qué siempre me pasa esto a mí?» tras un error en el trabajo.",
@@ -59293,7 +59293,7 @@
             "Cerebro hipnosis · wiki/pnl/metamodelo-del-lenguaje (las preguntas para recuperar lo que se pierde al hablar; usadas como preguntas, no como trampa)",
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-dinero-acuerdo-de-valor-proceso-sin-desesperacion-y-tres-reglas (guiones de dinero: una frase de la infancia, si te ayuda hoy y una frase más útil al lado)"
           ],
-          "icon": "speech",
+          "icon": "rp_language",
           "drills": [
             {
               "scenario": "Dices: «Nunca consigo ahorrar nada».",
@@ -59443,7 +59443,7 @@
             "B. T. Klontz y S. L. Britt, «How clients' money scripts predict their financial behaviors», Journal of Financial Planning (2012)",
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-dinero-acuerdo-de-valor-proceso-sin-desesperacion-y-tres-reglas (el dinero como acuerdo de valor y los guiones de dinero en tres preguntas; sin «el dinero atrae» ni asesoría financiera)"
           ],
-          "icon": "gem",
+          "icon": "rp_money_scripts",
           "drills": [
             {
               "scenario": "Piensas «la gente con dinero es mala» y te sientes culpable cuando ganas más.",
@@ -59596,7 +59596,7 @@
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-riesgo-y-seguridad-invertir-riesgo-y-costo-de-la-inaccion (gratitud por problemas antes deseados y decisiones sin prisas)",
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-el-poder-de-la-realidad-correcta-circunstancia-frente-a-eleccion (inventario de recursos: cinco cosas que tienes y dos palancas)"
           ],
-          "icon": "sparkles",
+          "icon": "rp_scarcity",
           "drills": [
             {
               "scenario": "Este mes te falta dinero y solo puedes pensar en la factura de mañana, olvidando todo lo demás.",
@@ -59746,7 +59746,7 @@
             "Cerebro hipnosis · wiki/coaching/revision-de-areas-de-vida (satisfacción e importancia, elegir 1-2 áreas y volver a puntuar)",
             "Cerebro hipnosis · wiki/coaching/grow-metas-realidad-opciones-voluntad (convertir un área en meta con GROW)"
           ],
-          "icon": "compass",
+          "icon": "rp_life_wheel",
           "drills": [
             {
               "scenario": "Tu rueda tiene seis áreas por debajo de 5.",
@@ -59896,7 +59896,7 @@
             "Cerebro hipnosis · wiki/terapia-clinica/los-4-cuadrantes-tener-hacer-sentir-ser (meta multicapa en 4D; «ser» al final por su intensidad)",
             "Cerebro hipnosis · wiki/coaching/intenciones-de-implementacion-if-then-woop (añadir obstáculo y plan si-entonces)"
           ],
-          "icon": "target",
+          "icon": "rp_four_quadrants",
           "drills": [
             {
               "scenario": "Tu meta es «ser rico».",
@@ -60046,7 +60046,7 @@
             "Cerebro hipnosis · wiki/pnl/metaprogramas (N3 como heurística, N4 como tipología; los filtros que más se cruzan con las sesiones)",
             "Cerebro hipnosis · wiki/pnl/metaprogramas-fichas-detalladas (fichas de hacia/lejos, interno/externo, problema/solución)"
           ],
-          "icon": "eye",
+          "icon": "rp_metaprograms",
           "drills": [
             {
               "scenario": "«Quiero ganar más para no volver a pasar hambre nunca».",
@@ -60196,7 +60196,7 @@
             "M. White y D. Epston, «Narrative Means to Therapeutic Ends», Norton (1990)",
             "Cerebro hipnosis · wiki/terapia-clinica/heroe-vs-victima-el-relato-que-cura (historia de víctima o de héroe; la emoción primero; el héroe necesita una falla)"
           ],
-          "icon": "scroll",
+          "icon": "rp_hero_story",
           "drills": [
             {
               "scenario": "«Me despidieron y desde entonces no levanto cabeza; el mundo laboral es una injusticia».",
@@ -60348,7 +60348,7 @@
             "C. S. Dweck, «Self-Theories: Their Role in Motivation, Personality, and Development», Psychology Press (1999)",
             "Cerebro hipnosis · wiki/coaching/revision-semanal (medir del 0 al 10 y revisar la tendencia cada semana)"
           ],
-          "icon": "clipboard",
+          "icon": "rp_tests",
           "drills": [
             {
               "scenario": "Haces el test de control y te sale «muy externo».",
@@ -60500,7 +60500,7 @@
             "Cerebro hipnosis · wiki/coaching/reestructuracion-cognitiva (técnica N1, primera opción de la ruta de creencias)",
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/cert-11-clase-pensamiento-negativo-reemplazo-reevaluacion-y-bucles-automaticos (reemplazo y reevaluación del pensamiento negativo)"
           ],
-          "icon": "detective",
+          "icon": "rp_restructuring",
           "drills": [
             {
               "scenario": "Piensas: «Si pido un aumento, me van a decir que no y quedaré fatal».",
@@ -60650,7 +60650,7 @@
             "A. Masuda, S. C. Hayes, C. F. Sackett y M. P. Twohig, «Cognitive defusion and self-relevant negative thoughts: Examining the impact of a ninety year old technique», Behaviour Research and Therapy (2004)",
             "Cerebro hipnosis · wiki/coaching/defusion-cognitiva-act (defusión y acción comprometida, N2; para cuando entiendes la creencia pero sigue pesando)"
           ],
-          "icon": "comet",
+          "icon": "rp_defusion",
           "drills": [
             {
               "scenario": "Ya comprobaste que «no soy suficiente» no es cierto, pero sigue pesando cada mañana.",
@@ -60800,7 +60800,7 @@
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-reprogramar-creencias-y-barreras-mentales (del valor oculto al valor sustituto en siete pasos, sin estados extremos ni ir al recuerdo de origen)",
             "Cerebro hipnosis · wiki/coaching/ruta-de-creencias-limitantes (una creencia por vez, con pruebas y una acción)"
           ],
-          "icon": "repeat",
+          "icon": "rp_belief_swap",
           "drills": [
             {
               "scenario": "Trabajas 70 horas a la semana porque «si no hago más que nadie, me quedo sin nada».",
@@ -60952,7 +60952,7 @@
             "Cerebro hipnosis · wiki/pnl/tecnica-fracaso-a-retroalimentacion (versión para el chat en seis pasos, sin posiciones de los ojos)",
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/cert-08-el-programa-del-fracaso-reencuadrar-el-pasado (reencuadrar el pasado solo con arrepentimientos de carga baja)"
           ],
-          "icon": "l_after_action",
+          "icon": "rp_failure_feedback",
           "drills": [
             {
               "scenario": "Tu negocio pequeño cerró y piensas «soy un fracasado».",
@@ -61102,7 +61102,7 @@
             "Cerebro hipnosis · wiki/pnl/patrones-sleight-of-mouth (los 14 patrones usados como preguntas, declarados y con permiso; nunca como trampa)",
             "Cerebro hipnosis · wiki/pnl/som-11-los-14-patrones-definiciones-ejemplos-y-practica (definiciones y práctica de los 14 patrones)"
           ],
-          "icon": "question",
+          "icon": "rp_belief_questions",
           "drills": [
             {
               "scenario": "Crees que «cobrar caro es egoísta».",
@@ -61254,7 +61254,7 @@
             "Cerebro hipnosis · wiki/pnl/matrixing-modalidades-valores-y-futuro-ahora (deconstrucción en modalidades y submodalidades, N3)",
             "Cerebro hipnosis · wiki/pnl/swish-estados-y-anclaje (submodalidades críticas y estudios pequeños según el propio autor)"
           ],
-          "icon": "sen_hue",
+          "icon": "rp_submodalities",
           "drills": [
             {
               "scenario": "Una imagen de ti fracasando en una reunión te paraliza.",
@@ -61405,7 +61405,7 @@
             "J. Sturt y colaboradores, «Neurolinguistic programming: a systematic review of the effects on health outcomes», British Journal of General Practice (2012)",
             "Cerebro hipnosis · wiki/pnl/swish-estados-y-anclaje (el swish en seis pasos, N3, con estudios pequeños)"
           ],
-          "icon": "bolt",
+          "icon": "rp_swish",
           "drills": [
             {
               "scenario": "Quieres dejar de comprar por impulso cuando ves la notificación de una oferta.",
@@ -61557,7 +61557,7 @@
             "Cerebro hipnosis · wiki/supremacia-mental/m12-anclas-psicologicas-tipos-y-uso (receta del ancla en cinco pasos y tablero de logros; N2-N3)",
             "Cerebro hipnosis · wiki/pnl/swish-estados-y-anclaje (estados y anclaje en la PNL)"
           ],
-          "icon": "target",
+          "icon": "rp_anchors",
           "drills": [
             {
               "scenario": "Quieres un ancla de calma para negociar tu sueldo.",
@@ -61709,7 +61709,7 @@
             "Cerebro hipnosis · wiki/guiones/metodo-completo-de-autohipnosis (reglas para redactar cualquier sugestión: primera persona, presente, positiva y 15 palabras o menos)",
             "Cerebro hipnosis · wiki/supremacia-mental/m16-guion-de-identidad-componentes-y-culpa-deuda-miedo (credibilidad mínima de 5/10 y nunca culpa, deuda ni miedo)"
           ],
-          "icon": "pe_conversational_hypnosis",
+          "icon": "rp_suggestions",
           "drills": [
             {
               "scenario": "Tienes la autoestima baja y repites «soy una persona increíble» cada mañana, pero te sientes peor.",
@@ -61860,7 +61860,7 @@
             "Cerebro hipnosis · wiki/pnl/tecnica-ciclo-cambio-creencias (versión segura: tú dices en qué etapa estás, sin encadenar estados)",
             "Cerebro hipnosis · wiki/pnl/som-08-cambio-natural-de-creencias-ciclo-estados-y-encadenamiento (las seis etapas del ciclo natural)"
           ],
-          "icon": "repeat",
+          "icon": "rp_belief_cycle",
           "drills": [
             {
               "scenario": "Quieres creer «puedo ganar bien sin hacer daño a nadie», pero aún no lo crees.",
@@ -62012,7 +62012,7 @@
             "Cerebro hipnosis · wiki/pnl/intencion-positiva-ecologia-y-como-si (intención positiva y chequeo ecológico)",
             "Cerebro hipnosis · wiki/terapia-clinica/comportamiento-vs-intencion (toda conducta persigue algo positivo)"
           ],
-          "icon": "fr_positive_intention",
+          "icon": "rp_six_step_reframe",
           "drills": [
             {
               "scenario": "Gastas casi todo el sueldo el primer fin de semana después de un mes agotador.",
@@ -62163,7 +62163,7 @@
             "Cerebro hipnosis · wiki/pnl/tecnica-integracion-creencias-conflictivas (trabajo de partes declarado, en presente, sin línea del tiempo ni anclas)",
             "Cerebro hipnosis · wiki/pnl/ccc-10-integracion-en-diez-pasos-resumen-y-ejercicio (integración en diez pasos y ejercicio)"
           ],
-          "icon": "nl_parts_integration",
+          "icon": "rp_parts",
           "drills": [
             {
               "scenario": "«Quiero ganar más, pero no quiero parecer ambicioso».",
@@ -62313,7 +62313,7 @@
             "J. Jiang, «Rejection Proof», Harmony (2015)",
             "Cerebro hipnosis · wiki/coaching/exposicion-gradual (procedimiento en 6 pasos, escalera de rechazo y N1)"
           ],
-          "icon": "ladder",
+          "icon": "rp_exposure",
           "drills": [
             {
               "scenario": "Te da pánico decir tu precio.",
@@ -62463,7 +62463,7 @@
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-la-critica-como-indicador-y-tres-filtros-para-recibirla (filtro de la crítica, con quién compartir metas, N2)",
             "Cerebro hipnosis · wiki/pnl/yo-alineado-asertividad-y-criticas (asertividad y críticas)"
           ],
-          "icon": "cl_influence_defense",
+          "icon": "rp_criticism",
           "drills": [
             {
               "scenario": "Te dicen: «eres un desastre, llegaste tarde a dos entregas».",
@@ -62613,7 +62613,7 @@
             "Cerebro hipnosis · wiki/guiones/regalo-7-worry-box (estructura del guion: construir la caja, externalizar cada preocupación y cerrarla)",
             "Cerebro hipnosis · wiki/guiones/rutina-de-entrega-de-regalos-hipnoticos (cómo dar un regalo hipnótico en menos de 10 minutos)"
           ],
-          "icon": "package",
+          "icon": "rp_worry_box",
           "drills": [
             {
               "scenario": "No puedes dormir pensando en una deuda.",
@@ -62765,7 +62765,7 @@
             "Cerebro hipnosis · wiki/guiones/protocolo-objetivos-y-cambio-spiegel (probarse el cambio como quien se prueba ropa; la intención no requiere tensión)",
             "Cerebro hipnosis · wiki/fundamentos/mitos-y-seguridad-basica-de-la-hipnosis (a quién no aplicar hipnosis sin entrenamiento y cuidado con la regresión)"
           ],
-          "icon": "pillar_hypnotic",
+          "icon": "rp_self_hypnosis",
           "drills": [
             {
               "scenario": "Vas a hacer tu primera sesión de autohipnosis.",
@@ -62916,7 +62916,7 @@
             "G. Oettingen, «Rethinking Positive Thinking», Current (2014)",
             "Cerebro hipnosis · wiki/supremacia-mental/m16-guion-de-identidad-componentes-y-culpa-deuda-miedo (los siete componentes del guion de identidad y por qué no se usan culpa, deuda ni miedo)"
           ],
-          "icon": "scroll",
+          "icon": "rp_identity_script",
           "drills": [
             {
               "scenario": "Escribes tu guion de identidad y la primera frase es «soy millonario».",
@@ -63069,7 +63069,7 @@
             "Cerebro hipnosis · wiki/coaching/exposicion-gradual (exposición gradual, N1)",
             "Cerebro hipnosis · wiki/supremacia-mental/m15-actuar-primero-expectativas-y-hablar-de-uno-mismo (actuar primero como activación conductual)"
           ],
-          "icon": "ladder",
+          "icon": "rp_act_first",
           "drills": [
             {
               "scenario": "Quieres empezar a vender tus servicios pero no te sientes preparado.",
@@ -63221,7 +63221,7 @@
             "Cerebro hipnosis · wiki/pnl/posiciones-perceptuales (posiciones perceptuales, N3, emparentadas con la silla vacía y el autodistanciamiento)",
             "Cerebro hipnosis · wiki/pnl/tecnica-meta-espejo (meta-espejo para conflictos, excluido si hay violencia, acoso o abuso)"
           ],
-          "icon": "pj_peripheral_vision",
+          "icon": "rp_positions",
           "drills": [
             {
               "scenario": "Un cliente no te paga una factura y llevas días enfadado diciendo «siempre me toman el pelo».",
@@ -63373,7 +63373,7 @@
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-se-tu-yo-futuro-identidad-futura-y-contagio-emocional (retrato del yo futuro y contraste mental con plan)",
             "Cerebro hipnosis · wiki/coaching/intenciones-de-implementacion-if-then-woop (si-entonces y WOOP, N1)"
           ],
-          "icon": "telescope",
+          "icon": "rp_future_wealth",
           "drills": [
             {
               "scenario": "Piensas en ti dentro de 20 años casi como si fuera otra persona.",
@@ -63525,7 +63525,7 @@
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-dinero-acuerdo-de-valor-proceso-sin-desesperacion-y-tres-reglas (hora semanal de dinero, meta escalonada, tiempo de recuperación; sin asesoría financiera)",
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-crear-impulso-actuar-sentir-creer-y-ventana-de-dos-semanas (indicadores adelantados)"
           ],
-          "icon": "calendar",
+          "icon": "rp_money_habits",
           "drills": [
             {
               "scenario": "Hiciste un curso de finanzas hace un año y no has cambiado nada.",
@@ -63676,7 +63676,7 @@
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-dinero-acuerdo-de-valor-proceso-sin-desesperacion-y-tres-reglas (el dinero como acuerdo de valor)",
             "Cerebro hipnosis · wiki/arquitectura-de-creencias/llam-riesgo-y-seguridad-invertir-riesgo-y-costo-de-la-inaccion (balance de dos lados, riesgo correcto, límite de pérdida y cartera de apuestas pequeñas; sin quemar las naves)"
           ],
-          "icon": "pe_harvard_batna",
+          "icon": "rp_value_risk",
           "drills": [
             {
               "scenario": "Haces un trabajo excelente pero nunca hablas de tu valor y esperas que te suban el sueldo.",
@@ -63828,7 +63828,7 @@
             "Cerebro hipnosis · wiki/pnl/yo-alineado-asertividad-y-criticas (asertividad y críticas en la PNL)",
             "Cerebro hipnosis · wiki/etica/trabajar-con-abuso-y-abusadores (con abuso, la respuesta es apoyo real y profesional)"
           ],
-          "icon": "pillar_defense",
+          "icon": "rp_boundaries",
           "drills": [
             {
               "scenario": "Tu jefe te pide un proyecto más y ya no das abasto.",
@@ -63979,7 +63979,7 @@
             "Cerebro hipnosis · wiki/supremacia-mental/m10-principio-del-shock-interrumpir-el-piloto-automatico (salir del piloto automático en versión segura, subir un 10-20 %)",
             "Cerebro hipnosis · wiki/supremacia-mental/m11-tonalidad-de-voz-autoridad-y-autocomando (frase-ancla de mando y regla de actuar primero)"
           ],
-          "icon": "bolt",
+          "icon": "rp_autopilot",
           "drills": [
             {
               "scenario": "Llevas meses sin llamar a clientes nuevos.",
@@ -64131,7 +64131,7 @@
             "Cerebro hipnosis · wiki/supremacia-mental/m13-habitos-como-anclas-rutina-de-manana-y-noche (rutina mínima de mañana y noche, visualizar el proceso)",
             "Cerebro hipnosis · wiki/supremacia-mental/m02-ondas-cerebrales-y-ventanas-de-sugestion (bordes del día sin pantallas, por razones prácticas y no por frecuencias mágicas)"
           ],
-          "icon": "calendar",
+          "icon": "rp_rituals",
           "drills": [
             {
               "scenario": "¿Cuánto tarda de media un hábito simple en volverse automático según Lally?",
@@ -64282,7 +64282,7 @@
             "Cerebro hipnosis · wiki/pnl/tecnica-auditoria-de-valores-y-creencias (auditoría «por lo tanto» y «de la misma manera que»)",
             "Cerebro hipnosis · wiki/pnl/som-05-valores-criterios-equivalencias-criteriales-y-jerarquia (valores, criterios y jerarquía)"
           ],
-          "icon": "in_hierarchy_criteria",
+          "icon": "rp_values",
           "drills": [
             {
               "scenario": "Quieres subir tu precio pero nunca lo haces. Valoras mucho «no molestar a nadie».",
@@ -64433,7 +64433,7 @@
             "Cerebro hipnosis · wiki/pnl/ccc-01-niveles-logicos-papel-de-las-creencias-y-las-tres-generalizaciones (niveles lógicos como mapa de preguntas; las tres creencias; autoeficacia)",
             "Cerebro hipnosis · wiki/pnl/apendices-modalidades-niveles-etica-erickson-y-creencias (apéndice sobre niveles lógicos)"
           ],
-          "icon": "nl_belief_structure",
+          "icon": "rp_logical_levels",
           "drills": [
             {
               "scenario": "Has hecho cinco cursos de finanzas y sigues sin ahorrar. Te dices: «la gente como yo nunca tendrá dinero».",
@@ -64582,7 +64582,7 @@
             "R. Dilts, «Strategies of Genius, Vol. 1», Meta Publications (1994)",
             "Cerebro hipnosis · wiki/pnl/aprendizaje-ortografia-y-estrategia-disney (estrategia Disney y sueños activos (N3))"
           ],
-          "icon": "bulb",
+          "icon": "rp_disney",
           "drills": [
             {
               "scenario": "Tienes una idea de negocio y enseguida piensas: «es una tontería, no funcionará».",
@@ -64733,7 +64733,7 @@
             "Cerebro hipnosis · wiki/pnl/tecnica-meta-espejo (solo para desacuerdos comunicativos; no con violencia, acoso o abuso)",
             "Cerebro hipnosis · wiki/pnl/ccc-12-sistema-de-apoyo-y-meta-espejo (sistema de apoyo y meta-espejo)"
           ],
-          "icon": "nl_perceptual_positions",
+          "icon": "rp_meta_mirror",
           "drills": [
             {
               "scenario": "Tu socio siempre decide los precios sin consultarte y tú te callas.",
@@ -64884,7 +64884,7 @@
             "Cerebro hipnosis · wiki/guiones/regalo-3-the-sage (estructura del guion: disociar, ver al avatar disfrutar, asociarse y confirmar)",
             "Cerebro hipnosis · wiki/guiones/salon-de-los-maestros-dominio-de-habilidades (dejar que el avatar disociado haga el trabajo, salón de habilidades)"
           ],
-          "icon": "cap",
+          "icon": "rp_sage",
           "drills": [
             {
               "scenario": "Odias revisar tus cuentas.",
@@ -65034,7 +65034,7 @@
             "Cerebro hipnosis · wiki/terapia-clinica/santuario-hipnotico (santuario inventado, vaguedad artful, preguntas orientadoras)",
             "Cerebro hipnosis · wiki/guiones/regalo-4-the-sanctuary (regalo hipnótico del santuario)"
           ],
-          "icon": "home",
+          "icon": "rp_sanctuary",
           "drills": [
             {
               "scenario": "A tu amiga le agobia el mar.",
@@ -65184,7 +65184,7 @@
             "Cerebro hipnosis · wiki/coaching/revision-semanal (revisión semanal de 15 minutos: acciones, medidas 0-10, un hecho real, ajuste y acción nueva)",
             "Cerebro hipnosis · wiki/coaching/ruta-de-creencias-limitantes (orden de trabajo de menor a mayor riesgo y de mayor a menor evidencia)"
           ],
-          "icon": "map",
+          "icon": "rp_program",
           "drills": [
             {
               "scenario": "Quieres terminar el programa de 6 semanas en 5 días para ir más rápido.",
@@ -65337,7 +65337,7 @@
             "Cerebro hipnosis · wiki/alter-ego-effect/ae-01-principios-yo-atrapado-yo-heroico-y-por-que-funciona (principios, Clark Kent y Superman, y uso como experimento acotado)",
             "Cerebro hipnosis · wiki/alter-ego-effect/lib-02-capitulo-3-el-poder-del-efecto-alter-ego (efecto Batman y distancia con uno mismo)"
           ],
-          "icon": "crown",
+          "icon": "rp_ae_intro",
           "drills": [
             {
               "scenario": "Un amigo dice que su alter ego le va a dar dotes de cirujano.",
@@ -65488,7 +65488,7 @@
             "Cerebro hipnosis · wiki/alter-ego-effect/ae-04-campo-de-juego-claridad-meta-final-y-momentos-de-impacto (un terreno, resultado observable, momentos de impacto como si-entonces)",
             "Cerebro hipnosis · wiki/alter-ego-effect/lib-04-capitulo-5-como-encontrar-tus-momentos-de-impacto (cómo localizar los momentos de impacto)"
           ],
-          "icon": "flag",
+          "icon": "rp_ae_field",
           "drills": [
             {
               "scenario": "Ana dice: «Mi terreno es ser feliz».",
@@ -65639,7 +65639,7 @@
             "Cerebro hipnosis · wiki/alter-ego-effect/ae-05-el-enemigo-nombrarlo-y-las-historias (fuerzas comunes y ocultas, nombre neutro, historias «soy X así que no puedo Y»)",
             "Cerebro hipnosis · wiki/coaching/ruta-de-creencias-limitantes (examinar si es un hecho o una generalización y buscar contraejemplos)"
           ],
-          "icon": "pillar_defense",
+          "icon": "rp_ae_enemy",
           "drills": [
             {
               "scenario": "Tu voz interior dice: «Aún no estás listo para pedir ese aumento».",
@@ -65790,7 +65790,7 @@
             "Cerebro hipnosis · wiki/alter-ego-effect/ae-06-mundo-extraordinario-mision-y-el-porque (qué no quiero → qué quiero, misión como frase de acercamiento, motivos sostenibles)",
             "Cerebro hipnosis · wiki/alter-ego-effect/lib-06-capitulos-8-y-9-el-poder-de-tu-historia-y-tu-mundo-extraordinario (fuera-dentro y dentro-fuera)"
           ],
-          "icon": "compass",
+          "icon": "rp_ae_world",
           "drills": [
             {
               "scenario": "No sabes qué quieres en tu terreno.",
@@ -65941,7 +65941,7 @@
             "Cerebro hipnosis · wiki/alter-ego-effect/ae-07-superpoderes-y-nombre-del-alter-ego (superpoderes como conductas de 2 minutos, modelos con conexión emocional y prueba del nombre)",
             "Cerebro hipnosis · wiki/alter-ego-effect/lib-07-capitulos-10-y-11-mision-superpoderes-y-nombre (misión, superpoderes y nombre)"
           ],
-          "icon": "bolt",
+          "icon": "rp_ae_powers",
           "drills": [
             {
               "scenario": "Te frena ser indeciso en las reuniones.",
@@ -66093,7 +66093,7 @@
             "Cerebro hipnosis · wiki/alter-ego-effect/ae-08-historia-de-origen-totem-y-activacion (un solo disparador, historia breve y creíble, tótem privado y opcional)",
             "Cerebro hipnosis · wiki/alter-ego-effect/lib-08-capitulos-12-y-13-dar-vida-al-alter-ego-e-historia-del-origen (dar vida al alter ego e historia de origen)"
           ],
-          "icon": "levelup",
+          "icon": "rp_ae_origin",
           "drills": [
             {
               "scenario": "¿Qué requisito tiene la historia de origen?",
@@ -66244,7 +66244,7 @@
             "Cerebro hipnosis · wiki/alter-ego-effect/ae-09-punetazo-al-suelo-aliados-y-seis-mentalidades (patada al bordillo sin insultos, proclamación como lista de hechos)",
             "Cerebro hipnosis · wiki/alter-ego-effect/lib-09-capitulos-14-y-15-totem-y-punetazo-al-suelo (tótem y respuesta a la voz crítica)"
           ],
-          "icon": "repeat",
+          "icon": "rp_ae_responses",
           "drills": [
             {
               "scenario": "Fallas en la llamada y empiezas a reprocharte, y luego fallas en la siguiente.",
@@ -66396,7 +66396,7 @@
             "Cerebro hipnosis · wiki/alter-ego-effect/ae-09-punetazo-al-suelo-aliados-y-seis-mentalidades (aliado con acción con fecha, seis mentalidades como preguntas de revisión)",
             "Cerebro hipnosis · wiki/alter-ego-effect/ae-10-lienzo-del-metodo-y-sintesis-final (lienzo completo del método y versión segura del cerebro)"
           ],
-          "icon": "medal",
+          "icon": "rp_ae_field_test",
           "drills": [
             {
               "scenario": "Has completado tu lienzo del alter ego con todo detalle.",
