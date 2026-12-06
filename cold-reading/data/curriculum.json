@@ -66519,7 +66519,7 @@
       "id": "voice",
       "name": "Pilar XVIII: Voz persuasiva: tono, ritmo, volumen y velocidad",
       "description": "Entrena tu voz como instrumento de persuasión e influencia: tono y melodía, volumen y proyección, velocidad, ritmo sobre un pulso, pausas, énfasis y finales. Las voces de calma, lúdica, firme e hipnótica, y en qué escenario usar cada una. Cada técnica trae frases con su partitura (dónde subir o bajar el volumen, el tono, la velocidad y las pausas), el Laboratorio de voz analiza tu micrófono para decirte qué corregir, y «Tonos y caras» enseña 22 tonalidades: qué emoción tiende a despertar cada una, cómo suena y qué gestos faciales la acompañan, con avatares, espejo y juegos.",
-      "icon": "sound",
+      "icon": "pillar_voice",
       "color": "#ff7a59",
       "modules": [
         {

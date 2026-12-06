@@ -44,7 +44,28 @@ const VZ_FACES = {
   monotona: { lid: 0.55, eo: 0.9, ml: -0.05, mr: -0.05, mw: 0.9 }
 };
 
+/* Avatares generados como imagen (hojas AH–AK, recortadas en icons/ui/face_<id>.webp y face_b_<id>.webp).
+   Si hay imagen para esa expresión, se usa la imagen; si no, el dibujo SVG de reserva. */
+const VZ_FACE_IMG = { a: new Set(), b: new Set() };
+function vzFaceImgSet(av, ids) { ids.forEach(id => VZ_FACE_IMG[av].add(id)); }
+vzFaceImgSet("a", ["neutral", "calida", "ludica", "curiosa", "confidencial", "asombro", "entusiasta", "inspiradora", "suspense", "calma", "compasiva", "disculpa",
+  "hipnotica", "firme", "mando", "seria", "analitica", "sarcastica", "condescendiente", "agresiva", "queja", "insegura", "monotona"]);
+vzFaceImgSet("b", [...VZ_FACE_IMG.a]);
+function vzAvatarKey(opt = {}) {
+  const want = opt.avatar || (typeof state !== "undefined" && state.progress?.voice?.avatar) || "a";
+  return want === "b" && VZ_FACE_IMG.b.size ? "b" : "a";
+}
 function vzFaceSvg(spec, opt = {}) {
+  if (typeof spec === "string") {
+    const av = vzAvatarKey(opt);
+    if (VZ_FACE_IMG[av].has(spec)) {
+      const size = opt.size || 96;
+      return `<img class="vz-face vz-face-img ${opt.cls || ""}" src="icons/ui/face_${av === "b" ? "b_" : ""}${spec}.webp" width="${size}" height="${size}" alt="${esc(opt.label || "Avatar")}" loading="lazy" draggable="false">`;
+    }
+  }
+  return vzFaceSvgDraw(spec, opt);
+}
+function vzFaceSvgDraw(spec, opt = {}) {
   const f = { ...VZ_FACE_BASE, ...(typeof spec === "string" ? (VZ_FACES[spec] || {}) : (spec || {})) };
   const A = VZ_AVATARS[opt.avatar || (typeof state !== "undefined" && state.progress?.voice?.avatar) || "a"] || VZ_AVATARS.a;
   const id = `vzf${++VZF_N}`;
@@ -573,7 +594,7 @@ function vzPaintTones() {
         <div>
           <h3>${ico("ng_tonality_change")} Tonos y caras: qué emoción despierta tu voz</h3>
           <p class="muted small">Cada tono combina tono, melodía, volumen, velocidad, finales y pausas, y va con una cara. Aquí ves qué emoción tiende a despertar cada uno en quien escucha, cuándo usarlo, los gestos faciales que lo acompañan y cómo entrenarlo con el micrófono, el espejo y juegos.</p>
-          <div class="ai-quick"><span class="muted small">Avatar:</span>${Object.entries(VZ_AVATARS).map(([k, a]) => `<button class="chip ${k === av ? "selected" : ""}" data-vzav="${k}">${esc(a.name)}</button>`).join("")}</div>
+          ${VZ_FACE_IMG.b.size && VZ_FACE_IMG.a.size ? `<div class="ai-quick"><span class="muted small">Avatar:</span>${Object.entries(VZ_AVATARS).map(([k, a]) => `<button class="chip ${k === av ? "selected" : ""}" data-vzav="${k}">${esc(a.name)}</button>`).join("")}</div>` : ""}
         </div>
       </div>
       <div class="ai-quick vz-subtabs">${sub.map(([id, ic, label]) => `<button class="chip ${id === view ? "selected" : ""}" data-vzsub="${id}">${ico(ic)} ${esc(label)}</button>`).join("")}</div>
