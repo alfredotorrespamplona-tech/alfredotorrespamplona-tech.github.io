@@ -34,6 +34,7 @@ const MASTERY_LABELS = {
 
 function ico(name, cls = "") {
   const n = String(name || "sparkles").replace(/[^a-z0-9_]/gi, "") || "sparkles";
+  if (n.startsWith("face_") && typeof vzFaceSvg === "function") return `<span class="ico ico-face${cls ? " " + cls : ""}" aria-hidden="true">${vzFaceSvg(n.slice(5), { size: 64, bg: false })}</span>`;
   return `<img class="ico${cls ? " " + cls : ""}" src="icons/ui/${n}.webp" alt="" aria-hidden="true" draggable="false">`;
 }
 
@@ -720,6 +721,7 @@ const ACHIEVEMENTS = [
   { id: "rp_program", icon: "medal", name: "Seis semanas", desc: "Completa los 42 días del programa de reprogramación", test: p => Object.values(p.reprog?.program?.done || {}).filter(Boolean).length >= 42 },
   { id: "vz_first", icon: "se_hearing", name: "Me escucho", desc: "Analiza tu voz por primera vez", test: p => (p.voice?.sessions || []).length >= 1 },
   { id: "vz_scores", icon: "sound", name: "Partitura viva", desc: "Practica 20 partituras de voz distintas", test: p => Object.keys(p.voice?.scores || {}).length >= 20 },
+  { id: "vz_faces", icon: "ng_tonality_change", name: "Mil caras", desc: "Practica 12 tonos de voz distintos con su cara", test: p => Object.keys(p.voice?.tones?.practiced || {}).length >= 12 },
   { id: "vz_28", icon: "medal", name: "Voz nueva", desc: "Completa los 28 días del reto de voz", test: p => Object.values(p.voice?.plan?.done || {}).filter(Boolean).length >= 28 }
 ];
 const ACHIEVEMENT_XP = 50;
@@ -1546,9 +1548,11 @@ function stageHook(body, mod, pillar, ws) {
         </div>
       </div>
     </div>
+    ${typeof vzModuleTonesHtml === "function" ? vzModuleTonesHtml(mod) : ""}
     ${typeof vzModuleScoresHtml === "function" ? vzModuleScoresHtml(mod) : ""}
   `;
   if (typeof vzBindScores === "function" && mod.scores?.length) vzBindScores(body);
+  if (typeof vzBindModuleTones === "function") vzBindModuleTones(body);
   document.getElementById("cta-drill").onclick = () => setStage(mod, "drill", ws);
   document.getElementById("cta-cards").onclick = () => setStage(mod, "cards", ws);
   document.getElementById("cta-mission").onclick = () => setStage(mod, "mission", ws);
@@ -1569,6 +1573,7 @@ function stageHook(body, mod, pillar, ws) {
   const vzBtn = document.getElementById("cta-voice");
   if (vzBtn) vzBtn.onclick = () => {
     sfx("click");
+    if (mod.tones?.length) { go("voice", { vzTab: "tones", vzToneView: mod.toneView || "detail", vzToneSel: mod.tones[0], vzMirrorTone: mod.tones[0] }); return; }
     const tab = mod.id === "vz_scenarios" ? "scen" : mod.id === "vz_28_days" ? "plan" : /^vz_(baseline|read_voice)$/.test(mod.id) ? "analyzer" : /^vz_(rhythm_pulse|speed)$/.test(mod.id) ? "rhythm" : mod.scores?.length ? "scores" : "field";
     go("voice", { vzTab: tab, vzScoreMod: tab === "scores" ? mod.id : null });
   };

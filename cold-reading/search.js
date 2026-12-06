@@ -10,7 +10,7 @@ const SRCH_VIEWS = [
   { view: "memory", icon: "sh_mind_palace", name: "Gimnasio de memoria", kw: "memoria palacio mental recordar kim caras numeros nombres" },
   { view: "senses", icon: "pillar_senses", name: "Gimnasio de los sentidos", kw: "sentidos vista oido olfato gusto tacto colores sonidos" },
   { view: "reprog", icon: "pillar_reprog", name: "Laboratorio de reprogramación", kw: "reprogramacion reprogramar mente mentalidad victima esclavo abundancia riqueza dinero creencias alter ego test agente hipnosis autohipnosis pnl sugestiones submodalidades programa" },
-  { view: "voice", icon: "sound", name: "Laboratorio de voz", kw: "voz tono tonalidad ritmo volumen velocidad pausas entonacion oratoria hablar en publico microfono analizador partitura metronomo persuasion locutor muletillas presentacion" },
+  { view: "voice", icon: "sound", name: "Laboratorio de voz", kw: "voz tono tonalidad ritmo volumen velocidad pausas entonacion oratoria hablar en publico microfono analizador partitura metronomo persuasion locutor muletillas presentacion emociones emocion caras cara expresiones faciales gestos avatar sonrisa calido firme entusiasta espejo" },
   { view: "imagery", icon: "pillar_imagery", name: "Gimnasio de imaginación", kw: "imaginacion imaginar visualizacion visualizar creativa dragon escenas sesiones guiadas viveza afantasia" },
   { view: "simulator", icon: "detective", name: "Casos", kw: "casos crimen pistas simulador detective reales practica" },
   { view: "verbal", icon: "speech", name: "Laboratorio verbal", kw: "frases trampa palabras declaraciones lenguaje verbal mentira" },

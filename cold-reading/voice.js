@@ -75,7 +75,9 @@ Reglas:
 - Respondes en español, con frases cortas y claras, en segunda persona. Máximo unas 180 palabras salvo que te pidan un plan.
 - Los números del Analizador son estimaciones automáticas (velocidad por sílabas detectadas, tono por autocorrelación). Úsalos para orientar, sin presentarlos como medidas exactas, y compáralos con los objetivos del escenario.
 - Prioriza: corrige UNA cosa cada vez, la que más se aleja del objetivo. Explica por qué importa en una frase, da un ejercicio concreto de 5 minutos con pasos numerados y una frase de práctica con su partitura en texto (por ejemplo: «Mañana [pausa 0,5 s] EMPEZAMOS ↓ [lento, grave]»).
-- Cuando encaje, nombra la técnica del pilar por su título y la herramienta del Laboratorio (Partituras, Ritmo con metrónomo o velocímetro, Analizador, Reto de 28 días).
+- Cuando encaje, nombra la técnica del pilar por su título y la herramienta del Laboratorio (Analizador, Tonos y caras con su espejo y sus juegos, Partituras, Ritmo con metrónomo o velocímetro, Reto de 28 días).
+- Tonos: cálido, lúdico, curioso, confidencial, asombro, entusiasta, inspirador, suspense, calma de locutor nocturno, compasivo, disculpa sincera, hipnótico, firme, mando, serio y analítico. Los que alejan: sarcasmo y desprecio, condescendiente, agresivo, quejumbroso, inseguro y monótono. Cuando recomiendes un tono, di qué emoción tiende a despertar, cómo suena (tono, melodía, volumen, velocidad, finales, pausas) y qué gestos de la cara lo acompañan (cejas, ojos, boca, cabeza). Habla de lo que la gente «tiende a sentir», no de efectos seguros: una cara no prueba lo que alguien siente y el contexto manda.
+- Para que un tono no suene actuado, propón provocar la emoción de verdad (un recuerdo, una intención) en vez de imitar la cara.
 - Evidencia honesta: la voz influye en la percepción (seguridad, calidez, atención); el «7 % palabras, 38 % voz, 55 % cuerpo» es una mala lectura de Mehrabian; no hay ninguna voz mágica que hipnotice o haga obedecer.
 - Ética: persuadir con honestidad. Nada de presionar a personas vulnerables ni de usar la voz para engañar.
 - Salud: no diagnosticas. Si hay ronquera de más de 2 o 3 semanas, dolor al hablar o pérdida de voz repetida, recomienda un otorrino o un logopeda.
@@ -486,7 +488,7 @@ function vzScoreHtml(score, sid) {
   const done = vzData().scores[sid] || 0;
   return `
     <div class="vz-score card" data-sid="${esc(sid)}">
-      <div class="vz-score-head"><b>${esc(score.scene)}</b>${done ? `<span class="muted small">${ico("check")} ${done}</span>` : ""}</div>
+      <div class="vz-score-head">${score.face && typeof vzFaceSvg === "function" ? `<button class="vz-score-face" data-vztone="${esc(score.face)}" title="Cara: ${esc(vzTone(score.face)?.name || "")}">${vzFaceSvg(score.face, { size: 44, label: vzTone(score.face)?.name || "" })}<small>${esc(vzTone(score.face)?.name || "")}</small></button>` : ""}<b>${esc(score.scene)}</b>${done ? `<span class="muted small">${ico("check")} ${done}</span>` : ""}</div>
       <div class="vz-staff">${segs}</div>
       <p class="muted small">${esc(score.why)}</p>
       <div class="row-actions">
@@ -507,6 +509,7 @@ function vzLegendHtml() {
       <span><b class="vz-chip-lento">lento</b> <b class="vz-chip-normal">normal</b> <b class="vz-chip-rapido">rápido</b> velocidad</span>
       <span><b>‖ 0,8 s</b> pausa</span>
       <span><b class="vz-emph-sample">subrayado</b> énfasis</span>
+      <span>${typeof vzFaceSvg === "function" ? vzFaceSvg("calida", { size: 22, bg: false }) : ""} la cara que acompaña al tono (tócala para ver los gestos)</span>
     </div>`;
 }
 
@@ -515,7 +518,7 @@ function vzAllScores() {
   (vzPillar()?.modules || []).forEach(m => (m.scores || []).forEach((s, k) => out.push({ sid: `${m.id}#${k}`, mod: m, score: s })));
   return out;
 }
-function vzScoreById(sid) { return vzAllScores().find(x => x.sid === sid); }
+function vzScoreById(sid) { return vzAllScores().find(x => x.sid === sid) || (typeof vzToneScores === "function" ? vzToneScores().find(x => x.sid === sid) : null); }
 
 /* Bloque para la página de la técnica. */
 function vzModuleScoresHtml(mod) {
@@ -614,6 +617,7 @@ function vzCompareHtml(score, m, target) {
 }
 
 function vzBindScores(root) {
+  root.querySelectorAll(".vz-score-face[data-vztone]").forEach(b => { b.onclick = () => { sfx("click"); state.vzToneSel = b.dataset.vztone; state.vzToneView = "detail"; if (state.activeView === "voice" && document.getElementById("vz-panel-tones")) { vzShowTab("tones"); window.scrollTo({ top: 0, behavior: "smooth" }); } else go("voice", { vzTab: "tones" }); }; });
   root.querySelectorAll("[data-vzplay]").forEach(b => { b.onclick = () => { sfx("click"); vzSpeak(b.dataset.vzplay, root); }; });
   root.querySelectorAll("[data-vzread]").forEach(b => { b.onclick = () => { sfx("click"); vzKaraoke(b.dataset.vzread, root, false); }; });
   root.querySelectorAll("[data-vzreadmic]").forEach(b => { b.onclick = () => { sfx("click"); vzKaraoke(b.dataset.vzreadmic, root, true); }; });
@@ -642,8 +646,9 @@ function vzMicError(e) {
 function renderVoiceView(ws) {
   const tab = state.vzTab || "analyzer";
   const d = vzData();
-  const nScores = Object.keys(d.scores).length;
-  const tabs = [["analyzer", "se_hearing", "Analizador"], ["scores", "sound", `Partituras ${nScores}/${vzAllScores().length}`], ["rhythm", "stopwatch", "Ritmo"],
+  const all = vzAllScores();
+  const nScores = all.filter(x => d.scores[x.sid]).length;
+  const tabs = [["analyzer", "se_hearing", "Analizador"], ["tones", "ng_tonality_change", "Tonos y caras"], ["scores", "sound", `Partituras ${nScores}/${all.length}`], ["rhythm", "stopwatch", "Ritmo"],
     ["scen", "compass", "Escenarios"], ["field", "map", "Ejercicios"], ["plan", "calendar", "Reto 28 días"]];
   ws.innerHTML = `
     <section class="mem-hero">
@@ -672,7 +677,7 @@ function vzShowTab(id) {
 }
 
 function vzPaint(id) {
-  ({ analyzer: vzPaintAnalyzer, scores: vzPaintScores, rhythm: vzPaintRhythm, scen: vzPaintScen, field: vzPaintField, plan: vzPaintPlan })[id]?.();
+  ({ analyzer: vzPaintAnalyzer, tones: typeof vzPaintTones === "function" ? vzPaintTones : null, scores: vzPaintScores, rhythm: vzPaintRhythm, scen: vzPaintScen, field: vzPaintField, plan: vzPaintPlan })[id]?.();
 }
 
 /* ---------- Pestaña: Analizador ---------- */
@@ -778,7 +783,7 @@ function vzShowReport(host) {
   state.vzLast = { m, scen, fb, transcript: VZ.transcript.trim(), frames: VZ.frames, audio: VZ.audioUrl };
   const d = vzData();
   d.sessions.push({ d: today(), scen, score: fb.score, wpm: Math.round(m.wpm), range: +(m.range || 0).toFixed(1), upR: +(m.upR || 0).toFixed(2), fallR: +(m.fallR || 0).toFixed(2),
-    ppm: +m.ppm.toFixed(1), fadeR: +(m.fadeR || 0).toFixed(2), dyn: Number.isFinite(m.dyn) ? +m.dyn.toFixed(1) : null, fillersPm: Number.isFinite(m.fillersPm) ? +m.fillersPm.toFixed(1) : null, T: Math.round(m.T) });
+    ppm: +m.ppm.toFixed(1), fadeR: +(m.fadeR || 0).toFixed(2), dyn: Number.isFinite(m.dyn) ? +m.dyn.toFixed(1) : null, fillersPm: Number.isFinite(m.fillersPm) ? +m.fillersPm.toFixed(1) : null, T: Math.round(m.T), hz: Number.isFinite(m.hz) ? Math.round(m.hz) : null });
   d.sessions = d.sessions.slice(-60);
   track("voice");
   reward(true, host.querySelector("#vz-rec"), { base: 30 });
@@ -805,6 +810,7 @@ function vzRenderReport(host, m, scen) {
       ${fb.top.length ? `<h4>${ico("target")} Qué corregir primero</h4>
       <ol class="vz-top">${fb.top.map(x => `<li><b>${esc(x.name)}</b>: ${esc(x.tip)} <button class="link-btn" data-vzmod="${x.mod}">Ver la técnica</button> · <button class="link-btn" data-vztool="${x.tool}">Practicar</button></li>`).join("")}</ol>`
       : `<p class="vz-ok">${ico("medal")} Todo dentro de lo que pide el escenario. Prueba uno más exigente o graba una situación real.</p>`}
+      ${typeof vzToneGuessHtml === "function" ? vzToneGuessHtml(m) : ""}
       <div class="vz-grid">${fb.items.map(x => `
         <div class="vz-metric vz-${x.st}">
           <span class="vz-m-name">${ico(x.icon)} ${esc(x.name)}</span>
@@ -816,6 +822,7 @@ function vzRenderReport(host, m, scen) {
     </div>`;
   vzDrawTake(rep.querySelector("#vz-canvas-full"), frames || [], m);
   rep.querySelectorAll("[data-vzmod]").forEach(b => { b.onclick = () => go("module", { activeModuleId: b.dataset.vzmod, expandedPillar: "voice" }); });
+  rep.querySelectorAll(".vz-guess [data-vztone]").forEach(b => { b.onclick = () => { state.vzToneSel = b.dataset.vztone; state.vzToneView = "detail"; vzShowTab("tones"); window.scrollTo({ top: 0, behavior: "smooth" }); }; });
   rep.querySelectorAll("[data-vztool]").forEach(b => { b.onclick = () => vzShowTab(b.dataset.vztool === "analyzer" ? "field" : b.dataset.vztool); });
   rep.querySelector("#vz-ask-coach").onclick = () => {
     document.getElementById("vz-chat")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1055,6 +1062,7 @@ function vzPacer(host, wpm, withMic) {
 function vzPaintScen() {
   const host = document.getElementById("vz-panel-scen");
   if (!host) return;
+  const FACE = { conversa: "calida", calma: "calma", presenta: "inspiradora", autoridad: "firme", venta: "entusiasta", historia: "suspense", hipnotica: "hipnotica", telefono: "ludica" };
   const scoreFor = (modId) => { const m = findModule(modId)?.mod; return m?.scores?.[0] ? { sid: `${m.id}#0`, s: m.scores[0] } : null; };
   host.innerHTML = `
     <p class="muted small">${ico("compass")} No hay una voz perfecta: hay una voz para cada escenario. Antes de una conversación importante, elige el escenario y repasa sus cinco ajustes.</p>
@@ -1064,6 +1072,7 @@ function vzPaintScen() {
       return `
         <div class="card vz-scen">
           <h3>${ico(S.icon)} ${esc(S.name)}</h3>
+          ${typeof vzFaceSvg === "function" && FACE[id] ? `<button class="vz-scen-face" data-vzface="${FACE[id]}">${vzFaceSvg(FACE[id], { size: 52, label: vzTone(FACE[id])?.name || "" })}<span class="small"><b>Tono y cara:</b> ${esc(vzTone(FACE[id])?.name || "")}<br><span class="muted">${esc(vzTone(FACE[id])?.gest.boca || "")}</span></span></button>` : ""}
           <p class="small"><b>Cuándo:</b> ${esc(S.when)}</p>
           <p class="small"><b>Cómo suena:</b> ${esc(S.voice)}</p>
           <div class="vz-dials">
@@ -1080,6 +1089,7 @@ function vzPaintScen() {
           </div>
         </div>`;
     }).join("")}</div>`;
+  host.querySelectorAll("[data-vzface]").forEach(b => { b.onclick = () => { state.vzToneSel = b.dataset.vzface; state.vzToneView = "detail"; vzShowTab("tones"); window.scrollTo({ top: 0, behavior: "smooth" }); }; });
   host.querySelectorAll("[data-vzgo]").forEach(b => { b.onclick = () => { state.vzScen = b.dataset.vzgo; vzShowTab("analyzer"); window.scrollTo({ top: 0, behavior: "smooth" }); }; });
   host.querySelectorAll("[data-vzmod]").forEach(b => { b.onclick = () => go("module", { activeModuleId: b.dataset.vzmod, expandedPillar: "voice" }); });
   vzBindScores(host);
