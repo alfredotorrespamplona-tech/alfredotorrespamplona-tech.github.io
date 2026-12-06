@@ -66556,7 +66556,7 @@
             "Cerebro hipnosis · wiki/supremacia-mental/m11-tonalidad-de-voz-autoridad-y-autocomando (evaluación del mito de Mehrabian)",
             "A. Mehrabian, «Silent Messages» (1971): los porcentajes se refieren solo a mensajes ambiguos de sentimientos"
           ],
-          "icon": "sound",
+          "icon": "vz_what_is",
           "scores": [
             {
               "scene": "Ejemplo de las cinco palancas",
@@ -66757,7 +66757,7 @@
             "Cerebro hipnosis · wiki/pnl/comunicacion-del-guia-enfasis-gestos-y-somatica (grábate primero hablando normal y luego con cada versión)",
             "Cerebro · sop-poumpouras-lectura-de-personas (cambiar un hábito de voz a la vez durante unas cuatro semanas)"
           ],
-          "icon": "chart",
+          "icon": "vz_baseline",
           "scores": [
             {
               "scene": "Frase de prueba para medir tus finales",
@@ -66933,7 +66933,7 @@
             "Cerebro · sop-control-emocional-bajo-presion (controla la exhalación: más larga que la inhalación)",
             "Cerebro hipnosis · wiki/supremacia-mental/m11-tonalidad-de-voz-autoridad-y-autocomando (la voz y el estado fisiológico; no dañar la voz)"
           ],
-          "icon": "cl_calm_pressure",
+          "icon": "vz_breath",
           "scores": [
             {
               "scene": "Frase larga con una sola toma de aire",
@@ -67118,7 +67118,7 @@
             "Cerebro · sop-poumpouras-lectura-de-personas (hablar muy bajo transmite inseguridad)",
             "Cerebro · sop-control-de-la-conversacion (tono calmado, bajo, sin prisa en momentos tensos)"
           ],
-          "icon": "sound",
+          "icon": "vz_volume",
           "scores": [
             {
               "scene": "Contraste de volumen",
@@ -67320,7 +67320,7 @@
             "Cerebro · sop-negociacion-estilo-fbi (ralentiza deliberadamente el ritmo)",
             "Cerebro hipnosis · wiki/lenguaje-hipnotico/tonalidad-hipnotica (acelera lo motivador, afloja lo calmo)"
           ],
-          "icon": "stopwatch",
+          "icon": "vz_speed",
           "scores": [
             {
               "scene": "Frena en la frase clave",
@@ -67505,7 +67505,7 @@
             "Cerebro hipnosis · wiki/lenguaje-hipnotico/tonalidad-hipnotica (ser expresivo, no monótono; el trance del aburrimiento)",
             "Cerebro · sop-poumpouras-lectura-de-personas (trabaja tu paralingüística: tono)"
           ],
-          "icon": "sen_pitch",
+          "icon": "vz_pitch",
           "scores": [
             {
               "scene": "Melodía que sube en la sorpresa y baja en el cierre",
@@ -67689,7 +67689,7 @@
           "sources": [
             "Cerebro · sop-poumpouras-lectura-de-personas (elimina muletillas; no temas al silencio)"
           ],
-          "icon": "mute",
+          "icon": "vz_fillers",
           "scores": [
             {
               "scene": "Pausa en vez de muletilla",
@@ -67874,7 +67874,7 @@
             "Cerebro hipnosis · wiki/pnl/patrones-ericksonianos-conversacionales (entonación: pregunta sube, afirmación igual, orden baja)",
             "Cerebro · sop-poumpouras-lectura-de-personas (evita que tus afirmaciones suban al final)"
           ],
-          "icon": "question",
+          "icon": "vz_intonation",
           "scores": [
             {
               "scene": "Afirmación con final que baja",
@@ -68083,7 +68083,7 @@
             "Cerebro hipnosis · wiki/lenguaje-hipnotico/tonalidad-hipnotica (el silencio también es una herramienta; el juez que escribe)",
             "Cerebro · sop-control-de-la-conversacion (el silencio produce revelaciones espontáneas)"
           ],
-          "icon": "ng_power_pause",
+          "icon": "vz_pause",
           "scores": [
             {
               "scene": "Pausa de expectativa y de impacto",
@@ -68284,7 +68284,7 @@
             "Cerebro hipnosis · wiki/pnl/comunicacion-del-guia-enfasis-gestos-y-somatica (dieta de puntuación, buscador de verbos y el bilateral)",
             "Cerebro hipnosis · wiki/pnl/patrones-ericksonianos-conversacionales (marcado analógico con inflexión, tempo o volumen)"
           ],
-          "icon": "target",
+          "icon": "vz_emphasis",
           "scores": [
             {
               "scene": "Dieta de puntuación: dos palabras marcadas",
@@ -68495,7 +68495,7 @@
             "Cerebro hipnosis · wiki/pnl/aprendizaje-rapido-idiomas-ritmo-y-cadena (los ritmos con alternancia fuerte-débil captan atención)",
             "Cerebro hipnosis · wiki/supremacia-mental/m21-musica-letras-ritmo-y-regulacion-del-estado (ritmo y estado; evaluación de «la letra entra sin filtro»)"
           ],
-          "icon": "repeat",
+          "icon": "vz_rhythm_pulse",
           "scores": [
             {
               "scene": "Tres partes con el acento al final",
@@ -68680,7 +68680,7 @@
             "Cerebro hipnosis · wiki/lenguaje-hipnotico/tonalidad-hipnotica (expresividad tonal frente a la voz plana)",
             "Cerebro hipnosis · wiki/pnl/comunicacion-del-guia-enfasis-gestos-y-somatica (más contraste, más interés)"
           ],
-          "icon": "sparkles",
+          "icon": "vz_contrast",
           "scores": [
             {
               "scene": "Confidencial frente a entusiasmo",
@@ -68865,7 +68865,7 @@
             "Cerebro hipnosis · wiki/lenguaje-hipnotico/tonalidad-hipnotica (hacer que el tono coincida con lo que se dice)",
             "Cerebro · sop-negociacion-estilo-fbi (voz calmada para sostener conversaciones difíciles)"
           ],
-          "icon": "nl_resource_state_congruence",
+          "icon": "vz_match_content",
           "scores": [
             {
               "scene": "Del problema a la solución",
@@ -69050,7 +69050,7 @@
             "Cerebro hipnosis · wiki/pnl/comunicacion-del-guia-enfasis-gestos-y-somatica (comprimir el mensaje para que se aferren a tus palabras)",
             "Cerebro · sop-poumpouras-lectura-de-personas (no diluyas el mensaje repitiéndote)"
           ],
-          "icon": "package",
+          "icon": "vz_chunking",
           "scores": [
             {
               "scene": "Tres ideas, tres frases",
@@ -69234,7 +69234,7 @@
           "sources": [
             "Cerebro hipnosis · wiki/pnl/comunicacion-del-guia-enfasis-gestos-y-somatica (enfatizar las palabras equivocadas suena a predicador con ritmo cantado)"
           ],
-          "icon": "sound",
+          "icon": "vz_singsong",
           "scores": [
             {
               "scene": "Melodía que nace del sentido",
@@ -69419,7 +69419,7 @@
             "Cerebro · sop-poumpouras-lectura-de-personas (habla con suficiente volumen; afirmaciones sin final de pregunta)",
             "Cerebro hipnosis · wiki/pnl/patrones-ericksonianos-conversacionales (la afirmación y la orden con final que baja)"
           ],
-          "icon": "flag",
+          "icon": "vz_ending",
           "scores": [
             {
               "scene": "Final que baja con volumen entero",
@@ -69596,7 +69596,7 @@
             "Cerebro · sop-control-de-la-conversacion (un tono calmado comunica control)",
             "C. Voss y T. Raz, «Never Split the Difference» (2016): la voz de locutor nocturno"
           ],
-          "icon": "ng_tonality_change",
+          "icon": "vz_fm_dj",
           "scores": [
             {
               "scene": "Límite con voz de locutor nocturno",
@@ -69806,7 +69806,7 @@
             "C. Voss y T. Raz, «Never Split the Difference» (2016): la voz positiva y lúdica",
             "Cerebro · sop-negociacion-estilo-fbi (registro vocal y clima de la conversación)"
           ],
-          "icon": "party",
+          "icon": "vz_playful",
           "scores": [
             {
               "scene": "Petición ligera",
@@ -69983,7 +69983,7 @@
             "Cerebro hipnosis · wiki/supremacia-mental/m11-tonalidad-de-voz-autoridad-y-autocomando (autodiálogo instruccional (N2) y firmeza amable)",
             "Cerebro hipnosis · wiki/pnl/patrones-ericksonianos-conversacionales (tono cortés: evitar órdenes con voz autoritaria)"
           ],
-          "icon": "bolt",
+          "icon": "vz_assertive",
           "scores": [
             {
               "scene": "Instrucción de emergencia",
@@ -70184,7 +70184,7 @@
             "Cerebro hipnosis · wiki/pnl/patrones-ericksonianos-conversacionales (método de marcado analógico y sus 7 pasos)",
             "Cerebro hipnosis · wiki/coaching/niveles-de-evidencia (evaluar lo que no tiene respaldo)"
           ],
-          "icon": "hy_embedded_commands",
+          "icon": "vz_analog_marking",
           "scores": [
             {
               "scene": "Idea marcada dentro de una frase",
@@ -70369,7 +70369,7 @@
             "Cerebro · sop-poumpouras-rapport-atencion-y-respeto (ajusta ritmo y volumen, nunca el acento)",
             "Cerebro hipnosis · wiki/pnl/rapport-ritmo-reflejo-y-agudeza (ritmo y liderazgo; no reflejar el sufrimiento)"
           ],
-          "icon": "nl_pacing_321",
+          "icon": "vz_pacing",
           "scores": [
             {
               "scene": "Guiar hacia la calma",
@@ -70555,7 +70555,7 @@
             "Cerebro · sop-control-emocional-bajo-presion (pausa antes de reaccionar; exhalación larga)",
             "Cerebro · sop-control-de-la-conversacion (la velocidad es el enemigo del control)"
           ],
-          "icon": "cl_calm_pressure",
+          "icon": "vz_deescalate",
           "scores": [
             {
               "scene": "Etiqueta con voz calmada",
@@ -70731,7 +70731,7 @@
             "Cerebro hipnosis · wiki/lenguaje-hipnotico/tonalidad-hipnotica (voz lenta, grave y con peso; mito y condicionamiento; advertencia ética)",
             "Cerebro hipnosis · wiki/induccion/signos-de-trance (la tonalidad como herramienta una vez detectado el cambio de estado)"
           ],
-          "icon": "pillar_hypnotic",
+          "icon": "vz_hypnotic",
           "scores": [
             {
               "scene": "Frase de relajación",
@@ -70916,7 +70916,7 @@
             "Cerebro hipnosis · wiki/lenguaje-hipnotico/tonalidad-hipnotica (estirar o acortar palabras añade el trasfondo emocional)",
             "Cerebro hipnosis · wiki/pnl/patrones-ericksonianos-conversacionales (historias y bucles abiertos)"
           ],
-          "icon": "ch_story_circle",
+          "icon": "vz_storytelling",
           "scores": [
             {
               "scene": "El giro de la historia",
@@ -71128,7 +71128,7 @@
             "Cerebro hipnosis · wiki/lenguaje-hipnotico/tonalidad-hipnotica (velocidad según el contenido)",
             "C. Voss y T. Raz, «Never Split the Difference» (2016): las tres voces"
           ],
-          "icon": "compass",
+          "icon": "vz_scenarios",
           "scores": [
             {
               "scene": "Una frase, escenario autoridad",
@@ -71329,7 +71329,7 @@
             "Cerebro hipnosis · wiki/pnl/comunicacion-del-guia-enfasis-gestos-y-somatica (énfasis y tiempo psicológico)",
             "Cerebro · sop-poumpouras-lectura-de-personas (velocidad, silencio y volumen en público)"
           ],
-          "icon": "speech",
+          "icon": "vz_presentation",
           "scores": [
             {
               "scene": "Apertura con pausa",
@@ -71558,7 +71558,7 @@
             "Cerebro · sop-poumpouras-lectura-de-personas (finales que no suben y no temer al silencio)",
             "C. Voss y T. Raz, «Never Split the Difference» (2016): las tres voces y el espejo"
           ],
-          "icon": "pillar_sales",
+          "icon": "vz_sales",
           "scores": [
             {
               "scene": "Precio con firmeza tranquila",
@@ -71741,7 +71741,7 @@
             "C. Voss y T. Raz, «Never Split the Difference» (2016): la voz positiva",
             "Cerebro · sop-poumpouras-lectura-de-personas (volumen y paralingüística)"
           ],
-          "icon": "speech",
+          "icon": "vz_phone",
           "scores": [
             {
               "scene": "Saludo telefónico",
@@ -71927,7 +71927,7 @@
             "Cerebro · sop-generar-confianza-y-deteccion-de-mentiras (la tríada cara, voz y cuerpo)",
             "Cerebro · sop-negociacion-estilo-fbi (leer el estado emocional antes de argumentar)"
           ],
-          "icon": "pv_paralinguistics",
+          "icon": "vz_read_voice",
           "scores": [
             {
               "scene": "Pregunta calmada ante un cambio",
@@ -72112,7 +72112,7 @@
             "Cerebro hipnosis · wiki/supremacia-mental/m11-tonalidad-de-voz-autoridad-y-autocomando (no gritar ni dañar la voz)",
             "Cerebro · sop-control-emocional-bajo-presion (exhalación larga para preparar el cuerpo)"
           ],
-          "icon": "heart",
+          "icon": "vz_health",
           "scores": [
             {
               "scene": "Calentamiento con «mmm»",
@@ -72300,7 +72300,7 @@
             "Cerebro hipnosis · wiki/lenguaje-hipnotico/tonalidad-hipnotica (expresividad y tono coherente con lo que se dice)",
             "Cerebro hipnosis · wiki/coaching/niveles-de-evidencia (niveles de evidencia N1-N4)"
           ],
-          "icon": "pillar_charisma",
+          "icon": "vz_persuasive_arc",
           "scores": [
             {
               "scene": "Apertura y problema",
@@ -72512,7 +72512,7 @@
             "Cerebro hipnosis · wiki/pnl/rapport-ritmo-reflejo-y-agudeza (acompasar y calibrar la respuesta del otro)",
             "Cerebro · sop-control-emocional-bajo-presion (calma ante la presión)"
           ],
-          "icon": "fr_positive_labeling",
+          "icon": "vz_objections",
           "scores": [
             {
               "scene": "Etiqueta",
@@ -72936,7 +72936,7 @@
             "Cerebro · sop-poumpouras-lectura-de-personas (cambia un solo hábito de voz a la vez durante unas cuatro semanas)",
             "Cerebro hipnosis · wiki/coaching/intenciones-de-implementacion-if-then-woop (planes si-entonces)"
           ],
-          "icon": "calendar",
+          "icon": "vz_28_days",
           "scores": [
             {
               "scene": "Tu frase del reto",
@@ -73124,7 +73124,7 @@
             "Cerebro · sop-negociacion-estilo-fbi (voz de locutor nocturno, lúdica y firme; etiquetas)",
             "Cerebro hipnosis · wiki/coaching/niveles-de-evidencia (niveles de evidencia N1-N4)"
           ],
-          "icon": "ng_tonality_change",
+          "icon": "vz_tone_emotion_map",
           "scores": [
             {
               "scene": "La misma frase, dos tonos",
@@ -76060,7 +76060,7 @@
             "A. Drahota, A. Costall y V. Reddy (2008): la sonrisa se oye en la voz",
             "Cerebro hipnosis · wiki/induccion/mirada-hipnotica (la mirada como herramienta para captar la atención)"
           ],
-          "icon": "se_sight",
+          "icon": "vz_mirror_lab",
           "scores": [
             {
               "scene": "Frase de práctica",
