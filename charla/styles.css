@@ -1271,4 +1271,17 @@ html { background: var(--bg); }
 .mine-verdict.bad { color: var(--bad, #d33); }
 .mine-ex p { margin: 2px 0; }
 .mine-end { text-align: center; }
+/* v88: 🎧 Prueba de micrófono sin audífonos */
+.mic-test-btn { display: grid; gap: 2px; text-align: left; margin: 8px 0; }
+.mic-test { display: grid; gap: 10px; }
+.mic-test h3, .mic-test p { margin: 0; }
+.mic-status { font-weight: 600; }
+.mic-meter, .mic-bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.mic-meter > span, .mic-bar > span { display: block; height: 100%; width: 0; background: var(--brand); transition: width .1s linear; }
+.mic-results { display: grid; gap: 8px; }
+.mic-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; }
+.mic-row > .mic-bar { grid-column: 1; }
+.mic-row > button { grid-column: 2; grid-row: 1 / span 2; }
+.mic-row.chosen { border-color: var(--good); background: var(--good-50); }
+.mic-heard { font-weight: 600; margin: 6px 0 0; }
 .idea-btn.has-idea::after { content: ''; position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 2px var(--surface); }

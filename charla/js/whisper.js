@@ -74,12 +74,83 @@ export function cleanTranscript(text, speechMs = 9999) {
 // teléfono queda en modo llamada y llega casi mudo: sin audífonos no se reconocía nada y con audífonos sí.
 // Como mientras usted habla la app está callada, no hace falta cancelar eco: por defecto se graba «directo».
 // Si aun así no llega sonido, la charla cambia sola al otro modo (settings.micMode, propio de cada aparato).
-export const MIC_MODES = ['raw', 'clean'];
-export const micMode = (st = store.get()) => (st.settings?.micMode === 'clean' ? 'clean' : 'raw');
+export const MIC_MODES = ['raw', 'clean', 'bare'];
+export const micMode = (st = store.get()) => (MIC_MODES.includes(st.settings?.micMode) ? st.settings.micMode : 'raw');
 export function micConstraints(mode = 'raw') {
-  return mode === 'clean'
-    ? { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-    : { echoCancellation: false, noiseSuppression: false, autoGainControl: true };
+  if (mode === 'clean') return { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+  if (mode === 'bare') return { echoCancellation: false, noiseSuppression: false, autoGainControl: false };   // v88: sin ningún arreglo
+  return { echoCancellation: false, noiseSuppression: false, autoGainControl: true };
+}
+export const MODE_NAMES = { raw: 'directo', clean: 'como llamada (cancela eco)', bare: 'sin ajustes' };
+
+// v88: «como si tuviera audífonos». Una página no puede decirle a Android que hay audífonos (eso lo decide el
+// teléfono), pero lo que cambia al conectarlos es POR DÓNDE entra el sonido. Chrome en Android ofrece esas rutas
+// como micrófonos distintos (altavoz, auricular como en llamada, audífonos…). Se elige uno con deviceId y se
+// guarda en settings.micDevice (propio de cada aparato). La «Prueba de micrófono» las ensaya todas y se queda
+// con la que mejor oye.
+export function micLabel(raw = '') {
+  const t = String(raw || '');
+  if (/earpiece|receiver|auricular/i.test(t)) return 'Auricular del teléfono (como en una llamada)';
+  if (/speaker|altavoz/i.test(t)) return 'Altavoz del teléfono';
+  if (/bluetooth/i.test(t)) return 'Audífonos Bluetooth';
+  if (/wired|headset|headphone|aud[ií]fono/i.test(t)) return 'Audífonos con cable';
+  if (/usb/i.test(t)) return 'Micrófono USB';
+  if (/bottom|back|front|top|built-?in|interno|internal/i.test(t)) return 'Micrófono del teléfono: ' + t;
+  return t || 'Otro micrófono';
+}
+const SKIP_IDS = new Set(['', 'default', 'communications']);
+// Todas las formas de abrir el micrófono que se pueden probar: el normal (en sus 3 modos) y cada entrada que
+// ofrezca el teléfono (en modo directo y como llamada).
+export function micCandidates(devices = []) {
+  const out = MIC_MODES.map(mode => ({ id: '', label: 'Micrófono normal', mode }));
+  const seen = new Set();
+  for (const d of devices) {
+    if (d?.kind !== 'audioinput' || SKIP_IDS.has(d.deviceId) || seen.has(d.deviceId)) continue;
+    seen.add(d.deviceId);
+    for (const mode of ['raw', 'clean']) out.push({ id: d.deviceId, label: micLabel(d.label), mode });
+  }
+  return out;
+}
+export const micChoice = (st = store.get()) => ({ id: st.settings?.micDevice?.id || '', label: st.settings?.micDevice?.label || 'Micrófono normal', mode: micMode(st) });
+export function micAudio(choice = {}) {
+  const c = micConstraints(choice.mode || 'raw');
+  if (choice.id) c.deviceId = { exact: choice.id };
+  return c;
+}
+export const choiceName = c => `${c.label || 'Micrófono normal'} · ${MODE_NAMES[c.mode] || c.mode}`;
+// La siguiente forma de probar cuando una grabación sale muda (da la vuelta a todas).
+export function nextMicChoice(cands = [], cur = {}) {
+  if (!cands.length) return { id: '', label: 'Micrófono normal', mode: otherMicMode(cur.mode) };
+  const i = cands.findIndex(c => c.id === (cur.id || '') && c.mode === cur.mode);
+  return cands[(i + 1) % cands.length];
+}
+export function saveMicChoice(st, c) {
+  st.settings.micMode = c.mode;
+  if (c.id) st.settings.micDevice = { id: c.id, label: c.label };
+  else delete st.settings.micDevice;
+}
+export async function listMics(n = nav) {
+  try { return (await n?.mediaDevices?.enumerateDevices?.()) || []; } catch { return []; }
+}
+// Abre el micrófono con la forma elegida; si esa entrada ya no existe (otro teléfono, se reinició), usa la normal.
+export async function openMic(choice, getUserMedia = c => nav.mediaDevices.getUserMedia(c)) {
+  try { return await getUserMedia({ audio: micAudio(choice) }); }
+  catch (e) {
+    if (!choice?.id || e?.name === 'NotAllowedError') throw e;
+    return getUserMedia({ audio: micAudio({ id: '', mode: choice.mode }) });
+  }
+}
+// Nivel de una prueba: el 90 % más alto (un golpe suelto no cuenta como voz).
+export function testScore(levels = []) {
+  if (!levels.length) return 0;
+  const a = levels.slice().sort((x, y) => x - y);
+  return a[Math.min(a.length - 1, Math.floor(a.length * 0.9))];
+}
+// La mejor forma: la que más oyó, si oyó algo.
+export function bestChoice(results = []) {
+  const ok = results.filter(r => r.score >= HEARD_LEVEL);
+  if (!ok.length) return null;
+  return ok.reduce((a, b) => (b.score > a.score * 1.15 ? b : a));   // en empate se queda la primera (la más sencilla)
 }
 export const otherMicMode = mode => (mode === 'clean' ? 'raw' : 'clean');
 // ¿Llegó sonido? Grabó más de 1,5 s y el medidor (que sí funcionaba) casi no marcó nada.
@@ -251,7 +322,7 @@ export class WhisperListener {
       this.cancel = () => { aborted = true; close(); };
       this.active = true;
 
-      getUserMedia({ audio: micConstraints(d.micMode || micMode()) }).then(s => {
+      openMic(d.micMode ? { id: '', mode: d.micMode } : micChoice(), getUserMedia).then(s => {
         stream = s;
         if (done) { release(); return; }
         rec = new Recorder(s, mime.type ? { mimeType: mime.type } : undefined);

@@ -36,6 +36,7 @@ onMount(el => ayuda.decorate(el));
 // v75: el reloj Pomodoro (relojito en la barra de título mientras corre; botón ⏱ en la portada y el menú).
 import * as pomo from './pomodoroui.js';
 import * as K from './claves.js';
+import { micTestSheet } from './microfono.js';
 onMount(() => pomo.decorate());
 import { workshop } from './workshop.js';
 import { tecnicasScreen } from './tecnicasscreen.js';
@@ -1028,6 +1029,9 @@ function settings({ back = home } = {}) {
     h('div.row', {},
       h('button.small', { onclick: () => { store.update(saveVoice); speak("Hi! I'm so glad to meet you. How was your day?", { character: { voice: { gender: 'female' } } }); } }, '🔊 Probar voz'),
       h('button.small', { onclick: () => practicePronunciation('Hello, how are you today?', { onResult: refreshCheck }) }, '🎤 Probar micrófono')),
+    // v88: si sin audífonos no le oye, prueba todas las formas de abrir el micrófono y se queda con la que sirve.
+    h('button.wide.mic-test-btn', { disabled: canRecord ? null : true, onclick: () => micTestSheet() },
+      h('b', {}, '🎧 Prueba de micrófono sin audífonos'), h('small.muted', {}, 'Si con audífonos le entiende y sin ellos no: pruebo cada forma de grabar y me quedo con la que le oye.')),
     h('label.check', {}, whisper, ' 🎯 Pasar su voz a texto con Whisper de Groq (gratis): escribe lo que dijo de verdad, con errores incluidos'),
     h('p.muted', {}, whisperStatus(s) + ' El reconocedor del teléfono a veces arregla solo lo que dijo mal, y entonces la corrección no ve el error.'),
     h('label.check', {}, whisperLive, ' 👀 Ver su texto mientras habla en las charlas (con Whisper)'),

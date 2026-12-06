@@ -17,7 +17,8 @@ import { sendToWorkshop } from './workshop.js';
 import { stealStart } from './tecnicas.js';
 import { framesGuide } from './tecnicasscreen.js';
 import * as PR from './profesor.js';
-import { micMode, otherMicMode } from './whisper.js';
+import { micChoice, micCandidates, nextMicChoice, saveMicChoice, listMics, choiceName } from './whisper.js';
+import { micTestSheet } from './microfono.js';
 
 // Si se queda callado, el personaje retoma (una vez por turno; después solo se marca «¡Su turno!»).
 const NUDGES = ["Take your time. I'm listening!", 'No rush. What do you think?', 'Are you still there? Your turn!', "Go ahead, I'm all ears."];
@@ -814,10 +815,16 @@ export function startConversation({ place, character, mission, onFinish, onExit,
       // v85: Whisper grabó pero no llegó sonido (pasa sin audífonos en algunos Android): se cambia la forma de abrir
       // el micrófono para el siguiente intento.
       if (!text && r.silent && leftCount === leftBefore) {
-        const next = otherMicMode(micMode());
-        store.update(st => { st.settings.micMode = next; });
+        // v88: se prueba la siguiente forma (otro camino del micrófono: altavoz, auricular como en llamada…).
+        const next = nextMicChoice(micCandidates(await listMics()), micChoice());
+        if (!alive) return;
+        store.update(st => { saveMicChoice(st, next); st.settings.micMode = next.mode; });
+        mutedTries++;
         micBtn.classList.add('pulse');
-        turnStatus('🎤 Su micrófono no mandó sonido. Ya cambié la forma de grabar: mantenga presionado 🎤 y dígalo otra vez.');
+        turnStatus(`🎤 Su micrófono no mandó sonido. Ya cambié a «${choiceName(next)}»: mantenga presionado 🎤 y dígalo otra vez.`);
+        if (mutedTries >= 2) {
+          status.append(' ', h('button.small', { onclick: () => micTestSheet() }, '🎧 Prueba sin audífonos'));
+        }
         armNudge();
         return;
       }
@@ -999,6 +1006,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   // Al salir: se para el micrófono y la voz y se guarda la charla (por si el teléfono cierra la app).
   // Al volver: todo sigue donde estaba, sin recargar ni repetir nada.
   let leftCount = 0;
+  let mutedTries = 0;   // v88: grabaciones mudas seguidas en esta charla
   const onVisibility = () => {
     if (!alive) return;
     if (document.hidden) {
