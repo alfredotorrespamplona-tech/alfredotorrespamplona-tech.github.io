@@ -1075,3 +1075,17 @@ button.mem-cell { cursor: pointer; }
 .rot-box { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; max-height: 240px; border-radius: 16px; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border); }
 .rot-svg { width: 92%; height: 92%; }
 .rot-ask { grid-template-columns: 1fr 1fr; }
+
+/* ---------- v37: letrero de fin de sección y aviso de guardado ---------- */
+.end-banner { margin-top: 16px; padding: 18px 18px 16px; border-radius: var(--radius); background: linear-gradient(135deg, color-mix(in srgb, var(--pc) 26%, var(--surface)) 0%, var(--surface-2) 100%); border: 2px solid color-mix(in srgb, var(--pc) 70%, var(--border)); box-shadow: 0 10px 34px color-mix(in srgb, var(--pc) 28%, transparent); text-align: center; animation: pop-in 0.35s ease; }
+.end-banner .eb-kicker { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: var(--accent-dim); color: var(--accent); font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+.end-banner .eb-kicker .ico { width: 16px; height: 16px; }
+.end-banner h3 { margin: 10px 0 6px; font-size: 20px; }
+.end-banner p { margin: 0 auto 8px; max-width: 520px; }
+.end-banner .eb-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+.end-banner .eb-actions button { display: inline-flex; align-items: center; gap: 8px; text-align: left; }
+.end-banner .eb-actions .ico { width: 20px; height: 20px; flex: none; }
+.save-ind { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 95; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--ok); font-size: 12.5px; font-weight: 700; opacity: 0; transform: translate(-50%, -8px); transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none; }
+.save-ind.on { opacity: 0.95; transform: translate(-50%, 0); }
+.save-ind .ico { width: 14px; height: 14px; }
+@media (max-width: 640px) { .end-banner .eb-actions button { width: 100%; justify-content: center; } }

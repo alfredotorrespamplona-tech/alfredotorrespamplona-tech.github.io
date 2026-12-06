@@ -166,13 +166,7 @@ async function init() {
   ]);
 
   state.curriculum = curriculum;
-  if (progress) {
-    state.progress = progress;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
-  } else {
-    const cached = localStorage.getItem(STORAGE_KEY);
-    if (cached) state.progress = JSON.parse(cached);
-  }
+  pickProgress(progress);
   ensureProgressShape();
   state.forensicCards = cards || [];
   state.cases = cases || [];
@@ -181,12 +175,15 @@ async function init() {
 
   const firstModule = state.curriculum.pillars[0]?.modules[0];
   if (firstModule) state.activeModuleId = firstModule.id;
+  const resumed = restorePosition();
   state.lastXp = computeXp();
 
   bindShellActions();
+  autosaveInit();
   navRestoring = true;
   try { go(state.activeView); } finally { navRestoring = false; }
   navInit();
+  if (resumed) toast("Sigues donde lo dejaste", resumed.title, "", "save");
   const fab = document.getElementById("btn-home-fab");
   if (fab) fab.onclick = () => { sfx("click"); go("home"); };
 }
@@ -227,6 +224,7 @@ function navSnap() {
 }
 
 function navPush() {
+  if (state.progress && state.curriculum) saveSoon();
   if (navRestoring || !window.history || !history.pushState) return;
   const cur = history.state && history.state.crl;
   const snap = navSnap();
@@ -300,7 +298,7 @@ function bindShellActions() {
     state.progress.game.sound = !state.progress.game.sound;
     paintSound();
     sfx("click");
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+    saveSoon();
   };
   document.getElementById("sidebar-filter").oninput = (e) => {
     state.sidebarFilter = e.target.value.toLowerCase().trim();
@@ -354,10 +352,155 @@ function bindShellActions() {
   };
 }
 
+/* ---------- Guardado automático ----------
+   El progreso vive en el dispositivo (localStorage) y, si existe, también en el servidor local.
+   - Cada copia lleva su hora de guardado (updated_at): al abrir se usa la más reciente.
+   - Se guarda también dónde estabas (vista, técnica, sección, reto, carta y pasos de misión).
+   - Además de en cada acierto o avance, se guarda al cambiar de pantalla y siempre que la app
+     pasa a segundo plano o se cierra (visibilitychange / pagehide), para no perder nada. */
+const SAVE_DELAY = 700;
+let saveTimer = null;
+let saveWarned = false;
+
+function readLocalProgress(key = STORAGE_KEY) {
+  try {
+    const raw = localStorage.getItem(key);
+    const data = raw ? JSON.parse(raw) : null;
+    return data && typeof data === "object" ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+function pickProgress(server) {
+  const local = readLocalProgress();
+  const stamp = (x) => Number(x && x.updated_at) || 0;
+  state.serverOk = Boolean(server);
+  if (server && local) {
+    if (stamp(local) > stamp(server)) {
+      state.progress = local;
+      postProgress();
+    } else {
+      // Gana el servidor: guarda la copia del dispositivo aparte por si acaso.
+      const rawLocal = JSON.stringify(local);
+      if (rawLocal !== JSON.stringify(server)) {
+        try { localStorage.setItem(STORAGE_KEY + "_prev", rawLocal); } catch { /* sin espacio */ }
+      }
+      state.progress = server;
+    }
+  } else if (server || local) {
+    state.progress = server || local;
+  }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); } catch { /* sin espacio */ }
+}
+
+function snapPosition() {
+  state.progress.resume = {
+    view: state.activeView,
+    module: state.activeModuleId,
+    pillar: state.activePillar,
+    expanded: state.expandedPillar,
+    stages: state.moduleStage,
+    drills: state.drillIndices,
+    cards: state.cardIndex || {},
+    missions: state.missionChecks || {},
+    runs: state.drillRuns || {}
+  };
+}
+
+function restorePosition() {
+  const r = state.progress.resume;
+  if (!r || typeof r !== "object") return null;
+  Object.assign(state.moduleStage, r.stages || {});
+  state.drillIndices = Object.assign({}, r.drills || {});
+  state.cardIndex = Object.assign({}, r.cards || {});
+  state.missionChecks = Object.assign({}, r.missions || {});
+  state.drillRuns = Object.assign({}, r.runs || {});
+  const found = r.module && findModule(r.module);
+  if (!found) return null;
+  state.activeModuleId = found.mod.id;
+  state.activePillar = found.pillar.id;
+  state.expandedPillar = found.pillar.id;
+  if (r.view !== "module") return null;
+  state.activeView = "module";
+  return found.mod;
+}
+
+function writeLocal() {
+  snapPosition();
+  state.progress.updated_at = Date.now();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+    return true;
+  } catch {
+    if (!saveWarned) {
+      saveWarned = true;
+      toast("No se pudo guardar en el dispositivo", "Falta espacio. Descarga un respaldo en Ajustes para no perder tu avance.", "bad", "warning");
+    }
+    return false;
+  }
+}
+
+function postProgress() {
+  if (!state.serverOk) return Promise.resolve();
+  return fetch("api/progress", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(state.progress)
+  }).catch(() => { /* sin servidor: el dispositivo es la fuente de verdad */ });
+}
+
+// Guardado silencioso poco después de cada cambio (posición, cartas, pasos de misión, borradores).
+function saveSoon() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    saveTimer = null;
+    if (writeLocal()) postProgress();
+  }, SAVE_DELAY);
+}
+
+// Guardado inmediato al salir o pasar a segundo plano.
+function flushSave() {
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  if (!state.progress || !state.curriculum) return;
+  writeLocal();
+  if (state.serverOk && navigator.sendBeacon) {
+    try { navigator.sendBeacon("api/progress", new Blob([JSON.stringify(state.progress)], { type: "application/json" })); } catch { /* nada */ }
+  }
+}
+
+function showSaved() {
+  let el = document.getElementById("save-ind");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "save-ind";
+    el.className = "save-ind";
+    el.setAttribute("role", "status");
+    el.innerHTML = `${ico("check")} Guardado`;
+    document.body.appendChild(el);
+  }
+  el.classList.add("on");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("on"), 1400);
+}
+
+function autosaveInit() {
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushSave(); });
+  window.addEventListener("pagehide", flushSave);
+  window.addEventListener("beforeunload", flushSave);
+  // Pide al navegador que no borre los datos de la app aunque falte espacio.
+  if (navigator.storage && navigator.storage.persist) {
+    navigator.storage.persisted().then(ok => ok || navigator.storage.persist()).catch(() => {});
+  }
+}
+
 async function persistProgress() {
   checkQuests();
   checkAchievements();
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  if (writeLocal()) showSaved();
   updateStats();
   const xp = computeXp();
   if (state.lastXp !== null) {
@@ -368,15 +511,8 @@ async function persistProgress() {
     if (after > before) setTimeout(() => levelUp(after), 650);
   }
   state.lastXp = xp;
-  try {
-    await fetch("api/progress", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(state.progress)
-    });
-  } catch {
-    // Offline / Capacitor APK: localStorage es la fuente de verdad
-  }
+  // Offline / APK / GitHub Pages: el dispositivo (localStorage) es la fuente de verdad.
+  await postProgress();
 }
 
 /* ---------- XP y niveles ---------- */
@@ -1314,6 +1450,50 @@ function setStage(mod, stage, ws) {
   navPush();
 }
 
+/* ---------- Letrero de fin: al acabar las cartas, los retos, la misión o la técnica ----------
+   Dice qué terminaste y ofrece seguir con la siguiente sección o con la siguiente técnica
+   (en el orden del mapa: por pilar y nivel; tras la última técnica de un pilar, el siguiente pilar). */
+function nextModuleAfter(mod) {
+  const lv = (m) => Number(levelNum(m)) || 9;
+  const order = state.curriculum.pillars.flatMap(p => [...p.modules].sort((a, b) => lv(a) - lv(b)).map(m => ({ mod: m, pillar: p })));
+  const i = order.findIndex(x => x.mod.id === mod.id);
+  if (i < 0 || order.length < 2) return null;
+  return order[(i + 1) % order.length];
+}
+
+function nextModuleAction(mod, pillar, primary = false) {
+  const n = nextModuleAfter(mod);
+  if (!n) return null;
+  const other = n.pillar.id !== pillar.id;
+  return {
+    primary,
+    label: `${ico(n.mod.icon)} ${other ? "Siguiente pilar" : "Siguiente técnica"}: ${esc(n.mod.title)}`,
+    note: other ? `Era la última técnica de ${esc(shortName(pillar))}. Sigues en ${esc(shortName(n.pillar))}.` : "",
+    run: () => go("module", { activeModuleId: n.mod.id, activePillar: n.pillar.id, expandedPillar: n.pillar.id })
+  };
+}
+
+function mountEndBanner(slot, mod, pillar, { kicker, title, text, actions }) {
+  if (!slot) return;
+  const list = actions.filter(Boolean);
+  const note = list.map(a => a.note).find(Boolean);
+  slot.innerHTML = `
+    <div class="end-banner" style="${pc(pillar.color)}" role="status">
+      <div class="eb-kicker">${ico("flag")} ${esc(kicker)}</div>
+      <h3>${esc(title)}</h3>
+      <p>${text}</p>
+      ${note ? `<p class="muted small">${note}</p>` : ""}
+      <div class="eb-actions">
+        ${list.map((a, k) => `<button class="${a.primary ? "btn-primary" : "btn-secondary"}" data-eb="${k}">${a.label}</button>`).join("")}
+      </div>
+    </div>`;
+  slot.querySelectorAll("[data-eb]").forEach(b => {
+    b.onclick = () => { sfx("click"); list[Number(b.dataset.eb)].run(); };
+  });
+  sfx("quest");
+  setTimeout(() => slot.scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+}
+
 function stageHook(body, mod, pillar, ws) {
   body.innerHTML = `
     <div class="grid-2">
@@ -1434,6 +1614,13 @@ function stageDrill(body, mod, pillar, ws) {
       reward(o.ok, b, { base: 20, hint: hintsUsed > 0 });
       const gained = o.ok ? setMastery(mod.id, "named") : false;
       state.progress.drill_results[mod.id] = Boolean(state.progress.drill_results[mod.id]) || o.ok;
+      // Marcador de la vuelta actual (del reto 1 al último).
+      if (!state.drillRuns) state.drillRuns = {};
+      const run = dIdx === 0 || !state.drillRuns[mod.id] ? { hits: 0, n: 0 } : state.drillRuns[mod.id];
+      run.n += 1;
+      if (o.ok) run.hits += 1;
+      state.drillRuns[mod.id] = run;
+      const isLast = drillList.length > 1 && dIdx === drillList.length - 1;
       document.getElementById("drill-after").innerHTML = `
         <div class="explanation ${o.ok ? "good" : "bad"}">
           <strong>${o.ok ? `${ico("check")} ¡Correcto!` : `${ico("cross")} Casi...`}</strong> ${esc(d.explanation)}
@@ -1457,6 +1644,23 @@ function stageDrill(body, mod, pillar, ws) {
       if (goMission) goMission.onclick = () => setStage(mod, "mission", ws);
       const goSurprise = document.getElementById("go-surprise");
       if (goSurprise) goSurprise.onclick = () => go("surprise", { surprise: null });
+      if (isLast) {
+        const full = run.n === drillList.length;
+        document.querySelector("#drill-after .row-actions").remove();
+        mountEndBanner(document.getElementById("drill-after").appendChild(document.createElement("div")), mod, pillar, {
+          kicker: "Fin de los retos",
+          title: `Terminaste los ${drillList.length} retos de esta técnica`,
+          text: full
+            ? `Esta vuelta acertaste <strong>${run.hits} de ${drillList.length}</strong>.${run.hits < drillList.length * 0.7 ? " Repasa las cartas y haz otra vuelta para afianzarla." : " ¡Buen dominio! Ahora llévala a la vida real con la misión."}`
+            : "Llegaste al último reto. Sigue con la misión de campo o pasa a la siguiente técnica.",
+          actions: [
+            { primary: true, label: `${ico("map")} Sigue: Misión de campo`, run: () => setStage(mod, "mission", ws) },
+            nextModuleAction(mod, pillar),
+            { label: `${ico("repeat")} Otra vuelta desde el reto 1`, run: () => { state.drillIndices[mod.id] = 0; state.drillRuns[mod.id] = { hits: 0, n: 0 }; renderModuleView(ws); window.scrollTo({ top: 0, behavior: "smooth" }); } },
+            o.ok ? null : { label: `${ico("cards")} Repasar las cartas`, run: () => setStage(mod, "cards", ws) }
+          ]
+        });
+      }
       await persistProgress();
       renderSidebar();
       refreshModuleChrome(mod);
@@ -1497,9 +1701,10 @@ function stageCards(body, mod, pillar, ws) {
           <button class="btn-secondary" id="lore-prev" ${i === 0 ? "disabled" : ""}>◀</button>
           ${i < items.length - 1
             ? `<button class="btn-primary" id="lore-next">Siguiente carta ▶</button>`
-            : `<button class="btn-primary" id="lore-done">${ico("target")} ¡Al reto!</button>`}
+            : ""}
         </div>
         <p class="muted small">Flechas ← → del teclado o toca los puntos.</p>
+        <div id="cards-end"></div>
       </div>
       ${mod.sources && mod.sources.length ? `
         <details class="sources">
@@ -1513,11 +1718,21 @@ function stageCards(body, mod, pillar, ws) {
       persistProgress();
       refreshModuleChrome(mod);
     }
+    saveSoon();
     document.getElementById("lore-prev").onclick = () => { if (i > 0) { i -= 1; paint(); } };
     const nextBtn = document.getElementById("lore-next");
     if (nextBtn) nextBtn.onclick = () => { i += 1; paint(); };
-    const doneBtn = document.getElementById("lore-done");
-    if (doneBtn) doneBtn.onclick = () => setStage(mod, "drill", ws);
+    if (i === items.length - 1) {
+      mountEndBanner(document.getElementById("cards-end"), mod, pillar, {
+        kicker: "Fin de las cartas",
+        title: `Leíste las ${items.length} cartas`,
+        text: "Ya tienes la teoría de esta técnica. Ahora ponla a prueba con los retos.",
+        actions: [
+          { primary: true, label: `${ico("target")} Sigue: ¡Al reto!`, run: () => setStage(mod, "drill", ws) },
+          nextModuleAction(mod, pillar)
+        ]
+      });
+    }
     body.querySelectorAll(".dots button").forEach(dot => {
       dot.onclick = () => { i = Number(dot.dataset.k); paint(); };
     });
@@ -1573,6 +1788,7 @@ function stageMission(body, mod, pillar, ws) {
       if (box.checked) checked.add(k); else checked.delete(k);
       box.closest(".protocol-item").classList.toggle("checked", box.checked);
       state.missionChecks[mod.id] = [...checked];
+      saveSoon();
       document.getElementById("mission-bar").style.width = `${Math.round((checked.size / steps.length) * 100)}%`;
       document.getElementById("mission-count").textContent = `${checked.size}/${steps.length}`;
       sfx("click");
@@ -1583,7 +1799,16 @@ function stageMission(body, mod, pillar, ws) {
         state.fxAnchor = box.getBoundingClientRect();
         sfx("quest");
         burst(document.getElementById("mission-bar"), 60);
-        document.getElementById("mission-after").innerHTML = `<div class="gain">${ico("party")} ¡Misión completada! Ahora anótala en la Bitácora para ganar la estrella 3.</div>`;
+        mountEndBanner(document.getElementById("mission-after"), mod, pillar, {
+          kicker: "Fin de la misión",
+          title: "¡Misión completada!",
+          text: "Anótala en la Bitácora para ganar la estrella 3 y después explícala con tus palabras.",
+          actions: [
+            { primary: true, label: `${ico("cap")} Sigue: Enséñalo`, run: () => setStage(mod, "teach", ws) },
+            { label: `${ico("notebook")} Anotar en la Bitácora`, run: () => go("log", { logPrefillModule: mod.id }) },
+            nextModuleAction(mod, pillar)
+          ]
+        });
         await persistProgress();
         refreshModuleChrome(mod);
       }
@@ -1607,6 +1832,7 @@ function stageTeach(body, mod, pillar, ws) {
         <span class="muted small" id="teach-status">${getMastery(mod.id).taught ? "Estrella 4 conseguida" : `${teach.length}/120 caracteres para la estrella 4`}</span>
       </div>
       <div class="row-actions"><button class="btn-primary" id="btn-save-teach">${ico("save")} Guardar explicación</button></div>
+      <div id="teach-end"></div>
     </div>
     <div class="card" style="margin-top:18px;">
       <h3>${ico("flag")} Maestría</h3>
@@ -1622,6 +1848,9 @@ function stageTeach(body, mod, pillar, ws) {
     const len = ta.value.trim().length;
     document.getElementById("teach-bar").style.width = `${meter(len)}%`;
     if (!getMastery(mod.id).taught) document.getElementById("teach-status").textContent = `${len}/120 caracteres para la estrella 4`;
+    // Borrador guardado sin pulsar el botón (la estrella 4 sigue pidiendo «Guardar explicación»).
+    state.progress.teachbacks[mod.id] = ta.value.trim();
+    saveSoon();
   };
 
   document.getElementById("btn-save-teach").onclick = async (e) => {
@@ -1644,6 +1873,20 @@ function stageTeach(body, mod, pillar, ws) {
     await persistProgress();
     renderSidebar();
     refreshModuleChrome(mod);
+    if (text.length >= 120) {
+      const stars = masteryCount(mod.id);
+      mountEndBanner(document.getElementById("teach-end"), mod, pillar, {
+        kicker: "Fin de la técnica",
+        title: stars === 4 ? "¡Técnica dominada!" : "Terminaste esta técnica",
+        text: stars === 4
+          ? `Tienes las 4 estrellas de «${esc(mod.title)}». Ya es tuya.`
+          : `Llevas ${stars}/4 estrellas en «${esc(mod.title)}». Puedes volver cuando quieras a por las que faltan.`,
+        actions: [
+          nextModuleAction(mod, pillar, true),
+          { label: `${ico("ai_lab")} Profundizar con la IA`, run: () => setStage(mod, "ai", ws) }
+        ]
+      });
+    }
   };
 
   document.getElementById("btn-complete-mod").onclick = async () => {
