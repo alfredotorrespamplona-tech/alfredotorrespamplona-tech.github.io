@@ -150,7 +150,7 @@ const RP_AE_KEYS = RP_AE.flatMap(s => s.fields.map(f => f[0]));
 
 /* ---------- Programa de 6 semanas ---------- */
 const RP_PROGRAM = [
-  { name: "Ver el programa", mods: ["rp_what_is", "rp_tests", "rp_victim_map", "rp_language", "rp_slave_mind"], days: [
+  { name: "Ver el programa", mods: ["rp_what_is", "rp_life_wheel", "rp_tests", "rp_victim_map", "rp_hero_story", "rp_language", "rp_slave_mind", "rp_metaprograms"], days: [
     "Haz los tests «¿Quién dirige tu vida?» y «El papel de víctima» en este Laboratorio.",
     "Haz los otros cuatro tests: permiso, guiones de dinero, escasez y crecimiento.",
     "Escribe dos cadenas de hoy: hecho → pensamiento → emoción → acción.",
@@ -158,7 +158,7 @@ const RP_PROGRAM = [
     "Cambia tres frases: de «tengo que» a «elijo», de «no puedo» a «todavía no sé cómo».",
     "Mapa del permiso: anota dónde esperas que otro decida o no pones límites.",
     "Revisión semanal (15 min): pídesela al agente de IA."] },
-  { name: "Recuperar el control", mods: ["rp_locus", "rp_money_scripts", "rp_scarcity"], days: [
+  { name: "Recuperar el control", mods: ["rp_locus", "rp_money_scripts", "rp_scarcity", "rp_four_quadrants", "rp_worry_box", "rp_rituals"], days: [
     "Dos columnas con un problema real: lo que no depende de mí / lo que elijo hacer.",
     "Preguntas que empoderan: «¿qué sí puedo hacer hoy?» en tres situaciones.",
     "Guiones de dinero: escribe tres frases sobre el dinero que oías en casa.",
@@ -166,7 +166,7 @@ const RP_PROGRAM = [
     "Escasez: quita una urgencia y deja 15 minutos de margen en tu día.",
     "Inventario de recursos: 20 cosas que ya tienes (habilidades, personas, objetos, experiencias).",
     "Revisión semanal con el agente de IA."] },
-  { name: "Reescribir creencias", mods: ["rp_restructuring", "rp_defusion", "rp_belief_swap", "rp_belief_questions", "rp_failure_feedback"], days: [
+  { name: "Reescribir creencias", mods: ["rp_restructuring", "rp_defusion", "rp_belief_swap", "rp_belief_questions", "rp_failure_feedback", "rp_belief_cycle", "rp_six_step_reframe", "rp_parts", "rp_logical_levels"], days: [
     "Registro de pensamientos con un hecho del día: pensamiento, pruebas a favor y en contra, versión equilibrada.",
     "Defusión: di 10 veces «estoy teniendo el pensamiento de que…» con tu creencia más pesada.",
     "Elige una creencia limitante y escribe una sustituta creíble y comprobable.",
@@ -174,7 +174,7 @@ const RP_PROGRAM = [
     "Aplica las preguntas de creencias a tu creencia más fuerte sobre el dinero.",
     "Convierte un fracaso reciente en retroalimentación: qué aprendí y qué cambio.",
     "Revisión semanal con el agente de IA."] },
-  { name: "Instalar con imágenes y estados", mods: ["rp_submodalities", "rp_swish", "rp_anchors", "rp_suggestions", "rp_self_hypnosis"], days: [
+  { name: "Instalar con imágenes y estados", mods: ["rp_submodalities", "rp_swish", "rp_anchors", "rp_suggestions", "rp_self_hypnosis", "rp_sanctuary", "rp_sage", "rp_autopilot"], days: [
     "Submodalidades: compara una creencia firme y una dudosa y cambia dos cualidades de la imagen.",
     "Swish con un disparador concreto: 5 repeticiones rápidas.",
     "Ancla de recurso: créala con un recuerdo de calma o firmeza y pruébala.",
@@ -182,7 +182,7 @@ const RP_PROGRAM = [
     "Primera sesión de autohipnosis de 10 minutos, con las dos declaraciones de seguridad.",
     "Autohipnosis corta y ancla justo antes de un reto real.",
     "Revisión semanal con el agente de IA."] },
-  { name: "Identidad y abundancia en acción", mods: ["rp_identity_script", "rp_act_first", "rp_positions", "rp_future_wealth", "rp_money_habits", "rp_value_risk", "rp_boundaries"], days: [
+  { name: "Identidad y abundancia en acción", mods: ["rp_identity_script", "rp_act_first", "rp_positions", "rp_future_wealth", "rp_money_habits", "rp_value_risk", "rp_boundaries", "rp_values", "rp_exposure", "rp_criticism", "rp_disney", "rp_meta_mirror"], days: [
     "Escribe tu guion de identidad (unas 150 palabras) y léelo en voz alta.",
     "Actúa primero: una acción de 2 minutos de tu identidad nueva.",
     "WOOP del dinero: deseo, mejor resultado, obstáculo interior y plan si-entonces.",
