@@ -186,7 +186,9 @@ const AI_PILLAR_PRACTICE = {
   influence: { label: "¿Cómo influye este sesgo aquí?", placeholder: "Cuéntame la decisión o el mensaje (una oferta, un cartel, una petición) y vemos cómo actúa este atajo mental.",
     instruction: "Explica cómo actúa el sesgo o principio actual en la situación del usuario. Si quiere influir: propone un mensaje honesto que lo use bien. Si es el blanco: cómo detectarlo y qué preguntarse antes de decidir. Ético: nada de engaños ni presión falsa." },
   charisma: { label: "Ayúdame a decirlo mejor", placeholder: "Cuéntame la historia que quieres contar, la conversación que te cuesta o el «no» que tienes que decir.",
-    instruction: "Ayuda al usuario a aplicar SOLO la técnica actual: reescribe su historia o su respuesta con frases literales, ensaya dos reacciones posibles del otro y cómo seguir. Ético: carisma y asertividad sin mentir ni pisar los derechos del otro." }
+    instruction: "Ayuda al usuario a aplicar SOLO la técnica actual: reescribe su historia o su respuesta con frases literales, ensaya dos reacciones posibles del otro y cómo seguir. Ético: carisma y asertividad sin mentir ni pisar los derechos del otro." },
+  reprog: { label: "Aplícalo a mi caso", placeholder: "Cuéntame en una o dos frases qué quieres cambiar: una creencia, una situación con el dinero o un momento donde te frenas.",
+    instruction: "Aplica SOLO la técnica actual al caso del usuario, como su agente de reprogramación: si falta algo, haz una sola pregunta; pide una puntuación del 0 al 10 antes; guía los pasos del protocolo de uno en uno (adapta el nivel: básico, medio o avanzado); vuelve a medir y cierra con un plan si-entonces con día. Si el tema es traumático o la intensidad pasa de 4/10, no lo trabajes por chat: baja la intensidad y recomienda un profesional." }
 };
 
 /* Atajos propios de algunas técnicas (mandan sobre el del pilar). */
@@ -258,6 +260,11 @@ const AI_MODULE_PRACTICE = {
   l_strategy: { label: "Diseña conmigo la estrategia", placeholder: "Cuenta tu objetivo, con qué cuentas y quién más juega en esta situación.",
     instruction: "Construye una estrategia con fines, medios y caminos; aplica el ciclo OODA; indica la señal que marcará el momento de actuar, cómo responderán los demás (piensa si el juego se repite) y un plan B con su señal de cambio. Solo estrategias éticas." }
 };
+
+/* El pilar de reprogramación usa las reglas de su agente (reprog.js); el resto, las del mentor. */
+function aiRulesFor(pillar) {
+  return pillar?.id === "reprog" && typeof RP_RULES !== "undefined" ? RP_RULES : AI_BASE_RULES;
+}
 
 function aiModuleContext(mod, pillar) {
   return `Técnica que el usuario está estudiando: «${mod.title}» (${pillar.name || pillar.id}, ${mod.level}).
@@ -456,7 +463,7 @@ function openKeysVault() {
 /* ---------- Conversación reutilizable ---------- */
 
 /* Crea un panel de chat dentro de `host`. system = texto de sistema; history se guarda en memoria (no en disco). */
-function aiMountChat(host, { system, placeholder, quick = [], intro = "", saveContext = "" }) {
+function aiMountChat(host, { system, placeholder, quick = [], intro = "", saveContext = "", history = 10, onAnswer = null }) {
   const convo = [];
   host.innerHTML = `
     ${intro ? `<p class="muted small">${intro}</p>` : ""}
@@ -491,10 +498,13 @@ function aiMountChat(host, { system, placeholder, quick = [], intro = "", saveCo
     const wait = addBubble("bot", `<p class="muted">${ico("ai_lab")} Pensando…</p>`);
     btn.disabled = true;
     try {
-      const msgs = [{ role: "system", content: system }, ...convo.slice(-10)];
-      const answer = await aiChat(msgs);
+      const sys = typeof system === "function" ? system() : system;
+      const msgs = [{ role: "system", content: sys }, ...convo.slice(-history)];
+      const answer = await aiChat(msgs, { maxTokens: history > 10 ? 2200 : 1400 });
       convo.push({ role: "assistant", content: answer });
-      wait.innerHTML = aiFormat(answer) + `<div class="ai-actions"><button class="link-btn ai-to-log">${ico("notebook")} Guardar en la Bitácora</button></div>`;
+      let shownAnswer = answer;
+      if (onAnswer) { const r = onAnswer(answer); if (typeof r === "string") shownAnswer = r; }
+      wait.innerHTML = aiFormat(shownAnswer) + `<div class="ai-actions"><button class="link-btn ai-to-log">${ico("notebook")} Guardar en la Bitácora</button></div>`;
       wait.querySelector(".ai-to-log").onclick = () => aiSaveToLog(shown || userText, answer, saveContext);
     } catch (e) {
       convo.pop();
@@ -505,7 +515,8 @@ function aiMountChat(host, { system, placeholder, quick = [], intro = "", saveCo
   }
 
   ta.onkeydown = (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); } };
-  host.querySelector(".ai-reset").onclick = () => { convo.length = 0; thread.innerHTML = ""; };
+  const reset = () => { convo.length = 0; thread.innerHTML = ""; };
+  host.querySelector(".ai-reset").onclick = reset;
   host.querySelectorAll("[data-q]").forEach(b => {
     b.onclick = () => {
       const q = quick[Number(b.dataset.q)];
@@ -522,7 +533,7 @@ function aiMountChat(host, { system, placeholder, quick = [], intro = "", saveCo
     const p = host._pending; host._pending = null;
     send(t, p ? (typeof p.instruction === "function" ? p.instruction() : p.instruction) : "");
   };
-  return { send, addBubble };
+  return { send, addBubble, reset };
 }
 
 /* Guarda una respuesta en la Bitácora como borrador para que el usuario la complete. */
@@ -571,7 +582,11 @@ function stageAi(body, mod, pillar) {
   const practice = AI_MODULE_PRACTICE[mod.id] || AI_PILLAR_PRACTICE[pillar.id] || AI_PILLAR_PRACTICE.sherlock;
   body.innerHTML = `<div id="ai-settings-host">${aiSettingsHtml()}</div><div class="card" id="ai-chat"></div><div class="card" id="ai-drill" style="display:none;"></div>`;
   aiBindSettings(body.querySelector("#ai-settings-host"), () => stageAi(body, mod, pillar));
-  const system = `${AI_BASE_RULES}\n\n${aiModuleContext(mod, pillar)}`;
+  const system = `${aiRulesFor(pillar)}\n\n${aiModuleContext(mod, pillar)}`;
+  const lastQuick = pillar.id === "reprog"
+    ? { label: "Guíame la técnica paso a paso", icon: "pillar_hypnotic", prompt: `Guíame paso a paso en «${mod.title}» con un caso mío. Empieza preguntándome (una sola pregunta) qué quiero trabajar y pide mi 0-10 antes de empezar.` }
+    : { label: "Corrige mi deducción", icon: "check", needsText: true, placeholder: "Escribe lo que viste y lo que dedujiste. La IA te dice qué está bien, qué es un salto y qué te falta comprobar.",
+        instruction: "El usuario te da una observación y su deducción. Corrígela con amabilidad: ## Lo que está bien, ## Saltos sin pruebas, ## Hipótesis que se le escaparon, ## Cómo comprobarlo. Pon una nota de 0 a 10." };
   aiMountChat(body.querySelector("#ai-chat"), {
     system,
     saveContext: mod.id,
@@ -583,8 +598,7 @@ function stageAi(body, mod, pillar) {
       { label: "Explícamelo más fácil", icon: "bulb", prompt: `Explícame «${mod.title}» como si tuviera 12 años, con una comparación de la vida diaria.` },
       { label: "Dame 3 ejemplos reales", icon: "sparkles", prompt: `Dame 3 ejemplos cotidianos y concretos de «${mod.title}»: en el trabajo, en casa y en la calle o en internet.` },
       { label: "Ponme un reto nuevo", icon: "target", run: () => aiDrill(body.querySelector("#ai-drill"), mod, system) },
-      { label: "Corrige mi deducción", icon: "check", needsText: true, placeholder: "Escribe lo que viste y lo que dedujiste. La IA te dice qué está bien, qué es un salto y qué te falta comprobar.",
-        instruction: "El usuario te da una observación y su deducción. Corrígela con amabilidad: ## Lo que está bien, ## Saltos sin pruebas, ## Hipótesis que se le escaparon, ## Cómo comprobarlo. Pon una nota de 0 a 10." }
+      lastQuick
     ]
   });
 }
@@ -781,7 +795,7 @@ function aiSectionTools(host, mod, pillar, section) {
   det.ontoggle = () => { state.aiToolsOpen[section] = det.open; };
   const setup = host.querySelector("#ai-tools-setup");
   if (setup) setup.onclick = () => { state.moduleStage[mod.id] = "ai"; renderModuleView(document.getElementById("workspace")); window.scrollTo({ top: 0, behavior: "smooth" }); };
-  const system = `${AI_BASE_RULES}\n\n${aiModuleContext(mod, pillar)}\n\nEl usuario está en la sección «${section}» de la técnica y quiere profundizar.`;
+  const system = `${aiRulesFor(pillar)}\n\n${aiModuleContext(mod, pillar)}\n\nEl usuario está en la sección «${section}» de la técnica y quiere profundizar.`;
   const quiz = host.querySelector(".ai-tools-quiz");
   aiMountChat(host.querySelector(".ai-tools-chat"), {
     system,

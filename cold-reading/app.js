@@ -644,7 +644,8 @@ const QUEST_POOL = [
   { id: "mission", icon: "map", text: "Completa la misión de campo de una técnica", target: 1, xp: 40 },
   { id: "memory", icon: "sh_mind_palace", text: "Supera 2 juegos del Gimnasio de memoria", target: 2, xp: 40 },
   { id: "senses", icon: "pillar_senses", text: "Haz 2 ejercicios o juegos de los sentidos", target: 2, xp: 40 },
-  { id: "imagery", icon: "pillar_imagery", text: "Haz 1 sesión guiada o ejercicio de imaginación", target: 1, xp: 40 }
+  { id: "imagery", icon: "pillar_imagery", text: "Haz 1 sesión guiada o ejercicio de imaginación", target: 1, xp: 40 },
+  { id: "reprog", icon: "crown", text: "Haz 1 test, ejercicio o día del programa de reprogramación", target: 1, xp: 40 }
 ];
 const CHEST_XP = 100;
 
@@ -711,7 +712,10 @@ const ACHIEVEMENTS = [
   { id: "img_first", icon: "pillar_imagery", name: "Primera visión", desc: "Completa una sesión guiada de imaginación", test: p => (p.imagery?.sessions || []).length >= 1 },
   { id: "img_dragon", icon: "im_dragon", name: "Jinete de dragón", desc: "Completa la sesión «Vuela en un dragón»", test: p => (p.imagery?.sessions || []).some(s => s.id === "dragon") },
   { id: "img_ten", icon: "sparkles", name: "Imaginación entrenada", desc: "10 sesiones guiadas de imaginación", test: p => (p.imagery?.sessions || []).length >= 10 },
-  { id: "img_rot5", icon: "im_mental_rotation", name: "Mente que gira", desc: "Nivel 5 en «Gira la figura»", test: p => (p.imagery?.rot?.best || 1) >= 5 }
+  { id: "img_rot5", icon: "im_mental_rotation", name: "Mente que gira", desc: "Nivel 5 en «Gira la figura»", test: p => (p.imagery?.rot?.best || 1) >= 5 },
+  { id: "rp_tests", icon: "clipboard", name: "Me conozco", desc: "Haz los seis tests de reprogramación", test: p => Object.keys(p.reprog?.tests || {}).length >= 6 },
+  { id: "rp_alterego", icon: "crown", name: "Identidad secreta", desc: "Ponle nombre a tu alter ego", test: p => !!(p.reprog?.ae?.nombre || "").trim() },
+  { id: "rp_program", icon: "medal", name: "Seis semanas", desc: "Completa los 42 días del programa de reprogramación", test: p => Object.values(p.reprog?.program?.done || {}).filter(Boolean).length >= 42 }
 ];
 const ACHIEVEMENT_XP = 50;
 
@@ -799,7 +803,8 @@ function levelUp(level) {
 function openAbout(mod, pillar, ws) {
   const root = document.getElementById("modal-root");
   const brain = (mod.sources || []).filter(s => /^Cerebro\s*·/.test(s)).map(s => s.replace(/^Cerebro\s*·\s*/, ""));
-  const science = (mod.sources || []).filter(s => !/^Cerebro\s*·/.test(s));
+  const hyp = (mod.sources || []).filter(s => /^Cerebro hipnosis\s*·/.test(s)).map(s => s.replace(/^Cerebro hipnosis\s*·\s*/, ""));
+  const science = (mod.sources || []).filter(s => !/^Cerebro(\s+hipnosis)?\s*·/.test(s));
   const stars = masteryCount(mod.id);
   root.innerHTML = `
     <div class="modal-backdrop" id="ab-backdrop">
@@ -816,11 +821,12 @@ function openAbout(mod, pillar, ws) {
         <div class="about-sec"><h4>${ico("target")} Para qué sirve</h4><p>${esc(mod.purpose || "")}</p></div>
         <div class="about-sec"><h4>${ico("calendar")} Cuándo se utiliza</h4><p>${esc(mod.when || "")}</p></div>
         <div class="about-sec"><h4>${ico("cap")} Autor o fuente principal</h4><p>${esc(mod.author || science[0] || "")}</p></div>
-        ${science.length || brain.length ? `
+        ${science.length || brain.length || hyp.length ? `
           <details class="about-sources">
-            <summary>${ico("books")} Todas las fuentes (${science.length + brain.length})</summary>
+            <summary>${ico("books")} Todas las fuentes (${science.length + brain.length + hyp.length})</summary>
             ${science.length ? `<p class="muted small">Investigación y libros</p><ul>${science.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
             ${brain.length ? `<p class="muted small">Cerebro «Ciencia de la persuasión»</p><ul>${brain.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+            ${hyp.length ? `<p class="muted small">Cerebro de hipnosis y reprogramación</p><ul>${hyp.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
           </details>` : ""}
         <p class="muted small about-path">Cómo se aprende aquí: ${mod.theory.length} cartas · ${drillsOf(mod).length} retos · misión de ${mod.protocol.length} pasos · enséñalo. Llevas ${stars}/4 estrellas.</p>
         <div class="row-actions">
@@ -1097,6 +1103,7 @@ const VIEWS = {
   memory: renderMemoryView,
   senses: renderSensesView,
   imagery: renderImageryView,
+  reprog: renderReprogView,
   calib: renderCalibView,
   search: renderSearchView,
   silent: renderSilentLabView,
@@ -1217,6 +1224,11 @@ function renderHomeView(ws) {
         <span class="t-badge">${(state.progress.imagery?.sessions || []).length} sesiones</span>
         <span class="t-ico">${ico("pillar_imagery")}</span>
         <span><span class="t-name">Imaginación</span><br><span class="t-sub">Visualiza con todos los sentidos: del limón al dragón</span></span>
+      </button>
+      <button class="play-tile" style="--tc:#f5b93b" data-go="reprog">
+        <span class="t-badge">${Object.keys(state.progress.reprog?.tests || {}).length}/6 tests</span>
+        <span class="t-ico">${ico("crown")}</span>
+        <span><span class="t-name">Reprogramación</span><br><span class="t-sub">Tests, alter ego, programa de 6 semanas y agente de IA</span></span>
       </button>
       <button class="play-tile" style="--tc:#9b6bff" data-go="calib">
         <span class="t-badge">${(state.progress.calib?.rounds || 0)} rondas</span>
@@ -1508,6 +1520,7 @@ function stageHook(body, mod, pillar, ws) {
             ${memGameForModule(mod.id) ? `<button class="btn-secondary" id="cta-memory">${ico(memGameForModule(mod.id).icon)} Entrénalo: ${esc(memGameForModule(mod.id).name)}</button>` : ""}
             ${senForModule(mod.id) ? `<button class="btn-secondary" id="cta-senses">${ico("pillar_senses")} Entrénalo: Gimnasio de los sentidos</button>` : ""}
             ${imgForModule(mod.id) ? `<button class="btn-secondary" id="cta-imagery">${ico("pillar_imagery")} Entrénalo: Gimnasio de imaginación</button>` : ""}
+            ${rpForModule(mod.id) ? `<button class="btn-secondary" id="cta-reprog">${ico("crown")} Entrénalo: Laboratorio de reprogramación</button>` : ""}
             <button class="btn-secondary" id="cta-ai">${ico("ai_lab")} Pregúntale a la IA</button>
             ${CAL_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-calib">${ico("cal_game")} Entrénalo: Juego de calibración</button>` : ""}
             ${BREATH_MODS.includes(mod.id) ? `<button class="btn-secondary" id="cta-breath">${ico("cl_calm_pressure")} Respira conmigo (4-4-6)</button>` : ""}
@@ -1532,6 +1545,13 @@ function stageHook(body, mod, pillar, ws) {
   if (senBtn) senBtn.onclick = () => { sfx("click"); go("senses", { senFocus: senForModule(mod.id) }); };
   const imgBtn = document.getElementById("cta-imagery");
   if (imgBtn) imgBtn.onclick = () => { sfx("click"); go("imagery", { imgOpen: mod.id }); };
+  const rpBtn = document.getElementById("cta-reprog");
+  if (rpBtn) rpBtn.onclick = () => {
+    sfx("click");
+    const lv = rpLevels().findIndex(g => g.mods.some(m => m.id === mod.id));
+    const ae = RP_AE.find(s => s.mod === mod.id);
+    go("reprog", ae ? { rpTab: "ae", rpAeOpen: ae.n } : /^rp_(tests|program)$/.test(mod.id) ? { rpTab: mod.id === "rp_tests" ? "tests" : "program" } : { rpTab: "field", rpLevel: Math.max(0, lv), rpFieldOpen: mod.id });
+  };
   const calBtn = document.getElementById("cta-calib");
   if (calBtn) calBtn.onclick = () => { sfx("click"); go("calib"); };
   const breathBtn = document.getElementById("cta-breath");
