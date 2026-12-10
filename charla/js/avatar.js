@@ -1,8 +1,8 @@
 // Avatar 2D.
-//  · Amy (modo «una sola compañera», el de siempre): dibujada aquí por código, con labios que siguen las
-//    sílabas de lo que dice (setMouth), parpadeo y gestos. Es liviana: solo se anima mientras habla.
-//  · Si no: las imágenes de cada personaje (ChatGPT) o, si faltan, un dibujo simple.
-// Imágenes: avatars/<id>/neutral, talk, talk2 (opcional), blink, happy (opcional); se declaran en data.js.
+//  · Amy (v94), ilustrada al estilo anime: avatars/amy/neutral, talk (boca a medias), talk2 (bien abierta), round
+//    («o»), blink y happy. La boca cambia de cuadro con las sílabas (setMouth). Se declara en cast.js y se arma con
+//    herramientas/gestos_amy.py. Los demás personajes tienen sus imágenes de siempre (data.js).
+//  · Si una imagen no carga: el dibujo por código (Amy, con labios que se mueven; los demás, uno simple).
 import { REST } from './lipsync.js';
 
 let uid = 0;
@@ -19,21 +19,20 @@ export class Avatar {
     this.raf = 0;
     this.el.innerHTML = '';
     this.el.classList.add('avatar');
-    if (character.solo) {
-      this.mode = 'solo';
-      this.drawSolo();
-      if (!this.static) this.startBlink();
-      return;
-    }
     const ready = this.static ? Promise.resolve(false) : this.tryImages();
-    ready.then(ok => { if (!ok) this.drawSvg(); if (!this.static) this.startBlink(); });
+    ready.then(ok => {
+      if (this.dead) return;
+      if (!ok && character.solo) { this.mode = 'solo'; this.drawSolo(); }
+      else if (!ok) { this.mode = 'svg'; this.drawSvg(); }
+      if (!this.static) this.startBlink();
+    });
   }
 
   // Las imágenes se declaran en data.js: images: { ext: 'webp', frames: ['neutral', 'talk', 'blink', 'happy'] }
   async tryImages() {
     const conf = this.c.images;
     if (!conf || !conf.frames?.includes('neutral')) return false;
-    const base = `avatars/${this.c.id}/`;
+    const base = carpeta(this.c);
     this.mode = 'img';
     this.frames = {};
     for (const f of conf.frames) this.frames[f] = `${base}${f}.${conf.ext || 'png'}`;
@@ -41,27 +40,30 @@ export class Avatar {
     // cambiar cuál se ve (no se vuelve a decodificar ni a pintar la imagen): mucho más liviano en el teléfono.
     this.imgs = {};
     const box = document.createElement('div');
-    box.className = 'avatar-frames';
-    await Promise.all(Object.entries(this.frames).map(([name, src]) => new Promise(r => {
+    box.className = 'avatar-frames' + (conf.dir ? ' anime' : '');
+    // La primera cara se muestra apenas llega; las demás van llegando detrás (sin hacer esperar).
+    const cargar = name => new Promise(r => {
       const i = new Image();
       i.className = 'avatar-img';
       i.alt = name === 'neutral' ? this.c.name : '';
       i.decoding = 'async';
-      i.onload = i.onerror = r;
-      i.src = src;
-      this.imgs[name] = i;
-      box.appendChild(i);
-    })));
+      i.onload = () => { this.imgs[name] = i; box.appendChild(i); r(true); };
+      i.onerror = () => r(false);
+      i.src = this.frames[name];
+    });
+    if (!await cargar('neutral') || this.dead) return false;
     this.el.appendChild(box);
+    this.box = box;
     this.shown = null;
     this.show('neutral');
+    conf.frames.filter(f => f !== 'neutral').forEach(cargar);
     return true;
   }
 
   // Muestra una cara (neutral, talk, talk2, blink, happy) solo si cambió.
   show(name) {
-    if (!this.imgs[name]) name = 'neutral';
-    if (name === this.shown) return;
+    if (!this.imgs[name]) name = { talk2: 'talk', round: 'talk' }[name] && this.imgs.talk ? 'talk' : 'neutral';
+    if (name === this.shown || !this.imgs[name]) return;
     this.imgs[this.shown]?.classList.remove('on');
     this.imgs[name].classList.add('on');
     this.shown = name;
@@ -146,6 +148,7 @@ export class Avatar {
 
   // Forma pedida de la boca: { open, wide, round } entre 0 y 1. Se llega suave (como una boca de verdad).
   setMouth(shape) {
+    if (this.mode === 'img') { this.level = shape.open; this.boca(mouthFrame(shape)); return; }
     if (this.mode !== 'solo') { this.setLevel(shape.open); return; }
     this.target = shape;
     this.level = shape.open;
@@ -172,6 +175,26 @@ export class Avatar {
     this.paintMouth();
     if (speaking || diff > 0.004 || this.talk > 0.02) this.raf = requestAnimationFrame(n => this.step(n));
     else { this.raf = 0; this.headEl.removeAttribute('transform'); }
+  }
+
+  // Boca de las ilustraciones: un cuadro dura al menos 70 ms (menos se ve nerviosa) y, mientras habla, la cabeza
+  // se mece un poco (clase .habla, en styles.css).
+  boca(name) {
+    const t = performance.now();
+    if (name) {
+      this.lastMouth = t;
+      if (!this.hablando) { this.hablando = true; this.box?.classList.add('habla'); }
+      clearTimeout(this.callar);
+      this.callar = setTimeout(() => { this.hablando = false; this.box?.classList.remove('habla'); }, 700);
+    }
+    const cara = name || this.currentRest();
+    if (cara !== this.shown && t - (this.lastFrame || 0) < 70) {
+      clearTimeout(this.luego);
+      this.luego = setTimeout(() => { if (!this.dead) { this.lastFrame = performance.now(); this.show(cara); } }, 70);
+      return;
+    }
+    clearTimeout(this.luego);
+    if (cara !== this.shown) { this.lastFrame = t; this.show(cara); }
   }
 
   // ---------------- Dibujo simple (respaldo sin imágenes) ----------------
@@ -243,9 +266,7 @@ export class Avatar {
     if (this.mode === 'solo') { this.setMouth({ open: level, wide: 0.55, round: 0 }); return; }
     this.level = level;
     if (this.mode === 'img') {
-      if (level < 0.08) this.show(this.currentRest());
-      else if (level > 0.55 && this.frames.talk2) this.show('talk2');
-      else this.show('talk');
+      this.boca(mouthFrame({ open: level, wide: 0.5, round: 0 }));
     } else if (this.open) {
       this.open.setAttribute('ry', (level * 9).toFixed(1));
       this.smile.style.opacity = level > 0.15 ? 0.35 : 1;
@@ -274,7 +295,7 @@ export class Avatar {
 
   setListening(on) { this.el.classList.toggle('listening', on); }
 
-  destroy() { clearTimeout(this.blinkTimer); cancelAnimationFrame(this.raf); this.raf = 0; }
+  destroy() { this.dead = true; clearTimeout(this.callar); clearTimeout(this.luego); clearTimeout(this.blinkTimer); cancelAnimationFrame(this.raf); this.raf = 0; }
 }
 
 // Geometría de los labios de Amy (centro en 100,139). Sin DOM: se prueba con node.
@@ -310,19 +331,29 @@ export function mouthGeometry({ open = 0, wide = 0.5, round = 0 }, mood = 0.3) {
   };
 }
 
+// Dónde están las imágenes de un personaje (Amy tiene las suyas aunque haga el papel de otro).
+const carpeta = c => `avatars/${c.images?.dir || c.id}/`;
+// Qué cuadro de boca corresponde a { open, wide, round } (lipsync.js): '' = cerrada. Sin DOM.
+export function mouthFrame({ open = 0, round = 0 }) {
+  if (open < 0.12) return '';
+  if (round >= 0.45 && open > 0.2) return 'round';
+  return open > 0.5 ? 'talk2' : 'talk';
+}
+
 // Mini avatar para listas
 export function miniAvatar(character) {
   const d = document.createElement('div');
   d.className = 'mini-avatar';
-  d.style.background = character.look.bg;
+  d.style.setProperty('--fondo', character.look.bg);
   const conf = character.images;
-  if (!character.solo && conf?.frames?.includes('neutral')) {
+  if (conf?.frames?.includes('neutral')) {
     const img = new Image();
-    // mini.webp = copia de 192 px; la grande (640 px) solo si falta la pequeña.
+    if (conf.dir) d.classList.add('anime');
+    // mini.webp = la cara, en 192 px; la grande (640 px) solo si falta la pequeña.
     img.decoding = 'async';
     img.loading = 'lazy';
-    img.onerror = () => { img.onerror = null; img.src = `avatars/${character.id}/neutral.${conf.ext || 'png'}`; };
-    img.src = `avatars/${character.id}/mini.webp`;
+    img.onerror = () => { img.onerror = null; img.src = `${carpeta(character)}neutral.${conf.ext || 'png'}`; };
+    img.src = `${carpeta(character)}mini.webp`;
     img.alt = '';
     d.appendChild(img);
   } else {

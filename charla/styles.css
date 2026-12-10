@@ -2002,6 +2002,24 @@ body.con-desafio .sheet-backdrop { z-index: 29; }
 button.profe-enviar { background: var(--brand-grad); color: var(--on); border: 0; }
 .profe-mic.recording { background: var(--bad); color: #fff; }
 .profe-sin { flex: none; margin: 0; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+/* =====================================================================================================
+   v94: avatares anime. El contorno blanco ya viene en la imagen: así no hay filtros que repintar al hablar.
+   ===================================================================================================== */
+.avatar-frames.anime { filter: none; }
+.avatar-frames { transform-origin: 50% 100%; animation: respira 4.2s ease-in-out infinite; }
+.avatar-frames.habla { animation: mece 2.6s ease-in-out infinite; }
+@keyframes respira { 50% { transform: translateY(1px) scale(1.012); } }
+@keyframes mece { 0%, 100% { transform: rotate(-.9deg) scale(1.006); } 50% { transform: rotate(.9deg) translateY(1px) scale(1.016); } }
+.avatar-box { position: relative; z-index: 1; }
+.avatar-box::before { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 0; width: 150%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .85) 0, rgba(255, 244, 190, .5) 34%, transparent 66%),
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .26) 0 7deg, transparent 7deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 30%, transparent 68%); mask: radial-gradient(circle, #000 30%, transparent 68%); }
+.mini-avatar { background: radial-gradient(circle at 50% 34%, rgba(255, 255, 255, .8), transparent 62%),
+  repeating-conic-gradient(from 0deg at 50% 55%, color-mix(in srgb, var(--fondo, #e5dcff) 62%, var(--k, var(--brand))) 0 14deg, var(--fondo, #e5dcff) 14deg 30deg); }
+.mini-avatar.anime img { transform: none; object-position: 50% 100%; }
+.person .mini-avatar, .person .mini-avatar .avatar { width: 88px; height: 88px; }
+@media (prefers-reduced-motion: reduce) { .avatar-frames, .avatar-frames.habla { animation: none; } }
 
 /* ---------- Computadora ---------- */
 @media (min-width: 1024px) {

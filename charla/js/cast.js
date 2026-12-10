@@ -1,4 +1,4 @@
-// «Una sola compañera»: en todas las charlas habla Amy, dibujada por código (avatar.js), con voz de mujer
+// «Una sola compañera»: en todas las charlas habla Amy (ilustraciones anime, v94; avatar.js), con voz de mujer
 // y los labios al ritmo de la voz. Cada lugar conserva su papel (barista, médica, recepcionista…):
 // Amy lo interpreta. Se apaga en Ajustes → Charlas y vuelven las compañeras con sus imágenes; los papeles
 // de hombre los sigue haciendo Amy, porque la voz de la app es de mujer (nunca aparece un hombre).
@@ -12,6 +12,10 @@ export const SOLO = {
   look: { skin: '#f7d6ba', hair: '#4a2a1c', hairStyle: 'long', shirt: '#2d7a8c', bg: '#f6dfd6' },
   images: undefined,
 };
+
+// v94: los 6 gestos de Amy (avatars/amy/): callada, boca media, boca abierta, boca en «o», ojos cerrados y sonrisa.
+export const CARAS = ['neutral', 'talk', 'talk2', 'round', 'blink', 'happy'];
+const IMAGENES_AMY = { ext: 'webp', dir: 'amy', frames: CARAS };
 
 // Los papeles de los personajes hombres, dichos en femenino (Amy los hace).
 const FEMININE_TITLE = {
@@ -30,7 +34,7 @@ export function applyCast(on) {
     if (!c.original) c.original = Object.fromEntries(KEYS.map(k => [k, c[k]]));
     const o = c.original;
     const amy = !!on || o.sex !== 'female';
-    Object.assign(c, amy ? { ...SOLO, title: FEMININE_TITLE[c.id] || o.title, profession: herProfession(o.profession),
+    Object.assign(c, amy ? { ...SOLO, images: IMAGENES_AMY, title: FEMININE_TITLE[c.id] || o.title, profession: herProfession(o.profession),
       interests: (o.interests || []).map(herProfession) } : o);
     c.solo = amy;
   }
