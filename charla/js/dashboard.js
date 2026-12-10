@@ -22,6 +22,8 @@ import { themeToggle } from './theme.js';
 import { badgeImg } from './badges.js';
 import { escena } from './vivo.js';
 import { loro } from './loro.js';
+import * as D from './desafio.js';
+import { firma } from './firma.js';
 const TECHNIQUE_COUNT = TECHNIQUES.length;
 
 // ¿Tiene alguna clave de IA? (Groq o DeepSeek). Igual que hasAI de llm.js, sin cargar ese módulo.
@@ -159,7 +161,17 @@ export function offerLabel(s = store.get(), now = new Date()) {
   return { value: o.role || 'Su oferta', sub: n != null && n >= 0 ? `entrevista ${daysText(n)}` : `${list.length} ${list.length === 1 ? 'oferta' : 'ofertas'} · su guion` };
 }
 
-// go = { map, resume, review, grammar, essentials, vocab, errors, stats, settings, mil, tecnicas, listen, mock, nivel, coach, ofertas }
+// v92: el desafío diario en la portada (por si cerró la ventana con ✕).
+function desafioCard(s, now, go) {
+  const d = D.estado(s), m = D.mision(d.n, d.start), hecha = D.hechaHoy(s, now);
+  return h('button.card.dash-desafio', { class: hecha ? 'hecha' : '', onclick: go.desafio },
+    h('span.dash-desafio-ic', {}, hecha ? '🏆' : '⚡'),
+    h('span', {}, h('b', {}, hecha ? 'Desafío de hoy cumplido' : `Desafío diario · misión ${d.n + 1}`),
+      h('small', {}, hecha ? `Mañana: ${m.hoy.title}` : d.paso ? `Va en el ejercicio ${d.paso + 1} de ${D.PASOS}: ${m.hoy.title}` : `${D.PASOS} ejercicios: ${m.hoy.title}`)),
+    h('span.dash-go', {}, '›'));
+}
+
+// go = { desafio, map, resume, review, grammar, essentials, vocab, errors, stats, settings, mil, tecnicas, listen, mock, nivel, coach, ofertas }
 export function dashboard(go) {
   const s = store.get();
   const now = new Date();
@@ -221,6 +233,7 @@ export function dashboard(go) {
       loro(now)),
     cta,
     draft ? h('button.secondary.wide.dash-map', { onclick: go.map }, '🗺️ Ir al mapa de la ciudad') : null,
+    desafioCard(store.get(), now, go),
     h('section.card.dash-ruta.tema.tema-verde', {},
       h('div.dash-week-head', {}, h('b.with-badge', {}, badgeImg('ruta', 'mini-badge'), `Mi ruta · nivel ${rp.code}`), h('small.muted', {}, `${rp.count} de ${rp.total} pasos`)),
       progressBar(rp.pct, rp.count === rp.total ? 'var(--good)' : ''),
@@ -269,5 +282,6 @@ export function dashboard(go) {
     h('div.dash-footer', {},
       h('button.link', { onclick: go.map }, '🗺️ Mapa'),
       h('button.link', { onclick: go.settings }, '⚙️ Ajustes')),
+    firma(),
     !hasAI(s.settings) ? h('p.warn', {}, '⚠️ Falta su clave de IA (Groq gratis o DeepSeek): vaya a Ajustes.') : null));
 }

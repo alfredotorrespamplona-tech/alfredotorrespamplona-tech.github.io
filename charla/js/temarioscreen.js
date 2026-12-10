@@ -24,7 +24,7 @@ const withGap = (en, inside = '') => {
 };
 
 // La frase objetivo con cada palabra en verde (se oyó), ámbar (algo parecido) o rojo (no se oyó).
-function colored(target, heard) {
+export function colored(target, heard) {
   const { states } = wordStates(target, heard);
   let k = 0;
   return target.split(/\s+/).map(w => [h('span.pron-word', { class: tokens(w).length ? (states[k++] || 'miss') : 'ok' }, w), ' ']);
@@ -39,7 +39,7 @@ function reviewButton(list) {
   } }, '📒 Llevarlas al repaso');
 }
 
-function saveBest(kind, key, value) {
+export function saveBest(kind, key, value) {
   store.update(s => {
     s.temario = s.temario || { best: {}, exam: {} };
     s.temario[kind] = s.temario[kind] || {};
@@ -132,7 +132,8 @@ export function levelExam(code, { back, startChat }) {
 }
 
 // ---------------- Preguntas (práctica de un tema o examen) ----------------
-function runQuiz({ title, items, topic = null, level = null, back, startChat }) {
+// otra(): preguntas nuevas al repetir. cierre: [si aprueba, si no], para lo que no es un tema (atajos y reto).
+export function runQuiz({ title, items, topic = null, level = null, back, startChat, otra = null, cierre = null }) {
   stopSpeaking();
   const screen = h('div.screen.drill.temario-quiz', {});
   const answers = [];
@@ -186,9 +187,9 @@ function runQuiz({ title, items, topic = null, level = null, back, startChat }) 
     if (level) saveBest('exam', level, r.pct);
     buzz(r.pct >= T.PASS ? 'good' : 'tap');
     const missed = answers.filter(a => !a.ok).map(a => a.q);
-    const again = level ? T.examSet(level) : T.shuffle(items);
+    const again = level ? T.examSet(level) : otra ? otra() : T.shuffle(items);
     const weak = level ? r.weak.map(T.topicById).filter(Boolean) : [];
-    const verdict = r.pct >= T.PASS
+    const verdict = cierre ? (r.pct >= T.PASS ? cierre[0] : cierre[1]) : r.pct >= T.PASS
       ? (level ? `🌟 ¡Nivel ${level} aprobado en gramática!` : '🌟 ¡Tema aprobado!')
       : `Para aprobar hace falta el ${T.PASS * 100} %. ${level ? 'Repase los temas de abajo y vuelva a intentarlo.' : 'Lea otra vez la ficha y repita.'}`;
     fill(screen,
@@ -211,7 +212,7 @@ function runQuiz({ title, items, topic = null, level = null, back, startChat }) 
         reviewButton(missed)) : null,
       topic ? h('button.primary.wide', { onclick: () => runSay({ topic, back, startChat }) }, '🎤 Ahora dígalas usted') : null,
       topic && startChat ? h('button.wide', { onclick: () => startChat(T.practiceMission(topic)) }, '🗣 Ahora úselo hablando') : null,
-      h('button.wide', { onclick: () => runQuiz({ title, items: again, topic, level, back, startChat }) }, level ? 'Otro examen' : 'Repetir'),
+      h('button.wide', { onclick: () => runQuiz({ title, items: again, topic, level, back, startChat, otra, cierre }) }, level ? 'Otro examen' : 'Repetir'),
       h('button.wide', { onclick: back }, 'Volver'));
   }
 
@@ -221,7 +222,7 @@ function runQuiz({ title, items, topic = null, level = null, back, startChat }) 
 // ---------------- «Dígalo usted»: ve la frase en español y la dice entera en inglés ----------------
 // Pasar de reconocer (elegir la opción) a producir. Se revisa sin IA: acepta contracciones y números dichos,
 // o una palabra de diferencia si la parte clave está. Con pista cuenta la mitad.
-function runSay({ topic, back, startChat, items = T.saySet(topic) }) {
+export function runSay({ topic, back, startChat, items = T.saySet(topic) }) {
   stopSpeaking();
   const screen = h('div.screen.drill.temario-quiz.temario-say', {});
   const listener = new Listener();

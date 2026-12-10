@@ -1774,11 +1774,15 @@ body[data-hora="noche"] .e-fugaz { display: block !important; animation: fugaz 8
 
 /* ---------- Kiko ---------- */
 .loro, .loro-asoma { padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
-.loro { position: absolute; right: 18px; bottom: 38px; width: 96px; height: 114px; z-index: 2; touch-action: manipulation; }
+.loro { position: absolute; right: 12px; bottom: 34px; width: 132px; height: 148px; z-index: 2; touch-action: manipulation; }
 .loro:active:not(:disabled) { transform: none; }
 .loro-svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 88%; animation: respira 2.8s ease-in-out infinite; }
 .loro-svg .b { stroke: #fff; stroke-width: 6; stroke-linejoin: round; paint-order: stroke; }
-.loro-svg g, .loro-svg path { transform-box: fill-box; }
+.loro-svg g[class], .loro-svg path[class] { transform-box: fill-box; }
+.l-capa { transform-origin: 50% 0; animation: capa 3.1s ease-in-out infinite; }
+@keyframes capa { 50% { transform: skewX(4deg) scaleX(1.05); } }
+.l-cabeza { transform-origin: 50% 90%; animation: cabeza 4.2s ease-in-out infinite; }
+@keyframes cabeza { 50% { transform: rotate(-2.5deg) translateY(1.5px); } }
 .l-ala { transform-origin: 85% 8%; animation: ala 2.8s ease-in-out infinite; }
 .l-cola { transform-origin: 50% 0; animation: ala 3.4s ease-in-out infinite; }
 .l-ojos { transition: transform .18s ease-out; }
@@ -1792,7 +1796,7 @@ body[data-hora="noche"] .e-fugaz { display: block !important; animation: fugaz 8
 .feliz .loro-svg { animation: brinca .45s cubic-bezier(.3, .6, .4, 1) 2; }
 .feliz .l-ala { animation: aletea .14s ease-in-out infinite alternate; }
 @keyframes brinca { 0%, 100% { transform: scale(1.1, .88); } 45% { transform: translateY(-26px) scale(.96, 1.06); } }
-@keyframes aletea { from { transform: rotate(-4deg); } to { transform: rotate(48deg); } }
+@keyframes aletea { from { transform: rotate(-4deg); } to { transform: rotate(22deg); } }
 .gira .loro-svg { animation: gira .8s cubic-bezier(.4, 0, .3, 1); }
 @keyframes gira { 50% { transform: translateY(-30px) rotate(180deg); } 100% { transform: rotate(360deg); } }
 .triste .loro-svg { animation: none; transform: rotate(-7deg); }
@@ -1803,9 +1807,9 @@ body[data-hora="noche"] .e-fugaz { display: block !important; animation: fugaz 8
 .loro-globo b { font-size: 1rem; line-height: 1.2; font-weight: 900; color: #5a26d9; }
 .loro-globo small { font-size: .84rem; line-height: 1.25; color: #5f5678; font-weight: 650; }
 @keyframes globo { from { transform: scale(.2); opacity: 0; } }
-.loro-asoma { position: fixed; right: 14px; bottom: -8px; width: 104px; height: 123px; z-index: 55; pointer-events: none; animation: asoma .5s cubic-bezier(.3, 1.5, .5, 1) backwards; transition: transform .4s ease-in; }
-.loro-asoma.fuera { transform: translateY(150px); }
-@keyframes asoma { from { transform: translateY(150px) rotate(14deg); } }
+.loro-asoma { position: fixed; right: 10px; bottom: -6px; width: 124px; height: 158px; z-index: 55; pointer-events: none; animation: asoma .5s cubic-bezier(.3, 1.5, .5, 1) backwards; transition: transform .4s ease-in; }
+.loro-asoma.fuera { transform: translateY(190px); }
+@keyframes asoma { from { transform: translateY(190px) rotate(14deg); } }
 
 /* ---------- Mundos que se mueven: una figura viva en cada ficha y en cada barra ---------- */
 .dash-tile, .topbar { isolation: isolate; }
@@ -1878,10 +1882,92 @@ label.check input { flex: none; }
 @keyframes carta { from { transform: perspective(900px) rotateY(-16deg) translateX(34px) scale(.95); opacity: .2; } }
 .mic:not(.recording):not(:disabled) .ic { animation: respira 2.2s ease-in-out infinite; }
 
+/* =====================================================================================================
+   v92: atajos de gramática, el desafío diario con Kiko guerrero y la firma
+   ===================================================================================================== */
+.firma { margin: 22px 0 6px; text-align: center; font-size: .88rem; color: var(--muted); }
+.firma b { color: var(--brand-ink); font-weight: 800; }
+.grammar > .segmented button { padding: 8px 9px; }
+.atajo-botones { display: grid; gap: 10px; margin: 12px 0; }
+.atajo-niveles { margin: 10px 0 12px; }
+.card.gancho { background: linear-gradient(135deg, #ffe680, #ffc02e); border-color: #e09a00; color: #3a1c00; box-shadow: 0 5px 0 #c9820a; }
+.gancho-titulo { display: block; font-size: 1.06rem; }
+.gancho-frase { margin: 8px 0 0; font-size: 1.16rem; line-height: 1.4; font-weight: 800; }
+ul.pasos { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 7px; }
+:is(.atajo, .desafio) .examples { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mapa { display: grid; gap: 8px; margin-top: 12px; }
+.mapa-fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px; align-items: center; text-align: left; padding: 12px 14px; border-radius: 18px; border: 2px solid var(--brand-100); background: var(--surface); box-shadow: 0 3px 0 var(--brand-100); }
+.mapa-fila > span:first-child { font-weight: 700; }
+.mapa-en { display: grid; gap: 2px; }
+.mapa-en b { color: var(--brand-ink); }
+.mapa-en small { color: var(--muted); }
+
+.card.dash-desafio { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 14px; text-align: left; border: 3px solid #e09a00; border-radius: 26px; background: linear-gradient(120deg, #2b0f6e, #6a2be0 60%, #a83be0); color: #fff; box-shadow: 0 6px 0 #a86400, 0 14px 26px rgba(60, 20, 140, .3); }
+.dash-desafio > span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.dash-desafio b { color: #ffe27a; font-size: 1.1rem; font-weight: 900; }
+.dash-desafio small { color: #efe6ff; font-size: .92rem; }
+.dash-desafio .dash-go { color: #ffe27a; }
+.dash-desafio-ic { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px; background: linear-gradient(145deg, #fff0a8, #ffc928 55%, #d98500); color: #3a1c00; }
+.dash-desafio-ic .ic { width: 28px; height: 28px; color: #3a1c00; }
+.card.dash-desafio.hecha { background: linear-gradient(120deg, #0e5c3a, #14794c); border-color: #35c27b; box-shadow: 0 6px 0 #0a4229; }
+
+body.con-desafio { overflow: hidden; }
+.desafio { position: fixed; inset: 0; z-index: 28; display: grid; place-items: center; padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); background: rgba(18, 6, 54, .74); opacity: 0; transition: opacity .2s; }
+.desafio.abierto { opacity: 1; }
+.desafio-panel { display: flex; flex-direction: column; width: 100%; max-width: 520px; max-height: 100%; min-height: 0; overflow: hidden; outline: none; border: 4px solid #ffc928; border-radius: 34px; background: var(--surface); box-shadow: 0 0 0 4px #7a4a00, 0 24px 60px rgba(0, 0, 0, .5); transform: translateY(40px) scale(.94); transition: transform .36s cubic-bezier(.25, 1.35, .45, 1); }
+.desafio.abierto .desafio-panel { transform: none; }
+.desafio-cielo { position: relative; flex: none; height: 232px; overflow: hidden; isolation: isolate; transition: height .3s; background: radial-gradient(circle at 25% 78%, #fff3b0 0 46px, rgba(255, 225, 120, .5) 47px 92px, transparent 130px), linear-gradient(180deg, #2b0f6e 0%, #7a2bd6 46%, #ff7a45 84%, #ffc24d 100%); }
+.desafio-cielo::after { content: ''; position: absolute; z-index: -1; inset: auto 0 0; height: 34px; background: linear-gradient(180deg, #e0a245, #b87420); box-shadow: 0 -3px 0 #ffd58a; }
+.desafio-cielo.chico { height: 122px; }
+.kiko-guardia { position: absolute; left: 4px; bottom: 4px; width: 182px; height: 220px; padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; min-height: 0; transition: width .3s, height .3s; }
+.kiko-guardia:active:not(:disabled) { transform: none; }
+.chico .kiko-guardia { width: 98px; height: 116px; left: 8px; bottom: 2px; }
+.l-lanza { transform-origin: 50% 100%; }
+.golpea .l-lanza { animation: lanza .62s cubic-bezier(.45, 0, .6, 1) var(--veces, 3); }
+.golpea .kiko-guardia .l-cabeza { animation: manda .62s ease-in-out var(--veces, 3); }
+.golpea.desafio-cielo { animation: temblor .62s linear var(--veces, 3); }
+.golpe-onda { position: absolute; left: 85%; bottom: 3%; width: 46px; height: 14px; margin-left: -23px; border-radius: 50%; border: 3px solid #fff; opacity: 0; pointer-events: none; }
+.golpea .golpe-onda { animation: piso .62s ease-out var(--veces, 3); }
+@keyframes lanza { 0%, 100% { transform: none; } 36% { transform: translateY(-26px) rotate(2deg); } 58% { transform: translateY(4px); } 68% { transform: translateY(-4px); } 78% { transform: none; } }
+@keyframes manda { 0%, 100% { transform: none; } 36% { transform: rotate(-4deg) translateY(-3px); } 60% { transform: translateY(5px); } }
+@keyframes piso { 0%, 56% { opacity: 0; transform: scale(.3); } 60% { opacity: 1; transform: scale(.5); } 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes temblor { 0%, 56%, 80%, 100% { transform: none; } 60% { transform: translateY(4px); } 66% { transform: translateY(-3px); } 72% { transform: translateY(2px); } }
+.desafio-globo { position: absolute; left: 188px; right: 14px; top: 62px; width: fit-content; display: grid; gap: 2px; padding: 11px 15px; background: #fff; color: #21173a; border-radius: 20px 20px 20px 5px; box-shadow: 0 0 0 3px #ffc928, 0 8px 18px rgba(20, 8, 70, .34); animation: globo .4s cubic-bezier(.3, 1.7, .5, 1); transform-origin: 0 100%; }
+.desafio-globo b { font-size: 1.06rem; line-height: 1.2; font-weight: 900; color: #5a26d9; }
+.desafio-globo small { font-size: .88rem; line-height: 1.25; color: #5f5678; font-weight: 650; }
+.chico .desafio-globo { left: 116px; right: 62px; top: 20px; padding: 9px 13px; }
+.chico .desafio-globo b { font-size: 1rem; }
+button.desafio-x { position: absolute; top: 10px; right: 10px; z-index: 3; width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(20, 8, 60, .72); color: #fff; box-shadow: none; }
+.desafio-x .ic { width: 22px; height: 22px; color: #fff; }
+.desafio-puntos { flex: none; display: flex; gap: 6px; padding: 10px 18px 0; }
+.desafio-puntos i { flex: 1; height: 10px; border-radius: 9px; background: var(--brand-100); transition: background .3s; }
+.desafio-puntos i.hecho { background: linear-gradient(180deg, #ffe27a, #f0a500); }
+.desafio-puntos i.va { background: var(--brand-grad); }
+.desafio-cuerpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px 18px 20px; }
+.desafio-cuerpo h2 { margin: 2px 0 4px; font-size: 1.28rem; line-height: 1.2; }
+.desafio-cuerpo > .muted { margin: 0 0 8px; }
+.desafio-sobre { margin: 0; font-size: .84rem; font-weight: 800; color: var(--brand-ink); }
+.desafio-lista { list-style: none; margin: 10px 0 14px; padding: 0; display: grid; gap: 7px; }
+.desafio-lista li { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.desafio-num { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 11px 11px 11px 4px; background: var(--brand-100); color: var(--text); font-weight: 900; }
+.desafio-lista .va .desafio-num { background: linear-gradient(145deg, #fff0a8, #ffc928 55%, #d98500); color: #3a1c00; }
+.desafio-lista .hecho { color: var(--muted); }
+.desafio-lista .hecho .desafio-num { background: #14794c; color: #fff; }
+button.primary.desafio-ya { font-size: 1.14rem; font-weight: 900; }
+.desafio-zona .gap { display: inline-block; min-width: 3.2em; border-bottom: 2px solid var(--brand); padding: 0 4px; font-weight: 650; white-space: pre; }
+.desafio-zona .options { grid-template-columns: 1fr; gap: 10px; }
+.desafio-zona .why { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; margin: 6px 0 10px; line-height: 1.4; }
+.desafio-zona .say-controls { display: flex; flex-direction: column; gap: 10px; margin: 8px 0; }
+.desafio-zona .say-controls .row { align-items: center; flex-wrap: wrap; }
+.desafio-zona .words { line-height: 1.9; }
+.desafio-cuerpo button.wide + button { margin-top: 12px; }
+.desafio-manana { display: grid; gap: 3px; margin: 12px 0 16px; }
+@media (max-height: 640px) { .desafio-cielo { height: 168px; } .kiko-guardia { width: 136px; height: 164px; } .desafio-globo { left: 142px; top: 46px; } .desafio-cielo.chico { height: 104px; } }
+
 /* ---------- Computadora ---------- */
 @media (min-width: 1024px) {
   .dash-hero > :is(.escena, .loro) { grid-column: auto; grid-row: auto; }
-  .dash-hero > .loro { right: 64px; bottom: 40px; width: 92px; height: 110px; }
+  .dash-hero > .loro { right: 64px; bottom: 36px; width: 132px; height: 148px; }
   .dash-hero > .dash-stats { align-self: start; margin-right: 120px; }
   .e-astro { right: 24%; }
 }

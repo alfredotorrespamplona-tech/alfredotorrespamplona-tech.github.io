@@ -14,6 +14,7 @@ export function notas(tipo, combo = 1) {
   if (tipo === 'bad') return [[233.08, 0, 0.16, 0.06], [196, 0.1, 0.22, 0.06]];
   if (tipo === 'star') return [523.25, 659.25, 783.99, 1046.5, 1318.5].map((f, i) => [f, i * 0.09, 0.42, 0.08]);
   if (tipo === 'abrir') return [[392, 0, 0.1, 0.05], [587.33, 0.05, 0.16, 0.05]];
+  if (tipo === 'golpe') return [[98, 0, 0.16, 0.1], [62, 0.015, 0.3, 0.1], [196, 0, 0.05, 0.05]];   // la lanza de Kiko contra el piso
   if (tipo === 'loro') return [[1174, 0, 0.07, 0.05], [1568, 0.06, 0.09, 0.05], [1318, 0.14, 0.12, 0.05]];
   return [];
 }

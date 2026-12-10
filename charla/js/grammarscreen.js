@@ -11,6 +11,7 @@ import { wordStates, verdict } from './pronounce.js';
 import { addVocab } from './words.js';
 import * as G from './grammar.js';
 import { sendToWorkshop } from './workshop.js';
+import { atajosTab } from './atajosscreen.js';
 
 const fill = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter(k => k != null && k !== false));
 const hasAI = () => aiReady();
@@ -25,10 +26,10 @@ export function homeLabel(s = store.get()) {
   return `${passed}/${G.LESSONS.length} · verbos`;
 }
 
-export function grammarScreen({ home, tab = 'lessons' }) {
-  const tabs = [{ key: 'lessons', label: '🧱 Por niveles' }, { key: 'verbs', label: '📋 Verbos' }, { key: 'mine', label: '✨ Su frase' }];
-  const go = key => grammarScreen({ home, tab: key });
-  const body = tab === 'verbs' ? verbsTab(() => go('verbs')) : tab === 'mine' ? mineTab(() => go('mine')) : lessonsTab(() => go('lessons'));
+export function grammarScreen({ home, tab = 'atajos', startChat = null }) {
+  const tabs = [{ key: 'atajos', label: '⚡ Atajos' }, { key: 'lessons', label: '🧱 Niveles' }, { key: 'verbs', label: '📋 Verbos' }, { key: 'mine', label: '✨ Su frase' }];
+  const go = key => grammarScreen({ home, tab: key, startChat });
+  const body = tab === 'verbs' ? verbsTab(() => go('verbs')) : tab === 'mine' ? mineTab(() => go('mine')) : tab === 'atajos' ? atajosTab({ volver: () => go('atajos'), startChat }) : lessonsTab(() => go('lessons'));
   mount(h('div.screen.grammar', {},
     h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: () => { stopSpeaking(); home(); } }, '←'), h('h2', {}, '🧱 Gramática')),
     h('div.segmented', {}, tabs.map(t => h('button', { class: t.key === tab ? 'sel' : '', onclick: () => go(t.key) }, t.label))),

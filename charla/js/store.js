@@ -131,6 +131,7 @@ const DEFAULT = {
   activity: {},            // v46: { 'AAAA-MM-DD': { talk, listen, diary, record, sounds, tecnica, mock, offer, words, errors, test } }
   coach: { date: '', tasks: [] }, // v46: las tareas del plan de hoy (se eligen una vez al día)
   ruta: { started: {}, done: {}, seeded: {} }, // v52: la ruta por niveles (ver normalizeExtras)
+  desafio: {},             // v92: el desafío diario (por dónde va la secuencia; ver desafio.js)
   ofertas: [],             // v46: ofertas de trabajo preparadas (preguntas, palabras, respuestas)
   conj: emptyMil(CONJ_TOTAL),   // mazo de conjunciones (v70): mismo repaso que las mil, avance aparte
   mil: emptyMil(),         // mazo de mil palabras: avance de cada tarjeta (el mazo vive en IndexedDB)
@@ -181,6 +182,7 @@ function merge(s) {
   out.mil = normalizeMil(out.mil);
   out.conj = normalizeMil(out.conj, CONJ_TOTAL);
   normalizeExtras(out);
+  out.desafio = { ...obj(out.desafio) };   // v92: se completa en desafio.js
   return out;
 }
 

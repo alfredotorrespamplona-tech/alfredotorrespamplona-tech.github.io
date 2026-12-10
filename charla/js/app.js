@@ -42,6 +42,8 @@ import { vivir, escena, abrirPuerta, contar, ponerMovimiento } from './vivo.js';
 import { asomar } from './loro.js';
 import { sonar, ponerSonidos } from './sonidos.js';
 import { micTestSheet } from './microfono.js';
+import { abrirDesafio, ofrecer } from './desafioscreen.js';
+import { firma } from './firma.js';
 onMount(() => pomo.decorate());
 import { workshop } from './workshop.js';
 import { tecnicasScreen } from './tecnicasscreen.js';
@@ -128,7 +130,8 @@ function onboarding() {
         });
         home();
       },
-    }, 'Empezar')));
+    }, 'Empezar'),
+    firma()));
 }
 
 // ---------------- Portada ----------------
@@ -139,7 +142,8 @@ function routes() {
     map: home,
     resume: resumeDraft,
     review: () => startReview({ home: cover }),
-    grammar: () => grammarScreen({ home: cover }),
+    grammar: () => gramatica(cover),
+    desafio: () => abrirDesafio({ alCerrar: refreshIdle }),
     essentials: () => essentials({ home: cover }),
     vocab: () => openVocab({ home: cover }),
     errors: () => bitacora.bitacoraScreen({ back: cover }),
@@ -181,6 +185,12 @@ export function cover() {
   ensureNav();
   markNav('cover');
   dashboard(routes());
+}
+// Gramática. «Charlar usando esto» (de un atajo) abre la charla y al salir vuelve a los atajos.
+function gramatica(back) {
+  const startChat = mission => startConversation({ place: PLACES[0], character: CHARACTERS[PLACES[0].characters[0]], mission,
+    onExit: () => gramatica(back), onFinish: session => summary(session) });
+  grammarScreen({ home: back, startChat });
 }
 const ensureNav = () => buildSideNav(routes(), { before: () => stopSpeaking(), version: shortVersion() });
 
@@ -282,7 +292,7 @@ export function home() {
       h('button.action', { onclick: () => milScreen({ home }) }, '📇 Mil palabras', h('small', {}, milLabel(s))),
       h('button.action', { onclick: () => essentials({ home }) }, '📚 Frases', h('small', {}, `${learnedIds(s.vocab).size}/${PHRASES.length}`)),
       h('button.action', { onclick: () => vocabScreen() }, '📒 Vocabulario', h('small', {}, `${s.vocab.filter(v => !v.archived).length}${pendingSuggestions(s).length ? ' · 💡' + pendingSuggestions(s).length : ''}`)),
-      h('button.action', { onclick: () => grammarScreen({ home }) }, '🧱 Gramática', h('small', {}, grammarLabel(s))),
+      h('button.action', { onclick: () => gramatica(home) }, '🧱 Gramática', h('small', {}, grammarLabel(s))),
       h('button.action', { onclick: () => techniques() }, '🚀 Técnicas', h('small', {}, 'aprender más rápido')),
       h('button.action', { onclick: () => workshop({ home }) }, '🧩 Taller', h('small', {}, (s.drills?.inbox?.length ? '💡' + s.drills.inbox.length + ' · ' : '') + 'juggle y esqueletos')),
       h('button.action', { onclick: () => contactsScreen() }, '👥 Contactos'),
@@ -1016,7 +1026,7 @@ function settings({ back = home } = {}) {
     h('h3', {}, '🎨 Apariencia'),
     h('p.muted', {}, 'Claro: de día, con todos los colores. Oscuro: para la noche, cansa menos la vista. Automático: sigue al teléfono. Se cambia al tocarlo.'),
     themePicker(),
-    h('label.check', {}, motionOn, ' Movimiento: paisajes vivos, confeti y el loro Kiko (quítelo si el teléfono se pone lento)'),
+    h('label.check', {}, motionOn, ' Movimiento: paisajes vivos, confeti y Kiko el guerrero (quítelo si el teléfono se pone lento)'),
     h('label.check', {}, soundsOn, ' Sonidos al acertar (en las charlas nunca suenan)'),
     h('h3', {}, '🤖 Inteligencia artificial'),
     h('p.muted', {}, 'Primero se usa Groq, que es gratis pero tiene límite por minuto y por día. Si un modelo de Groq llega a su límite se prueba otro de Groq, y si se agotan todos sigue DeepSeek (de pago, muy barato) hasta que Groq vuelva. Puede poner una sola clave o las dos.'),
@@ -1095,7 +1105,8 @@ function settings({ back = home } = {}) {
         h('button.small.danger', { onclick: () => { if (confirm('¿Borrar todo su progreso? No se puede deshacer.')) { store.reset(); home(); } } }, 'Borrar todo'))),
     h('div.card', {}, h('b', {}, `📱 Versión de Charla: ${shortVersion()}`),
       h('p.muted', {}, 'Al volver a la app se revisa sola si hay una versión nueva y se actualiza.'),
-      h('button.small', { onclick: () => checkForUpdate({ manual: true, beforeReload: noteAway }) }, '🔄 Buscar actualización'))));
+      h('button.small', { onclick: () => checkForUpdate({ manual: true, beforeReload: noteAway }) }, '🔄 Buscar actualización')),
+    firma()));
 }
 
 // ---------------- Sincronizar teléfono y computadora (v50) ----------------
@@ -1244,6 +1255,7 @@ document.addEventListener('visibilitychange', () => {
     else if (document.querySelector('#app > .home')) home();
     else return;
     window.scrollTo(0, y);
+    ofrecer({ alCerrar: refreshIdle });
   }
 });
 window.addEventListener('pagehide', noteAway);
@@ -1254,6 +1266,8 @@ window.addEventListener('pagehide', noteAway);
 export const EXIT_WINDOW_MS = 2500;
 export function backTarget(doc = document) {
   if (doc.querySelector('.sheet-backdrop')) return { kind: 'sheet' };
+  const equis = doc.querySelector('.desafio.abierto .desafio-x');   // v92: cierra el desafío diario
+  if (equis) return { kind: 'click', el: equis };
   const skip = [...doc.querySelectorAll('.tut-layer button')].find(b => /Saltar/.test(b.textContent));
   if (skip) return { kind: 'click', el: skip };
   const pop = doc.querySelector('#app .idea-pop:not(.hidden) [aria-label="Cerrar"], #app .idea-pop:not(.hidden) .idea-close');
@@ -1332,6 +1346,7 @@ export function boot() {
   sync.watchStore();
   runSync();
   if (recent && away.screen === 'convo' && s.onboarded && s.draft) return resumeDraft(s.draft);
+  if (s.onboarded) ofrecer({ alCerrar: refreshIdle });   // v92: el desafío diario
   if (recent && away.screen === 'home' && s.onboarded) { markNav('map'); return home(); }
   if (recent && away.screen === 'mil' && s.onboarded) return milScreen({ home: cover });
   cover();
