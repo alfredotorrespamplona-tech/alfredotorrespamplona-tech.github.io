@@ -280,7 +280,7 @@ Protocolo:
 - ${(mod.protocol || []).join("\n- ")}
 Errores típicos:
 - ${(mod.errors || []).join("\n- ")}
-Básate en este contenido y amplíalo con conocimiento fiable. Si algo no tiene relación con la técnica, dilo y redirige.`;
+Básate en este contenido y amplíalo con conocimiento fiable. Si algo no tiene relación con la técnica, dilo y redirige.${typeof prContext === "function" ? prContext(mod) : ""}`;
 }
 
 /* Markdown mínimo y seguro: escapa todo y luego aplica ##, **negrita**, listas y saltos de línea. */

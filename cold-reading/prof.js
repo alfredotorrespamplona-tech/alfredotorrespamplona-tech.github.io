@@ -53,6 +53,8 @@ const PF_VIEWS = {
 };
 
 function pfModLesson(mod) {
+  const plain = typeof prLesson === "function" && prLesson(mod);
+  if (plain) return plain;
   const out = [`Vamos con esta técnica: ${mod.title}.`];
   if (mod.essence) out.push(mod.essence);
   if (mod.purpose) out.push(`¿Para qué te sirve? ${mod.purpose}`);
@@ -68,14 +70,17 @@ function pfModLesson(mod) {
 function pfExercise() {
   const v = state.activeView;
   let d = null, done = false;
-  if (v === "module" && (state.moduleStage[state.activeModuleId] || "hook") === "drill") {
+  const act = v === "module" && prRunning(state.activeModuleId) ? PR_STEPS[prData().run.flow[prData().run.i]]?.[0]
+    : v === "daily" && !prClassic() && state.d10s?.cur?.act && !["open", "judge"].includes(state.d10s.cur.act) ? PR_ACT_NAMES[state.d10s.cur.act] : "";
+  if (act) return `\n\nEl alumno está practicando ahora mismo el ejercicio «${act}» de esta técnica. No le des la respuesta hecha: dale una pista, un ejemplo parecido y anímalo a intentarlo.`;
+  if (v === "module" && stageOf(state.activeModuleId) === "drill") {
     const f = findModule(state.activeModuleId);
     d = f && aiCurrentDrill(f.mod);
-    done = !!document.querySelector("#drill-after .explanation");
+    done = !!document.querySelector("#drill-after .explanation, .pr-drill-after > *");
   } else if (v === "surprise") { d = state.surprise?.drill; done = !!state.surprise?.answered; }
   else if (v === "daily" && state.d10s?.cur?.drill) { d = state.d10s.cur.drill; done = !!state.d10s.cur.answered; }
   if (!d) return "";
-  const base = `\n\nReto que el alumno tiene en pantalla:\nEscena: ${d.scenario}\nPregunta: ${d.question}\nOpciones: ${d.options.map(o => `«${o}»`).join(" / ")}`;
+  const base = `\n\nReto que el alumno tiene en pantalla:\nEscena: ${d.scenario}\nPregunta: ${d.question}${prClassic() ? `\nOpciones: ${d.options.map(o => `«${o}»`).join(" / ")}` : "\nResponde con sus palabras, sin opciones."}`;
   return done
     ? `${base}\nYa contestó. La correcta era: «${d.options[d.correct_index]}». Motivo: ${d.explanation}`
     : `${base}\nTodavía NO ha contestado: no le digas cuál es la correcta ni descartes opciones por él. Ayúdale con pistas y preguntas para que la encuentre.`;
@@ -85,7 +90,7 @@ function pfTopic() {
   const v = state.activeView;
   const modId = v === "module" ? state.activeModuleId : v === "daily" ? state.d10s?.cur?.mod?.id : null;
   const f = modId && findModule(modId);
-  if (f) return { key: `m:${f.mod.id}`, title: f.mod.title, icon: f.mod.icon, color: f.pillar.color, mod: f.mod, pillar: f.pillar, say: pfModLesson(f.mod) };
+  if (f) return { key: `m:${f.mod.id}`, title: typeof prName === "function" ? prName(f.mod) : f.mod.title, icon: f.mod.icon, color: f.pillar.color, mod: f.mod, pillar: f.pillar, say: pfModLesson(f.mod) };
   if (v === "world") {
     const p = state.curriculum.pillars.find(x => x.id === state.activePillar) || state.curriculum.pillars[0];
     const first = p.modules[0];
@@ -455,8 +460,8 @@ function pfQuick(t) {
   if (m) {
     q.push(
       { label: "Más fácil", icon: "bulb", ask: `Explícame «${m.title}» como si tuviera 12 años, con una comparación de la vida diaria.`, local: () => `${m.essence || ""} ${m.purpose || ""}` },
-      { label: "Un ejemplo", icon: "sparkles", ask: `Dame un ejemplo nuevo y cotidiano de «${m.title}», contado como una historia corta.`, local: () => { const d = drillsOf(m)[0]; return `Imagina esto. ${d.scenario} Lo mejor sería: ${d.options[d.correct_index]} ${d.explanation}`; } },
-      { label: "¿Cómo se hace?", icon: "map", ask: `Guíame paso a paso para practicar «${m.title}» hoy mismo.`, local: () => (m.protocol || []).join(" ") },
+      { label: "Un ejemplo", icon: "sparkles", ask: `Dame un ejemplo nuevo y cotidiano de «${m.title}», contado como una historia corta.`, local: () => { const e = prOf(m.id); if (e?.e) return `Imagina esto. ${e.e} En vez de decir ${prSpoken(e.x)}, dirías: ${e.st.map(s => prSpoken(s.s)).join(" ")}`; const d = drillsOf(m)[0]; return `Imagina esto. ${d.scenario} Lo mejor sería: ${d.options[d.correct_index]} ${d.explanation}`; } },
+      { label: "¿Cómo se hace?", icon: "map", ask: `Guíame paso a paso para practicar «${m.title}» hoy mismo.`, local: () => { const e = prOf(m.id); return e ? e.st.map((s, i) => `Paso ${i + 1}. ${s.t}. ${prSpoken(s.s)}`).join(" ") : (m.protocol || []).join(" "); } },
       { label: "Errores comunes", icon: "warning", ask: `¿Qué errores se cometen con «${m.title}» y cómo los evito?`, local: () => (m.errors || []).join(" ") }
     );
     if (aiHasKey()) q.push({ label: "Pregúntame tú", icon: "question", ask: `Hazme una sola pregunta corta para comprobar si entendí «${m.title}». Espera mi respuesta y luego corrígeme.` });
@@ -607,8 +612,11 @@ function pfOpen(what = "open") {
   if (!BR.pack) brLoad().then(p => { if (p && PF.open) pfPaintTopic(); });
   if (what === "lesson") { pfLesson(); return; }
   if (what === "explain") {
-    const d = state.d10s?.cur?.drill;
-    if (d && state.activeView === "daily") { pfAsk("Explícame por qué esa es la respuesta correcta y por qué las otras no, con un ejemplo.", { shown: "Explícame esta respuesta", topic: true, local: () => `La correcta es: ${d.options[d.correct_index]} ${d.explanation}` }); return; }
+    const here = state.activeView === "module" && findModule(state.activeModuleId);
+    const c = state.activeView === "daily" ? state.d10s?.cur : null;
+    const d = here ? aiCurrentDrill(here.mod) : c && (prClassic() || !c.act || ["open", "judge"].includes(c.act)) ? c.drill : null;
+    if (c && !d) { pfLesson(); return; }
+    if (d) { pfAsk("Explícame por qué esa es la respuesta correcta y por qué las otras no, con un ejemplo.", { shown: "Explícame esta respuesta", topic: true, local: () => `La correcta es: ${d.options[d.correct_index]} ${d.explanation}` }); return; }
   }
   if (!pfThread().msgs.length) {
     pfSpeakMsg(pfPush("bot", PF.topic.mod || PF.topic.key.startsWith("p:")
@@ -638,7 +646,7 @@ function pfSync() {
     if (PF.topic?.key !== t.key) { pfShut(); PF.rec?.cancel(); PF.topic = t; pfPaintTopic(); }
     return;
   }
-  if (state.activeView === "daily" || !(t.mod || t.key.startsWith("p:")) || PF.hinted.has(t.key)) return;
+  if (state.activeView === "daily" || (t.mod && prRunning(t.mod.id)) || !(t.mod || t.key.startsWith("p:")) || PF.hinted.has(t.key)) return;
   PF.hinted.add(t.key);
   if (pfCfg().auto && t.mod && !document.getElementById("modal-root").children.length) { pfOpen("lesson"); return; }
   hint.textContent = "¿Te lo explico?";

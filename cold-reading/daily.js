@@ -3,7 +3,9 @@
    - Van en secuencia: por nivel y en el orden del módulo.
    - Lo que se aprueba no vuelve a salir: un ejercicio se aprueba al acertarlo; una técnica, al ganar su estrella 1.
    - Lo que se falla vuelve al final de la misma tanda. La tanda se guarda: si sales, sigues donde ibas.
-   También cuentan los aciertos del «Reto» normal de cada técnica (stageDrill llama a d10Approve). */
+   También cuentan los aciertos del «Reto» normal de cada técnica (stageDrill llama a d10Approve).
+   Cada ejercicio es una actividad distinta (practica.js: armar, completar, responder, decir en voz alta…);
+   quien prefiera las preguntas con opciones puede volver a ellas con el interruptor. */
 
 const D10_SIZE = 10;
 
@@ -189,6 +191,7 @@ function renderDailyView(ws) {
     paint();
     return;
   }
+  if (s.cur?.answered) d10Pick(); // ya contestado (se volvió a pintar la pantalla): pasa al siguiente
   const pillar = d10Pillar(s.pillarId);
   const ok = s.ids.filter(d10Ok).length;
   ws.innerHTML = `
@@ -209,28 +212,92 @@ function renderDailyView(ws) {
 function d10Learn(card) {
   const c = state.d10s.cur, m = c.mod;
   card.innerHTML = `
-    <div class="d10-tech">${ico(m.icon)}<div><span class="level-pill">Nivel ${levelNum(m)}</span><h2>${esc(m.title)}</h2></div></div>
+    <div class="d10-tech">${ico(m.icon)}<div><span class="level-pill">Nivel ${levelNum(m)}</span><h2>${esc(prName(m))}</h2></div></div>
+    ${prOf(m.id) ? `<div class="pr-host">
+      <p class="pr-idea">${esc(prIdea(m))}</p>
+      ${prBlocksHtml(prOf(m.id), { examples: prOf(m.id).k === "hazlo" })}
+      ${prOf(m.id).k === "hazlo" ? "" : `${prSceneHtml(prOf(m.id).e, prOf(m.id).n, prOf(m.id).k)}${prVersusHtml(prOf(m.id))}`}
+    </div>` : `
     <div class="essence"><span class="essence-label">La idea en una frase</span>${esc(m.essence || m.theory[0])}</div>
     ${m.purpose ? `<p>${esc(m.purpose)}</p>` : ""}
-    ${(m.protocol || []).length ? `<h3>Cómo se hace</h3><ol>${m.protocol.slice(0, 5).map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+    ${(m.protocol || []).length ? `<h3>Cómo se hace</h3><ol>${m.protocol.slice(0, 5).map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}`}
     <div class="row-actions">
-      <button class="btn-primary" id="d10-test">${ico("target")} Ponme a prueba</button>
+      <button class="btn-primary" id="d10-test">${ico("bolt")} A practicar</button>
+      ${prOf(m.id) ? `<button class="btn-secondary" id="d10-full">${ico("stopwatch")} Entrenamiento completo · ${prMins(prOf(m.id))} min</button>` : ""}
       <button class="btn-secondary" data-prof="lesson">${ico("sound")} Que el profesor me lo explique</button>
     </div>`;
+  const full = document.getElementById("d10-full");
+  if (full) full.onclick = () => { sfx("click"); prLaunch(m.id); };
   document.getElementById("d10-test").onclick = () => { sfx("click"); c.phase = "drill"; renderWorkspace(); window.scrollTo({ top: 0 }); };
 }
 
+/* Al resolver un ejercicio (de cualquier tipo): aprobado o al final de la tanda. */
+async function d10Resolve(ws, ok, anchor, why, next) {
+  const s = state.d10s, c = s.cur;
+  reward(ok, anchor, { base: 20 });
+  state.progress.drill_results[c.mod.id] = Boolean(state.progress.drill_results[c.mod.id]) || ok;
+  s.queue.shift();
+  let star = false;
+  if (ok) { d10Approve(c.mod.id, c.idx); star = setMastery(c.mod.id, "named"); }
+  else {
+    s.queue.push(c.id);
+    if (s.mode === "tech") s.tries[c.mod.id] = (s.tries[c.mod.id] || 0) + 1;
+  }
+  document.getElementById("d10-after").innerHTML = `
+    <div class="explanation ${ok ? "good" : "bad"}">
+      <strong>${ok ? `${ico("check")} Aprobado.` : `${ico("cross")} Casi. Vuelve al final de la tanda.`}</strong> ${why}
+      ${star ? `<div class="gain">${ico("star")} Estrella 1 desbloqueada</div>` : ""}
+    </div>
+    <div class="row-actions" style="margin-top:12px;">
+      <button class="btn-primary" id="d10-next">Siguiente ▶</button>
+      <button class="btn-secondary" data-prof="explain">${ico("sound")} Que el profesor me lo explique</button>
+    </div>`;
+  document.getElementById("d10-next").onclick = next;
+  document.onkeydown = (e) => { if (e.key === "Enter" && !["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(e.target.tagName)) { e.preventDefault(); next(); } };
+  const top = ws.querySelector(".d10-top-txt");
+  const n = s.ids.filter(d10Ok).length;
+  if (top) {
+    top.querySelector("span").textContent = d10Count(s, n);
+    top.querySelector(".bar div").style.width = `${Math.round((n / s.ids.length) * 100)}%`;
+  }
+  await persistProgress();
+  renderSidebar();
+}
+
+/* Ejercicio activo: armar, completar, responder, decir en voz alta… */
+function d10Active(card, ws) {
+  const s = state.d10s, c = s.cur;
+  const type = s.mode === "tech" ? (prOf(c.mod.id)?.k === "hazlo" ? "recall" : "build") : prMixType(c.mod, c.idx);
+  c.answered = false;
+  c.act = type;
+  card.innerHTML = `
+    <div class="surprise-head"><button class="link-btn" id="d10-mod" type="button">${ico(c.mod.icon)} ${esc(prName(c.mod))}</button>${prModeToggleHtml()}</div>
+    <p class="pr-kick">${esc(PR_ACT_NAMES[type] || "Responde tú")}</p>
+    <div class="pr-host"></div>
+    <div id="d10-after"></div>`;
+  document.getElementById("d10-mod").onclick = () => { sfx("click"); go("module", { activeModuleId: c.mod.id, expandedPillar: s.pillarId }); };
+  prBindMode(card, () => renderWorkspace());
+  const next = () => { sfx("flip"); pfShut(); prHush(); d10Pick(); renderWorkspace(); window.scrollTo({ top: 0 }); };
+  prAct(card.querySelector(".pr-host"), c.mod, type, c.drill, (ok, x) => {
+    if (c.answered) return;
+    c.answered = true;
+    d10Resolve(ws, ok, x?.el || null, "", next);
+  });
+}
+
 function d10Drill(card, ws) {
+  if (!prClassic()) { d10Active(card, ws); return; }
   const s = state.d10s, c = s.cur, d = c.drill;
   const opts = shuffle(d.options.map((text, i) => ({ text, ok: i === d.correct_index })));
   c.answered = false;
   card.innerHTML = `
-    <div class="surprise-head"><button class="link-btn" id="d10-mod" type="button">${ico(c.mod.icon)} ${esc(c.mod.title)}</button></div>
+    <div class="surprise-head"><button class="link-btn" id="d10-mod" type="button">${ico(c.mod.icon)} ${esc(prName(c.mod))}</button>${prModeToggleHtml()}</div>
     <div class="scenario">${esc(d.scenario)}</div>
     <p><strong>${esc(d.question)}</strong></p>
     <div class="drill-options" id="d10-opts"></div>
     <div id="d10-after"></div>`;
   document.getElementById("d10-mod").onclick = () => { sfx("click"); go("module", { activeModuleId: c.mod.id, expandedPillar: s.pillarId }); };
+  prBindMode(card, () => renderWorkspace());
   const box = document.getElementById("d10-opts");
   const next = () => { sfx("flip"); pfShut(); d10Pick(); renderWorkspace(); window.scrollTo({ top: 0 }); };
   opts.forEach((o, k) => {
@@ -241,34 +308,7 @@ function d10Drill(card, ws) {
       if (c.answered) return;
       c.answered = true;
       [...box.children].forEach((ch, j) => { ch.disabled = true; if (opts[j].ok) ch.classList.add("correct"); else if (j === k) ch.classList.add("wrong"); });
-      reward(o.ok, b, { base: 20 });
-      state.progress.drill_results[c.mod.id] = Boolean(state.progress.drill_results[c.mod.id]) || o.ok;
-      s.queue.shift();
-      let star = false;
-      if (o.ok) { d10Approve(c.mod.id, c.idx); star = setMastery(c.mod.id, "named"); }
-      else {
-        s.queue.push(c.id);
-        if (s.mode === "tech") s.tries[c.mod.id] = (s.tries[c.mod.id] || 0) + 1;
-      }
-      document.getElementById("d10-after").innerHTML = `
-        <div class="explanation ${o.ok ? "good" : "bad"}">
-          <strong>${o.ok ? `${ico("check")} Aprobado.` : `${ico("cross")} Casi. Vuelve al final de la tanda.`}</strong> ${esc(d.explanation)}
-          ${star ? `<div class="gain">${ico("star")} Estrella 1 desbloqueada</div>` : ""}
-        </div>
-        <div class="row-actions" style="margin-top:12px;">
-          <button class="btn-primary" id="d10-next">Siguiente</button>
-          <button class="btn-secondary" data-prof="explain">${ico("sound")} Que el profesor me lo explique</button>
-        </div>`;
-      document.getElementById("d10-next").onclick = next;
-      document.onkeydown = (e) => { if (e.key === "Enter" && !["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(e.target.tagName)) { e.preventDefault(); next(); } };
-      const top = ws.querySelector(".d10-top-txt");
-      const ok = s.ids.filter(d10Ok).length;
-      if (top) {
-        top.querySelector("span").textContent = d10Count(s, ok);
-        top.querySelector(".bar div").style.width = `${Math.round((ok / s.ids.length) * 100)}%`;
-      }
-      await persistProgress();
-      renderSidebar();
+      await d10Resolve(ws, o.ok, b, esc(d.explanation), next);
     };
     box.appendChild(b);
   });

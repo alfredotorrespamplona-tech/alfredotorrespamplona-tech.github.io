@@ -56,6 +56,8 @@ function srchIndex() {
     for (const mod of pillar.modules) {
       const base = { type: "mod", mod, pillar };
       add({ ...base, where: "Título", stage: "hook", text: mod.title, w: 10 });
+      const easy = typeof prOf === "function" && prOf(mod.id);
+      if (easy) add({ ...base, where: "En palabras sencillas", stage: "train", text: `${easy.n}. ${easy.c} ${easy.e || ""} ${easy.m}`, w: 6 });
       if (mod.essence) add({ ...base, where: "La idea en una frase", stage: "hook", text: mod.essence, w: 5 });
       if (mod.purpose) add({ ...base, where: "Para qué sirve", stage: "hook", text: `${mod.purpose} ${mod.when || ""}`, w: 4, about: true });
       if (mod.author) add({ ...base, where: "Autor", stage: "hook", text: mod.author, w: 3, about: true });

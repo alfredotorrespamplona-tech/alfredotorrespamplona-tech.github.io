@@ -24,7 +24,7 @@ const state = {
 const STORAGE_KEY = "cold_reading_progress_v1";
 const MASTERY_KEYS = ["named", "unnamed", "applied", "taught"];
 const MASTERY_LABELS = {
-  named: "Estrella 1: acertar el reto de la técnica",
+  named: "Estrella 1: entrenar la técnica de principio a fin o superar un reto",
   unnamed: "Estrella 2: reconocerla sin ver su nombre (Arena o Sorpresa)",
   applied: "Estrella 3: usarla en la vida real (Bitácora)",
   taught: "Estrella 4: explicarla con tus palabras"
@@ -157,13 +157,14 @@ async function fetchJson(url) {
 }
 
 async function init() {
-  const [curriculum, progress, cards, cases, verbal, reference] = await Promise.all([
+  const [curriculum, progress, cards, cases, verbal, reference, practica] = await Promise.all([
     fetchJson("data/curriculum.json"),
     fetchJson("api/progress"),
     fetchJson("data/forensic_cards.json"),
     fetchJson("data/cases.json"),
     fetchJson("data/verbal_lab.json"),
-    fetchJson("data/reference.json")
+    fetchJson("data/reference.json"),
+    fetchJson("data/practica.json")
   ]);
 
   state.curriculum = curriculum;
@@ -173,6 +174,7 @@ async function init() {
   state.cases = cases || [];
   state.verbalLab = verbal || { markers: [], items: [] };
   state.reference = reference;
+  state.practica = practica || {};
 
   const firstModule = state.curriculum.pillars[0]?.modules[0];
   if (firstModule) state.activeModuleId = firstModule.id;
@@ -198,6 +200,7 @@ function go(view, extra = {}) {
   memClear();
   if (typeof imgHush === "function") imgHush();
   if (typeof vzHush === "function") vzHush();
+  prHush();
   document.onkeydown = null;
   state.activeView = view;
   Object.assign(state, extra);
@@ -223,7 +226,7 @@ let navRestoring = false;
 
 function navSnap() {
   const s = { v: state.activeView, m: state.activeModuleId, p: state.activePillar, e: state.expandedPillar };
-  if (state.activeView === "module" && state.activeModuleId) s.s = state.moduleStage[state.activeModuleId] || "hook";
+  if (state.activeView === "module" && state.activeModuleId) s.s = stageOf(state.activeModuleId);
   return s;
 }
 
@@ -635,6 +638,7 @@ function reward(ok, anchorEl, opts = {}) {
 }
 
 const QUEST_POOL = [
+  { id: "train", icon: "bolt", text: "Entrena 1 técnica de principio a fin", target: 1, xp: 60 },
   { id: "correct", icon: "target", text: "Acierta 5 retos (cualquier modo)", target: 5, xp: 40 },
   { id: "combo", icon: "flame", text: "Encadena un combo x4", target: 4, xp: 40 },
   { id: "case", icon: "detective", text: "Completa 1 caso", target: 1, xp: 50 },
@@ -1105,6 +1109,8 @@ const VIEWS = {
   world: renderWorldView,
   surprise: renderSurpriseView,
   daily: renderDailyView,
+  cheat: renderCheatView,
+  boss: renderBossView,
   levels: renderLevelsView,
   guide: renderGuideView,
   challenges: renderChallengesView,
@@ -1189,20 +1195,18 @@ function renderHomeView(ws) {
       </div>
     </section>
 
+    ${prHomeHtml()}
+
+    <h3 class="pr-tiles-title">Juega y practica</h3>
     <div class="play-grid">
       <button class="play-tile" style="--tc:#22c08a" id="tile-d10">
         <span class="t-ico">${ico("calendar")}</span>
-        <span><span class="t-name">Tus 10 de hoy</span><br><span class="t-sub">10 ejercicios o técnicas de cada módulo, en orden</span></span>
+        <span><span class="t-name">Tus 10 de hoy</span><br><span class="t-sub">10 ejercicios cortos de cada módulo: armar, decir, completar…</span></span>
       </button>
       <button class="play-tile big" style="--tc:#ff4fa3" data-go="surprise">
         <span class="t-badge">combo = +XP</span>
         <span class="t-ico">${ico("dice")}</span>
-        <span><span class="t-name">Reto sorpresa</span><br><span class="t-sub">Una escena al azar de cualquier mundo. Adivina la técnica.</span></span>
-      </button>
-      <button class="play-tile" style="--tc:${esc(next.pillarColor)}" data-mod="${esc(next.id)}">
-        <span class="t-badge">${masteryCount(next.id)}/4 ${ico("star")}</span>
-        <span class="t-ico">${ico(next.icon)}</span>
-        <span><span class="t-name">Continuar</span><br><span class="t-sub">${esc(next.title)}</span></span>
+        <span><span class="t-name">Reto sorpresa</span><br><span class="t-sub">Una escena al azar de cualquier mundo. ¿Qué harías tú?</span></span>
       </button>
       <button class="play-tile" style="--tc:#ff9f1c" data-go="challenges">
         <span class="t-ico">${ico("swords")}</span>
@@ -1293,11 +1297,12 @@ function renderHomeView(ws) {
         </div>
       </div>
       <div class="card" style="${pc(next.pillarColor)}">
-        <h3>${ico(next.icon)} Tu siguiente técnica</h3>
-        <div class="essence"><span class="essence-label">${esc(next.title.toUpperCase())}</span>${esc(next.essence || next.theory[0])}</div>
+        <h3>${ico(next.icon)} Te faltan pocas estrellas</h3>
+        <p style="font-size:18px;font-weight:800;">${esc(prName(next))}</p>
+        <p class="muted" style="margin:4px 0 10px;">${esc(prIdea(next))}</p>
+        ${masteryStars(next.id)}
         <div class="row-actions" style="margin-top:14px;">
-          <button class="btn-primary" data-mod="${esc(next.id)}" data-stage="drill">${ico("target")} Ir al reto</button>
-          <button class="btn-secondary" data-mod="${esc(next.id)}">Abrir técnica</button>
+          <button class="btn-primary" data-mod="${esc(next.id)}">${ico("bolt")} Abrir técnica</button>
         </div>
         <div class="quick-links">
           <button class="btn-secondary btn-sm" data-go="routine">${ico("stopwatch")} Rutina de 12 min</button>
@@ -1335,6 +1340,7 @@ function renderHomeView(ws) {
     </div>
   `;
 
+  prHomeBind(ws);
   document.getElementById("tile-d10").onclick = () => { sfx("click"); d10Popup(true); };
   ws.querySelectorAll("[data-go]").forEach(el => { el.onclick = () => { sfx("click"); go(el.dataset.go); }; });
   ws.querySelectorAll("[data-mod]").forEach(el => {
@@ -1363,23 +1369,25 @@ function renderWorldView(ws) {
       <h2 style="margin-top:8px;">${ico(pillar.icon)} ${esc(shortName(pillar))}</h2>
       <p>${esc(pillar.description || "")}</p>
       <div class="row-actions" style="margin-top:14px;">
-        <button class="btn-primary" id="world-rand">${ico("dice")} Técnica al azar</button>
+        <button class="btn-secondary" id="world-rand">${ico("dice")} Técnica al azar</button>
         <button class="btn-secondary" id="world-arena">${ico("swords")} Arena de este mundo</button>
       </div>
     </div>
+    ${prWorldHtml(pillar)}
     ${pfStripHtml("Te cuento de qué va este módulo y resuelvo tus dudas.")}
     <div class="node-grid" style="${pc(pillar.color)}">
       ${mods.map(m => `
         <button class="node ${masteryCount(m.id) === 4 ? "mastered" : ""}" data-id="${esc(m.id)}">
-          <div class="node-top"><span class="node-ico">${ico(m.icon)}</span><span class="node-lvl">Nivel ${levelNum(m)}</span></div>
-          <div class="node-title">${esc(m.title)}</div>
-          <div class="node-essence">${esc(m.essence || "")}</div>
+          <div class="node-top"><span class="node-ico">${ico(m.icon)}</span>${prDone(m.id) ? `<span class="pr-ok-mark" title="Entrenada">${ico("check")}</span>` : ""}<span class="node-lvl">Nivel ${levelNum(m)}</span></div>
+          ${prOf(m.id) ? `<div class="node-plain">${esc(prName(m))}</div><div class="node-title sub">${esc(m.title)}</div>` : `<div class="node-title">${esc(m.title)}</div>`}
+          <div class="node-essence">${esc(prIdea(m))}</div>
           ${masteryStars(m.id)}
         </button>
       `).join("")}
     </div>
   `;
 
+  prWorldBind(ws, pillar);
   ws.querySelectorAll(".node").forEach(n => {
     n.onclick = () => { sfx("click"); go("module", { activeModuleId: n.dataset.id, expandedPillar: pillar.id }); };
   });
@@ -1388,7 +1396,7 @@ function renderWorldView(ws) {
     const pool = open.length ? open : pillar.modules;
     const pick = pool[Math.floor(Math.random() * pool.length)];
     sfx("flip");
-    state.moduleStage[pick.id] = "drill";
+    state.moduleStage[pick.id] = prOf(pick.id) ? "train" : "drill";
     go("module", { activeModuleId: pick.id, expandedPillar: pillar.id });
   };
   document.getElementById("world-arena").onclick = () => go("challenges", { challengePillar: pillar.id, challengeLevel: "Todos" });
@@ -1397,17 +1405,26 @@ function renderWorldView(ws) {
 /* ---------- Técnica por etapas (no lineal) ---------- */
 
 const STAGES = [
-  { id: "hook", label: "Esencia", icon: "bolt" },
+  { id: "train", label: "Entrenar", icon: "bolt" },
+  { id: "hook", label: "Ficha", icon: "bulb" },
   { id: "drill", label: "Reto", icon: "target" },
-  { id: "cards", label: "Cartas", icon: "cards" },
   { id: "mission", label: "Misión", icon: "map" },
-  { id: "teach", label: "Enséñalo", icon: "cap" },
-  { id: "ai", label: "IA", icon: "ai_lab" }
+  { id: "ai", label: "IA", icon: "ai_lab" },
+  { id: "more", label: "Más", icon: "books" }
 ];
+const MORE_STAGES = ["more", "cards", "teach"];
+
+/* La sección en la que se abre una técnica: si tiene práctica, se empieza entrenando. */
+function stageOf(modId) {
+  const s = state.moduleStage[modId];
+  if (s && (s !== "train" || prOf(modId))) return s;
+  return prOf(modId) ? "train" : "hook";
+}
 
 function stageDone(mod, stage) {
   const g = state.progress.game;
   const m = getMastery(mod.id);
+  if (stage === "train") return prDone(mod.id);
   if (stage === "drill") return Boolean(m.named);
   if (stage === "cards") return (g.cards_seen[mod.id] || 0) >= mod.theory.length;
   if (stage === "mission") return g.missions[mod.id] === true;
@@ -1416,10 +1433,8 @@ function stageDone(mod, stage) {
 }
 
 function stageLabel(mod, s) {
-  const seen = Math.min(state.progress.game.cards_seen[mod.id] || 0, mod.theory.length);
-  const extra = s.id === "cards" ? ` ${seen}/${mod.theory.length}` : "";
   const done = s.id !== "hook" && s.id !== "ai" && stageDone(mod, s.id);
-  return `${ico(s.icon)} ${s.label}${extra}${done ? ` <span class="tick">${ico("check")}</span>` : ""}`;
+  return `${ico(s.icon)} ${s.label}${done ? ` <span class="tick">${ico("check")}</span>` : ""}`;
 }
 
 function refreshModuleChrome(mod) {
@@ -1442,18 +1457,27 @@ function renderModuleView(ws) {
     return;
   }
   const { pillar, mod } = found;
-  const stage = state.moduleStage[mod.id] || "hook";
+  const stage = stageOf(mod.id);
+  prHush();
+  // Entrenando: pantalla limpia, solo el ejercicio.
+  if (stage === "train" && prRunning(mod.id)) {
+    ws.innerHTML = `<div id="stage-body"></div>`;
+    stageTrain(document.getElementById("stage-body"), mod, pillar, ws);
+    navPush();
+    return;
+  }
 
   ws.innerHTML = `
     <div class="mod-hero" style="${pc(pillar.color)}">${ico(mod.icon, "wm")}
       <div class="crumb">${ico(pillar.icon)} ${esc(shortName(pillar))} · Nivel ${levelNum(mod)}</div>
       <h2>${esc(mod.title)}</h2>
+      ${prOf(mod.id) && stage !== "train" ? `<p class="mod-plain">${esc(prName(mod))}</p>` : ""}
       <button class="about-btn" id="btn-about" aria-label="¿De qué trata esta técnica?" title="¿De qué trata? Para qué sirve, cuándo se usa y fuentes">?</button>
       <div class="mod-hero-row">${masteryStars(mod.id)}<span class="muted small" id="hero-star-count">${masteryCount(mod.id)}/4 estrellas</span></div>
     </div>
-    ${pfStripHtml(`Te explico «${mod.title}» en voz alta y resuelvo tus dudas.`)}
+    ${stage === "train" ? "" : pfStripHtml(`Te explico «${prName(mod)}» en voz alta y resuelvo tus dudas.`)}
     <div class="stage-tabs" style="${pc(pillar.color)}">
-      ${STAGES.map(s => `<button class="stage-tab ${s.id === stage ? "active" : ""} ${s.id !== "hook" && stageDone(mod, s.id) ? "done" : ""}" data-stage="${s.id}">${stageLabel(mod, s)}</button>`).join("")}
+      ${STAGES.map(s => `<button class="stage-tab ${s.id === stage || (s.id === "more" && MORE_STAGES.includes(stage)) ? "active" : ""} ${s.id !== "hook" && stageDone(mod, s.id) ? "done" : ""}" data-stage="${s.id}">${stageLabel(mod, s)}</button>`).join("")}
       <button class="stage-tab surprise" id="btn-mod-surprise">${ico("dice")} Sorpresa</button>
     </div>
     <div id="stage-body" style="${pc(pillar.color)}"></div>
@@ -1471,7 +1495,7 @@ function renderModuleView(ws) {
   document.getElementById("btn-about").onclick = () => { sfx("click"); openAbout(mod, pillar, ws); };
 
   const body = document.getElementById("stage-body");
-  const renderers = { hook: stageHook, drill: stageDrill, cards: stageCards, mission: stageMission, teach: stageTeach, ai: stageAi };
+  const renderers = { train: stageTrain, more: stageMore, hook: stageHook, drill: stageDrill, cards: stageCards, mission: stageMission, teach: stageTeach, ai: stageAi };
   (renderers[stage] || stageHook)(body, mod, pillar, ws);
   navPush();
   // «Profundiza con la IA»: atajos propios de cada sección (la pestaña IA ya tiene su chat completo).
@@ -1483,6 +1507,20 @@ function setStage(mod, stage, ws) {
   renderModuleView(ws);
   window.scrollTo({ top: 0, behavior: "smooth" });
   navPush();
+}
+
+/* «Más»: lo que sirve para profundizar, fuera del camino principal. */
+function stageMore(body, mod, pillar, ws) {
+  const seen = Math.min(state.progress.game.cards_seen[mod.id] || 0, mod.theory.length);
+  body.innerHTML = `
+    <div class="pr-morecards">
+      <button type="button" data-more="cards">${ico("cards")}<b>Cartas de teoría</b><span>El porqué, en ${mod.theory.length} cartas. Llevas ${seen}.</span></button>
+      <button type="button" data-more="teach">${ico("cap")}<b>Enséñalo</b><span>Explícala con tus palabras y gana la estrella 4.</span></button>
+      <button type="button" data-more="about">${ico("question")}<b>De dónde sale</b><span>Para qué sirve, cuándo usarla, autor y fuentes.</span></button>
+    </div>`;
+  body.querySelectorAll("[data-more]").forEach(b => {
+    b.onclick = () => { sfx("click"); if (b.dataset.more === "about") openAbout(mod, pillar, ws); else setStage(mod, b.dataset.more, ws); };
+  });
 }
 
 /* ---------- Letrero de fin: al acabar las cartas, los retos, la misión o la técnica ----------
@@ -1530,7 +1568,10 @@ function mountEndBanner(slot, mod, pillar, { kicker, title, text, actions }) {
 }
 
 function stageHook(body, mod, pillar, ws) {
+  const plain = prOf(mod.id);
   body.innerHTML = `
+    ${prFichaHtml(mod)}
+    ${plain ? `<details class="pr-more-details"><summary>${ico("books")} Saber más: la idea original, animación y laboratorios</summary>` : ""}
     <div class="grid-2">
       <div class="card">
         <div class="essence"><span class="essence-label">La idea en una frase</span>${esc(mod.essence || mod.theory[0])}</div>
@@ -1558,11 +1599,13 @@ function stageHook(body, mod, pillar, ws) {
         </div>
       </div>
     </div>
+    ${plain ? "</details>" : ""}
     ${typeof vzModuleTonesHtml === "function" ? vzModuleTonesHtml(mod) : ""}
     ${typeof vzModuleScoresHtml === "function" ? vzModuleScoresHtml(mod) : ""}
   `;
   if (typeof vzBindScores === "function" && mod.scores?.length) vzBindScores(body);
   if (typeof vzBindModuleTones === "function") vzBindModuleTones(body);
+  prFichaBind(body, mod);
   document.getElementById("cta-drill").onclick = () => setStage(mod, "drill", ws);
   document.getElementById("cta-cards").onclick = () => setStage(mod, "cards", ws);
   document.getElementById("cta-mission").onclick = () => setStage(mod, "mission", ws);
@@ -1594,6 +1637,7 @@ function stageHook(body, mod, pillar, ws) {
 }
 
 function stageDrill(body, mod, pillar, ws) {
+  if (!prClassic()) { prDrill(body, mod, pillar, ws); return; }
   const drillList = drillsOf(mod);
   const dIdx = (state.drillIndices[mod.id] || 0) % drillList.length;
   const d = drillList[dIdx];
@@ -1608,6 +1652,7 @@ function stageDrill(body, mod, pillar, ws) {
         <button class="btn-secondary btn-sm" id="btn-hint">${ico("bulb")} Pista (−50% XP)</button>
         <button class="btn-secondary btn-sm" id="btn-5s-mode">${ico("stopwatch")} Modo 5 s</button>
         <span class="timer-pill" id="timer-pill" style="display:none;">5s</span>
+        ${prModeToggleHtml()}
       </div>
       <div class="scenario" id="drill-scenario"><strong>Escenario:</strong> ${esc(d.scenario)}</div>
       <div id="hint-slot"></div>
@@ -1618,6 +1663,7 @@ function stageDrill(body, mod, pillar, ws) {
     </div>
   `;
 
+  prBindMode(body, () => renderModuleView(ws));
   const hintBtn = document.getElementById("btn-hint");
   hintBtn.onclick = () => {
     if (answered || hintsUsed >= mod.theory.length) return;
@@ -1809,7 +1855,9 @@ function stageMission(body, mod, pillar, ws) {
   const done = g.missions[mod.id] === true;
   const checked = new Set(done ? steps.map((_, k) => k) : (state.missionChecks[mod.id] || []));
 
+  const plain = prOf(mod.id);
   body.innerHTML = `
+    ${plain ? `<div id="pr-mission-slot"></div><details class="pr-more-details"><summary>${ico("clipboard")} La guía larga, paso a paso, y los errores típicos</summary>` : ""}
     <div class="grid-2 grid-even">
       <div class="card">
         <h3>${ico("map")} Misión de campo</h3>
@@ -1836,7 +1884,9 @@ function stageMission(body, mod, pillar, ws) {
           <p class="muted">Una señal sola no prueba nada: busca 3 o más que coincidan y compáralas con cómo es esa persona normalmente.</p>
         </div>`}
     </div>
+    ${plain ? "</details>" : ""}
   `;
+  if (plain) prMissionPanel(document.getElementById("pr-mission-slot"), mod, plain);
 
   body.querySelectorAll(".protocol-item input").forEach(box => {
     box.onchange = async () => {
@@ -1973,6 +2023,7 @@ function renderSurpriseView(ws) {
   if (!state.surprise || state.surprise.answered) state.surprise = pickSurprise();
   const { mod, drill } = state.surprise;
   const g = state.progress.game;
+  if (!prClassic()) { surpriseOpen(ws); return; }
   const opts = shuffle(drill.options.map((text, i) => ({ text, ok: i === drill.correct_index })));
 
   ws.innerHTML = `
@@ -1982,7 +2033,7 @@ function renderSurpriseView(ws) {
       <p class="muted small" style="margin-top:6px;">Una escena al azar de cualquier mundo. El nombre se revela al responder; cada acierto te da la estrella 2 de esa técnica. Encadena aciertos para multiplicar XP.</p>
     </div>
     <div class="card" style="${pc(mod.pillarColor)}">
-      <div class="surprise-head"><span class="mystery" id="mystery">${ico("question")} Técnica oculta</span></div>
+      <div class="surprise-head"><span class="mystery" id="mystery">${ico("question")} Técnica oculta</span>${prModeToggleHtml()}</div>
       <div class="scenario">${esc(drill.scenario)}</div>
       <p><strong>${esc(drill.question)}</strong></p>
       <div class="drill-options" id="sp-opts"></div>
@@ -1991,6 +2042,7 @@ function renderSurpriseView(ws) {
     </div>
   `;
 
+  prBindMode(ws, () => renderSurpriseView(ws));
   const optsEl = document.getElementById("sp-opts");
   const next = () => { state.surprise = null; sfx("flip"); renderSurpriseView(ws); };
   opts.forEach((o, idx) => {
@@ -2035,6 +2087,48 @@ function renderSurpriseView(ws) {
     optsEl.appendChild(b);
   });
   bindOptionKeys(optsEl);
+}
+
+/* La sorpresa sin opciones: contestas tú y después se descubre la técnica. */
+function surpriseOpen(ws) {
+  const { mod, drill } = state.surprise;
+  const g = state.progress.game;
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">${ico("dice")} Reto sorpresa · ganados: ${g.surprise_wins || 0} · combo x${state.combo}</span>
+      <h2>¿Qué harías tú?</h2>
+      <p class="muted small" style="margin-top:6px;">Una escena al azar. Contesta y se descubre la técnica; si te sale, ganas su estrella 2.</p>
+    </div>
+    <div class="card" style="${pc(mod.pillarColor)}">
+      <div class="surprise-head"><span class="mystery" id="mystery">${ico("question")} Técnica oculta</span>${prModeToggleHtml()}</div>
+      <div class="pr-host"></div>
+      <div id="sp-after"></div>
+    </div>`;
+  prBindMode(ws, () => renderSurpriseView(ws));
+  prOpen(ws.querySelector(".pr-host"), { id: "" }, drill, async (ok, x) => {
+    state.surprise.answered = true;
+    reward(ok, x?.el || null, { base: 25 });
+    let gained = false;
+    if (ok) {
+      g.surprise_wins = (g.surprise_wins || 0) + 1;
+      track("surprise");
+      gained = setMastery(mod.id, "unnamed");
+    }
+    const mystery = document.getElementById("mystery");
+    mystery.className = "mystery revealed";
+    mystery.innerHTML = `${ico(mod.pillarIcon)} ${ico(mod.icon)} ${esc(prName(mod))}`;
+    document.getElementById("sp-after").innerHTML = `
+      <p style="margin-top:12px;">${ico("gem")} <strong>${esc(prName(mod))}:</strong> ${esc(prIdea(mod))}</p>
+      ${gained ? `<div class="gain">${ico("star")} Estrella 2 desbloqueada</div>` : ""}
+      <div class="row-actions" style="margin-top:12px;">
+        <button class="btn-primary" id="sp-next">${ico("dice")} Siguiente sorpresa</button>
+        <button class="btn-secondary" id="sp-open">${ico("bolt")} Entrenar esta técnica</button>
+      </div>`;
+    document.getElementById("sp-next").onclick = () => { state.surprise = null; sfx("flip"); renderSurpriseView(ws); window.scrollTo({ top: 0 }); };
+    document.getElementById("sp-open").onclick = () => { sfx("click"); prLaunch(mod.id); };
+    await persistProgress();
+    renderSidebar();
+  });
 }
 
 /* ---------- Tarjetas SM-2 ---------- */
