@@ -36,6 +36,7 @@ onMount(el => ayuda.decorate(el));
 // v75: el reloj Pomodoro (relojito en la barra de título mientras corre; botón ⏱ en la portada y el menú).
 import * as pomo from './pomodoroui.js';
 import * as K from './claves.js';
+import { pintarPantalla } from './colores.js';
 import { micTestSheet } from './microfono.js';
 onMount(() => pomo.decorate());
 import { workshop } from './workshop.js';
@@ -1005,7 +1006,7 @@ function settings({ back = home } = {}) {
   mount(h('div.screen.settings', {},
     h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: () => back() }, '←'), h('h2', {}, '⚙️ Ajustes')),
     h('h3', {}, '🎨 Apariencia'),
-    h('p.muted', {}, 'Claro: blanco y naranja. Oscuro: para la noche, cansa menos la vista. Automático: sigue al teléfono. Se cambia al tocarlo.'),
+    h('p.muted', {}, 'Claro: de día, con todos los colores. Oscuro: para la noche, cansa menos la vista. Automático: sigue al teléfono. Se cambia al tocarlo.'),
     themePicker(),
     h('h3', {}, '🤖 Inteligencia artificial'),
     h('p.muted', {}, 'Primero se usa Groq, que es gratis pero tiene límite por minuto y por día. Si un modelo de Groq llega a su límite se prueba otro de Groq, y si se agotan todos sigue DeepSeek (de pago, muy barato) hasta que Groq vuelva. Puede poner una sola clave o las dos.'),
@@ -1275,6 +1276,7 @@ function addHomeButton(root) {
   bar.appendChild(h('button.icon.home-btn', { 'aria-label': 'Ir a la portada', title: 'Ir a la portada', onclick: () => { stopSpeaking(); closeSheet(); cover(); } }, '🏠'));
 }
 onMount(el => addHomeButton(el));
+onMount(el => pintarPantalla(el));   // v89: cada sección con su color
 // Algunas pantallas rehacen su barra por dentro (sin montar otra): se vuelve a poner el 🏠.
 function watchHomeButton() {
   const app = document.getElementById('app');

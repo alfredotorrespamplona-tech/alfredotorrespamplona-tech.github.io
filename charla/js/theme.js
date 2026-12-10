@@ -1,4 +1,4 @@
-// Modo claro, oscuro o automático (v53). El color de la app es blanco cálido con naranja (styles.css).
+// Modo claro, oscuro o automático (v53). Los colores están en styles.css (v89: uno por sección, ver colores.js).
 // Se guarda por aparato (no viaja con la sincronización: el teléfono puede ir oscuro y la computadora clara).
 // index.html aplica el modo antes de pintar, para que no se vea un destello blanco al abrir en modo oscuro.
 import * as store from './store.js';
@@ -11,7 +11,7 @@ export const THEMES = [
 ];
 export const DEFAULT_THEME = 'light';
 // Color de la barra de arriba del teléfono, igual al fondo de cada modo.
-export const BAR_COLORS = { light: '#fff8f1', dark: '#16110d' };
+export const BAR_COLORS = { light: '#f5f1ff', dark: '#130d24' };
 
 export const themePref = (s = store.get()) => (THEMES.some(t => t.id === s.settings?.theme) ? s.settings.theme : DEFAULT_THEME);
 const systemDark = () => !!globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches;

@@ -1,5 +1,6 @@
 // Portada: lo primero que se ve al abrir la app. Resume el día (meta, racha, semana) y lleva
 // directo a lo que toca: seguir la charla, repasar, la lección de gramática o el mapa.
+import { temaDe } from './colores.js';
 import { PIECES } from './escuchar.js';
 import { isDue as isTestDue, daysUntilNext } from './nivel.js';
 import * as store from './store.js';
@@ -74,7 +75,7 @@ function group(title, sub, ...tiles) {
 // tint = color de la ficha del ícono (red, blue, gold, green, violet): solo decora, no indica estado.
 // badge = id de su ficha propia (badges.js); si no hay, el ícono de línea en su ficha de color.
 function tile({ icon, title, value, sub, onclick, accent, wide, tint = 'red', badge }) {
-  return h('button.dash-tile', { class: [accent ? 'accent' : '', wide ? 'wide' : ''].join(' ').trim(), onclick },
+  return h('button.dash-tile.tema', { class: ['tema-' + temaDe(badge), accent ? 'accent' : '', wide ? 'wide' : ''].join(' ').trim(), onclick },
     h('span.dash-tile-top', {}, badgeImg(badge, 'tile-badge') || h('span.tile-ic', { class: 'tint-' + tint }, icon), h('span', {}, title)),
     h('b.dash-tile-value', {}, value),
     sub ? h('small', {}, sub) : null);
@@ -192,7 +193,7 @@ export function dashboard(go) {
   const tests = s.nivel?.tests || [];
   const lastTest = tests[tests.length - 1];
   const testDue = isTestDue(tests, now.getTime());
-  const wod = h('section.card.dash-wod.hidden');
+  const wod = h('section.card.dash-wod.tema.tema-sol.hidden');
   wordOfDay(wod, go);
 
   const cta = draft
@@ -216,7 +217,7 @@ export function dashboard(go) {
           h('div.dash-stat', {}, h('b', {}, String(s.history.length)), h('small', {}, s.history.length === 1 ? 'charla' : 'charlas'))))),
     cta,
     draft ? h('button.secondary.wide.dash-map', { onclick: go.map }, '🗺️ Ir al mapa de la ciudad') : null,
-    h('section.card.dash-ruta', {},
+    h('section.card.dash-ruta.tema.tema-verde', {},
       h('div.dash-week-head', {}, h('b.with-badge', {}, badgeImg('ruta', 'mini-badge'), `Mi ruta · nivel ${rp.code}`), h('small.muted', {}, `${rp.count} de ${rp.total} pasos`)),
       progressBar(rp.pct, rp.count === rp.total ? 'var(--good)' : ''),
       rp.next ? h('button.dash-plan-row', { onclick: go.rutaNext },
@@ -224,7 +225,7 @@ export function dashboard(go) {
         h('span.dash-plan-text', {}, h('b', {}, `${rp.next.icon} ${rp.next.title}`), h('small', {}, `Siguiente paso · ${rp.next.sub}`)),
         h('span.dash-go', {}, '›')) : h('p', {}, `🎉 Terminó la ruta de ${rp.code}.`),
       h('button.link', { onclick: go.ruta }, 'Ver toda la ruta por niveles')),
-    h('section.card.dash-plan', {},
+    h('section.card.dash-plan.tema.tema-rosa', {},
       h('div.dash-week-head', {}, h('b', {}, 'Plan de hoy'), h('small.muted', {}, rowsDone === rows.length ? '¡Todo listo! 🎉' : `${rowsDone} de ${rows.length} listo`)),
       h('small.muted.dash-focus', {}, `Foco de hoy: ${C.focusName(now).toLowerCase()} · el plan cambia según sus errores y lo que deja de hacer`),
       rows.map(it => h('button.dash-plan-row', { class: [it.done ? 'done' : '', it.coach ? 'coach' : ''].join(' '), onclick: it.coach ? () => go.coach?.(it.key, it.arg) : planGo[it.key] },
@@ -232,7 +233,7 @@ export function dashboard(go) {
         h('span.dash-plan-text', {}, h('b', {}, `${it.icon} ${it.title}`), h('small', {}, it.detail)),
         h('span.dash-go', {}, it.done ? '' : '›')))),
     wod,
-    h('section.card.dash-week', {},
+    h('section.card.dash-week.tema.tema-azul', {},
       h('div.dash-week-head', {}, h('b', {}, 'Esta semana'), h('small.muted', {}, `${week.filter(d => d.done).length} de 7 días`)),
       h('div.dash-days', {}, week.map(d => h('div.dash-day', { class: [d.done ? 'done' : '', d.frozen ? 'frozen' : '', d.today ? 'today' : ''].join(' ') },
         h('span', {}, d.label), h('i', {}, d.done ? '✓' : d.frozen ? '🧊' : '')))),

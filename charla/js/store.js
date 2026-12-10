@@ -80,7 +80,7 @@ const DEFAULT = {
     oneCharacter: true,      // una sola compañera (Amy, dibujada, con labios sincronizados) en todas las charlas
     monthlyCap: 3,           // tope de gasto del mes en US$ (0 = sin tope): avisa al 80 % y al llegar
     capBlock: false,         // al llegar al tope, pausar la IA hasta el mes siguiente
-    theme: 'light',          // v53: 'light' (blanco y naranja), 'dark' o 'auto' (como el teléfono). Por aparato
+    theme: 'light',          // v53: 'light' (claro, a color), 'dark' o 'auto' (como el teléfono). Por aparato
   },
   rank: 1,                 // nivel en el que practica (1..6 = A1..C2): lenguaje, velocidad y ayudas
   highestRank: 1,          // nivel más alto desbloqueado

@@ -3,6 +3,7 @@
 import { h, setText } from './ui.js';
 import { themeToggle } from './theme.js';
 import { badgeImg } from './badges.js';
+import { abrirSeccion } from './colores.js';
 
 // Mismos nombres que las tarjetas de la portada (dashboard.js) y las mismas pantallas (app.js → routes()).
 export const SIDE_NAV = [
@@ -46,6 +47,7 @@ let current = '';
 export function markNav(key) {
   if (!SIDE_KEYS.includes(key)) return;
   current = key;
+  abrirSeccion(key);   // v89: su color
   const nav = globalThis.document?.getElementById('side-nav');
   nav?.querySelectorAll('.side-item').forEach(b => b.classList.toggle('active', b.dataset.key === key));
 }
