@@ -1,12 +1,9 @@
-/* Laboratorio de voz (Pilar XVIII: Voz persuasiva).
-   Analizador de micrófono (velocidad, tono, melodía, finales, pausas, volumen) con informe y coach de IA,
-   partituras de frases (dónde subir o bajar volumen, tono y velocidad, y dónde pausar), metrónomo de sílabas,
+/* Laboratorio de voz (Pilar XVIII: Voz persuasiva): datos comunes, partituras de frases, metrónomo de sílabas,
    velocímetro de lectura, mapa de escenarios, ejercicios por niveles y reto de 28 días.
-   El audio se analiza en este dispositivo y no se guarda ni se envía: solo se guardan los números en
-   progress.voice. Si pides consejo a la IA, se envían a Groq esos números (y la transcripción si la activaste). */
+   La medición y el micrófono están en voice-engine.js; el Analizador y su informe, en voice-pro.js.
+   El audio se analiza en este dispositivo y no se guarda: solo se guardan los números en progress.voice. */
 
 const VZ_COLOR = "#ff7a59";
-const VZ_SYL_PER_WORD = 2.0; // media aproximada de sílabas por palabra en español hablado
 
 /* ---------- Escenarios: qué voz pide cada situación ---------- */
 /* wpm: palabras por minuto · range: rango de tono en semitonos (p10-p90) · fall: mínimo de finales que bajan
@@ -66,16 +63,16 @@ const VZ_HABITS = [
     drill: ["Mide tu rango contando algo que te apasiona.", "Lee un cuento exagerando la melodía y luego a mitad de camino.", "Cuenta anécdotas a amigos con una subida en la sorpresa y una bajada en el cierre.", "Presenta algo con contraste: sube en lo fuerte, baja en lo íntimo."] },
   { id: "fade", name: "Terminar con volumen entero", icon: "flag", mod: "vz_ending", key: "fadeR", better: "down", goal: "Menos del 20 % de frases que se apagan al final.",
     drill: ["Grábate y revisa cuántas frases se apagan.", "Lee 10 frases cuidando la última palabra, con aire guardado.", "En llamadas, termina cada frase entera y calla.", "En reuniones, cierra tus intervenciones bajando el tono, no el volumen."] },
-  { id: "fillers", name: "Quitar una muletilla", icon: "mute", mod: "vz_fillers", key: "fillersPm", better: "down", goal: "Menos de 3 muletillas por minuto (activa la transcripción para medirlo).",
+  { id: "fillers", name: "Quitar una muletilla", icon: "mute", mod: "vz_fillers", key: "fillersPm", better: "down", goal: "Menos de 3 muletillas por minuto (pulsa «Transcribir con IA» en el informe para medirlo).",
     drill: ["Grábate 2 minutos y cuenta tu muletilla favorita.", "Habla 30 segundos sobre temas al azar sin ninguna muletilla.", "Pide a alguien que te avise cuando la digas en una charla de 5 minutos.", "Sustitúyela por una pausa en tus conversaciones importantes."] }
 ];
 
 const VZ_RULES = `Eres el coach de voz de «Cold Reading Lab»: un entrenador de oratoria y voz persuasiva, honesto y práctico. Entrenas tono, melodía, volumen, velocidad, ritmo, pausas, énfasis y finales de frase, y qué voz usar en cada escenario (conversación, calma y límites, presentación, autoridad, venta, historia, teléfono, relajación).
 Reglas:
 - Respondes en español, con frases cortas y claras, en segunda persona. Máximo unas 180 palabras salvo que te pidan un plan.
-- Los números del Analizador son estimaciones automáticas (velocidad por sílabas detectadas, tono por autocorrelación). Úsalos para orientar, sin presentarlos como medidas exactas, y compáralos con los objetivos del escenario.
+- Los números del Analizador son medidas automáticas (el tono es preciso; la velocidad es una estimación con un 5-10 % de margen, salvo que haya transcripción). Compáralos con los objetivos del escenario y cita los segundos exactos de la toma cuando los tengas.
 - Prioriza: corrige UNA cosa cada vez, la que más se aleja del objetivo. Explica por qué importa en una frase, da un ejercicio concreto de 5 minutos con pasos numerados y una frase de práctica con su partitura en texto (por ejemplo: «Mañana [pausa 0,5 s] EMPEZAMOS ↓ [lento, grave]»).
-- Cuando encaje, nombra la técnica del pilar por su título y la herramienta del Laboratorio (Analizador, Tonos y caras con su espejo y sus juegos, Partituras, Ritmo con metrónomo o velocímetro, Reto de 28 días).
+- Cuando encaje, nombra la técnica del pilar por su título y la herramienta del Laboratorio (Analizador con sus «Practícalo ahora», Entrenador de tonos con la melodía dibujada, Tonos y caras con su espejo y sus juegos, Partituras, Ritmo con metrónomo o velocímetro, Reto de 28 días).
 - Tonos: cálido, lúdico, curioso, confidencial, asombro, entusiasta, inspirador, suspense, calma de locutor nocturno, compasivo, disculpa sincera, hipnótico, firme, mando, serio y analítico. Los que alejan: sarcasmo y desprecio, condescendiente, agresivo, quejumbroso, inseguro y monótono. Cuando recomiendes un tono, di qué emoción tiende a despertar, cómo suena (tono, melodía, volumen, velocidad, finales, pausas) y qué gestos de la cara lo acompañan (cejas, ojos, boca, cabeza). Habla de lo que la gente «tiende a sentir», no de efectos seguros: una cara no prueba lo que alguien siente y el contexto manda.
 - Para que un tono no suene actuado, propón provocar la emoción de verdad (un recuerdo, una intención) en vez de imitar la cara.
 - Evidencia honesta: la voz influye en la percepción (seguridad, calidez, atención); el «7 % palabras, 38 % voz, 55 % cuerpo» es una mala lectura de Mehrabian; no hay ninguna voz mágica que hipnotice o haga obedecer.
@@ -107,10 +104,6 @@ function vzLevels() {
 }
 
 /* ---------- Utilidades ---------- */
-const vzPct = (arr, p) => { if (!arr.length) return 0; const s = [...arr].sort((a, b) => a - b); const i = Math.min(s.length - 1, Math.max(0, Math.round((p / 100) * (s.length - 1)))); return s[i]; };
-const vzMean = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
-const vzSd = (a) => { if (a.length < 2) return 0; const m = vzMean(a); return Math.sqrt(vzMean(a.map(x => (x - m) ** 2))); };
-const vzSt = (hz) => 12 * Math.log2(hz / 100);
 const vzFmt = (x, d = 0) => Number.isFinite(x) ? x.toLocaleString("es", { maximumFractionDigits: d, minimumFractionDigits: d }) : "—";
 const vzPctTxt = (x) => Number.isFinite(x) ? `${Math.round(x * 100)} %` : "—";
 
@@ -135,334 +128,14 @@ function vzSyllables(text) {
   return n;
 }
 
-/* ---------- Motor de análisis ---------- */
-function vzDecimate(x, sr) {
-  const k = Math.max(1, Math.round(sr / 16000));
-  if (k === 1) return { y: x, sr };
-  const n = Math.floor(x.length / k), y = new Float32Array(n);
-  for (let i = 0; i < n; i++) { let s = 0; for (let j = 0; j < k; j++) s += x[i * k + j]; y[i] = s / k; }
-  return { y, sr: sr / k };
-}
-
-function vzPitch(y, sr) {
-  const n = y.length;
-  let mean = 0; for (let i = 0; i < n; i++) mean += y[i]; mean /= n;
-  const x = new Float32Array(n); for (let i = 0; i < n; i++) x[i] = y[i] - mean;
-  const sq = new Float64Array(n + 1); for (let i = 0; i < n; i++) sq[i + 1] = sq[i] + x[i] * x[i];
-  if (sq[n] < 1e-7) return 0;
-  const minL = Math.max(2, Math.floor(sr / 420)), maxL = Math.min(Math.floor(n / 2), Math.ceil(sr / 65));
-  const nr = new Float32Array(maxL + 2);
-  let best = 0;
-  for (let L = minL; L <= maxL; L++) {
-    let r = 0; for (let i = 0; i < n - L; i++) r += x[i] * x[i + L];
-    const e = Math.sqrt(sq[n - L] * (sq[n] - sq[L]));
-    nr[L] = e > 0 ? r / e : 0;
-    if (nr[L] > best) best = nr[L];
-  }
-  if (best < 0.6) return 0;
-  let bestL = 0;
-  for (let L = minL + 1; L < maxL; L++) if (nr[L] >= best * 0.9 && nr[L] >= nr[L - 1] && nr[L] >= nr[L + 1]) { bestL = L; break; }
-  if (!bestL) return 0;
-  const a = nr[bestL - 1], b = nr[bestL], c = nr[bestL + 1], d = a - 2 * b + c;
-  const shift = d ? Math.max(-0.5, Math.min(0.5, 0.5 * (a - c) / d)) : 0;
-  const hz = sr / (bestL + shift);
-  return hz >= 65 && hz <= 420 ? hz : 0;
-}
-
-/* Rasgos de un fragmento de ~40 ms: volumen (dBFS) y tono (Hz, 0 si no hay voz sonora). */
-function vzFeat(buf, sr, t) {
-  let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
-  const db = 20 * Math.log10(Math.sqrt(s / buf.length) + 1e-10);
-  let hz = 0;
-  if (db > -62) { const { y, sr: sr2 } = vzDecimate(buf, sr); hz = vzPitch(y, sr2); }
-  return { t, db, hz };
-}
-
-/* Analiza un audio completo (archivo o prueba) con los mismos pasos que el micrófono. */
-function vzAnalyzeBuffer(data, sr) {
-  const win = Math.round(0.043 * sr), hop = Math.round(0.02 * sr), frames = [];
-  for (let end = win; end <= data.length; end += hop) frames.push(vzFeat(data.subarray(end - win, end), sr, end / sr));
-  return frames;
-}
-
-function vzSummarize(frames, transcript = "") {
-  if (!frames || frames.length < 40) return { error: "La toma es demasiado corta. Habla al menos 10 segundos." };
-  const dts = []; for (let i = 1; i < frames.length; i++) dts.push(frames[i].t - frames[i - 1].t);
-  const dt = Math.min(0.05, Math.max(0.01, vzPct(dts, 50)));
-  const dbs = frames.map(f => f.db);
-  const floor = vzPct(dbs, 10), peak = vzPct(dbs, 97);
-  if (peak - floor < 10) return { error: "No detecto voz clara. Acércate al micrófono, habla un poco más alto o busca un sitio más silencioso." };
-  const thr = floor + Math.max(8, 0.3 * (peak - floor));
-  const sp = frames.map(f => f.db > thr);
-  // Rellena huecos cortos (consonantes, < 0,25 s) y quita ruidos sueltos (< 0,08 s).
-  const runsOf = (val) => { const out = []; let i = 0; while (i < sp.length) { if (sp[i] === val) { let j = i; while (j + 1 < sp.length && sp[j + 1] === val) j++; out.push([i, j]); i = j + 1; } else i++; } return out; };
-  for (const [a, b] of runsOf(false)) if (a > 0 && b < sp.length - 1 && frames[b].t - frames[a].t + dt < 0.25) for (let k = a; k <= b; k++) sp[k] = true;
-  for (const [a, b] of runsOf(true)) if (frames[b].t - frames[a].t + dt < 0.08) for (let k = a; k <= b; k++) sp[k] = false;
-  const runs = runsOf(true).map(([a, b]) => ({ a, b, t0: frames[a].t - dt / 2, t1: frames[b].t + dt / 2 }));
-  if (!runs.length) return { error: "No detecto voz clara." };
-  runs.forEach(r => { r.dur = r.t1 - r.t0; });
-  const T = runs[runs.length - 1].t1 - runs[0].t0;
-  const speak = runs.reduce((s, r) => s + r.dur, 0);
-  if (speak < 3) return { error: "Hay muy poca voz en la toma. Habla al menos 10 segundos seguidos." };
-  const pauses = []; for (let i = 1; i < runs.length; i++) pauses.push(runs[i].t0 - runs[i - 1].t1);
-
-  // Sílabas: picos de energía en tramos de voz, separados al menos 0,1 s y con 2 dB de relieve.
-  const env = dbs.map((_, i) => (dbs[Math.max(0, i - 1)] + dbs[i] + dbs[Math.min(dbs.length - 1, i + 1)]) / 3);
-  const voicedNear = (i) => { for (let k = Math.max(0, i - 2); k <= Math.min(frames.length - 1, i + 2); k++) if (frames[k].hz > 0) return true; return false; };
-  let syl = 0;
-  runs.forEach(r => {
-    r.syl = 0;
-    let lastT = -1, valley = env[r.a];
-    for (let i = r.a; i <= r.b; i++) {
-      valley = Math.min(valley, env[i]);
-      const lo = Math.max(r.a, i - 2), hi = Math.min(r.b, i + 2);
-      let isMax = true; for (let k = lo; k <= hi; k++) if (env[k] > env[i]) { isMax = false; break; }
-      if (isMax && env[i] > thr && env[i] - valley >= 2 && voicedNear(i) && (lastT < 0 || frames[i].t - lastT >= 0.1)) {
-        r.syl += 1; lastT = frames[i].t; valley = env[i];
-      }
-    }
-    syl += r.syl;
-  });
-  const sylRate = syl / T, artic = syl / speak;
-  const wpm = sylRate * 60 / VZ_SYL_PER_WORD;
-
-  // Tono y melodía (semitonos sobre 100 Hz, sin saltos de octava).
-  const voiced = [];
-  runs.forEach(r => { for (let i = r.a; i <= r.b; i++) if (frames[i].hz > 0) voiced.push(vzSt(frames[i].hz)); });
-  const med = vzPct(voiced, 50);
-  const vClean = voiced.filter(s => Math.abs(s - med) <= 12);
-  const range = vClean.length > 20 ? vzPct(vClean, 90) - vzPct(vClean, 10) : NaN;
-  const hz = vClean.length ? 100 * 2 ** (vzPct(vClean, 50) / 12) : NaN;
-
-  // Finales de frase: pendiente del tono en los últimos 0,45 s de cada tramo.
-  const ends = { n: 0, up: 0, fall: 0, flat: 0 };
-  let fadeN = 0, fadeBase = 0;
-  runs.forEach(r => {
-    r.end = null;
-    if (r.dur >= 0.5) {
-      const pts = [];
-      for (let i = r.a; i <= r.b; i++) if (frames[i].hz > 0 && frames[i].t >= r.t1 - 0.45) { const s = vzSt(frames[i].hz); if (Math.abs(s - med) <= 12) pts.push([frames[i].t, s]); }
-      if (pts.length >= 4) {
-        const mx = vzMean(pts.map(p => p[0])), my = vzMean(pts.map(p => p[1]));
-        let num = 0, den = 0; pts.forEach(([x, y]) => { num += (x - mx) * (y - my); den += (x - mx) ** 2; });
-        const slope = den ? num / den : 0, delta = slope * (pts[pts.length - 1][0] - pts[0][0]);
-        r.end = delta > 1.5 ? "up" : delta < -1.5 ? "fall" : "flat";
-        ends.n += 1; ends[r.end] += 1;
-      }
-    }
-    if (r.dur >= 0.6) {
-      const body = [], tail = [];
-      for (let i = r.a; i <= r.b; i++) { const f = frames[i]; body.push(f.db); if (f.t >= r.t1 - 0.3 && f.t <= r.t1 - 0.08) tail.push(f.db); }
-      if (tail.length) { fadeBase += 1; r.fade = vzPct(body, 50) - vzMean(tail) > 9; if (r.fade) fadeN += 1; }
-    }
-    const loud = []; for (let i = r.a; i <= r.b; i++) loud.push(dbs[i]); r.loud = vzPct(loud, 75);
-  });
-
-  const big = runs.filter(r => r.dur >= 0.5);
-  const dyn = big.length >= 3 ? Math.max(...big.map(r => r.loud)) - Math.min(...big.map(r => r.loud)) : NaN;
-  const rates = runs.filter(r => r.dur >= 1).map(r => r.syl / r.dur);
-  const rateCV = rates.length >= 3 ? vzSd(rates) / (vzMean(rates) || 1) : NaN;
-  const spDb = []; runs.forEach(r => { for (let i = r.a; i <= r.b; i++) spDb.push(dbs[i]); });
-
-  // Transcripción opcional (reconocimiento del navegador).
-  const words = (transcript || "").trim() ? transcript.trim().split(/\s+/).length : 0;
-  const FILLERS = /\b(eh+|e+m+|mm+|este|o sea|digamos|en plan|tipo que|sabes|¿no\?|pues nada|bueno pues)\b/gi;
-  const fillers = words ? ((transcript.match(FILLERS) || []).length) : NaN;
-
-  return {
-    T, speak, syl, sylRate, artic, wpm, wpmText: words >= 15 ? words / (T / 60) : NaN, words,
-    hz, range, sd: vClean.length > 20 ? vzSd(vClean) : NaN,
-    ends, upR: ends.n ? ends.up / ends.n : NaN, fallR: ends.n ? ends.fall / ends.n : NaN,
-    fadeR: fadeBase ? fadeN / fadeBase : NaN,
-    pauses: pauses.length, ppm: pauses.length / (T / 60), longP: pauses.filter(p => p >= 0.7).length, meanP: vzMean(pauses),
-    dyn, rateCV, meanRun: speak / runs.length, longRun: Math.max(...runs.map(r => r.dur)),
-    level: vzPct(spDb, 50), fillers, fillersPm: words ? fillers / (T / 60) : NaN,
-    runs: runs.map(r => ({ t0: r.t0, t1: r.t1, end: r.end, fade: !!r.fade })), thr, med
-  };
-}
-
-/* Compara con el escenario: cada criterio da ok / warn / bad, una explicación y qué practicar. */
-function vzFeedback(m, scenId) {
-  const S = VZ_SCEN[scenId] || VZ_SCEN.conversa;
-  const items = [];
-  const add = (o) => items.push(o);
-  const band = (v, [lo, hi], tol = 0.1) => v >= lo && v <= hi ? "ok" : (v >= lo * (1 - tol) && v <= hi * (1 + tol)) ? "warn" : "bad";
-
-  if (Number.isFinite(m.wpm)) {
-    const st = band(m.wpm, S.wpm);
-    add({ key: "wpm", name: "Velocidad", icon: "stopwatch", st, value: `≈ ${vzFmt(m.wpm)} palabras/min`, target: `${S.wpm[0]}–${S.wpm[1]}`, mod: "vz_speed", tool: "rhythm",
-      tip: m.wpm > S.wpm[1] ? `Vas rápido para este escenario. Practica con el velocímetro a ${S.wpm[1] - 10} y añade una pausa antes de cada idea clave.`
-         : m.wpm < S.wpm[0] ? `Vas lento para este escenario. Acelera un poco en detalles y ejemplos, y frena solo en lo importante.`
-         : "Tu velocidad encaja con el escenario." });
-  }
-  if (Number.isFinite(m.range)) {
-    const st = m.range < S.range[0] ? (m.range >= S.range[0] - 1.5 ? "warn" : "bad") : m.range > S.range[1] + 3 ? "warn" : "ok";
-    add({ key: "range", name: "Melodía (rango de tono)", icon: "sen_pitch", st, value: `${vzFmt(m.range, 1)} semitonos`, target: `${S.range[0]}–${S.range[1]}`, mod: m.range < S.range[0] ? "vz_pitch" : "vz_match_content", tool: "scores",
-      tip: m.range < S.range[0] ? "Suenas plano. Sube el tono en lo que sorprende y bájalo en los cierres; ensaya exagerando y vuelve a un punto natural."
-         : m.range > S.range[1] + 3 ? "Tu melodía es más movida de lo que pide este escenario. Suaviza los picos y deja que los finales bajen."
-         : "Tu melodía tiene vida y encaja con el escenario." });
-  }
-  if (m.ends.n >= 3) {
-    const st = m.upR > S.up + 0.15 ? "bad" : m.upR > S.up ? "warn" : m.fallR >= S.fall ? "ok" : (m.fallR >= S.fall - 0.15 ? "warn" : "bad");
-    add({ key: "ends", name: "Finales de frase", icon: "question", st, value: `${vzPctTxt(m.fallR)} bajan · ${vzPctTxt(m.upR)} suben`, target: `≥ ${Math.round(S.fall * 100)} % bajan, ≤ ${Math.round(S.up * 100)} % suben`, mod: "vz_intonation", tool: "scores",
-      tip: m.upR > S.up ? "Muchas frases terminan subiendo y suenan a pregunta o a duda. En las afirmaciones, deja caer la última palabra."
-         : m.fallR < S.fall ? "Tus finales se quedan planos. Para sonar seguro, termina las afirmaciones con el tono bajando (sin bajar el volumen)."
-         : "Tus finales cierran bien las ideas." });
-  }
-  if (Number.isFinite(m.ppm)) {
-    const st = band(m.ppm, S.ppm, 0.25);
-    add({ key: "ppm", name: "Pausas", icon: "ng_power_pause", st, value: `${vzFmt(m.ppm, 1)} por minuto · ${m.longP} largas`, target: `${S.ppm[0]}–${S.ppm[1]} por minuto`, mod: "vz_pause", tool: "scores",
-      tip: m.ppm < S.ppm[0] ? "Haces pocas pausas: hablas en bloques largos. Pausa antes de la idea clave y después de un dato fuerte."
-         : m.ppm > S.ppm[1] ? "Haces muchas pausas y el discurso se trocea. Junta las ideas cortas en una sola frase."
-         : "Usas bien el silencio." });
-  }
-  if (Number.isFinite(m.fadeR)) {
-    const st = m.fadeR <= 0.2 ? "ok" : m.fadeR <= 0.35 ? "warn" : "bad";
-    add({ key: "fade", name: "Volumen al final", icon: "flag", st, value: `${vzPctTxt(m.fadeR)} de frases se apagan`, target: "≤ 20 %", mod: "vz_ending", tool: "scores",
-      tip: st === "ok" ? "Terminas las frases con la voz entera." : "La última palabra se te apaga. Guarda aire para el final y baja el tono, no el volumen." });
-  }
-  if (S.dyn && Number.isFinite(m.dyn)) {
-    const st = m.dyn >= S.dyn ? "ok" : m.dyn >= S.dyn - 2 ? "warn" : "bad";
-    add({ key: "dyn", name: "Contraste de volumen", icon: "sparkles", st, value: `${vzFmt(m.dyn, 1)} dB entre frases`, target: `≥ ${S.dyn} dB`, mod: "vz_contrast", tool: "scores",
-      tip: st === "ok" ? "Hay contraste de volumen entre frases." : "Casi todo va al mismo volumen. Sube en la idea fuerte y baja en lo íntimo o confidencial." });
-  }
-  if (S.cv && Number.isFinite(m.rateCV)) {
-    const st = m.rateCV >= S.cv ? "ok" : m.rateCV >= S.cv - 0.05 ? "warn" : "bad";
-    add({ key: "cv", name: "Cambios de velocidad", icon: "repeat", st, value: `${vzPctTxt(m.rateCV)} de variación`, target: `≥ ${Math.round(S.cv * 100)} %`, mod: "vz_storytelling", tool: "rhythm",
-      tip: st === "ok" ? "Aceleras y frenas: la historia respira." : "Cuentas todo a la misma velocidad. Acelera en la acción y frena antes del giro." });
-  }
-  if (Number.isFinite(m.meanRun)) {
-    const st = m.meanRun <= 4.5 ? "ok" : m.meanRun <= 6 ? "warn" : "bad";
-    add({ key: "chunks", name: "Longitud de las frases", icon: "package", st, value: `${vzFmt(m.meanRun, 1)} s entre pausas`, target: "1–4,5 s", mod: "vz_chunking", tool: "scores",
-      tip: st === "ok" ? "Hablas en bloques cortos y fáciles de seguir." : "Encadenas mucho sin parar. Una idea, una frase, una respiración." });
-  }
-  if (Number.isFinite(m.level) && m.level < -42) {
-    add({ key: "level", name: "Volumen general", icon: "sound", st: "warn", value: `${vzFmt(m.level)} dBFS`, target: "voz bien presente", mod: "vz_volume", tool: "analyzer",
-      tip: "Tu voz llega muy baja al micrófono. Puede ser la distancia o el micro, pero también hablar demasiado bajo: proyecta hacia el fondo, sin gritar." });
-  }
-  if (Number.isFinite(m.fillersPm)) {
-    const st = m.fillersPm <= 3 ? "ok" : m.fillersPm <= 6 ? "warn" : "bad";
-    add({ key: "fillers", name: "Muletillas (transcripción)", icon: "mute", st, value: `${vzFmt(m.fillersPm, 1)} por minuto`, target: "≤ 3 por minuto", mod: "vz_fillers", tool: "analyzer",
-      tip: st === "ok" ? "Pocas muletillas." : "Cambia el «eh», «este» u «o sea» por un segundo de silencio." });
-  }
-  const pts = { ok: 1, warn: 0.5, bad: 0 };
-  const score = items.length ? Math.round(100 * items.reduce((s, x) => s + pts[x.st], 0) / items.length) : 0;
-  const order = { bad: 0, warn: 1, ok: 2 };
-  const top = items.filter(x => x.st !== "ok").sort((a, b) => order[a.st] - order[b.st]).slice(0, 3);
-  return { items, score, top, scen: S };
-}
-
-/* ---------- Micrófono ---------- */
-const VZ = { ctx: null, stream: null, timer: null, frames: [], t0: 0, rec: null, chunks: [], recog: null, transcript: "", audioUrl: null, live: false, onStop: null };
-
-async function vzMicStart({ onFrame, onStop, maxSec = 180, transcribe = false } = {}) {
-  vzMicStop(true);
-  if (!navigator.mediaDevices?.getUserMedia) throw new Error("Este navegador no permite usar el micrófono aquí. Abre la app en Chrome o Edge (con https).");
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  const ctx = new Ctx();
-  const src = ctx.createMediaStreamSource(stream);
-  const an = ctx.createAnalyser(); an.fftSize = 2048; src.connect(an);
-  const buf = new Float32Array(an.fftSize);
-  Object.assign(VZ, { ctx, stream, frames: [], t0: performance.now(), chunks: [], transcript: "", live: true, onStop });
-  if (VZ.audioUrl && VZ.audioUrl !== state.vzLast?.audio) URL.revokeObjectURL(VZ.audioUrl); VZ.audioUrl = null;
-  try {
-    VZ.rec = new MediaRecorder(stream);
-    VZ.rec.ondataavailable = (e) => { if (e.data.size) VZ.chunks.push(e.data); };
-    VZ.rec.start();
-  } catch { VZ.rec = null; }
-  if (transcribe) {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SR) {
-      const r = new SR(); r.lang = "es-ES"; r.continuous = true; r.interimResults = false;
-      r.onresult = (e) => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) VZ.transcript += " " + e.results[i][0].transcript; };
-      r.onend = () => { if (VZ.live && VZ.recog === r) { try { r.start(); } catch { /* ya terminó */ } } };
-      try { r.start(); VZ.recog = r; } catch { VZ.recog = null; }
-    }
-  }
-  VZ.timer = setInterval(() => {
-    an.getFloatTimeDomainData(buf);
-    const t = (performance.now() - VZ.t0) / 1000;
-    const f = vzFeat(buf, ctx.sampleRate, t);
-    VZ.frames.push(f);
-    if (onFrame) onFrame(f);
-    if (t > maxSec) vzMicStop();
-  }, 20);
-}
-
-function vzMicStop(silent = false) {
-  if (!VZ.live) return;
-  VZ.live = false;
-  clearInterval(VZ.timer); VZ.timer = null;
-  if (VZ.recog) { const r = VZ.recog; VZ.recog = null; try { r.stop(); } catch { /* nada */ } }
-  const finish = () => {
-    VZ.stream?.getTracks().forEach(t => t.stop());
-    VZ.ctx?.close().catch(() => {});
-    VZ.stream = null; VZ.ctx = null;
-    const cb = VZ.onStop; VZ.onStop = null;
-    if (!silent && cb) cb();
-  };
-  if (VZ.rec && VZ.rec.state !== "inactive") {
-    VZ.rec.onstop = () => { if (VZ.chunks.length) VZ.audioUrl = URL.createObjectURL(new Blob(VZ.chunks, { type: VZ.rec.mimeType || "audio/webm" })); finish(); };
-    try { VZ.rec.stop(); } catch { finish(); }
-  } else finish();
-}
-
 /* Para todo lo que suena o escucha (al salir de la vista). */
 function vzHush() {
   vzMicStop(true);
   vzMetroStop();
+  if (typeof vzHumStop === "function") vzHumStop();
   if (window.speechSynthesis) speechSynthesis.cancel();
   if (VZ.karaoke) { clearTimeout(VZ.karaoke); VZ.karaoke = null; }
   if (VZ.pacer) { clearTimeout(VZ.pacer); VZ.pacer = null; }
-}
-
-/* ---------- Dibujo ---------- */
-function vzDrawTake(canvas, frames, m, { live = false, windowSec = 12 } = {}) {
-  if (!canvas) return;
-  const dpr = window.devicePixelRatio || 1;
-  const W = canvas.clientWidth || 600, H = canvas.clientHeight || 180;
-  if (canvas.width !== Math.round(W * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
-  const g = canvas.getContext("2d");
-  g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.clearRect(0, 0, W, H);
-  if (!frames.length) return;
-  const tEnd = frames[frames.length - 1].t;
-  const tStart = live ? Math.max(0, tEnd - windowSec) : frames[0].t;
-  const span = Math.max(1, tEnd - tStart);
-  const X = (t) => ((t - tStart) / span) * (W - 8) + 4;
-  const pitchH = H * 0.62, volTop = H * 0.68;
-  const vis = frames.filter(f => f.t >= tStart);
-  const voiced = vis.filter(f => f.hz > 0).map(f => vzSt(f.hz));
-  const center = m?.med ?? (voiced.length ? vzPct(voiced, 50) : 10);
-  const Y = (st) => pitchH / 2 - ((st - center) / 12) * (pitchH / 2 - 6);
-  // pausas y tramos
-  if (m?.runs) {
-    g.fillStyle = "rgba(56,198,255,0.08)";
-    for (let i = 1; i < m.runs.length; i++) { const a = X(m.runs[i - 1].t1), b = X(m.runs[i].t0); if (b > 0) g.fillRect(a, 0, b - a, H); }
-  }
-  // líneas guía
-  g.strokeStyle = "rgba(255,255,255,0.08)"; g.lineWidth = 1;
-  [-6, 0, 6].forEach(k => { g.beginPath(); g.moveTo(0, Y(center + k)); g.lineTo(W, Y(center + k)); g.stroke(); });
-  g.fillStyle = "rgba(170,163,216,0.8)"; g.font = "10px sans-serif";
-  g.fillText("tono", 4, 11); g.fillText("volumen", 4, volTop + 10);
-  // volumen
-  const dbs = vis.map(f => f.db), lo = Math.min(...dbs, -70), hi = Math.max(...dbs, -10);
-  g.beginPath(); g.strokeStyle = "rgba(255,210,63,0.75)"; g.lineWidth = 1.5;
-  vis.forEach((f, i) => { const y = H - 3 - ((f.db - lo) / Math.max(1, hi - lo)) * (H - volTop - 6); if (i) g.lineTo(X(f.t), y); else g.moveTo(X(f.t), y); });
-  g.stroke();
-  // tono
-  g.fillStyle = VZ_COLOR;
-  vis.forEach(f => { if (f.hz > 0) { const s = vzSt(f.hz); if (Math.abs(s - center) <= 12) { g.beginPath(); g.arc(X(f.t), Y(s), 2, 0, Math.PI * 2); g.fill(); } } });
-  // finales
-  if (m?.runs) {
-    g.font = "bold 14px sans-serif";
-    m.runs.forEach(r => {
-      if (!r.end || X(r.t1) < 0) return;
-      g.fillStyle = r.end === "fall" ? "#3ef08a" : r.end === "up" ? "#ff5470" : "#aaa3d8";
-      g.fillText(r.end === "fall" ? "↓" : r.end === "up" ? "↑" : "→", X(r.t1) - 4, 14);
-    });
-  }
 }
 
 /* ---------- Partituras ---------- */
@@ -590,7 +263,7 @@ function vzKaraoke(sid, root, withMic) {
   vzMicStart({
     maxSec: target + 8,
     onStop: () => {
-      const m = vzSummarize(VZ.frames);
+      const m = vzSummarize(VZ.frames, "", { min: 0.6 });
       out.innerHTML = vzCompareHtml(it.score, m, target);
     }
   }).then(() => countIn(3)).catch(e => { out.innerHTML = `<p class="ai-err">${ico("warning")} ${esc(vzMicError(e))}</p>`; });
@@ -635,13 +308,6 @@ function vzBindScores(root) {
   });
 }
 
-function vzMicError(e) {
-  const n = e?.name || "";
-  if (n === "NotAllowedError" || n === "SecurityError") return "No tengo permiso para usar el micrófono. Permítelo en el candado de la barra de direcciones y vuelve a intentarlo.";
-  if (n === "NotFoundError") return "No encuentro ningún micrófono conectado.";
-  return e?.message || "No pude abrir el micrófono.";
-}
-
 /* ---------- Vista ---------- */
 function renderVoiceView(ws) {
   const tab = state.vzTab || "analyzer";
@@ -678,205 +344,6 @@ function vzShowTab(id) {
 
 function vzPaint(id) {
   ({ analyzer: vzPaintAnalyzer, tones: typeof vzPaintTones === "function" ? vzPaintTones : null, scores: vzPaintScores, rhythm: vzPaintRhythm, scen: vzPaintScen, field: vzPaintField, plan: vzPaintPlan })[id]?.();
-}
-
-/* ---------- Pestaña: Analizador ---------- */
-function vzPaintAnalyzer() {
-  const host = document.getElementById("vz-panel-analyzer");
-  if (!host) return;
-  const scen = state.vzScen || "conversa";
-  const S = VZ_SCEN[scen];
-  const d = vzData();
-  const hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
-  host.innerHTML = `
-    <div class="card">
-      <h3>${ico("se_hearing")} Analiza tu voz</h3>
-      <p class="muted small">Elige el escenario, pulsa «Grabar» y habla o lee el texto entre 30 segundos y 2 minutos. Al parar verás tu velocidad, tu melodía, tus finales, tus pausas y tu volumen comparados con lo que pide el escenario, y qué corregir primero. El audio se analiza en este dispositivo y no se guarda.</p>
-      <div class="ai-quick vz-scen-pick">${VZ_SCEN_ORDER.map(id => `<button class="chip ${id === scen ? "active selected" : ""}" data-vzscen="${id}">${ico(VZ_SCEN[id].icon)} ${esc(VZ_SCEN[id].name)}</button>`).join("")}</div>
-      <p class="small"><b>Voz que pide:</b> ${esc(S.voice)} <span class="muted">· ${S.wpm[0]}–${S.wpm[1]} palabras/min · melodía ${S.range[0]}–${S.range[1]} semitonos</span></p>
-      <details class="vz-text"><summary>${ico("scroll")} Texto para leer (opcional)</summary><p>${esc(S.text)}</p></details>
-      <div class="row-actions">
-        <button class="btn-primary" id="vz-rec">${ico("se_hearing")} Grabar</button>
-        <label class="btn-secondary vz-file">${ico("folder")} Analizar un audio<input type="file" accept="audio/*" hidden id="vz-file"></label>
-        ${hasSR ? `<label class="small vz-check"><input type="checkbox" id="vz-tr" ${state.vzTranscribe ? "checked" : ""}> Transcribir para contar muletillas (usa el reconocimiento de voz del navegador; en Chrome el audio pasa por Google)</label>` : ""}
-      </div>
-      <div class="vz-live" id="vz-live" hidden>
-        <div class="vz-readout"><span id="vz-time">0:00</span><span id="vz-wpm">— ppm</span><span id="vz-hz">— Hz</span><span id="vz-db" class="vz-meter"><i></i></span></div>
-        <canvas class="vz-canvas" id="vz-canvas"></canvas>
-      </div>
-      <div id="vz-report"></div>
-    </div>
-    <div class="card" id="vz-history"></div>
-    <div class="card">
-      <h3>${ico("ai_lab")} Coach de voz con IA</h3>
-      <p class="muted small">Pregúntale lo que quieras sobre tu voz. Si has hecho una toma, ve tus números (no tu audio) y te dice qué corregir primero con un ejercicio concreto. Lo que escribes y tus números viajan a Groq con tu clave.</p>
-      <div id="ai-settings-host">${aiSettingsHtml()}</div>
-      <div id="vz-chat"></div>
-    </div>`;
-  host.querySelectorAll("[data-vzscen]").forEach(b => { b.onclick = () => { sfx("click"); state.vzScen = b.dataset.vzscen; vzPaintAnalyzer(); }; });
-  const tr = host.querySelector("#vz-tr"); if (tr) tr.onchange = () => { state.vzTranscribe = tr.checked; };
-  aiBindSettings(host.querySelector("#ai-settings-host"), () => vzPaintAnalyzer());
-  const btn = host.querySelector("#vz-rec");
-  btn.onclick = () => { if (VZ.live) { vzMicStop(); return; } vzStartTake(host, btn); };
-  host.querySelector("#vz-file").onchange = async (e) => {
-    const file = e.target.files?.[0]; if (!file) return;
-    const rep = host.querySelector("#vz-report");
-    rep.innerHTML = `<p class="muted">${ico("stopwatch")} Analizando…</p>`;
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext; const ctx = new Ctx();
-      const ab = await ctx.decodeAudioData(await file.arrayBuffer()); ctx.close();
-      const ch = ab.getChannelData(0).slice(0, Math.min(ab.length, ab.sampleRate * 300));
-      if (VZ.audioUrl && VZ.audioUrl !== state.vzLast?.audio) URL.revokeObjectURL(VZ.audioUrl);
-      VZ.audioUrl = URL.createObjectURL(file); VZ.transcript = "";
-      VZ.frames = vzAnalyzeBuffer(ch, ab.sampleRate);
-      vzShowReport(host);
-    } catch (err) { rep.innerHTML = `<p class="ai-err">${ico("warning")} No pude leer ese audio (${esc(err.message || "formato no compatible")}).</p>`; }
-  };
-  vzPaintHistory();
-  vzMountCoach();
-  if (state.vzLast) vzRenderReport(host, state.vzLast.m, scen);
-}
-
-function vzStartTake(host, btn) {
-  const live = host.querySelector("#vz-live"), canvas = host.querySelector("#vz-canvas");
-  const rep = host.querySelector("#vz-report");
-  rep.innerHTML = "";
-  let lastUi = 0;
-  vzMicStart({
-    transcribe: !!state.vzTranscribe,
-    onFrame: (f) => {
-      const now = performance.now();
-      if (now - lastUi < 120) return;
-      lastUi = now;
-      const sec = Math.floor(f.t);
-      host.querySelector("#vz-time").textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
-      const voicedRecent = VZ.frames.slice(-15).filter(x => x.hz > 0);
-      if (voicedRecent.length) host.querySelector("#vz-hz").textContent = `${Math.round(vzPct(voicedRecent.map(x => x.hz), 50))} Hz`;
-      const lv = Math.max(0, Math.min(1, (f.db + 70) / 60));
-      host.querySelector("#vz-db i").style.width = `${Math.round(lv * 100)}%`;
-      if (sec >= 6 && sec % 2 === 0 && now - (VZ.lastSum || 0) > 1500) {
-        VZ.lastSum = now;
-        const m = vzSummarize(VZ.frames.slice(-1500));
-        if (!m.error) host.querySelector("#vz-wpm").textContent = `≈ ${Math.round(m.wpm)} ppm`;
-      }
-      vzDrawTake(canvas, VZ.frames, null, { live: true });
-    },
-    onStop: () => {
-      btn.innerHTML = `${ico("se_hearing")} Grabar otra vez`;
-      btn.classList.remove("vz-recording");
-      live.hidden = true;
-      vzShowReport(host);
-    }
-  }).then(() => {
-    btn.innerHTML = `${ico("check")} Parar y analizar`;
-    btn.classList.add("vz-recording");
-    live.hidden = false;
-    sfx("click");
-  }).catch(e => { rep.innerHTML = `<p class="ai-err">${ico("warning")} ${esc(vzMicError(e))}</p>`; });
-}
-
-function vzShowReport(host) {
-  const scen = state.vzScen || "conversa";
-  const m = vzSummarize(VZ.frames, VZ.transcript);
-  if (m.error) { host.querySelector("#vz-report").innerHTML = `<p class="ai-err">${ico("warning")} ${esc(m.error)}</p>`; return; }
-  const fb = vzFeedback(m, scen);
-  state.vzLast = { m, scen, fb, transcript: VZ.transcript.trim(), frames: VZ.frames, audio: VZ.audioUrl };
-  const d = vzData();
-  d.sessions.push({ d: today(), scen, score: fb.score, wpm: Math.round(m.wpm), range: +(m.range || 0).toFixed(1), upR: +(m.upR || 0).toFixed(2), fallR: +(m.fallR || 0).toFixed(2),
-    ppm: +m.ppm.toFixed(1), fadeR: +(m.fadeR || 0).toFixed(2), dyn: Number.isFinite(m.dyn) ? +m.dyn.toFixed(1) : null, fillersPm: Number.isFinite(m.fillersPm) ? +m.fillersPm.toFixed(1) : null, T: Math.round(m.T), hz: Number.isFinite(m.hz) ? Math.round(m.hz) : null });
-  d.sessions = d.sessions.slice(-60);
-  track("voice");
-  reward(true, host.querySelector("#vz-rec"), { base: 30 });
-  persistProgress();
-  vzRenderReport(host, m, scen);
-  vzPaintHistory();
-  vzMountCoach();
-}
-
-function vzRenderReport(host, m, scen) {
-  const fb = vzFeedback(m, scen);
-  if (state.vzLast) { state.vzLast.scen = scen; state.vzLast.fb = fb; }
-  const frames = state.vzLast?.frames || VZ.frames;
-  const audio = state.vzLast?.audio || VZ.audioUrl;
-  const rep = host.querySelector("#vz-report");
-  const col = fb.score >= 75 ? "var(--ok)" : fb.score >= 50 ? "var(--accent)" : "var(--warn)";
-  rep.innerHTML = `
-    <div class="vz-report">
-      <div class="vz-score-big"><div class="ring" style="--p:${fb.score};--ring-c:${col}"><span>${fb.score}</span></div>
-        <div><b>${esc(fb.scen.name)}</b><p class="muted small">${vzFmt(m.T)} s analizados · ${vzFmt(m.speak)} s de voz · ≈ ${vzFmt(m.syl)} sílabas${m.words ? ` · ${m.words} palabras transcritas` : ""}</p></div></div>
-      <canvas class="vz-canvas vz-canvas-full" id="vz-canvas-full"></canvas>
-      <p class="muted small">Puntos naranjas: tu tono · línea amarilla: tu volumen · franjas azules: tus pausas · flechas: cómo terminó cada frase (↓ baja, ↑ sube, → plano).</p>
-      ${audio ? `<audio controls src="${audio}"></audio>` : ""}
-      ${fb.top.length ? `<h4>${ico("target")} Qué corregir primero</h4>
-      <ol class="vz-top">${fb.top.map(x => `<li><b>${esc(x.name)}</b>: ${esc(x.tip)} <button class="link-btn" data-vzmod="${x.mod}">Ver la técnica</button> · <button class="link-btn" data-vztool="${x.tool}">Practicar</button></li>`).join("")}</ol>`
-      : `<p class="vz-ok">${ico("medal")} Todo dentro de lo que pide el escenario. Prueba uno más exigente o graba una situación real.</p>`}
-      ${typeof vzToneGuessHtml === "function" ? vzToneGuessHtml(m) : ""}
-      <div class="vz-grid">${fb.items.map(x => `
-        <div class="vz-metric vz-${x.st}">
-          <span class="vz-m-name">${ico(x.icon)} ${esc(x.name)}</span>
-          <b>${esc(x.value)}</b>
-          <span class="muted small">Objetivo: ${esc(x.target)}</span>
-        </div>`).join("")}</div>
-      <p class="muted small">Estimaciones automáticas: la velocidad sale de contar golpes de voz (sílabas) y dividir entre ${VZ_SYL_PER_WORD} sílabas por palabra; el tono, de un detector de periodicidad. Sirven para compararte contigo con el mismo micrófono.${Number.isFinite(m.wpmText) ? ` Con la transcripción: ${vzFmt(m.wpmText)} palabras por minuto.` : ""}</p>
-      <div class="row-actions"><button class="btn-primary btn-sm" id="vz-ask-coach">${ico("ai_lab")} Que la IA me diga qué corregir</button></div>
-    </div>`;
-  vzDrawTake(rep.querySelector("#vz-canvas-full"), frames || [], m);
-  rep.querySelectorAll("[data-vzmod]").forEach(b => { b.onclick = () => go("module", { activeModuleId: b.dataset.vzmod, expandedPillar: "voice" }); });
-  rep.querySelectorAll(".vz-guess [data-vztone]").forEach(b => { b.onclick = () => { state.vzToneSel = b.dataset.vztone; state.vzToneView = "detail"; vzShowTab("tones"); window.scrollTo({ top: 0, behavior: "smooth" }); }; });
-  rep.querySelectorAll("[data-vztool]").forEach(b => { b.onclick = () => vzShowTab(b.dataset.vztool === "analyzer" ? "field" : b.dataset.vztool); });
-  rep.querySelector("#vz-ask-coach").onclick = () => {
-    document.getElementById("vz-chat")?.scrollIntoView({ behavior: "smooth", block: "center" });
-    state.vzChat?.send("Analiza mi última toma y dime qué corrijo primero.", "", "Analiza mi última toma");
-  };
-}
-
-function vzPaintHistory() {
-  const host = document.getElementById("vz-history");
-  if (!host) return;
-  const s = vzData().sessions;
-  if (!s.length) { host.innerHTML = `<h3>${ico("chart")} Tu progreso</h3><p class="muted small">Aquí verás la evolución de tus tomas: puntuación, velocidad y melodía.</p>`; return; }
-  const last = s.slice(-12);
-  const spark = (key, color, fmt) => {
-    const vals = last.map(x => x[key]).filter(v => Number.isFinite(v));
-    if (vals.length < 2) return `<span class="muted small">${fmt(vals[0] ?? NaN)}</span>`;
-    const lo = Math.min(...vals), hi = Math.max(...vals), w = 120, h = 30;
-    const pts = vals.map((v, i) => `${(i / (vals.length - 1)) * w},${h - 3 - ((v - lo) / Math.max(1e-6, hi - lo)) * (h - 6)}`).join(" ");
-    return `<svg viewBox="0 0 ${w} ${h}" class="vz-spark"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2"/></svg><b>${fmt(vals[vals.length - 1])}</b>`;
-  };
-  host.innerHTML = `
-    <h3>${ico("chart")} Tu progreso · ${s.length} ${s.length === 1 ? "toma" : "tomas"}</h3>
-    <div class="vz-hist">
-      <div><span class="muted small">Puntuación</span>${spark("score", "#3ef08a", v => vzFmt(v))}</div>
-      <div><span class="muted small">Velocidad (ppm)</span>${spark("wpm", "#ffd23f", v => vzFmt(v))}</div>
-      <div><span class="muted small">Melodía (semitonos)</span>${spark("range", VZ_COLOR, v => vzFmt(v, 1))}</div>
-      <div><span class="muted small">Finales que suben</span>${spark("upR", "#ff5470", v => vzPctTxt(v))}</div>
-    </div>
-    <p class="muted small">Última: ${esc(VZ_SCEN[s[s.length - 1].scen]?.name || "")} · ${esc(s[s.length - 1].d)}</p>`;
-}
-
-function vzContext() {
-  const d = vzData();
-  const L = state.vzLast;
-  const lines = [];
-  if (L) {
-    const m = L.m, S = VZ_SCEN[L.scen];
-    lines.push(`Última toma (escenario «${S.name}», ${Math.round(m.T)} s):`,
-      `- Velocidad ≈ ${Math.round(m.wpm)} palabras/min (objetivo ${S.wpm[0]}-${S.wpm[1]})`,
-      `- Melodía: ${vzFmt(m.range, 1)} semitonos (objetivo ${S.range[0]}-${S.range[1]}); tono medio ≈ ${Math.round(m.hz) || "?"} Hz`,
-      `- Finales: ${vzPctTxt(m.fallR)} bajan, ${vzPctTxt(m.upR)} suben (objetivo ≥ ${Math.round(S.fall * 100)} % bajan, ≤ ${Math.round(S.up * 100)} % suben)`,
-      `- Pausas: ${vzFmt(m.ppm, 1)} por minuto, ${m.longP} de más de 0,7 s (objetivo ${S.ppm[0]}-${S.ppm[1]})`,
-      `- Frases que se apagan al final: ${vzPctTxt(m.fadeR)}; longitud media entre pausas: ${vzFmt(m.meanRun, 1)} s`,
-      Number.isFinite(m.dyn) ? `- Contraste de volumen entre frases: ${vzFmt(m.dyn, 1)} dB${S.dyn ? ` (objetivo ≥ ${S.dyn})` : ""}` : "",
-      Number.isFinite(m.rateCV) ? `- Variación de velocidad entre frases: ${vzPctTxt(m.rateCV)}${S.cv ? ` (objetivo ≥ ${Math.round(S.cv * 100)} %)` : ""}` : "",
-      Number.isFinite(m.fillersPm) ? `- Muletillas: ${vzFmt(m.fillersPm, 1)} por minuto` : "",
-      `- Puntuación automática: ${L.fb.score}/100. Prioridades: ${L.fb.top.map(x => x.name).join(", ") || "ninguna"}`);
-    if (L.transcript) lines.push(`Transcripción (fragmento): «${L.transcript.slice(0, 600)}»`);
-  } else lines.push("Todavía no hay ninguna toma analizada.");
-  const prev = d.sessions.slice(-6, -1);
-  if (prev.length) lines.push(`Tomas anteriores: ${prev.map(x => `${x.d} ${VZ_SCEN[x.scen]?.name || x.scen}: ${x.score}/100, ${x.wpm} ppm, ${x.range} st`).join(" | ")}`);
-  if (d.plan.habit) { const h = VZ_HABITS.find(x => x.id === d.plan.habit); lines.push(`Reto de 28 días activo: «${h?.name}» (${Object.values(d.plan.done).filter(Boolean).length}/28 días).`); }
-  lines.push(`Técnicas del pilar: ${(vzPillar()?.modules || []).map(m => m.title).join("; ")}.`);
-  return lines.filter(Boolean).join("\n");
 }
 
 function vzMountCoach() {
@@ -1050,7 +517,7 @@ function vzPacer(host, wpm, withMic) {
   vzMicStart({
     maxSec: 120,
     onStop: () => {
-      const m = vzSummarize(VZ.frames);
+      const m = vzSummarize(VZ.frames, "", { min: 2, words: spans.length, syl: vzSyllables(spans.map(s => s.textContent).join(" ")) });
       if (m.error) { out.innerHTML = `<p class="ai-err">${ico("warning")} ${esc(m.error)}</p>`; return; }
       const diff = Math.round(m.wpm - wpm);
       out.innerHTML = `<p class="${Math.abs(diff) <= wpm * 0.12 ? "vz-ok" : "vz-bad"}">${ico(Math.abs(diff) <= wpm * 0.12 ? "check" : "warning")} Leíste a ≈ ${Math.round(m.wpm)} palabras por minuto (objetivo ${wpm}; ${diff > 0 ? `+${diff}` : diff}). Pausas: ${m.pauses} · melodía ${vzFmt(m.range, 1)} semitonos.</p>${VZ.audioUrl ? `<audio controls src="${VZ.audioUrl}"></audio>` : ""}`;

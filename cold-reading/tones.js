@@ -698,7 +698,7 @@ function vzToneRecord(t, body) {
     onFrame: (f) => { tm.textContent = `${Math.floor(f.t)} s`; },
     onStop: () => {
       btn.innerHTML = `${ico("se_hearing")} Grabar otra vez`; btn.classList.remove("vz-recording"); tm.textContent = "";
-      const m = vzSummarize(VZ.frames);
+      const m = vzSummarize(VZ.frames, "", { min: 1 });
       if (m.error) { out.innerHTML = `<p class="ai-err">${ico("warning")} ${esc(m.error)}</p>`; return; }
       vzToneReport(t, m, out);
     }
@@ -889,7 +889,7 @@ function vzGameThree(host) {
       vzMicStart({
         maxSec: 15,
         onStop: () => {
-          const m = vzSummarize(VZ.frames);
+          const m = vzSummarize(VZ.frames, "", { min: 1 });
           R[id] = m.error ? { error: m.error } : m;
           vzGameThree(host);
         }

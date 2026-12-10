@@ -1,4 +1,4 @@
-const CACHE_NAME = "cold-reading-lab-v44";
+const CACHE_NAME = "cold-reading-lab-v45";
 const CORE_ASSETS = [
   "./",
   "index.html",
@@ -9,10 +9,15 @@ const CORE_ASSETS = [
   "imagery.js",
   "ai.js",
   "reprog.js",
+  "voice-engine.js",
   "voice.js",
+  "voice-pro.js",
   "tones.js",
   "calib.js",
   "search.js",
+  "brain.js",
+  "prof.js",
+  "daily.js",
   "manifest.json",
   "data/curriculum.json",
   "data/forensic_cards.json",
@@ -38,7 +43,7 @@ self.addEventListener("activate", (event) => {
 // Caché primero para imágenes/GIFs pesados. Solo se guardan respuestas correctas (nunca un 404).
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET" || req.url.includes("/api/")) return;
+  if (req.method !== "GET" || req.url.includes("/api/") || req.url.includes("://api.")) return;
   const isMedia = /\.(gif|png|jpg|jpeg|webp|mp4)(\?|$)/i.test(req.url);
 
   if (isMedia) {

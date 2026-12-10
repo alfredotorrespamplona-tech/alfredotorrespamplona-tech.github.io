@@ -187,6 +187,7 @@ async function init() {
   if (resumed) toast("Sigues donde lo dejaste", resumed.title, "", "save");
   const fab = document.getElementById("btn-home-fab");
   if (fab) fab.onclick = () => { sfx("click"); go("home"); };
+  d10Popup();
 }
 
 function go(view, extra = {}) {
@@ -211,6 +212,7 @@ function go(view, extra = {}) {
   window.scrollTo({ top: 0 });
   navPush();
   updateHomeFab();
+  pfSync();
 }
 
 /* ---------- Botón «atrás» del móvil: vuelve a la pantalla anterior ----------
@@ -284,7 +286,7 @@ function updateHomeFab() {
 
 function bindShellActions() {
   document.querySelectorAll("#topbar-nav .nav-pill[data-view]").forEach(btn => {
-    btn.onclick = () => go(btn.dataset.view);
+    btn.onclick = () => { if (btn.dataset.view === "daily") d10Popup(true); else go(btn.dataset.view); };
   });
   document.getElementById("btn-menu").onclick = (e) => {
     e.stopPropagation();
@@ -1102,6 +1104,7 @@ const VIEWS = {
   home: renderHomeView,
   world: renderWorldView,
   surprise: renderSurpriseView,
+  daily: renderDailyView,
   levels: renderLevelsView,
   guide: renderGuideView,
   challenges: renderChallengesView,
@@ -1187,6 +1190,10 @@ function renderHomeView(ws) {
     </section>
 
     <div class="play-grid">
+      <button class="play-tile" style="--tc:#22c08a" id="tile-d10">
+        <span class="t-ico">${ico("calendar")}</span>
+        <span><span class="t-name">Tus 10 de hoy</span><br><span class="t-sub">10 ejercicios o técnicas de cada módulo, en orden</span></span>
+      </button>
       <button class="play-tile big" style="--tc:#ff4fa3" data-go="surprise">
         <span class="t-badge">combo = +XP</span>
         <span class="t-ico">${ico("dice")}</span>
@@ -1328,6 +1335,7 @@ function renderHomeView(ws) {
     </div>
   `;
 
+  document.getElementById("tile-d10").onclick = () => { sfx("click"); d10Popup(true); };
   ws.querySelectorAll("[data-go]").forEach(el => { el.onclick = () => { sfx("click"); go(el.dataset.go); }; });
   ws.querySelectorAll("[data-mod]").forEach(el => {
     el.onclick = () => {
@@ -1359,6 +1367,7 @@ function renderWorldView(ws) {
         <button class="btn-secondary" id="world-arena">${ico("swords")} Arena de este mundo</button>
       </div>
     </div>
+    ${pfStripHtml("Te cuento de qué va este módulo y resuelvo tus dudas.")}
     <div class="node-grid" style="${pc(pillar.color)}">
       ${mods.map(m => `
         <button class="node ${masteryCount(m.id) === 4 ? "mastered" : ""}" data-id="${esc(m.id)}">
@@ -1442,6 +1451,7 @@ function renderModuleView(ws) {
       <button class="about-btn" id="btn-about" aria-label="¿De qué trata esta técnica?" title="¿De qué trata? Para qué sirve, cuándo se usa y fuentes">?</button>
       <div class="mod-hero-row">${masteryStars(mod.id)}<span class="muted small" id="hero-star-count">${masteryCount(mod.id)}/4 estrellas</span></div>
     </div>
+    ${pfStripHtml(`Te explico «${mod.title}» en voz alta y resuelvo tus dudas.`)}
     <div class="stage-tabs" style="${pc(pillar.color)}">
       ${STAGES.map(s => `<button class="stage-tab ${s.id === stage ? "active" : ""} ${s.id !== "hook" && stageDone(mod, s.id) ? "done" : ""}" data-stage="${s.id}">${stageLabel(mod, s)}</button>`).join("")}
       <button class="stage-tab surprise" id="btn-mod-surprise">${ico("dice")} Sorpresa</button>
@@ -1659,6 +1669,7 @@ function stageDrill(body, mod, pillar, ws) {
       reward(o.ok, b, { base: 20, hint: hintsUsed > 0 });
       const gained = o.ok ? setMastery(mod.id, "named") : false;
       state.progress.drill_results[mod.id] = Boolean(state.progress.drill_results[mod.id]) || o.ok;
+      if (o.ok) d10Approve(mod.id, dIdx);
       // Marcador de la vuelta actual (del reto 1 al último).
       if (!state.drillRuns) state.drillRuns = {};
       const run = dIdx === 0 || !state.drillRuns[mod.id] ? { hits: 0, n: 0 } : state.drillRuns[mod.id];
