@@ -37,7 +37,10 @@ onMount(el => ayuda.decorate(el));
 import * as pomo from './pomodoroui.js';
 import * as K from './claves.js';
 import { pintarPantalla } from './colores.js';
-import { festejar, confeti } from './fiesta.js';
+import { festejar, confeti, sumarCombo } from './fiesta.js';
+import { vivir, escena, abrirPuerta, contar, ponerMovimiento } from './vivo.js';
+import { asomar } from './loro.js';
+import { sonar, ponerSonidos } from './sonidos.js';
 import { micTestSheet } from './microfono.js';
 onMount(() => pomo.decorate());
 import { workshop } from './workshop.js';
@@ -233,6 +236,7 @@ export function home() {
   const streak = scoring.streakStatus();
 
   const header = h('div.home-header', {},
+    escena(),
     h('div', {}, h('div.hello', {}, h('button.icon.cover-btn', { 'aria-label': 'Portada', onclick: () => cover() }, '🏠'), `Hola${s.name ? ', ' + s.name : ''}`), h('button.level-link', { onclick: () => levelSheet() }, `Nivel ${rank.id}/6 · ${rank.code} ${rank.name} · puntos ×${lv.scoreModifier.toFixed(2)} ⓘ`)),
     h('div.badges', {},
       h('button.badge', { class: streak.doneToday ? '' : 'pending', 'aria-label': `Racha: ${streak.count} ${streak.count === 1 ? "día" : "días"}${streak.doneToday ? ', hoy ya practicó' : ', hoy aún no practica'}`, onclick: () => streakSheet() }, '🔥 ' + streak.count + (streak.freezes ? ' 🧊' : '')),
@@ -997,6 +1001,9 @@ function settings({ back = home } = {}) {
   });
   const pauseSel = h('select', { 'aria-label': 'Pausa para enviar' }, SEND_PAUSES.map(ms => h('option', { value: ms, selected: ms === sendPauseMs() },
     `${(ms / 1000).toLocaleString('es')} s${ms === 2000 ? ' (rápido)' : ms === 3000 ? ' (normal)' : ms === 6000 ? ' (para pensar con calma)' : ''}`)));
+  // Se aplican al tocarlos, sin «Guardar» (como el modo claro u oscuro). Son de cada aparato.
+  const motionOn = h('input', { type: 'checkbox', checked: s.settings.motion !== false, onchange: e => { const si = e.target.checked; store.update(x => { x.settings.motion = si; }); ponerMovimiento(si); } });
+  const soundsOn = h('input', { type: 'checkbox', checked: s.settings.sounds !== false, onchange: e => { const si = e.target.checked; store.update(x => { x.settings.sounds = si; }); ponerSonidos(si); if (si) sonar('good', 3); } });
   const haptics = h('input', { type: 'checkbox', checked: s.settings.haptics !== false });
   const whisper = h('input', { type: 'checkbox', checked: s.settings.whisper !== false, disabled: canRecord ? null : true });
   const whisperLive = h('input', { type: 'checkbox', checked: s.settings.whisperLive !== false, disabled: canRecord ? null : true });
@@ -1009,6 +1016,8 @@ function settings({ back = home } = {}) {
     h('h3', {}, '🎨 Apariencia'),
     h('p.muted', {}, 'Claro: de día, con todos los colores. Oscuro: para la noche, cansa menos la vista. Automático: sigue al teléfono. Se cambia al tocarlo.'),
     themePicker(),
+    h('label.check', {}, motionOn, ' Movimiento: paisajes vivos, confeti y el loro Kiko (quítelo si el teléfono se pone lento)'),
+    h('label.check', {}, soundsOn, ' Sonidos al acertar (en las charlas nunca suenan)'),
     h('h3', {}, '🤖 Inteligencia artificial'),
     h('p.muted', {}, 'Primero se usa Groq, que es gratis pero tiene límite por minuto y por día. Si un modelo de Groq llega a su límite se prueba otro de Groq, y si se agotan todos sigue DeepSeek (de pago, muy barato) hasta que Groq vuelva. Puede poner una sola clave o las dos.'),
     aiStatus(s),
@@ -1278,8 +1287,15 @@ function addHomeButton(root) {
 }
 onMount(el => addHomeButton(el));
 onMount(el => pintarPantalla(el));   // v89: cada sección con su color
-onBuzz(festejar);   // v90: chispas al acertar, confeti al lograr algo
-onMount(el => { if (el.classList.contains('summary') && el.querySelector('.star.on')) setTimeout(confeti, 350); });
+// v90–v91: al acertar, chispas, una nota y (si va en racha) Kiko; al lograr algo, confeti.
+onBuzz(tipo => { const combo = sumarCombo(tipo); festejar(tipo); sonar(tipo, combo); asomar(tipo, combo); });
+onMount(el => {
+  if (!el.classList.contains('summary') || !el.querySelector('.star.on')) return;
+  setTimeout(() => { confeti(); sonar('star'); asomar('star'); }, 350);
+  const total = el.querySelector('.total')?.firstChild;
+  if (total?.nodeType === 3) contar(total, Number(total.nodeValue));
+});
+onMount(el => { if (abrirPuerta(el)) sonar('abrir'); });
 // Algunas pantallas rehacen su barra por dentro (sin montar otra): se vuelve a poner el 🏠.
 function watchHomeButton() {
   const app = document.getElementById('app');
@@ -1298,6 +1314,9 @@ export function boot() {
   for (const t of TECHNIQUES) registerTitle(t.name, t.id);
   applyTheme();
   watchSystemTheme();
+  ponerMovimiento(store.get().settings.motion !== false);
+  ponerSonidos(store.get().settings.sounds !== false);
+  vivir();
   applyCast(store.get().settings.oneCharacter !== false);
   // Las mil palabras ya vienen en la app: si quedó un mazo importado de la versión anterior, se borra (~60 MB).
   try {

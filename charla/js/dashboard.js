@@ -20,6 +20,8 @@ import * as R from './ruta.js';
 import { TECHNIQUES } from './tecnicas.js';
 import { themeToggle } from './theme.js';
 import { badgeImg } from './badges.js';
+import { escena } from './vivo.js';
+import { loro } from './loro.js';
 const TECHNIQUE_COUNT = TECHNIQUES.length;
 
 // ¿Tiene alguna clave de IA? (Groq o DeepSeek). Igual que hasAI de llm.js, sin cargar ese módulo.
@@ -206,6 +208,7 @@ export function dashboard(go) {
 
   mount(h('div.screen.dashboard', {},
     h('header.dash-hero', {},
+      escena(),
       h('div.dash-brand', {}, h('img', { src: 'icons/icon-192.png', alt: '', width: 44, height: 44 }), h('span', {}, 'Charla'), themeToggle('on-hero')),
       h('h1', {}, `${greeting(now)}${s.name ? ', ' + s.name : ''}`),
       h('p.dash-date', {}, dateLine(now)),
@@ -214,7 +217,8 @@ export function dashboard(go) {
         h('div.dash-side', {},
           h('div.dash-stat', {}, h('b', {}, `🔥 ${streak.count}`), h('small', {}, streak.count === 1 ? 'día seguido' : 'días seguidos')),
           h('div.dash-stat', {}, h('b', {}, `⭐ ${s.points}`), h('small', {}, 'puntos')),
-          h('div.dash-stat', {}, h('b', {}, String(s.history.length)), h('small', {}, s.history.length === 1 ? 'charla' : 'charlas'))))),
+          h('div.dash-stat', {}, h('b', {}, String(s.history.length)), h('small', {}, s.history.length === 1 ? 'charla' : 'charlas')))),
+      loro(now)),
     cta,
     draft ? h('button.secondary.wide.dash-map', { onclick: go.map }, '🗺️ Ir al mapa de la ciudad') : null,
     h('section.card.dash-ruta.tema.tema-verde', {},

@@ -2,7 +2,7 @@
 // Dura poco, no tapa ni bloquea nada, y no sale si el teléfono pide menos movimiento.
 const COLORES = ['#7c4dff', '#ff3d8b', '#00c2e0', '#ffb800', '#22c97a', '#2f7bff', '#ff6b4a'];
 
-const quieto = () => !globalThis.document?.body || document.hidden || !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const quieto = () => !globalThis.document?.body || document.hidden || document.documentElement.hasAttribute('data-quieto') || !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const azar = (a, b) => a + Math.random() * (b - a);
 
 // Dónde tocó por última vez: de ahí salen las chispas.
@@ -57,6 +57,14 @@ export function confeti(n = 72) {
       { transform: `translate(${x1 + azar(-70, 70)}px, ${H + 30}px) rotate(${g * 2.4}deg) rotateY(540deg)`, opacity: 1 },
     ], { duration: azar(2100, 3000), delay: azar(0, 160), fill: 'both' });
   }
+}
+
+// v91: aciertos seguidos. Un error (o tres minutos sin responder) lo devuelve a cero.
+let seguidos = 0, ultimo = 0;
+export function sumarCombo(tipo, now = Date.now()) {
+  if (now - ultimo > 180000) seguidos = 0;
+  if (tipo === 'good') { seguidos++; ultimo = now; } else if (tipo === 'bad') { seguidos = 0; ultimo = now; }
+  return seguidos;
 }
 
 // Lo que se ve según lo que pasó (las mismas señales de la vibración, ver buzz en ui.js).
