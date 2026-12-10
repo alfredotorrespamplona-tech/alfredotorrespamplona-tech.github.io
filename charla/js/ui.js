@@ -74,7 +74,11 @@ export function closeSheet() {
 
 // Vibración corta para acertar, fallar o lograr algo (se apaga en Ajustes).
 const BUZZ = { tap: 12, good: [18, 40, 28], bad: [60, 50, 60], star: [15, 30, 15, 30, 45] };
-export function buzz(kind = 'tap') {
+// v90: lo que además se ve al acertar o lograr algo (fiesta.js; lo registra app.js). Los avisos normales no celebran.
+const buzzHooks = [];
+export const onBuzz = fn => { buzzHooks.push(fn); };
+export function buzz(kind = 'tap', quiet = false) {
+  if (!quiet) for (const f of buzzHooks) { try { f(kind); } catch {} }
   try {
     if (store.get().settings.haptics === false) return;
     navigator.vibrate?.(BUZZ[kind] ?? BUZZ.tap);
@@ -82,7 +86,7 @@ export function buzz(kind = 'tap') {
 }
 
 export function toast(msg, kind = '') {
-  if (kind === 'good' || kind === 'bad') buzz(kind);
+  if (kind === 'good' || kind === 'bad') buzz(kind, true);
   const t = h('div.toast', { class: kind }, msg);
   document.body.appendChild(t);
   requestAnimationFrame(() => t.classList.add('show'));

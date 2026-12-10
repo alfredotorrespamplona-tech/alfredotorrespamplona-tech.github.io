@@ -24,7 +24,8 @@ export function applyTheme(pref = themePref()) {
   const root = doc.documentElement;
   if (pref === 'auto') delete root.dataset.theme; else root.dataset.theme = pref === 'dark' ? 'dark' : 'light';
   const shown = resolveTheme(pref);
-  doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR_COLORS[shown]);
+  // v90: con una pantalla ya pintada, la barra lleva el color de su paisaje (colores.js).
+  if (!doc.body?.dataset?.tema) doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR_COLORS[shown]);
   doc.querySelectorAll('.theme-toggle').forEach(paintToggle);
   return shown;
 }

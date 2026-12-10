@@ -34,9 +34,37 @@ export function temaPantalla(clases = [], seccion = '') {
   return temaDe(seccion);
 }
 
-let seccion = '';
+// v90: la portada y el mapa muestran la ciudad a la hora que es de verdad.
+export function horaDelDia(now = new Date()) {
+  const hr = now.getHours();
+  return hr < 5 || hr >= 19 ? 'noche' : hr < 8 ? 'amanecer' : hr < 17 ? 'dia' : 'atardecer';
+}
+
+// Color de la barra de estado del teléfono: el mismo con el que empieza el paisaje de arriba, para que no se corte.
+export const CIELO = { amanecer: '#4a2a9c', dia: '#0b4fbf', atardecer: '#3b1a8f', noche: '#0a0a35' };
+export const ARRIBA = { violeta: '#3a1fc0', aqua: '#1650c8', rosa: '#7424b8', azul: '#1a1f9e', verde: '#087f80', sol: '#ffe04a', fucsia: '#4316ad' };
+
+let seccion = '', ultima = '';
 export function abrirSeccion(key) { seccion = key; }
 // Al montar una pantalla: el color va en <body> para que también lo tomen el fondo, las hojas y los avisos.
-export function pintarPantalla(el, doc = globalThis.document) {
-  if (doc?.body) doc.body.dataset.tema = temaPantalla(el?.classList || [], seccion);
+// Si de verdad es otra pantalla (no la misma que se vuelve a pintar), entra con un movimiento corto (.entra).
+export function pintarPantalla(el, doc = globalThis.document, now = new Date()) {
+  const body = doc?.body;
+  if (!body) return;
+  const clases = [...(el?.classList || [])];
+  body.dataset.tema = temaPantalla(clases, seccion);
+  body.dataset.hora = horaDelDia(now);
+  const meta = doc.querySelector?.('meta[name="theme-color"]');
+  if (meta && el.querySelector) {
+    const color = el.querySelector('.dash-hero, .home-header') ? CIELO[body.dataset.hora]
+      : el.querySelector('.topbar') ? ARRIBA[body.dataset.tema]
+        : doc.defaultView?.getComputedStyle(doc.documentElement).getPropertyValue('--bg').trim();
+    if (color) meta.setAttribute('content', color);
+  }
+  const esta = seccion + ' ' + clases.join(' ');
+  if (esta !== ultima && el?.classList?.add) {
+    el.classList.add('entra');
+    setTimeout(() => el.classList.remove('entra'), 1100);
+  }
+  ultima = esta;
 }

@@ -1,7 +1,7 @@
 // Pantallas: bienvenida, inicio, lugar, misiones, resumen, vocabulario, repaso y ajustes.
 import * as store from './store.js';
 import { PLACES, CHARACTERS, FREE_TALK, CITY_MAP, RANKS, SELF_ASSESSMENT, SETTING_OPTIONS, rankById, levelSettings, relationshipStatus, STARS_TO_UNLOCK_NEXT_LEVEL, MIN_STARS_TO_COUNT } from './data.js';
-import { h, mount, sheet, closeSheet, toast, spinner, stars, progressBar, richText, placeBackground, setText, placeIcon, onMount } from './ui.js';
+import { h, mount, sheet, closeSheet, toast, spinner, stars, progressBar, richText, placeBackground, setText, placeIcon, onMount, onBuzz } from './ui.js';
 import { miniAvatar } from './avatar.js';
 import { applyCast, castNames, roleLine } from './cast.js';
 import { checkForUpdate } from './update.js';
@@ -37,6 +37,7 @@ onMount(el => ayuda.decorate(el));
 import * as pomo from './pomodoroui.js';
 import * as K from './claves.js';
 import { pintarPantalla } from './colores.js';
+import { festejar, confeti } from './fiesta.js';
 import { micTestSheet } from './microfono.js';
 onMount(() => pomo.decorate());
 import { workshop } from './workshop.js';
@@ -1277,6 +1278,8 @@ function addHomeButton(root) {
 }
 onMount(el => addHomeButton(el));
 onMount(el => pintarPantalla(el));   // v89: cada sección con su color
+onBuzz(festejar);   // v90: chispas al acertar, confeti al lograr algo
+onMount(el => { if (el.classList.contains('summary') && el.querySelector('.star.on')) setTimeout(confeti, 350); });
 // Algunas pantallas rehacen su barra por dentro (sin montar otra): se vuelve a poner el 🏠.
 function watchHomeButton() {
   const app = document.getElementById('app');
