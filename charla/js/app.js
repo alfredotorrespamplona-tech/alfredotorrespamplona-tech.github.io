@@ -44,6 +44,8 @@ import { sonar, ponerSonidos } from './sonidos.js';
 import { micTestSheet } from './microfono.js';
 import { abrirDesafio, ofrecer } from './desafioscreen.js';
 import { firma } from './firma.js';
+import { ponerProfe } from './profescreen.js';
+onMount(el => ponerProfe(el));   // v93: 🎓 el profesor, a la mano en todas las pantallas
 onMount(() => pomo.decorate());
 import { workshop } from './workshop.js';
 import { tecnicasScreen } from './tecnicasscreen.js';
@@ -1014,6 +1016,7 @@ function settings({ back = home } = {}) {
   // Se aplican al tocarlos, sin «Guardar» (como el modo claro u oscuro). Son de cada aparato.
   const motionOn = h('input', { type: 'checkbox', checked: s.settings.motion !== false, onchange: e => { const si = e.target.checked; store.update(x => { x.settings.motion = si; }); ponerMovimiento(si); } });
   const soundsOn = h('input', { type: 'checkbox', checked: s.settings.sounds !== false, onchange: e => { const si = e.target.checked; store.update(x => { x.settings.sounds = si; }); ponerSonidos(si); if (si) sonar('good', 3); } });
+  const profeOn = h('input', { type: 'checkbox', checked: s.settings.profe !== false, onchange: e => { store.update(x => { x.settings.profe = e.target.checked; }); ponerProfe(); } });
   const haptics = h('input', { type: 'checkbox', checked: s.settings.haptics !== false });
   const whisper = h('input', { type: 'checkbox', checked: s.settings.whisper !== false, disabled: canRecord ? null : true });
   const whisperLive = h('input', { type: 'checkbox', checked: s.settings.whisperLive !== false, disabled: canRecord ? null : true });
@@ -1028,6 +1031,7 @@ function settings({ back = home } = {}) {
     themePicker(),
     h('label.check', {}, motionOn, ' Movimiento: paisajes vivos, confeti y Kiko el guerrero (quítelo si el teléfono se pone lento)'),
     h('label.check', {}, soundsOn, ' Sonidos al acertar (en las charlas nunca suenan)'),
+    h('label.check', {}, profeOn, ' Botón 🎓 del profesor en todas las pantallas (para preguntarle cualquier duda; córralo arriba o abajo con el dedo)'),
     h('h3', {}, '🤖 Inteligencia artificial'),
     h('p.muted', {}, 'Primero se usa Groq, que es gratis pero tiene límite por minuto y por día. Si un modelo de Groq llega a su límite se prueba otro de Groq, y si se agotan todos sigue DeepSeek (de pago, muy barato) hasta que Groq vuelva. Puede poner una sola clave o las dos.'),
     aiStatus(s),

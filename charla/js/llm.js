@@ -457,6 +457,11 @@ async function demo(task, messages) {
         question: { q: `When do you use "${target}"?`, es: '(demo) ¿Cuándo usa…?', model: `I use ${target} at work.` } };
     }
     case 'teacher_ask': return { answer: '(demo) Para decir que llegó tarde por el tráfico, diga «I was late because of the traffic». «because of» va antes de una cosa, no de una frase.', english: 'I was late because of the traffic.', translation: 'Llegué tarde por el tráfico.' };
+    case 'tutor': {
+      const q = (last.match(/Learner asks: "([\s\S]*)"$/) || [, ''])[1];
+      const donde = (last.match(/section "([^"]+)"/) || [, ''])[1];
+      return { answer: `(demo) Buena pregunta: ${q}\nEstá en ${donde}. Use «I have been» para algo que empezó antes y sigue hoy, y «I was» para algo que ya terminó.`, examples: [{ en: 'I have been here since Monday.', es: 'Estoy aquí desde el lunes.' }, { en: 'I was at home yesterday.', es: 'Ayer estuve en casa.' }], try: '¿Cómo diría «Vivo aquí desde enero»?', followups: ['¿Y si ya no vivo ahí?', 'Deme otro ejemplo'] };
+    }
     case 'translate': return { translation: '(demo) Traducción al español de la frase.' };
     case 'word': return { word: 'latte', phonetic: '/ˈlɑː.teɪ/', category: 'Noun', definition: 'A coffee drink made with espresso and steamed milk.', translation: 'café con leche (latte)', example: "I'll have a latte, please.", conjugation: '', level: 'A2', formality: 'neutral', usefulness: 'high' };
     case 'session_feedback': return { coach: '¡Buen trabajo! Pediste tu desayuno y te hiciste entender. Practica «I\'d like…» para pedir con más cortesía.', memory: 'The learner ordered breakfast and seemed friendly.', backstory: 'I grew up in a small town near the coast. My grandma had a bakery, and I spent every summer there.', vocab_suggestions: [{ text: "I'd like", translation: 'me gustaría', type: 'Phrase' }, { text: 'to go', translation: 'para llevar', type: 'Phrase' }] };

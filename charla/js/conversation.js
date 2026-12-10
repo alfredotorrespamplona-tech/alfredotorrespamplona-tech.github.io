@@ -143,6 +143,7 @@ export function startConversation({ place, character, mission, onFinish, onExit,
   objList.classList.add('hidden');
   // v85: si se sale por 🏠 o por el botón atrás del celular, la charla se guarda igual que con ✕.
   screen._onLeave = () => { if (!alive) return; if (session.turns.length >= 1) saveDraft(); else clearDraft(); cleanup(); };
+  screen._alPreguntar = () => listener.abort();   // v93: al llamar al profesor se suelta el micrófono
   mount(screen);
 
   const timer = screen.querySelector('.timer');

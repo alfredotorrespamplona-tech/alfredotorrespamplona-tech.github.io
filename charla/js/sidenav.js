@@ -43,6 +43,7 @@ export const SIDE_NAV = [
 export const SIDE_KEYS = SIDE_NAV.flatMap(g => g.items.map(i => i.key));
 
 let current = '';
+export const seccionActual = () => current;   // v93: para el profesor
 // Marca en el menú la sección abierta (la llama app.js cada vez que se abre una pantalla del menú).
 export function markNav(key) {
   if (!SIDE_KEYS.includes(key)) return;

@@ -83,6 +83,7 @@ const DEFAULT = {
     theme: 'light',          // v53: 'light' (claro, a color), 'dark' o 'auto' (como el teléfono). Por aparato
     motion: true,            // v91: paisajes vivos, confeti y Kiko. Por aparato
     sounds: true,            // v91: sonidos al acertar (nunca en las charlas). Por aparato
+    profe: true,             // v93: el botón 🎓 del profesor en todas las pantallas. Por aparato
   },
   rank: 1,                 // nivel en el que practica (1..6 = A1..C2): lenguaje, velocidad y ayudas
   highestRank: 1,          // nivel más alto desbloqueado
@@ -231,7 +232,7 @@ export function importJson(text) {
 
 // ---------------- Sincronización (v50) ----------------
 // Lo propio de cada aparato no viaja: las claves de IA y la voz (cada teléfono tiene otras voces y otro ritmo).
-export const DEVICE_SETTINGS = ['apiKey', 'groqKey', 'groqKeys', 'voiceURI', 'voiceEngine', 'naturalVoice', 'paceMs', 'lipUnitMs', 'voiceWords', 'theme', 'motion', 'sounds', 'micMode', 'micDevice'];
+export const DEVICE_SETTINGS = ['apiKey', 'groqKey', 'groqKeys', 'voiceURI', 'voiceEngine', 'naturalVoice', 'paceMs', 'lipUnitMs', 'voiceWords', 'theme', 'motion', 'sounds', 'profe', 'micMode', 'micDevice'];
 const DEVICE_FIELDS = ['storagePersisted', 'groqPause'];
 export function syncSnapshot() {
   const copy = structuredClone(state);
