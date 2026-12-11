@@ -488,12 +488,7 @@ function imgFmt(n) {
 function imgSpeak(text) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "es-ES";
-  u.rate = 0.88;
-  const voice = window.speechSynthesis.getVoices().find(v => /^es(-|_)ES/i.test(v.lang)) || window.speechSynthesis.getVoices().find(v => /^es/i.test(v.lang));
-  if (voice) u.voice = voice;
-  window.speechSynthesis.speak(u);
+  window.speechSynthesis.speak(vozUtter(text, { rate: 0.88 }));
 }
 
 function imgHush() {

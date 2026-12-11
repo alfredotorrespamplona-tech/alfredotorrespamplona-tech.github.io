@@ -211,8 +211,6 @@ function vzSpeak(sid, root) {
   const it = vzScoreById(sid);
   if (!it || !window.speechSynthesis) { toast("Voz", "Este navegador no tiene voz sintética.", "", "warning"); return; }
   speechSynthesis.cancel();
-  const voices = speechSynthesis.getVoices();
-  const v = voices.find(x => /^es(-|_)ES/i.test(x.lang)) || voices.find(x => /^es/i.test(x.lang));
   const box = root.querySelector(`.vz-score[data-sid="${CSS.escape(sid)}"]`);
   const segs = it.score.segs;
   let k = 0;
@@ -222,10 +220,7 @@ function vzSpeak(sid, root) {
     const s = segs[k];
     const after = () => { const p = s.p || 0; k += 1; VZ.karaoke = setTimeout(next, p); };
     if (s.t === "(silencio)") { after(); return; }
-    const u = new SpeechSynthesisUtterance(s.t);
-    u.lang = v?.lang || "es-ES"; if (v) u.voice = v;
-    u.rate = { lento: 0.78, normal: 0.95, rapido: 1.2 }[s.s] || 1;
-    u.pitch = { bajo: 0.75, medio: 1, alto: 1.3 }[s.tone] || 1;
+    const u = vozUtter(s.t, { rate: { lento: 0.78, normal: 0.95, rapido: 1.2 }[s.s] || 1, pitch: { bajo: 0.75, medio: 1, alto: 1.3 }[s.tone] || 1 });
     u.volume = Math.max(0.3, s.v / 5);
     u.onend = after; u.onerror = after;
     speechSynthesis.speak(u);

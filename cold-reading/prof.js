@@ -2,10 +2,10 @@
    Un botón flotante en todas las pantallas y una tarjeta en cada módulo y técnica. Al pulsarlo se abre un panel:
    - «Dame la clase»: explica en voz alta el tema de la pantalla en la que estás.
    - Preguntas por voz o por escrito; responde hablando. «Manos libres» vuelve a escuchar al terminar.
-   Sus respuestas salen de los cerebros del usuario en GitHub (brain.js): busca los trozos que tratan la pregunta
+   Sus respuestas salen de los cerebros del usuario, leídos de sus carpetas (brain.js): busca los trozos que tratan la pregunta
    y la IA de Groq (la misma clave de ai.js) responde solo con ellos. Sin clave, lee el trozo tal cual o la lección
    de la técnica. Debajo de cada respuesta dice de dónde salió.
-   La voz sale del navegador (speechSynthesis). El micrófono usa el reconocimiento del navegador y, si no existe,
+   La voz la pone voz.js. El micrófono usa el reconocimiento del navegador y, si no existe,
    graba y transcribe con Groq (Whisper). Los ajustes se guardan solo en este aparato (crl.prof.v1). */
 
 const PF_STORE = "crl.prof.v1";
@@ -16,7 +16,7 @@ const PF = {
 };
 
 function pfCfg() {
-  const base = { voice: "", rate: 1, speak: true, auto: false };
+  const base = { voice: "", deep: true, rate: 1, speak: true, auto: false };
   try { return Object.assign(base, JSON.parse(localStorage.getItem(PF_STORE) || "{}")); } catch { return base; }
 }
 function pfSet(patch) {
@@ -105,7 +105,7 @@ function pfTopic() {
 /* ---------- Instrucciones para la IA ---------- */
 
 /* Lo que dicen los cerebros sobre la pregunta. q = la pregunta; topic = true si el tema de la pantalla es lo principal. */
-function pfBrain(t, q, topic) {
+async function pfBrain(t, q, topic) {
   if (!BR.pack) return [];
   const last = pfThread().msgs.filter(m => m.role === "user").slice(-2, -1)[0]?.text || "";
   const name = t.key.startsWith("v:") ? "" : t.title;
@@ -186,15 +186,6 @@ function pfSentences(text) {
   return out;
 }
 
-function pfVoices() {
-  if (!window.speechSynthesis) return [];
-  const mine = (navigator.language || "").toLowerCase();
-  const score = (v) => (/natural|neural|online/i.test(v.name) ? 6 : 0) + (/google/i.test(v.name) ? 3 : 0)
-    + (/alvaro|álvaro|jorge|gonzalo|pablo|ra[uú]l|diego|enrique|andr[eé]s|hombre|\bmale/i.test(v.name) ? 4 : 0)
-    + (v.lang.toLowerCase().replace("_", "-") === mine ? 2 : 0);
-  return speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)).sort((a, b) => score(b) - score(a));
-}
-
 function pfMood(mood) {
   if (!PF_FRAMES.includes(mood)) mood = "idle";
   document.querySelectorAll("#prof-panel .prof-face .prof-img").forEach(im => im.classList.toggle("on", im.dataset.f === mood));
@@ -243,11 +234,7 @@ function pfRun(tok) {
     return;
   }
   const cfg = pfCfg();
-  const voices = pfVoices();
-  const v = voices.find(x => x.voiceURI === cfg.voice) || voices[0];
-  const u = new SpeechSynthesisUtterance(PF.parts[PF.i].replace(/[«»]/g, ""));
-  u.lang = v?.lang || "es-ES"; if (v) u.voice = v;
-  u.rate = Number(cfg.rate) || 1;
+  const u = vozUtter(PF.parts[PF.i].replace(/[«»]/g, ""), { rate: Number(cfg.rate) || 1 });
   u.onstart = () => { if (tok !== PF.tok) return; clearTimeout(PF.watch); pfMouth(true); };
   u.onend = () => { if (tok !== PF.tok || PF.paused) return; clearTimeout(PF.watch); PF.i += 1; pfRun(tok); };
   u.onerror = (e) => {
@@ -414,7 +401,7 @@ async function pfAsk(text, { shown = "", local = null, long = false, topic = fal
   pfPaintControls();
   let answer = "", src = "", err = "", from = [];
   await brLoad();
-  const found = pfBrain(t, text, topic);
+  const found = await pfBrain(t, text, topic);
   const readAloud = () => {
     if (local) { answer = local(); src = "Leído de la lección"; return; }
     answer = pfLocalAnswer(t, text, found);
@@ -491,16 +478,18 @@ function pfPaintControls() {
 
 function pfSettingsHtml() {
   const cfg = pfCfg();
-  const voices = pfVoices();
+  const voices = vozList(), now = vozPick();
   return `
+    <div id="prof-brain">${brSettingsHtml()}</div>
     <label class="prof-set">Voz
-      <select id="prof-voice">${voices.length ? voices.map((v, i) => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === cfg.voice || (!cfg.voice && i === 0) ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("") : `<option value="">Este aparato no tiene voces en español</option>`}</select>
+      <select id="prof-voice">${voices.length ? voices.map(v => `<option value="${esc(v.voiceURI)}" ${v === now ? "selected" : ""}>${esc(v.label || `${v.name} (${v.lang})`)}</option>`).join("") : `<option value="">Este aparato no tiene voces en español</option>`}</select>
     </label>
+    ${vozUnsure() ? `<label class="prof-check"><input id="prof-deep" type="checkbox" ${cfg.deep ? "checked" : ""}> Voz más grave</label>
+    <p class="muted small">Para tener una voz de hombre de verdad, abre la app instalada (la APK) en vez del navegador.</p>` : ""}
     <label class="prof-set">Velocidad <span id="prof-rate-n">${Number(cfg.rate).toFixed(2).replace(".", ",")}×</span>
       <input id="prof-rate" type="range" min="0.7" max="1.5" step="0.05" value="${cfg.rate}">
     </label>
     <label class="prof-check"><input id="prof-auto" type="checkbox" ${cfg.auto ? "checked" : ""}> Que dé la clase solo al entrar en cada técnica</label>
-    <div id="prof-brain">${brSettingsHtml()}</div>
     <div id="prof-ai">${aiSettingsHtml()}</div>
     <p class="muted small">Lo que preguntas, con los trozos de tus cerebros que lo responden, se envía a Groq. Si usas el micrófono, tu navegador (o Groq) convierte el audio en texto.</p>`;
 }
@@ -513,11 +502,19 @@ function pfToggleSettings(open = !PF.settings) {
   if (!open) { host.innerHTML = ""; return; }
   host.innerHTML = pfSettingsHtml();
   host.querySelector("#prof-voice").onchange = (e) => { pfSet({ voice: e.target.value }); pfSay("Hola, así suena mi voz."); };
+  const deep = host.querySelector("#prof-deep");
+  if (deep) deep.onchange = () => { pfSet({ deep: deep.checked }); pfSay("Hola, así suena mi voz."); };
   const rate = host.querySelector("#prof-rate");
   rate.oninput = () => { pfSet({ rate: Number(rate.value) }); host.querySelector("#prof-rate-n").textContent = `${Number(rate.value).toFixed(2).replace(".", ",")}×`; };
   host.querySelector("#prof-auto").onchange = (e) => pfSet({ auto: e.target.checked });
   brBindSettings(host.querySelector("#prof-brain"), () => { pfToggleSettings(true); pfPaintTopic(); });
   aiBindSettings(host.querySelector("#prof-ai"), () => { pfToggleSettings(true); pfPaintTopic(); });
+}
+
+/* Los cerebros cambiaron (o se están leyendo): repinta lo que se ve. */
+function pfRefreshBrain() {
+  if (PF.settings) pfToggleSettings(true);
+  if (PF.open) pfPaintTopic();
 }
 
 function pfPaintTopic() {
@@ -532,10 +529,12 @@ function pfPaintTopic() {
     const q = quick[Number(b.dataset.q)];
     b.onclick = () => { sfx("click"); if (q.run) q.run(); else pfAsk(q.ask, { shown: q.label, local: q.local || null, topic: true }); };
   });
-  const need = !aiHasKey() ? "Puedo darte la clase. Para responder a cualquier duda necesito tu clave gratis de la IA." : !BR.pack ? "Conecta tus cerebros para que mis respuestas salgan de ellos." : "";
+  const need = BR.job ? BR.job.text : !aiHasKey() ? "Puedo darte la clase. Para responder a cualquier duda necesito tu clave gratis de la IA." : !BR.pack ? "Elige la carpeta de tus cerebros para que mis respuestas salgan de ellos." : "";
   p.querySelector("#prof-nokey").hidden = !need;
-  p.querySelector("#prof-nokey span").textContent = need;
-  p.querySelector("#prof-nokey button").textContent = aiHasKey() ? "Conectar" : "Ponerla";
+  const strip = p.querySelector("#prof-nokey span");
+  strip.textContent = need;
+  strip.toggleAttribute("data-br-tick", !!BR.job);
+  p.querySelector("#prof-nokey button").textContent = BR.job ? "Ver" : aiHasKey() ? "Conectar" : "Ponerla";
   pfPaintThread();
   pfPaintControls();
 }
@@ -554,7 +553,7 @@ function pfMount() {
         <div class="prof-id"><b>Tu profesor</b><div class="prof-topic" id="prof-topic"></div></div>
         <div class="prof-btns">
           <button class="icon-btn" id="prof-mute" type="button" aria-label="Voz del profesor" title="Voz del profesor"></button>
-          <button class="icon-btn" id="prof-gear" type="button" aria-label="Ajustes del profesor" aria-expanded="false" title="Ajustes: voz y clave de la IA">⚙</button>
+          <button class="icon-btn" id="prof-gear" type="button" aria-label="Ajustes del profesor" aria-expanded="false" title="Ajustes: tus cerebros, voz y clave de la IA">⚙</button>
           <button class="icon-btn" id="prof-close" type="button" aria-label="Cerrar" title="Cerrar">✕</button>
         </div>
       </header>
@@ -577,7 +576,10 @@ function pfMount() {
   $("prof-hint").onclick = () => { sfx("click"); pfOpen("lesson"); };
   $("prof-close").onclick = pfClose;
   $("prof-gear").onclick = () => pfToggleSettings();
-  $("prof-nokey").querySelector("button").onclick = () => pfToggleSettings(true);
+  $("prof-nokey").querySelector("button").onclick = () => {
+    pfToggleSettings(true);
+    $(BR.job || aiHasKey() ? "prof-brain" : "prof-ai").scrollIntoView({ block: "start" });
+  };
   $("prof-mute").onclick = () => { const on = !pfCfg().speak; pfSet({ speak: on }); if (!on) pfShut(); pfPaintControls(); };
   $("prof-pause").onclick = pfPause;
   $("prof-stop").onclick = () => { PF.hands = false; pfShut(); };
@@ -597,7 +599,7 @@ function pfMount() {
     sfx("click");
     pfOpen(b.dataset.prof);
   });
-  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => { if (PF.settings) pfToggleSettings(true); };
+  vozOnChange(() => { if (PF.settings) pfToggleSettings(true); });
 }
 
 function pfIsOpen() { return PF.open; }

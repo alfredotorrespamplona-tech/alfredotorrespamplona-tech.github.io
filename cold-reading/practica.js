@@ -109,12 +109,7 @@ function prSpeak(text, { rate = 1, onend = null } = {}) {
   PRX.talking = true;
   setTimeout(() => {
     if (!PRX.talking) return;
-    const voices = pfVoices(), cfg = pfCfg();
-    const v = voices.find(x => x.voiceURI === cfg.voice) || voices[0];
-    const u = new SpeechSynthesisUtterance(t.replace(/[«»]/g, ""));
-    u.lang = v?.lang || "es-ES";
-    if (v) u.voice = v;
-    u.rate = rate;
+    const u = vozUtter(t.replace(/[«»]/g, ""), { rate });
     u.onend = () => { if (onend) onend(); };
     PRX.utt = u;
     speechSynthesis.speak(u);
