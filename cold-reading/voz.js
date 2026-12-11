@@ -137,15 +137,13 @@ function vozInit() {
     VOZ.send({ cmd: "voices" });
     return;
   }
-  // APK ligera: la app abre el canal y la página contesta por el puerto que le llega.
+  // APK ligera: Chrome manda un primer mensaje vacío con un puerto, y por él se habla con la app.
   window.addEventListener("message", (e) => {
-    if (e.source || typeof e.data !== "string" || !e.data.includes('"crl":"voz"')) return;
     const port = e.ports[0];
-    if (port) {
-      VOZ.send = (o) => port.postMessage(JSON.stringify(o));
-      port.onmessage = (ev) => vozGot(ev.data);
-    }
-    if (VOZ.send) vozGot(e.data);
+    if (!port || e.source || ![location.origin, "android-app://app.coldreading.lab"].includes(e.origin)) return;
+    VOZ.send = (o) => port.postMessage(JSON.stringify(o));
+    port.onmessage = (ev) => vozGot(ev.data);
+    VOZ.send({ cmd: "voices" });
   });
 }
 vozInit();
