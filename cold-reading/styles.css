@@ -1524,3 +1524,6 @@ p.vz-bad, li.vz-bad { color: var(--warn); }
   .vzp-fix { padding: 12px; }
   .vzp-fix h5 small { display: block; margin-top: 3px; }
 }
+
+/* Deslizar hacia abajo no recarga la app: al recargar se pierde la voz de Android (voz.js). */
+html, body { overscroll-behavior-y: contain; }

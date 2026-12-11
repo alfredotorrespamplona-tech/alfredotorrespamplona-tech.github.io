@@ -244,7 +244,7 @@ function pfRun(tok) {
     if (e.error === "not-allowed") pfNote("El navegador no me dejó hablar todavía. Pulsa «Repetir» para oírme.");
   };
   PF.utt = u; // sin esta referencia Chrome puede perder el aviso de fin
-  PF.watch = setTimeout(() => { if (tok === PF.tok) { pfShut(); pfNote("La voz del aparato no responde. Puedes leer la respuesta o elegir otra voz en el engranaje."); } }, 7000);
+  PF.watch = setTimeout(() => { if (tok === PF.tok) { pfShut(); pfNote("La voz del aparato no responde. Puedes leer la respuesta o elegir otra voz en el engranaje."); } }, VOZ.native ? 15000 : 7000); // la primera vez Android puede estar descargando la voz
   speechSynthesis.speak(u);
 }
 
@@ -485,7 +485,7 @@ function pfSettingsHtml() {
       <select id="prof-voice">${voices.length ? voices.map(v => `<option value="${esc(v.voiceURI)}" ${v === now ? "selected" : ""}>${esc(v.label || `${v.name} (${v.lang})`)}</option>`).join("") : `<option value="">Este aparato no tiene voces en español</option>`}</select>
     </label>
     ${vozUnsure() ? `<label class="prof-check"><input id="prof-deep" type="checkbox" ${cfg.deep ? "checked" : ""}> Voz más grave</label>
-    <p class="muted small">Para tener una voz de hombre de verdad, abre la app instalada (la APK) en vez del navegador.</p>` : ""}
+    <p class="muted small">Para tener una voz de hombre de verdad, ${matchMedia("(display-mode: browser)").matches ? "abre la app instalada (la APK) en vez del navegador" : "cierra la app del todo y vuelve a abrirla"}.</p>` : ""}
     <label class="prof-set">Velocidad <span id="prof-rate-n">${Number(cfg.rate).toFixed(2).replace(".", ",")}×</span>
       <input id="prof-rate" type="range" min="0.7" max="1.5" step="0.05" value="${cfg.rate}">
     </label>
