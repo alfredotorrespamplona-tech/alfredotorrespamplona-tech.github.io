@@ -138,9 +138,10 @@ function vozInit() {
     return;
   }
   // APK ligera: Chrome manda un primer mensaje vacío con un puerto, y por él se habla con la app.
+  // Ese remitente solo lo puede usar una app autorizada en el assetlinks.json de la página.
   window.addEventListener("message", (e) => {
     const port = e.ports[0];
-    if (!port || e.source || ![location.origin, "android-app://app.coldreading.lab"].includes(e.origin)) return;
+    if (!port || e.source || e.origin !== `android-app://${location.host}`) return;
     VOZ.send = (o) => port.postMessage(JSON.stringify(o));
     port.onmessage = (ev) => vozGot(ev.data);
     VOZ.send({ cmd: "voices" });
