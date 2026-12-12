@@ -559,13 +559,12 @@ function vzBindModuleTones(root) {
 }
 
 function vzToneCardHtml(t) {
-  const n = vzToneData().practiced[t.id] || 0;
   return `
     <button class="vz-tone-card ${t.fam === "aleja" ? "vz-tone-bad" : ""}" data-vztone="${t.id}">
       ${vzFaceSvg(t.id, { size: 78, label: t.name })}
       <b>${esc(t.name)}</b>
       <small>${esc(t.emo.split(".")[0])}.</small>
-      ${n ? `<span class="vz-tone-n">${ico("check")} ${n}</span>` : ""}
+      ${t.fam !== "aleja" && t.prof ? vzStarsHtml(vzToneStars(t.id)) : ""}
     </button>`;
 }
 
@@ -581,105 +580,6 @@ if (typeof vzHush === "function") {
   vzHush = function () { _vzHushBase(); vzCamStop(); };
 }
 
-function vzPaintTones() {
-  const host = document.getElementById("vz-panel-tones");
-  if (!host) return;
-  const view = state.vzToneView || "catalog";
-  const sub = [["catalog", "books", "Catálogo"], ["detail", "target", "Entrenar un tono"], ["mirror", "se_sight", "Espejo"], ["games", "dice", "Juegos"], ["guide", "scroll", "Guía"]];
-  const av = vzData().avatar || "a";
-  host.innerHTML = `
-    <div class="card vz-tones-head">
-      <div class="vz-tones-intro">
-        ${vzFaceSvg("calida", { size: 70, label: "Avatar" })}
-        <div>
-          <h3>${ico("ng_tonality_change")} Tonos y caras: qué emoción despierta tu voz</h3>
-          <p class="muted small">Cada tono combina tono, melodía, volumen, velocidad, finales y pausas, y va con una cara. Aquí ves qué emoción tiende a despertar cada uno en quien escucha, cuándo usarlo, los gestos faciales que lo acompañan y cómo entrenarlo con el micrófono, el espejo y juegos.</p>
-          ${VZ_FACE_IMG.b.size && VZ_FACE_IMG.a.size ? `<div class="ai-quick"><span class="muted small">Avatar:</span>${Object.entries(VZ_AVATARS).map(([k, a]) => `<button class="chip ${k === av ? "selected" : ""}" data-vzav="${k}">${esc(a.name)}</button>`).join("")}</div>` : ""}
-        </div>
-      </div>
-      <div class="ai-quick vz-subtabs">${sub.map(([id, ic, label]) => `<button class="chip ${id === view ? "selected" : ""}" data-vzsub="${id}">${ico(ic)} ${esc(label)}</button>`).join("")}</div>
-    </div>
-    <div id="vz-tones-body"></div>`;
-  host.querySelectorAll("[data-vzsub]").forEach(b => { b.onclick = () => { sfx("click"); vzHush(); state.vzToneView = b.dataset.vzsub; vzPaintTones(); }; });
-  host.querySelectorAll("[data-vzav]").forEach(b => { b.onclick = () => { vzData().avatar = b.dataset.vzav; saveSoon(); vzPaintTones(); }; });
-  const body = host.querySelector("#vz-tones-body");
-  ({ catalog: vzTonesCatalog, detail: vzTonesDetail, mirror: vzTonesMirror, games: vzTonesGames, guide: vzTonesGuide })[view]?.(body);
-}
-
-function vzTonesCatalog(body) {
-  body.innerHTML = VZ_TONE_FAMS.map(f => `
-    <div class="card">
-      <h3>${ico(f.icon)} ${esc(f.name)}</h3>
-      <div class="vz-tone-grid">${VZ_TONES.filter(t => t.fam === f.id).map(vzToneCardHtml).join("")}</div>
-    </div>`).join("");
-  body.querySelectorAll("[data-vztone]").forEach(b => { b.onclick = () => { sfx("click"); state.vzToneSel = b.dataset.vztone; state.vzToneView = "detail"; vzPaintTones(); window.scrollTo({ top: 0, behavior: "smooth" }); }; });
-}
-
-function vzTonesDetail(body) {
-  const t = vzTone(state.vzToneSel) || VZ_TONES[0];
-  const bad = t.fam === "aleja";
-  const alt = bad ? vzTone(t.alt) : null;
-  const sc = vzToneScores().find(x => x.sid === `tone:${t.id}`);
-  const n = vzToneData().practiced[t.id] || 0;
-  const lab = { tono: "Tono", melodia: "Melodía", volumen: "Volumen", velocidad: "Velocidad", finales: "Finales", pausas: "Pausas" };
-  const gl = { cejas: "Cejas", ojos: "Ojos", boca: "Boca", cabeza: "Cabeza y cuerpo" };
-  body.innerHTML = `
-    <div class="card">
-      <div class="ai-quick vz-tone-pick">${VZ_TONES.map(x => `<button class="chip ${x.id === t.id ? "selected" : ""} ${x.fam === "aleja" ? "vz-chip-bad" : ""}" data-vzpick="${x.id}">${esc(x.name)}</button>`).join("")}</div>
-    </div>
-    <div class="card vz-tone-detail ${bad ? "vz-tone-bad" : ""}">
-      <div class="vz-tone-top">
-        <div class="vz-faces-pair">
-          <figure>${vzFaceSvg("neutral", { size: 96, label: "Cara neutra" })}<figcaption>Neutra</figcaption></figure>
-          <span class="vz-arrow">→</span>
-          <figure>${vzFaceSvg(t.id, { size: 150, label: t.name })}<figcaption>${esc(t.name)}</figcaption></figure>
-        </div>
-        <div>
-          <span class="level-pill">${esc(VZ_TONE_FAMS.find(f => f.id === t.fam)?.name || "")}${n ? ` · practicado ${n}` : ""}</span>
-          <h2>${esc(t.name)}</h2>
-          <p><b>${bad ? "Qué provoca en el otro" : "Qué tiende a despertar en el otro"}:</b> ${esc(t.emo)}</p>
-          <p><b>${bad ? "De dónde sale" : "Desde dónde lo haces"}:</b> ${esc(t.inner)}</p>
-          ${bad && alt ? `<p class="vz-ok">${ico("repeat")} <b>Qué hacer en su lugar:</b> pasa al tono <button class="link-btn" data-vzpick="${alt.id}">${esc(alt.name)}</button>.</p>` : ""}
-          <p class="muted small">${ico("ai_lab")} Evidencia: ${esc(t.ev)}</p>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div>
-          <h4>${ico("sound")} Cómo suena</h4>
-          <ul class="vz-dl">${Object.entries(t.sound).map(([k, v]) => `<li><b>${lab[k]}:</b> ${esc(v)}</li>`).join("")}</ul>
-        </div>
-        <div>
-          <h4>${ico("se_sight")} ${bad ? "Cómo se ve (para reconocerlo)" : "Gestos de la cara"}</h4>
-          <ul class="vz-dl">${Object.entries(t.gest).map(([k, v]) => `<li><b>${gl[k]}:</b> ${esc(v)}</li>`).join("")}</ul>
-          ${t.cue ? `<p class="small"><b>${ico("sparkles")} Cómo provocarlo de verdad (no actuarlo):</b> ${esc(t.cue)}</p>` : ""}
-        </div>
-      </div>
-      ${t.use.length ? `<div class="grid-2">
-        <div><h4>${ico("check")} Cuándo usarlo</h4><ul>${t.use.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
-        <div><h4>${ico("warning")} Cuándo no</h4><ul>${t.avoid.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
-      </div>` : ""}
-    </div>
-    ${sc ? `<div class="card"><h3>${ico("sound")} Partitura del tono</h3>${vzLegendHtml()}${vzScoreHtml(sc.score, sc.sid)}</div>` : ""}
-    ${t.prof && !bad ? `<div class="card" id="vz-tone-rec">
-      <h3>${ico("se_hearing")} Grábate en este tono</h3>
-      <p class="muted small">Pon la cara del avatar, di la frase de la partitura dos o tres veces (o habla libre 15–30 segundos) y pulsa «Parar». Te digo cuánto se parece tu voz a este tono y qué ajustar. El audio se analiza aquí y no se guarda.</p>
-      <div class="row-actions"><button class="btn-primary" id="vz-tone-go">${ico("se_hearing")} Grabar</button><span class="muted small" id="vz-tone-time"></span></div>
-      <div id="vz-tone-out"></div>
-    </div>` : ""}
-    <div class="row-actions">
-      ${t.mod ? `<button class="btn-secondary btn-sm" data-vzmod="${t.mod}">${ico("scroll")} Ver la técnica</button>` : ""}
-      <button class="btn-secondary btn-sm" id="vz-tone-mirror">${ico("se_sight")} Practicar la cara en el espejo</button>
-      <button class="btn-primary btn-sm" id="vz-tone-done">${ico("check")} Lo practiqué</button>
-    </div>`;
-  body.querySelectorAll("[data-vzpick]").forEach(b => { b.onclick = () => { sfx("click"); vzHush(); state.vzToneSel = b.dataset.vzpick; vzTonesDetail(body); }; });
-  body.querySelectorAll("[data-vzmod]").forEach(b => { b.onclick = () => go("module", { activeModuleId: b.dataset.vzmod, expandedPillar: "voice" }); });
-  body.querySelector("#vz-tone-mirror").onclick = () => { state.vzToneView = "mirror"; state.vzMirrorTone = t.id; vzPaintTones(); };
-  body.querySelector("#vz-tone-done").onclick = async (e) => { await vzTonePracticed(t.id, e.currentTarget); vzTonesDetail(body); };
-  vzBindScores(body);
-  const go2 = body.querySelector("#vz-tone-go");
-  if (go2) go2.onclick = () => vzToneRecord(t, body);
-}
-
 async function vzTonePracticed(id, el) {
   const T = vzToneData();
   T.practiced[id] = (T.practiced[id] || 0) + 1;
@@ -687,44 +587,6 @@ async function vzTonePracticed(id, el) {
   reward(true, el, { base: 15 });
   await persistProgress();
   toast("Tono practicado", `${vzTone(id)?.name || ""} · +XP`, "quest", "ng_tonality_change");
-}
-
-function vzToneRecord(t, body) {
-  const btn = body.querySelector("#vz-tone-go"), out = body.querySelector("#vz-tone-out"), tm = body.querySelector("#vz-tone-time");
-  if (VZ.live) { vzMicStop(); return; }
-  out.innerHTML = "";
-  vzMicStart({
-    maxSec: 60,
-    onFrame: (f) => { tm.textContent = `${Math.floor(f.t)} s`; },
-    onStop: () => {
-      btn.innerHTML = `${ico("se_hearing")} Grabar otra vez`; btn.classList.remove("vz-recording"); tm.textContent = "";
-      const m = vzSummarize(VZ.frames, "", { min: 1 });
-      if (m.error) { out.innerHTML = `<p class="ai-err">${ico("warning")} ${esc(m.error)}</p>`; return; }
-      vzToneReport(t, m, out);
-    }
-  }).then(() => { btn.innerHTML = `${ico("check")} Parar y comparar`; btn.classList.add("vz-recording"); })
-    .catch(e => { out.innerHTML = `<p class="ai-err">${ico("warning")} ${esc(vzMicError(e))}</p>`; });
-}
-
-function vzToneReport(t, m, out) {
-  const base = vzBaseSt();
-  const res = vzToneDist(m, t, base);
-  const tips = vzToneTips(m, t, res);
-  const others = VZ_TONES.filter(x => x.prof && x.id !== t.id).map(x => ({ x, s: vzToneDist(m, x, base).sim })).sort((a, b) => b.s - a.s).slice(0, 2);
-  const T = vzToneData();
-  T.takes.push({ d: today(), tone: t.id, sim: res.sim, wpm: Math.round(m.wpm), range: +(m.range || 0).toFixed(1), hz: Math.round(m.hz) || null });
-  T.takes = T.takes.slice(-40);
-  T.practiced[t.id] = (T.practiced[t.id] || 0) + 1;
-  track("voice");
-  persistProgress();
-  const col = res.sim >= 75 ? "var(--ok)" : res.sim >= 50 ? "var(--accent)" : "var(--warn)";
-  out.innerHTML = `
-    <div class="vz-score-big"><div class="ring" style="--p:${res.sim};--ring-c:${col}"><span>${res.sim}</span></div>
-      <div><b>Parecido con «${esc(t.name)}»</b><p class="muted small">≈ ${Math.round(m.wpm)} palabras/min · melodía ${vzFmt(m.range, 1)} semitonos · ${vzPctTxt(m.fallR)} finales bajan · ${vzFmt(m.ppm, 1)} pausas/min</p></div></div>
-    ${tips.length ? `<h4>${ico("target")} Qué ajustar</h4><ol class="vz-top">${tips.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : `<p class="vz-ok">${ico("medal")} Tu voz encaja con este tono. Ahora pruébalo en una conversación real.</p>`}
-    <p class="small">También se parece a: ${others.map(o => `<b>${esc(o.x.name)}</b> (${o.s} %)`).join(" · ")}</p>
-    ${VZ.audioUrl ? `<audio controls src="${VZ.audioUrl}"></audio>` : ""}
-    <p class="muted small">Recuerda que la emoción también va en la cara y en el timbre. Escúchate: ¿se oye la sonrisa (o la seriedad) que buscabas?${base == null ? " Haz alguna toma más en el Analizador para que pueda comparar tu tono con tu voz habitual." : ""}</p>`;
 }
 
 /* Espejo: la cámara en vivo al lado del avatar (nada se graba ni se envía). */
@@ -782,15 +644,15 @@ function vzTonesMirror(body) {
 function vzTonesGames(body) {
   const G = vzToneData().games;
   const g = state.vzGame || "face";
-  const games = [["face", "se_sight", "Lee la cara"], ["sit", "compass", "¿Qué tono pide?"], ["three", "repeat", "Misma frase, tres tonos"]];
+  const games = [["face", "se_sight", "Lee la cara"], ["ear", "sound", "Oído de tono"], ["sit", "compass", "¿Qué tono pide?"], ["three", "repeat", "Misma frase, tres tonos"]];
   body.innerHTML = `
     <div class="card">
       <div class="ai-quick">${games.map(([id, ic, label]) => `<button class="chip ${id === g ? "selected" : ""}" data-vzg="${id}">${ico(ic)} ${esc(label)}${G[id]?.best ? ` · récord ${G[id].best}` : ""}</button>`).join("")}</div>
       <div id="vz-game"></div>
     </div>`;
-  body.querySelectorAll("[data-vzg]").forEach(b => { b.onclick = () => { vzHush(); state.vzGame = b.dataset.vzg; state.vzStreak = 0; vzTonesGames(body); }; });
+  body.querySelectorAll("[data-vzg]").forEach(b => { b.onclick = () => { vzHush(); vzHumStop(); state.vzGame = b.dataset.vzg; state.vzStreak = 0; vzTonesGames(body); }; });
   const host = body.querySelector("#vz-game");
-  ({ face: vzGameFace, sit: vzGameSit, three: vzGameThree })[g](host);
+  ({ face: vzGameFace, ear: vzGameEar, sit: vzGameSit, three: vzGameThree })[g](host);
 }
 
 function vzShuffle(a) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }

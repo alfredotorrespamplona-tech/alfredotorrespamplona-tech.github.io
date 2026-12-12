@@ -31,6 +31,11 @@ function pfImg(mood = "idle", cls = "") {
 
 const PF_VIEWS = {
   home: { title: "Base de operaciones", say: ["Esta es tu base: desde aquí entras a todos los módulos, ves tu nivel y tus misiones de hoy.", "Si no sabes por dónde empezar, haz tus 10 ejercicios de hoy: van en orden y los que apruebas no se repiten.", "También puedes preguntarme por cualquier técnica y te digo dónde está."] },
+  plans: { title: "Tu plan de 21 días", say: ["Elige una sola cosa que quieras cambiar y hazla veintiún días: entrenas, cumples una misión y por la noche te pones nota.", "Si fallas un día, no pasa nada. Solo evita fallar dos seguidos."] },
+  now: { title: "Lo necesito ahora", say: ["Toca lo que te pasa y haz los tres pasos en orden.", "Si hay peligro o ganas de hacerte daño, deja la app y llama a emergencias."] },
+  tests: { title: "Tests y plan de acción", say: ["Elige un test y contesta como eres un día cualquiera, no como te gustaría ser.", "Al final verás en qué vas bien, qué te frena y un plan de veintiún días. Con tu clave de la IA, el plan lo escribe ella leyendo tus respuestas."] },
+  dojo: { title: "Simulador", say: ["Aquí la IA hace de la otra persona: un jefe, un cliente, un casero. Tú hablas y la barra sube o baja según lo que digas.", "Cada personaje tiene algo que no te cuenta. Pregunta antes de pedir y lo descubrirás."] },
+  breath: { title: "Respira", say: ["Elige para qué quieres respirar y sigue el círculo: cada color es una fase y el número te dice cuántos segundos quedan.", "Puedes cambiar los segundos, las veces, las series y los descansos, y apagar la voz, la campana o la vibración."] },
   daily: { title: "Tus 10 de hoy", say: ["Cada módulo te propone una tanda de 10, siempre en orden.", "Si aciertas, queda aprobado y no vuelve a salir. Si fallas, lo repetimos al final de la tanda."] },
   surprise: { title: "Reto sorpresa", say: ["Aquí te sale una escena de cualquier módulo sin decirte la técnica.", "Primero fíjate en los hechos, después descarta la opción que saca conclusiones sin pruebas, y responde."] },
   challenges: { title: "Arena de 60 segundos", say: ["En la Arena respondes cinco preguntas contra el reloj y tienes tres vidas.", "El truco es leer primero la pregunta y después la escena: así sabes qué pista buscar."] },
@@ -104,13 +109,26 @@ function pfTopic() {
 
 /* ---------- Instrucciones para la IA ---------- */
 
+/* Preguntas de sexualidad, se hagan desde donde se hagan: reglas de educador sexual y el tercer cerebro primero. Solo para adultos. */
+const PF_SEX = /\b(sexo|sexual|orgasm|eyacul|erecc|erect|pene|glande|frenillo|vagin|vulva|clitor|kegel|yoni|lingam|tantric|penetra|cunnil|felac|squirt|zona g|punto g|precoz|libido|preservativ|condon|lubric|masturb|perine|testicul|segunda ronda|refractari|postura (del )?(misionero|perrito|cuchara)|posturas? sexual)/;
+const PF_MINOR = /\b(menor(es)? de edad|adolescentes?|1[0-7] anos)\b/;
+function pfIsSex(t, q) { return t.pillar?.id === "sexual" || PF_SEX.test(srchNorm(q)); }
+/* Técnicas del módulo de sexualidad que se parecen a la pregunta, para que la IA las recomiende. */
+function pfSexHint(q) {
+  const p = state.curriculum.pillars.find(x => x.id === "sexual");
+  if (!p) return "";
+  const w = srchNorm(q).split(/[^a-z0-9]+/).filter(x => x.length > 3 && !(typeof BR_NOISE !== "undefined" && BR_NOISE.has(x)) && !(typeof BR_COMMON !== "undefined" && BR_COMMON.has(x)));
+  const best = p.modules.map(m => ({ m, n: w.filter(x => srchNorm(`${m.title} ${m.essence}`).includes(x.slice(0, 6))).length })).filter(o => o.n).sort((a, b) => b.n - a.n).slice(0, 5);
+  return best.length ? `\n\nTécnicas de la app sobre esto (módulo de sexualidad):\n- ${best.map(o => `«${o.m.title}» (${o.m.level}): ${o.m.essence}`).join("\n- ")}\nSi ayuda, recomiéndale abrir una de ellas por su nombre.` : "";
+}
+
 /* Lo que dicen los cerebros sobre la pregunta. q = la pregunta; topic = true si el tema de la pantalla es lo principal. */
-async function pfBrain(t, q, topic) {
+async function pfBrain(t, q, topic, sex = false) {
   if (!BR.pack) return [];
   const last = pfThread().msgs.filter(m => m.role === "user").slice(-2, -1)[0]?.text || "";
   const name = t.key.startsWith("v:") ? "" : t.title;
   const parts = topic ? [[t.mod || t.key.startsWith("p:") ? t.title : t.pillar ? shortName(t.pillar) : t.title, 1], [t.mod?.essence, 0.35]] : [[q, 1], [last, 0.3], [name, 0.3]];
-  return brSearch(parts, t.pillar?.id, 6, t.mod?.sources || []);
+  return brSearch(parts, sex ? "sexual" : t.pillar?.id, 6, t.mod?.sources || []);
 }
 
 function pfBrainPrompt(found, topic) {
@@ -126,13 +144,13 @@ FIN DE LOS EXTRACTOS.
 - Muchos extractos pueden no venir al caso: no los fuerces. Al final escribe SIEMPRE una última línea, que no se leerá en voz alta, con los números de los extractos que usaste de verdad: «FUENTES: 1, 3» o «FUENTES: ninguna».`;
 }
 
-function pfSystem(t, found = [], topic = false) {
-  const rules = t.pillar?.id === "voice" && typeof VZ_RULES !== "undefined" ? VZ_RULES : aiRulesFor(t.pillar);
+function pfSystem(t, found = [], topic = false, sexQ = null) {
+  const rules = sexQ !== null ? aiRulesFor({ id: "sexual" }) : t.pillar?.id === "voice" && typeof VZ_RULES !== "undefined" ? VZ_RULES : aiRulesFor(t.pillar);
   let ctx;
   if (t.mod) ctx = aiModuleContext(t.mod, t.pillar);
   else if (t.key.startsWith("p:")) ctx = `El alumno está viendo el módulo «${t.title}»: ${t.pillar.description || ""}\nTécnicas del módulo:\n- ${t.pillar.modules.map(m => `${m.title}: ${m.essence || ""}`).join("\n- ")}`;
   else ctx = `El alumno está en la pantalla «${t.title}» de la app. ${t.say.join(" ")}${t.pillar ? `\nTécnicas relacionadas: ${t.pillar.modules.map(m => m.title).join("; ")}.` : `\nMódulos de la app: ${state.curriculum.pillars.map(shortName).join("; ")}.`}`;
-  return `${rules}\n\n${ctx}${pfExercise()}${pfBrainPrompt(found, topic)}
+  return `${rules}\n\n${ctx}${sexQ ? pfSexHint(sexQ) : ""}${pfExercise()}${pfBrainPrompt(found, topic)}
 
 AHORA ERES EL PROFESOR y hablas EN VOZ ALTA con tu alumno. Estas reglas mandan sobre el formato anterior:
 - Escribe solo lo que vas a decir: sin títulos, listas, asteriscos, emojis ni paréntesis. Frases cortas que se entiendan al oírlas una vez.
@@ -140,7 +158,7 @@ AHORA ERES EL PROFESOR y hablas EN VOZ ALTA con tu alumno. Estas reglas mandan s
 - Explica primero la idea y después un ejemplo de la vida diaria. Si el alumno se equivoca, dilo con amabilidad y corrige el punto exacto.
 - Si algo no lo sabes o no tiene base sólida, dilo. No inventes estudios, cifras ni citas.
 - Si la duda no es de este tema, respóndela en una frase y vuelve al tema o di en qué módulo de la app está.
-- Cuando ayude, termina con una sola pregunta corta para comprobar si lo entendió.`;
+- Cuando ayude, termina con una sola pregunta corta para comprobar si lo entendió.${sexQ !== null ? "\n- Tema de sexualidad: sigue las reglas de educador sexual de arriba. Si pide un paso a paso, puedes llegar a 170 palabras: di los pasos en orden («primero…, después…, al final…»), sin listas." : ""}`;
 }
 
 /* Sin IA: lee lo que más se parece a la pregunta, en los cerebros o en la lección. */
@@ -395,13 +413,22 @@ async function pfAsk(text, { shown = "", local = null, long = false, topic = fal
   pfShut();
   const t = PF.topic, th = pfThread();
   pfPush("user", shown || text);
+  const sex = pfIsSex(t, text), gate = !sex ? "" : PF_MINOR.test(srchNorm(text))
+    ? "De eso no hablo: si hay menores de por medio, no sigo. Si te preocupa algo que le pasa a un menor, habla con un adulto de confianza o con un profesional, y si alguien está en peligro, llama al 112."
+    : typeof rsAdult === "function" && !rsAdult() ? "Ese tema es educación sexual para adultos. Abre el módulo «Sexualidad, energía y placer» y confirma que tienes 18 años o más. Después pregúntame lo que quieras y te respondo con tu tercer cerebro." : "";
+  if (gate) {
+    th.msgs.push({ role: "bot", text: gate, src: "Aviso del profesor" });
+    if (PF.open && PF.topic.key === t.key) { pfPaintThread(); pfSpeakMsg(th.msgs.length - 1); }
+    pfPaintControls();
+    return;
+  }
   PF.busy = true;
   pfMood("think");
   pfPush("wait", "");
   pfPaintControls();
   let answer = "", src = "", err = "", from = [];
   await brLoad();
-  const found = await pfBrain(t, text, topic);
+  const found = await pfBrain(t, text, topic, sex);
   const readAloud = () => {
     if (local) { answer = local(); src = "Leído de la lección"; return; }
     answer = pfLocalAnswer(t, text, found);
@@ -411,7 +438,7 @@ async function pfAsk(text, { shown = "", local = null, long = false, topic = fal
   if (!aiHasKey()) readAloud();
   else {
     try {
-      const raw = String(await aiChat([{ role: "system", content: pfSystem(t, found, topic) }, ...th.convo.slice(-6), { role: "user", content: text }], { maxTokens: long ? 1600 : 1000, temperature: 0.3 }));
+      const raw = String(await aiChat([{ role: "system", content: pfSystem(t, found, topic, sex ? text : null) }, ...th.convo.slice(-6), { role: "user", content: text }], { maxTokens: long ? 1600 : 1000, temperature: 0.3 }));
       // La última línea dice qué extractos usó de verdad: solo esos se citan.
       const tail = raw.match(/\s*[*_«]*FUENTES[*_]*\s*:([^\n]*)\s*$/i);
       const used = [...new Set((tail?.[1].match(/\d+/g) || []).map(Number))].map(k => found[k - 1]).filter(Boolean);

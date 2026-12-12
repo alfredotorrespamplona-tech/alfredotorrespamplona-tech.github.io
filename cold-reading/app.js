@@ -56,8 +56,12 @@ function shuffle(list) {
   return arr;
 }
 
+/* El módulo para adultos solo entra en sorteos, rutas y totales cuando la persona ya dijo que tiene 18 o más. */
+function pillarLocked(p) { return p.id === "sexual" && !rsAdult(); }
+function openPillars() { return state.curriculum.pillars.filter(p => !pillarLocked(p)); }
+
 function allModules() {
-  return state.curriculum.pillars.flatMap(p => p.modules.map(m => ({ ...m, pillarId: p.id, pillarName: p.name, pillarColor: p.color, pillarIcon: p.icon })));
+  return openPillars().flatMap(p => p.modules.map(m => ({ ...m, pillarId: p.id, pillarName: p.name, pillarColor: p.color, pillarIcon: p.icon })));
 }
 
 function shortName(pillar) {
@@ -157,14 +161,15 @@ async function fetchJson(url) {
 }
 
 async function init() {
-  const [curriculum, progress, cards, cases, verbal, reference, practica] = await Promise.all([
+  const [curriculum, progress, cards, cases, verbal, reference, practica, lecciones] = await Promise.all([
     fetchJson("data/curriculum.json"),
     fetchJson("api/progress"),
     fetchJson("data/forensic_cards.json"),
     fetchJson("data/cases.json"),
     fetchJson("data/verbal_lab.json"),
     fetchJson("data/reference.json"),
-    fetchJson("data/practica.json")
+    fetchJson("data/practica.json"),
+    fetchJson("data/lecciones.json")
   ]);
 
   state.curriculum = curriculum;
@@ -175,6 +180,7 @@ async function init() {
   state.verbalLab = verbal || { markers: [], items: [] };
   state.reference = reference;
   state.practica = practica || {};
+  state.lecciones = lecciones || {};
 
   const firstModule = state.curriculum.pillars[0]?.modules[0];
   if (firstModule) state.activeModuleId = firstModule.id;
@@ -256,6 +262,7 @@ function navInit() {
   window.addEventListener("popstate", (ev) => {
     const root = document.getElementById("modal-root");
     const shell = document.getElementById("app-shell");
+    if (rsIsOpen()) { rsAskClose(); history.pushState({ crl: navSnap() }, ""); return; }
     if (root && root.children.length) {
       const closer = root.querySelector("#br-close, .about-close, .modal-x");
       if (closer) closer.click(); else root.innerHTML = "";
@@ -289,7 +296,7 @@ function updateHomeFab() {
 
 function bindShellActions() {
   document.querySelectorAll("#topbar-nav .nav-pill[data-view]").forEach(btn => {
-    btn.onclick = () => { if (btn.dataset.view === "daily") d10Popup(true); else go(btn.dataset.view); };
+    btn.onclick = () => { if (btn.dataset.view === "daily") d10Popup(true); else go(btn.dataset.view, { planPick: "", planList: false, nowOpen: "", testOpen: "", testResult: "", dojoOpen: "" }); };
   });
   document.getElementById("btn-menu").onclick = (e) => {
     e.stopPropagation();
@@ -728,7 +735,12 @@ const ACHIEVEMENTS = [
   { id: "vz_first", icon: "se_hearing", name: "Me escucho", desc: "Analiza tu voz por primera vez", test: p => (p.voice?.sessions || []).length >= 1 },
   { id: "vz_scores", icon: "sound", name: "Partitura viva", desc: "Practica 20 partituras de voz distintas", test: p => Object.keys(p.voice?.scores || {}).length >= 20 },
   { id: "vz_faces", icon: "ng_tonality_change", name: "Mil caras", desc: "Practica 12 tonos de voz distintos con su cara", test: p => Object.keys(p.voice?.tones?.practiced || {}).length >= 12 },
-  { id: "vz_28", icon: "medal", name: "Voz nueva", desc: "Completa los 28 días del reto de voz", test: p => Object.values(p.voice?.plan?.done || {}).filter(Boolean).length >= 28 }
+  { id: "vz_28", icon: "medal", name: "Voz nueva", desc: "Completa los 28 días del reto de voz", test: p => Object.values(p.voice?.plan?.done || {}).filter(Boolean).length >= 28 },
+  { id: "pl_week", icon: "calendar", name: "Una semana entera", desc: "Cierra 7 días de un plan", test: p => Object.values(p.plans?.runs || {}).some(r => (r.days || []).length >= 7) },
+  { id: "pl_end", icon: "trophy", name: "Otra persona", desc: "Termina un plan de 21 días", test: p => Object.values(p.plans?.runs || {}).some(r => r.end) },
+  { id: "ts_three", icon: "clipboard", name: "Sin engañarme", desc: "Haz tres tests", test: p => Object.values(p.tests || {}).filter(x => x?.h?.length).length >= 3 },
+  { id: "dj_deal", icon: "swords", name: "Trato hecho", desc: "Consigue un acuerdo en el simulador", test: p => Object.values(p.dojo?.best || {}).some(x => x >= 80) },
+  { id: "dj_all", icon: "trophy", name: "Máquina de la persuasión", desc: "Consigue ocho acuerdos distintos en el simulador", test: p => Object.values(p.dojo?.best || {}).filter(x => x >= 80).length >= 8 }
 ];
 const ACHIEVEMENT_XP = 50;
 
@@ -860,74 +872,7 @@ function openAbout(mod, pillar, ws) {
 
 /* ---------- Respiración táctica guiada (4-4-6) ---------- */
 const BREATH_MODS = ["cl_calm_pressure", "pj_poker_face", "pv_provocation", "cl_loyalty_tests", "cl_fear_f3"];
-const BREATH_PHASES = [
-  { label: "Toma aire", secs: 4, scale: 1 },
-  { label: "Aguanta", secs: 4, scale: 1 },
-  { label: "Suelta el aire despacio", secs: 6, scale: 0.45 },
-];
-const BREATH_ROUNDS = 4;
-
-function openBreathing() {
-  const root = document.getElementById("modal-root");
-  root.innerHTML = `
-    <div class="modal-backdrop" id="br-backdrop">
-      <div class="levelup breath" role="dialog" aria-label="Respiración táctica">
-        <div class="lu-kicker">${ico("cl_calm_pressure")} Respiración táctica 4-4-6</div>
-        <div class="breath-stage"><div class="breath-orb" id="br-orb"></div><div class="breath-count" id="br-count"></div></div>
-        <h3 id="br-label">Ponte cómodo y suelta los hombros</h3>
-        <p id="br-round">${BREATH_ROUNDS} rondas · menos de un minuto</p>
-        <div class="row-actions" style="justify-content:center">
-          <button class="btn-primary" id="br-go">Empezar</button>
-          <button class="btn-secondary" id="br-close">Cerrar</button>
-        </div>
-      </div>
-    </div>`;
-  let timer = null, alive = true;
-  const close = () => { alive = false; clearTimeout(timer); root.innerHTML = ""; };
-  document.getElementById("br-close").onclick = close;
-  document.getElementById("br-backdrop").onclick = (e) => { if (e.target.id === "br-backdrop") close(); };
-  const orb = document.getElementById("br-orb");
-  const label = document.getElementById("br-label");
-  const count = document.getElementById("br-count");
-  const roundEl = document.getElementById("br-round");
-  orb.style.transform = "scale(0.45)";
-  const run = (round, phase, left) => {
-    if (!alive) return;
-    if (round >= BREATH_ROUNDS) return finish();
-    const ph = BREATH_PHASES[phase];
-    if (left === ph.secs) {
-      label.textContent = ph.label;
-      roundEl.textContent = `Ronda ${round + 1} de ${BREATH_ROUNDS}`;
-      orb.style.transition = `transform ${ph.secs}s ${phase === 1 ? "linear" : "ease-in-out"}`;
-      orb.style.transform = `scale(${ph.scale})`;
-    }
-    count.textContent = left;
-    timer = setTimeout(() => {
-      if (left > 1) run(round, phase, left - 1);
-      else if (phase < BREATH_PHASES.length - 1) run(round, phase + 1, BREATH_PHASES[phase + 1].secs);
-      else run(round + 1, 0, BREATH_PHASES[0].secs);
-    }, 1000);
-  };
-  const finish = async () => {
-    count.textContent = "";
-    label.textContent = "Hecho. Nota cómo están ahora tus hombros y tu mandíbula.";
-    roundEl.textContent = "Úsalo antes de una conversación difícil o cuando algo te provoque.";
-    const btn = document.getElementById("br-go");
-    btn.textContent = "Listo"; btn.disabled = false; btn.style.display = ""; btn.onclick = close;
-    const g = state.progress.game;
-    track("breath");
-    if (g.breath_day !== today()) {
-      g.breath_day = today();
-      reward(true, btn, { base: 15 });
-      await persistProgress();
-    }
-  };
-  document.getElementById("br-go").onclick = (e) => {
-    e.currentTarget.disabled = true;
-    e.currentTarget.style.display = "none";
-    run(0, 0, BREATH_PHASES[0].secs);
-  };
-}
+function openBreathing() { rsOpen("tactica"); }
 
 const CONFETTI_COLORS = ["#ffd23f", "#ff4fa3", "#9b6bff", "#38c6ff", "#3ef08a", "#ff9f1c"];
 let confettiParts = [];
@@ -1109,6 +1054,11 @@ const VIEWS = {
   world: renderWorldView,
   surprise: renderSurpriseView,
   daily: renderDailyView,
+  plans: renderPlansView,
+  now: renderNowView,
+  tests: renderTestsView,
+  dojo: renderDojoView,
+  breath: renderBreathView,
   cheat: renderCheatView,
   boss: renderBossView,
   levels: renderLevelsView,
@@ -1195,6 +1145,7 @@ function renderHomeView(ws) {
       </div>
     </section>
 
+    ${plHomeHtml()}
     ${prHomeHtml()}
 
     <h3 class="pr-tiles-title">Juega y practica</h3>
@@ -1340,6 +1291,7 @@ function renderHomeView(ws) {
     </div>
   `;
 
+  plHomeBind(ws);
   prHomeBind(ws);
   document.getElementById("tile-d10").onclick = () => { sfx("click"); d10Popup(true); };
   ws.querySelectorAll("[data-go]").forEach(el => { el.onclick = () => { sfx("click"); go(el.dataset.go); }; });
@@ -1359,6 +1311,7 @@ function renderHomeView(ws) {
 
 function renderWorldView(ws) {
   const pillar = state.curriculum.pillars.find(p => p.id === state.activePillar) || state.curriculum.pillars[0];
+  if (pillarLocked(pillar)) { rsGateView(ws, pillar); return; }
   const stars = pillar.modules.reduce((a, m) => a + masteryCount(m.id), 0);
   const max = pillar.modules.length * 4;
   const mods = [...pillar.modules].sort((a, b) => levelNum(a) - levelNum(b));
@@ -1373,6 +1326,9 @@ function renderWorldView(ws) {
         <button class="btn-secondary" id="world-arena">${ico("swords")} Arena de este mundo</button>
       </div>
     </div>
+    ${lecModuleHtml(pillar)}
+    ${tsWorldHtml(pillar)}
+    ${djWorldHtml(pillar)}
     ${prWorldHtml(pillar)}
     ${pfStripHtml("Te cuento de qué va este módulo y resuelvo tus dudas.")}
     <div class="node-grid" style="${pc(pillar.color)}">
@@ -1388,6 +1344,8 @@ function renderWorldView(ws) {
   `;
 
   prWorldBind(ws, pillar);
+  tsWorldBind(ws);
+  djWorldBind(ws);
   ws.querySelectorAll(".node").forEach(n => {
     n.onclick = () => { sfx("click"); go("module", { activeModuleId: n.dataset.id, expandedPillar: pillar.id }); };
   });
@@ -1405,8 +1363,8 @@ function renderWorldView(ws) {
 /* ---------- Técnica por etapas (no lineal) ---------- */
 
 const STAGES = [
+  { id: "hook", label: "Lección", icon: "bulb" },
   { id: "train", label: "Entrenar", icon: "bolt" },
-  { id: "hook", label: "Ficha", icon: "bulb" },
   { id: "drill", label: "Reto", icon: "target" },
   { id: "mission", label: "Misión", icon: "map" },
   { id: "ai", label: "IA", icon: "ai_lab" },
@@ -1414,11 +1372,12 @@ const STAGES = [
 ];
 const MORE_STAGES = ["more", "cards", "teach"];
 
-/* La sección en la que se abre una técnica: si tiene práctica, se empieza entrenando. */
+/* La sección en la que se abre una técnica: la primera vez, la lección; después, a entrenar. */
 function stageOf(modId) {
   const s = state.moduleStage[modId];
   if (s && (s !== "train" || prOf(modId))) return s;
-  return prOf(modId) ? "train" : "hook";
+  if (prRunning(modId)) return "train";
+  return prOf(modId) && (prDone(modId) || !lecOf(modId)) ? "train" : "hook";
 }
 
 function stageDone(mod, stage) {
@@ -1457,6 +1416,7 @@ function renderModuleView(ws) {
     return;
   }
   const { pillar, mod } = found;
+  if (pillarLocked(pillar)) { rsGateView(ws, pillar); return; }
   const stage = stageOf(mod.id);
   prHush();
   // Entrenando: pantalla limpia, solo el ejercicio.
@@ -1471,7 +1431,7 @@ function renderModuleView(ws) {
     <div class="mod-hero" style="${pc(pillar.color)}">${ico(mod.icon, "wm")}
       <div class="crumb">${ico(pillar.icon)} ${esc(shortName(pillar))} · Nivel ${levelNum(mod)}</div>
       <h2>${esc(mod.title)}</h2>
-      ${prOf(mod.id) && stage !== "train" ? `<p class="mod-plain">${esc(prName(mod))}</p>` : ""}
+      ${prOf(mod.id) && stage !== "train" && prName(mod) !== mod.title ? `<p class="mod-plain">${esc(prName(mod))}</p>` : ""}
       <button class="about-btn" id="btn-about" aria-label="¿De qué trata esta técnica?" title="¿De qué trata? Para qué sirve, cuándo se usa y fuentes">?</button>
       <div class="mod-hero-row">${masteryStars(mod.id)}<span class="muted small" id="hero-star-count">${masteryCount(mod.id)}/4 estrellas</span></div>
     </div>
@@ -1528,7 +1488,7 @@ function stageMore(body, mod, pillar, ws) {
    (en el orden del mapa: por pilar y nivel; tras la última técnica de un pilar, el siguiente pilar). */
 function nextModuleAfter(mod) {
   const lv = (m) => Number(levelNum(m)) || 9;
-  const order = state.curriculum.pillars.flatMap(p => [...p.modules].sort((a, b) => lv(a) - lv(b)).map(m => ({ mod: m, pillar: p })));
+  const order = openPillars().flatMap(p => [...p.modules].sort((a, b) => lv(a) - lv(b)).map(m => ({ mod: m, pillar: p })));
   const i = order.findIndex(x => x.mod.id === mod.id);
   if (i < 0 || order.length < 2) return null;
   return order[(i + 1) % order.length];
@@ -1570,7 +1530,7 @@ function mountEndBanner(slot, mod, pillar, { kicker, title, text, actions }) {
 function stageHook(body, mod, pillar, ws) {
   const plain = prOf(mod.id);
   body.innerHTML = `
-    ${prFichaHtml(mod)}
+    ${lecOf(mod.id) ? lecHtml(mod) : prFichaHtml(mod)}
     ${plain ? `<details class="pr-more-details"><summary>${ico("books")} Saber más: la idea original, animación y laboratorios</summary>` : ""}
     <div class="grid-2">
       <div class="card">
@@ -1605,7 +1565,7 @@ function stageHook(body, mod, pillar, ws) {
   `;
   if (typeof vzBindScores === "function" && mod.scores?.length) vzBindScores(body);
   if (typeof vzBindModuleTones === "function") vzBindModuleTones(body);
-  prFichaBind(body, mod);
+  if (lecOf(mod.id)) lecBind(body, mod); else prFichaBind(body, mod);
   document.getElementById("cta-drill").onclick = () => setStage(mod, "drill", ws);
   document.getElementById("cta-cards").onclick = () => setStage(mod, "cards", ws);
   document.getElementById("cta-mission").onclick = () => setStage(mod, "mission", ws);
@@ -1857,7 +1817,7 @@ function stageMission(body, mod, pillar, ws) {
 
   const plain = prOf(mod.id);
   body.innerHTML = `
-    ${plain ? `<div id="pr-mission-slot"></div><details class="pr-more-details"><summary>${ico("clipboard")} La guía larga, paso a paso, y los errores típicos</summary>` : ""}
+    ${plain ? `<div id="pr-mission-slot"></div>${lecCaseHtml(mod)}<details class="pr-more-details"><summary>${ico("clipboard")} La guía larga, paso a paso, y los errores típicos</summary>` : ""}
     <div class="grid-2 grid-even">
       <div class="card">
         <h3>${ico("map")} Misión de campo</h3>
@@ -1931,7 +1891,7 @@ function stageTeach(body, mod, pillar, ws) {
   body.innerHTML = `
     <div class="card teach-box">
       <h3>${ico("cap")} Enséñalo (estrella 4)</h3>
-      <p class="muted small">Explícala como a un amigo, con un ejemplo tuyo y sin mirar las cartas. Si puedes enseñarla, ya es tuya.</p>
+      <p class="muted small">Escribe con tus palabras qué es, cómo se hace y cuándo la usaste tú. Sin mirar la lección.</p>
       <textarea id="teach-text" rows="5" placeholder="Esta técnica consiste en... Un ejemplo de mi vida fue...">${esc(teach)}</textarea>
       <div class="teach-meter">
         <div class="bar gold"><div id="teach-bar" style="width:${meter(teach.length)}%"></div></div>
@@ -2618,7 +2578,7 @@ function renderGuideView(ws) {
 
 function weakestPillar() {
   let worst = null;
-  for (const p of state.curriculum.pillars) {
+  for (const p of openPillars()) {
     const score = p.modules.reduce((acc, m) => acc + masteryCount(m.id), 0) / (p.modules.length * 4);
     if (!worst || score < worst.score) worst = { p, score };
   }
@@ -3083,7 +3043,7 @@ function renderChallengesView(ws) {
         </select>
         <select id="chal-pillar" class="search-input select-narrow">
           <option value="todos">Todos los pilares</option>
-          ${state.curriculum.pillars.map(p => `<option value="${esc(p.id)}" ${pillarFilter === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}
+          ${openPillars().map(p => `<option value="${esc(p.id)}" ${pillarFilter === p.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}
         </select>
         <button class="btn-primary" id="btn-start-challenge">Iniciar desafío (5 preguntas · 3 vidas)</button>
       </div>

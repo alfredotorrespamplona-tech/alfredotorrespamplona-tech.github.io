@@ -16,15 +16,19 @@ const PR_KINDS = {
 };
 
 const PR_FLOW = {
-  habla: ["try", "learn", "build", "fill", "aloud", "live", "compare", "mission"],
-  mira: ["try", "learn", "build", "fill", "hard", "compare", "mission"],
-  hazlo: ["measure", "guided", "after", "recall", "mission"],
-  voz: ["rec", "learn", "build", "aloud", "fill", "rec2", "mission"],
+  habla: ["idea", "try", "learn", "build", "fill", "spot", "fix", "aloud", "live", "life", "mission"],
+  mira: ["idea", "try", "learn", "build", "fill", "spot", "fix", "hard", "life", "mission"],
+  hazlo: ["idea", "measure", "guided", "after", "spot", "fix", "recall", "mission"],
+  voz: ["idea", "rec", "learn", "build", "aloud", "fill", "spot", "fix", "rec2", "mission"],
   quick: ["recall", "fill"],
   quickHazlo: ["recall", "guided"]
 };
 
 const PR_STEPS = {
+  idea: ["De qué va", "bulb"],
+  spot: ["Caza el paso", "search"],
+  fix: ["Arréglala", "repeat"],
+  life: ["Aplícala a tu caso", "notebook"],
   try: ["Prueba tú primero", "target"],
   learn: ["Aprende la fórmula", "bulb"],
   build: ["Ármala", "package"],
@@ -189,11 +193,11 @@ function prSceneHtml(text, id, k) {
     </div>`;
 }
 
-function prBlocksHtml(d, { shown = d.st.length, examples = true } = {}) {
+function prBlocksHtml(d, { shown = d.st.length, examples = true, why = null } = {}) {
   return `<ol class="pr-blocks">${d.st.map((s, i) => `
     <li style="--sc:${PR_COLORS[i % 6]}" class="${i < shown ? "" : "off"}">
       <span class="pr-num">${i + 1}</span>
-      <div><b>${i < shown ? esc(s.t) : "¿?"}</b>${examples && i < shown ? `<span>${prTxt(s.s)}</span>` : ""}</div>
+      <div><b>${i < shown ? esc(s.t) : "¿?"}</b>${examples && i < shown ? `<span>${prTxt(s.s)}</span>` : ""}${why?.[i] && i < shown ? `<em class="lec-why">${esc(why[i])}</em>` : ""}</div>
     </li>`).join("")}</ol>`;
 }
 
@@ -651,21 +655,24 @@ function prAct(host, mod, type, drill, done) {
   else if (type === "recall") prBuild(host, d, { hard: true }, done);
   else if (type === "fill" && d.k !== "hazlo") prFill(host, d, null, (ok, x) => { prCoach(host.querySelector(".pr-post"), mod, d, d.e2, x.text); done(ok, x); });
   else if (type === "aloud" && d.k !== "hazlo") prAloud(host, d, d.st.map(s => s.s), done);
-  else if (type === "guided" && d.k === "hazlo") prGuided(host, d, done);
+  else if (type === "guided" && d.k === "hazlo") { if (rsOf(mod.id)) rsGuided(host, mod, d, done); else prGuided(host, d, done); }
   else if (type === "judge") prJudge(host, drill, done);
+  else if (type === "spot" && lecOf(mod.id)) lecSpot(host, mod, done);
+  else if (type === "fix" && lecOf(mod.id)) lecFix(host, mod, done);
+  else if (type === "life" && lecOf(mod.id)) lecLife(host, mod, done);
   else prOpen(host, mod, drill, done);
 }
 
 /* Qué actividad toca en cada ejercicio: así nunca salen dos iguales seguidas. */
-const PR_MIX = ["build", "open", "judge", "fill", "open", "aloud", "judge", "open", "recall", "open"];
-const PR_MIX_HAZLO = ["recall", "open", "judge", "guided", "open", "judge", "recall", "open", "judge", "open"];
+const PR_MIX = ["build", "open", "fix", "fill", "spot", "aloud", "judge", "life", "recall", "open"];
+const PR_MIX_HAZLO = ["guided", "open", "fix", "spot", "open", "judge", "recall", "life", "judge", "open"];
 function prMixType(mod, idx) {
   const d = prOf(mod.id);
   if (!d) return "open";
   return (d.k === "hazlo" ? PR_MIX_HAZLO : PR_MIX)[idx % 10];
 }
 
-const PR_ACT_NAMES = { build: "Ármala", recall: "Recuérdala", fill: "Úsala tú", open: "Responde tú", judge: "¿Buena o mala idea?", aloud: "Dila en voz alta", guided: "Ejercicio guiado" };
+const PR_ACT_NAMES = { build: "Ármala", recall: "Recuérdala", fill: "Úsala tú", open: "Responde tú", judge: "¿Buena o mala idea?", aloud: "Dila en voz alta", guided: "Ejercicio guiado", spot: "Caza el paso", fix: "Arréglala", life: "Tu caso" };
 
 /* ---------- El entrenamiento ---------- */
 
@@ -775,7 +782,7 @@ const PR_PLAY = {
     const { d, run } = c;
     const ask = d.k === "mira" ? "¿Qué pensarías o qué harías tú?" : "¿Qué le dirías tú?";
     host.innerHTML = `
-      <p class="pr-lead">Sin mirar nada, contesta como te salga. Al final lo comparas.</p>
+      <p class="pr-lead">Sin mirar nada, contesta como te salga. Ahora verás cómo mejorarlo.</p>
       ${prSceneHtml(d.e, d.n, d.k)}
       <p class="pr-q">${ask}</p>
       <textarea id="pr-first" rows="3" placeholder="Escribe lo primero que se te ocurra…" aria-label="Tu respuesta">${esc(run.first)}</textarea>
@@ -799,8 +806,8 @@ const PR_PLAY = {
       host.innerHTML = `
         <p class="pr-lead">${esc(d.c)}</p>
         ${prSceneHtml(d.e, d.n, d.k)}
-        ${prBlocksHtml(d, { shown })}
-        ${all ? prVersusHtml(d) : ""}
+        ${prBlocksHtml(d, { shown, why: lecOf(c.mod.id)?.w })}
+        ${all && c.run.first ? `<div class="pr-say bad"><small>Tu primera respuesta</small><p>${esc(c.run.first)}</p></div><p class="pr-why">¿Qué pasos te faltaron? Los vas a practicar ahora.</p>` : all && d.x ? prVersusHtml(d) : ""}
         <div class="row-actions">
           ${all ? `<button type="button" class="btn-secondary pr-hear">${ico("sound")} Oírla</button>` : `<button type="button" class="btn-primary pr-more">${shown ? "Siguiente paso ▶" : "Ver el paso 1 ▶"}</button>`}
         </div>`;
@@ -880,7 +887,7 @@ const PR_PLAY = {
     prBindScale(host, (n) => { c.run.m0 = n; saveSoon(); c.ready("Empezar el ejercicio ▶"); });
   },
 
-  guided(host, c) { prGuided(host, c.d, () => c.ready()); },
+  guided(host, c) { if (rsOf(c.mod.id)) rsGuided(host, c.mod, c.d, () => c.ready()); else prGuided(host, c.d, () => c.ready()); },
 
   after(host, c) {
     host.innerHTML = `${prScaleHtml(c.d.q)}<p class="pr-score" aria-live="polite"></p>
@@ -1100,9 +1107,11 @@ async function prFinish(body, mod, pillar, ws) {
   const acts = body.querySelector(".pr-end-acts");
   const nxt = prNext(pillar.id, mod.id);
   const add = (html, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.innerHTML = html; b.onclick = () => { sfx("click"); fn(); }; acts.appendChild(b); };
-  if (nxt) add(`${ico("bolt")} Siguiente: ${esc(prName(nxt.mod))}`, "btn-primary", () => prLaunch(nxt.mod.id));
+  const inPlan = typeof plTodayTech === "function" && plTodayTech() === mod.id;
+  if (inPlan) add(`${ico("calendar")} Volver a mi plan`, "btn-primary", () => go("plans", { planPick: "", planList: false }));
+  if (nxt) add(`${ico("bolt")} Siguiente: ${esc(prName(nxt.mod))}`, inPlan ? "btn-secondary" : "btn-primary", () => prLaunch(nxt.mod.id));
   if (d.k === "voz") add(`${ico("chart")} Medir mi voz`, "btn-secondary", () => go("voice", { vzTab: "analyzer" }));
-  add(`${ico("bulb")} Ver la ficha`, "btn-secondary", () => setStage(mod, "hook", ws));
+  add(`${ico("bulb")} Ver la lección`, "btn-secondary", () => setStage(mod, "hook", ws));
   add(`${ico("home")} Ir a la Base`, "btn-secondary", () => go("home"));
   sfx("quest");
   if (first) confetti(); else burst(body.querySelector(".pr-end .prof-img"), 40);
@@ -1118,7 +1127,7 @@ function prMarkPractised(modId) {
 
 /* La siguiente técnica sin entrenar: primero en el mismo módulo, luego en los demás. */
 function prNext(pillarId, skip = "") {
-  const list = state.curriculum.pillars;
+  const list = openPillars();
   const at = Math.max(0, list.findIndex(p => p.id === pillarId));
   for (const p of [...list.slice(at), ...list.slice(0, at)]) {
     const m = d10Modules(p).find(x => x.id !== skip && prOf(x.id) && !prDone(x.id));
@@ -1479,6 +1488,7 @@ function renderBossView(ws) {
 function prLesson(mod) {
   const d = prOf(mod.id);
   if (!d) return null;
+  if (lecOf(mod.id)) return [...lecSpeech(mod), "¿La entrenamos, o tienes alguna duda?"];
   const out = [`Vamos con esta: «${d.n}».`, d.c];
   if (d.k === "hazlo") {
     out.push("Se hace así.", ...d.st.map((s, i) => `${["Primero", "Segundo", "Tercero", "Cuarto", "Quinto", "Sexto"][i]}: ${s.s}`));
@@ -1493,5 +1503,5 @@ function prLesson(mod) {
 function prContext(mod) {
   const d = prOf(mod.id);
   if (!d) return "";
-  return `\nEn la app la llamamos «${d.n}»: ${d.c}\nFórmula:\n${d.st.map((s, i) => `${i + 1}. ${s.t}: ${s.s}`).join("\n")}${d.e ? `\nEscena de ejemplo: ${d.e} (respuesta floja: ${d.x})` : ""}\nMisión de hoy: ${d.m}\nEl alumno quiere PRACTICAR, no teoría: explica con palabras de todos los días, pon ejemplos que se puedan decir en voz alta y pídele que lo intente.`;
+  return `\nEn la app la llamamos «${d.n}»: ${d.c}${lecOf(mod.id) ? `\nDe qué trata: ${lecOf(mod.id).q}` : ""}\nFórmula:\n${d.st.map((s, i) => `${i + 1}. ${s.t}: ${s.s}`).join("\n")}${d.e ? `\nEscena de ejemplo: ${d.e} (respuesta floja: ${d.x})` : ""}\nMisión de hoy: ${d.m}\nEl alumno quiere PRACTICAR, no teoría: explica con palabras de todos los días, pon ejemplos que se puedan decir en voz alta y pídele que lo intente.`;
 }

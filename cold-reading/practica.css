@@ -265,3 +265,54 @@ button.pr-chip:hover { border-color: var(--sc, var(--accent)); }
   .pr-orb { width: 138px; height: 138px; }
   .pr-mode { margin-left: 0; }
 }
+
+/* ---------- La lección (leccion.js) ---------- */
+.lec { display: grid; gap: 22px; padding: 24px; }
+.lec > * { min-width: 0; }
+.pr-body > .lec { padding: 0; }
+.lec-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.lec-top h3 { margin: 0; font-size: clamp(24px, 5vw, 32px); font-weight: 900; line-height: 1.15; text-wrap: balance; }
+.lec-sec { display: grid; gap: 12px; }
+.lec-sec > * { min-width: 0; }
+.lec-sec h4 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 18px; font-weight: 900; line-height: 1.3; }
+.lec-sec h4 .ico { flex: none; width: 28px; height: 28px; }
+.lec-p { font-size: 16.5px; line-height: 1.6; max-width: 66ch; }
+.lec-concept { padding: 18px; border-radius: 18px; background: rgba(255, 210, 63, 0.11); }
+.lec-uses { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 10px; padding: 0; }
+.lec-uses li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); }
+.lec-uses .ico { width: 34px; height: 34px; }
+.lec-uses b { display: block; font-size: 14.5px; color: color-mix(in srgb, var(--pc, #9b6bff) 45%, #fff); }
+.lec-uses span { font-size: 15.5px; line-height: 1.5; }
+.lec-lines { list-style: none; display: grid; gap: 14px; padding: 0; }
+.lec-lines li { display: grid; gap: 6px; justify-items: start; min-width: 0; }
+.lec-step { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 800; color: var(--sc); }
+.lec-said { width: fit-content; max-width: 60ch; padding: 12px 16px; border-radius: 4px 18px 18px 18px; background: color-mix(in srgb, var(--sc) 17%, var(--surface)); font-size: 16.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.lec-why { max-width: 62ch; font-style: normal; font-size: 15px; line-height: 1.5; color: #cfc8f5; }
+.lec-lines .lec-why::before { content: "↳ "; color: var(--sc); font-weight: 900; }
+.pr-blocks .lec-why { display: block; margin-top: 3px; }
+.lec-bad { display: flex; gap: 9px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #ff9db0; }
+.lec-bad .ico { flex: none; width: 20px; height: 20px; }
+.lec-bad q { quotes: "«" "»"; }
+.lec-ex { display: grid; gap: 18px; padding-left: 22px; font-size: 15.5px; line-height: 1.5; }
+.lec-ex li { display: list-item; }
+.lec-ans { display: flex; gap: 8px; margin: 5px 0; font-weight: 700; color: #7df5b2; }
+.lec-ans .ico { flex: none; width: 20px; height: 20px; }
+.lec .pr-bigmission small { display: block; font-size: 13.5px; color: var(--accent); }
+.lec-go .btn-primary { font-size: 16px; padding: 13px 22px; }
+.lec-life-slot:empty { display: none; }
+.lec-plan { display: grid; gap: 12px; }
+.lec-plan[hidden] { display: none; }
+.lec-piece { max-width: none; margin: 0; padding: 20px; border-radius: 18px; background: #2f2769; font-size: 18px; font-weight: 600; line-height: 1.5; text-wrap: balance; }
+.lec-hunt { display: grid; gap: 8px; }
+.lec-steps .pr-chip { border-color: var(--sc); border-radius: 16px; text-align: left; }
+.lec-case { display: grid; gap: 12px; margin-top: 14px; }
+.lec-case h3 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.lec-mod { margin-top: 14px; }
+.lec-mod > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; }
+.lec-mod > summary h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 19px; font-weight: 900; }
+.lec-mod[open] > * + * { margin-top: 18px; }
+.lec button:focus-visible, .lec summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+@media (max-width: 720px) {
+  .lec { padding: 18px 16px; }
+  .lec-go button, .lec-top .btn-secondary { width: 100%; }
+}

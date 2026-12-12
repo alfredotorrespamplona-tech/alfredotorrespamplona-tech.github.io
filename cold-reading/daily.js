@@ -65,7 +65,7 @@ function d10Stats(pillar, mode) {
 
 /* El siguiente módulo con algo pendiente, empezando por el último en el que se trabajó. */
 function d10NextPillar(mode, skip = "") {
-  const list = state.curriculum.pillars;
+  const list = openPillars();
   const at = Math.max(0, list.findIndex(p => p.id === (skip || d10Data().pillar)));
   const turn = [...list.slice(at), ...list.slice(0, at)].filter(p => p.id !== skip);
   return turn.find(p => { const s = d10Stats(p, mode); return s.ok < s.n; }) || turn.find(p => !d10Stats(p, mode).full) || null;
@@ -76,7 +76,7 @@ function d10NextPillar(mode, skip = "") {
 function d10PickerHtml() {
   const d = d10Data(), mode = d.mode;
   const word = mode === "tech" ? "técnicas" : "ejercicios";
-  const stats = state.curriculum.pillars.map(p => ({ p, s: d10Stats(p, mode) }));
+  const stats = openPillars().map(p => ({ p, s: d10Stats(p, mode) }));
   const ok = stats.reduce((a, x) => a + x.s.ok, 0), n = stats.reduce((a, x) => a + x.s.n, 0);
   const next = d10NextPillar(mode);
   const nextS = next && d10Stats(next, mode);
@@ -118,7 +118,7 @@ function d10Popup(force = false) {
   if (!force && d.when === "day" && d.last === today()) return;
   if (root.children.length) return;
   d.last = today();
-  state.curriculum.pillars.forEach(p => { d10Batch(p, "ex", true); d10Batch(p, "tech", true); });
+  openPillars().forEach(p => { d10Batch(p, "ex", true); d10Batch(p, "tech", true); });
   saveSoon();
   root.innerHTML = `
     <div class="modal-backdrop" id="d10-back">

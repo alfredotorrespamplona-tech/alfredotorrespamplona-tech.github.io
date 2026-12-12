@@ -23,12 +23,14 @@ const BR_SKIP_PAGE = /(^|\/)(index|log|readme|claude|qwen|fuentes-disponibles|pl
 const BR_SKIP_SECTION = /^([^\p{L}\d]*)(fuentes?|referencias|cerebros hermanos|enlaces|ver tambi[eé]n|relacionad\p{L}*|p[aá]ginas relacionadas|conexiones|historial|pendientes?)(?![\p{L}\d])/iu;
 const BR_META = /^[^\p{L}\d]*(origen|registro|fuentes?|antes|después|tipo|estado|última actualización|relacionad[oa]s?)[^\p{L}\d]*:/iu;
 
-const BR_NAMES = { persuasion: "Cerebro de persuasión", hipnosis: "Cerebro de hipnosis", segundo: "Segundo cerebro" };
+const BR_NAMES = { persuasion: "Cerebro de persuasión", hipnosis: "Cerebro de hipnosis", segundo: "Segundo cerebro", tercero: "Tercer cerebro" };
 /* Qué cerebro pesa más según el módulo. */
 const BR_FAVOR = {
-  hipnosis: ["pnl", "hypnotic", "imagery", "reprog"],
+  hipnosis: ["pnl", "hypnotic", "imagery", "reprog", "life"],
   segundo: ["sales", "negotiation", "influence", "frames", "charisma"],
-  persuasion: ["sherlock", "jane", "forensic", "l_method", "verbal", "defense", "senses", "persuasion"]
+  persuasion: ["sherlock", "jane", "forensic", "l_method", "verbal", "defense", "senses", "persuasion"],
+  tercero: ["sexual"],
+  "c-tercer-cerebro-notebooklm": ["sexual"]
 };
 const BR_NOISE = new Set("explica explicame explicar ensena enseñame hablame dime dame cuentame ejemplo ejemplos clase leccion tema profesor quisiera puedes podrias ayuda ayudame entiendo entendi significa sirve hacer hago hace puedo debo tengo tiene todo toda hoy favor gracias hola duda pregunta".split(" "));
 /* Palabras que están en todas partes: no ayudan a encontrar nada y ocupan mucho. */
@@ -281,6 +283,14 @@ function brSort(items) {
     const sops = has(d, /^sops$/i), wiki = has(d, /^wiki$/i), name = d.split("/").pop();
     if (sops && has(sub(d, sops), /^wiki$/i)) roots.set(d, "persuasion");
     else if (wiki && (/hipnosis/i.test(name) || [...(kids.get(sub(d, wiki)) || [])].filter(k => /^(pnl|induccion|guiones)$/i.test(k)).length > 1)) roots.set(d, "hipnosis");
+  }
+  // El tercer cerebro (sexualidad): una carpeta con wiki/ que se llama «tercer…» o cuya wiki habla de sexo.
+  const SEX = /orgasm|eyacul|erecci|kegel|tantr|lingam|yoni|libido|sexual|clitori/i;
+  for (const d of kids.keys()) {
+    const wiki = has(d, /^wiki$/i);
+    if (roots.has(d) || !wiki) continue;
+    const pre = `${sub(d, wiki)}/`;
+    if (/tercer/i.test(d.split("/").pop()) || items.filter(it => it.path.startsWith(pre) && SEX.test(it.path.slice(pre.length))).length > 4) roots.set(d, "tercero");
   }
   for (const d of kids.keys()) {
     if (!roots.has(d) && [...kids.get(d)].filter(k => !roots.has(sub(d, k)) && has(sub(d, k), /^wiki$/i)).length > 2) roots.set(d, "segundo");

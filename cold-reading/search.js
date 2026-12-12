@@ -6,6 +6,11 @@
 const SRCH_STOP = new Set("de la el los las un una unos unas y o u que en a para con por como del al se lo le mi me es son quiero busco buscar tecnica tecnicas modulo donde esta cual algo sobre cuando hay mas muy cosa cosas eso esto ese esta este".split(" "));
 
 const SRCH_VIEWS = [
+  { view: "plans", icon: "calendar", name: "Planes de 21 días", kw: "plan planes cambiar vida 21 dias meta habitos mision diario seguimiento objetivo ansiedad calma pareja trabajo dinero amigos limites" },
+  { view: "now", icon: "warning", name: "Lo necesito ahora", kw: "ahora urgente ayuda emergencia nervios ansiedad pelea discusion humillacion decir que no prisa estafa dormir perdon publico bloqueado que digo" },
+  { view: "tests", icon: "clipboard", name: "Tests y plan de acción", kw: "test tests prueba examen cuestionario diagnostico resultado plan accion persuasion negociacion pnl imaginacion como soy puntuacion debilidades fortalezas" },
+  { view: "dojo", icon: "pillar_negotiation", name: "Simulador de persuasión y negociación", kw: "simulador practicar rol conversacion jefe cliente casero negociar convencer persuadir regatear aumento venta dialogo entrenar" },
+  { view: "breath", icon: "pj_breathing_physiology", name: "Respira: ejercicios con conteo", kw: "respirar respiracion aire conteo circulo temporizador ansiedad calma nervios dormir kegel inverso pelvis suelo pelvico musculo pc testicular sacro orbita dantian eyaculacion precoz ereccion durar mas excitacion sexual energia kung fu tantra pareja vibracion" },
   { view: "calib", icon: "cal_game", name: "Juego de calibración", kw: "calibracion seguridad porcentaje probabilidad brier confianza exceso prediccion" },
   { view: "memory", icon: "sh_mind_palace", name: "Gimnasio de memoria", kw: "memoria palacio mental recordar kim caras numeros nombres" },
   { view: "senses", icon: "pillar_senses", name: "Gimnasio de los sentidos", kw: "sentidos vista oido olfato gusto tacto colores sonidos" },

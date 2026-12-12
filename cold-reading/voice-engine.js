@@ -172,24 +172,6 @@ async function vzAnalyzeAsync(data, sr, onProgress) {
   return s.value;
 }
 
-/* Lectura rápida de un trocito, solo para pintar en vivo. */
-function vzFeat(buf, sr, t) {
-  let s = 0, m = 0; for (let i = 0; i < buf.length; i++) m += buf[i]; m /= buf.length || 1;
-  for (let i = 0; i < buf.length; i++) s += (buf[i] - m) ** 2;
-  const db = 10 * Math.log10(s / (buf.length || 1) + 1e-10);
-  let hz = 0, r = 0;
-  if (db > -75) {
-    const k = Math.max(1, Math.round(sr / 8000)), n = Math.floor(buf.length / k), y = new Float32Array(n), sr2 = sr / k;
-    for (let i = 0; i < n; i++) { let q = 0; for (let j = 0; j < k; j++) q += buf[i * k + j]; y[i] = q / k - m; }
-    const maxL = Math.min(Math.ceil(sr2 / 65), (n >> 1) - 4), W = n - maxL - 4;
-    if (W > 60) {
-      const c = vzCands(y, n >> 1, W, Math.floor(sr2 / 480), maxL, sr2, new Float32Array(maxL + 4));
-      if (c.length && c[0].r > 0.6) { const best = c.filter(q => q.r > c[0].r - 0.06).sort((p, q) => q.hz - p.hz)[0]; hz = best.hz; r = best.r; }
-    }
-  }
-  return { t, db, hz, r };
-}
-
 /* ---------- Resumen de una toma ---------- */
 /* opts.min: segundos mínimos de voz (3 en una toma normal; menos en ejercicios de una frase).
    opts.words: palabras del texto leído, si se sabe. */
@@ -355,7 +337,7 @@ async function micOpen(boost) {
   }
   return navigator.mediaDevices.getUserMedia({ audio });
 }
-const VZ_TAP = "class T extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1024);this.n=0}process(i){const c=i[0]&&i[0][0];if(c)for(let k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===1024){this.port.postMessage(this.b);this.b=new Float32Array(1024);this.n=0}}return true}}registerProcessor('vz-tap',T)";
+const VZ_TAP = "class T extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(512);this.n=0}process(i){const c=i[0]&&i[0][0];if(c)for(let k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===512){this.port.postMessage(this.b);this.b=new Float32Array(512);this.n=0}}return true}}registerProcessor('vz-tap',T)";
 
 /* Empieza a grabar. onFrame: lectura en vivo · onHealth: cómo llega la voz · onBusy: avance del análisis · onStop: listo (VZ.frames). */
 async function vzMicStart({ onFrame, onStop, onHealth, onBusy, maxSec = 180 } = {}) {
@@ -385,18 +367,18 @@ async function vzMicStart({ onFrame, onStop, onHealth, onBusy, maxSec = 180 } = 
   if (ctx.state !== "running") { drop(); throw new Error("El navegador dejó el sonido en pausa. Toca la pantalla y pulsa «Grabar» otra vez."); }
   let src = ctx.createMediaStreamSource(stream);
   if (VZ.audioUrl && VZ.audioUrl !== state.vzLast?.audio) URL.revokeObjectURL(VZ.audioUrl);
-  Object.assign(VZ, { ctx, stream, node, src, sr: ctx.sampleRate, pcm: [], n: 0, frames: [], live: true, onStop, onBusy, boosted: boost, maxAbs: 0, transcript: "", audioUrl: null, blob: null });
-  const win = Math.round(ctx.sampleRate * 0.045), step = Math.round(ctx.sampleRate * 0.03);
-  let tail = new Float32Array(win), since = 0, lastHealth = 0, swapping = false;
+  Object.assign(VZ, { ctx, stream, node, src, sr: ctx.sampleRate, pcm: [], n: 0, frames: [], live: true, tNow: 0, pNow: performance.now(), onStop, onBusy, boosted: boost, maxAbs: 0, transcript: "", audioUrl: null, blob: null });
+  const step = Math.round(ctx.sampleRate * 0.03);
+  let eng = new VzLive(ctx.sampleRate), since = 0, lastHealth = 0, swapping = false;
   const feed = (ch) => {
     if (!VZ.live || VZ.tok !== tok || swapping) return;
     VZ.pcm.push(ch); VZ.n += ch.length; since += ch.length;
     for (let i = 0; i < ch.length; i++) { const a = ch[i] < 0 ? -ch[i] : ch[i]; if (a > VZ.maxAbs) VZ.maxAbs = a; }
-    if (ch.length >= win) tail = ch.slice(ch.length - win); else { tail.copyWithin(0, ch.length); tail.set(ch, win - ch.length); }
+    VZ.frames.push(...eng.push(ch));
+    VZ.tNow = VZ.n / VZ.sr; VZ.pNow = performance.now();
     if (since < step) return;
     since = 0;
-    const f = vzFeat(tail, VZ.sr, VZ.n / VZ.sr);
-    VZ.frames.push(f);
+    const lf = VZ.frames[VZ.frames.length - 1], f = { t: VZ.tNow, db: eng.db, hz: lf?.hz || 0 };
     onFrame?.(f);
     if (f.t - lastHealth > 0.4) {
       lastHealth = f.t;
@@ -415,7 +397,7 @@ async function vzMicStart({ onFrame, onStop, onHealth, onBusy, maxSec = 180 } = 
       const s2 = await micOpen(true);
       if (!VZ.live || VZ.tok !== tok) { s2.getTracks().forEach(t => t.stop()); return; }
       VZ.stream = s2; VZ.src = ctx.createMediaStreamSource(s2); VZ.src.connect(node);
-      VZ.pcm = []; VZ.n = 0; VZ.frames = []; VZ.maxAbs = 0; lastHealth = 0;
+      VZ.pcm = []; VZ.n = 0; VZ.frames = []; VZ.maxAbs = 0; VZ.tNow = 0; lastHealth = 0; eng = new VzLive(ctx.sampleRate);
       onHealth?.({ st: "warn", msg: "Refuerzo activado: empieza otra vez desde el principio." });
     } catch { vzMicStop(); } finally { swapping = false; }
   };
@@ -429,12 +411,12 @@ async function vzMicStart({ onFrame, onStop, onHealth, onBusy, maxSec = 180 } = 
 /* Cómo está llegando la voz ahora mismo. */
 function vzHealth(frames, t) {
   if (t > 1.2 && VZ.maxAbs < 1e-5) return { st: "bad", msg: "El micrófono no envía sonido. ¿Está silenciado? Elige otro en «Micrófono»." };
-  const rec = frames.slice(-100), v = rec.filter(f => f.hz).map(f => f.db), all = rec.map(f => f.db);
-  if (v.length < 8) return t > 4 ? { st: "warn", msg: "No oigo tu voz. Acércate y habla con tu volumen normal." } : { st: "wait", msg: "Te escucho. Empieza cuando quieras…" };
+  const rec = frames.slice(-400), v = rec.filter(f => f.hz).map(f => f.db), all = rec.map(f => f.db);
+  if (v.length < 30) return t > 4 ? { st: "warn", msg: "No oigo tu voz. Acércate y habla con tu volumen normal." } : { st: "wait", msg: "Te escucho. Empieza cuando quieras…" };
   const level = vzPct(v, 80), low = vzPct(all, 8), snr = level - low;
-  if (v.length > 20 && ((level < -50 && snr < 18) || level < -60)) return { st: "warn", weak: true, level, msg: "Tu voz llega muy floja: acércate al micrófono." };
+  if (v.length > 70 && ((level < -50 && snr < 18) || level < -60)) return { st: "warn", weak: true, level, msg: "Tu voz llega muy floja: acércate al micrófono." };
   if (level > -7) return { st: "warn", level, msg: "Demasiado fuerte: se satura. Aléjate un poco." };
-  if (rec.length >= 95 && snr < 11) return { st: "warn", level, msg: "Hay mucho ruido de fondo o estás lejos del micrófono." };
+  if (rec.length >= 380 && snr < 11) return { st: "warn", level, msg: "Hay mucho ruido de fondo o estás lejos del micrófono." };
   return { st: "ok", level, msg: "Te oigo bien." };
 }
 

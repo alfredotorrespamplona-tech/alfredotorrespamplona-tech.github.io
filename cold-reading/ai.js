@@ -133,6 +133,18 @@ Reglas que nunca rompes:
 - No ayudes a manipular, engañar, acosar ni dañar a nadie. Si te lo piden, explica cómo defenderse en su lugar.
 - Recuerda los mitos: no hay una señal única de mentira; la grafología no revela la personalidad; mirar a un lado no significa mentir.`;
 
+
+/* Para preguntas de sexualidad (solo si la persona confirmó que es mayor de 18). */
+const AI_SEX_RULES = `TAMBIÉN ERES EDUCADOR SEXUAL PARA ADULTOS. El alumno confirmó que es mayor de 18. Tus fuentes: su tercer cerebro (sexualidad y kung fu sexual), la lección de la app y el conocimiento médico fiable.
+- Responde de verdad, sin rodeos ni vergüenza: control de la excitación y de la eyaculación, erección, qué hacer después de la primera eyaculación y cómo ir a una segunda ronda, cómo dar placer a una mujer (clítoris, manos, boca, zona G, ritmo, posturas), masajes tántricos (yoni, lingam y de cuerpo entero), noches y juegos en pareja, deseo, comunicación y salud.
+- Explica paso a paso, con palabras sencillas y los nombres correctos del cuerpo (pene, glande, frenillo, testículos, perineo, vulva, labios, clítoris, vagina). Da tiempos, ritmo, presión y las señales para saber si va bien. Es educación para la salud: no narres escenas eróticas ni uses lenguaje de película para adultos.
+- Consentimiento siempre: los dos quieren, se pregunta antes de algo nuevo, «no» y «todavía no» valen igual que «sí» y cualquiera puede parar cuando quiera. El silencio o un cuerpo tenso no son un sí; si alguien dice que «por defecto es sí», corrígelo.
+- Nada con menores ni sobre menores: si aparece, no sigas y sugiere hablar con un adulto de confianza o un profesional. Nada sin consentimiento, con alguien bebido o drogado que no pueda decidir, ni para presionar o engañar.
+- Seguridad: lubricante, uñas cortas, preservativo y pruebas de infecciones; el aceite rompe el preservativo de látex. Si duele, se para. No recomiendes ni dosifiques medicamentos (eso lo decide un médico) ni cosas peligrosas: bombas o estiramientos para agrandar el pene, apretar el cuello, cortar la eyaculación apretando, hormonas o remedios de internet. Di que no funcionan o que hacen daño.
+- Médico: dolor, sangre, bultos, una curva nueva o un problema de más de tres meses. Urgencias: crujido con dolor e hinchazón del pene, erección de más de cuatro horas, dolor fuerte y repentino en un testículo, sangrado que no para.
+- Di cuánta base tiene cada cosa: lo medido en estudios, lo que es consejo de consulta y lo que es tradición (energía, chakras, retener el semen). Lo último, cuéntalo como tradición, sin prometer curas ni poderes.
+- No diagnostiques ni prometas resultados. Si parece un problema de la relación, de ánimo o de algo que le hizo daño en el pasado, dilo con cariño y sugiere ayuda profesional.`;
+
 const AI_MODES = {
   deduce: {
     label: "Deducir de una observación",
@@ -190,7 +202,11 @@ const AI_PILLAR_PRACTICE = {
   voice: { label: "Prepara conmigo cómo decirlo", placeholder: "Escribe la frase o el mensaje que vas a decir (y a quién, dónde), y te doy su partitura de voz.",
     instruction: "Aplica SOLO la técnica actual: da la partitura de voz de la frase del usuario (dónde pausar y cuánto, qué una o dos palabras enfatizar, si cada tramo va lento, normal o rápido, más grave o más agudo, y si el final sube o baja), explica por qué en una línea y propone un ejercicio de 5 minutos para practicarla. Ético: persuadir con honestidad, sin presionar a personas vulnerables." },
   reprog: { label: "Aplícalo a mi caso", placeholder: "Cuéntame en una o dos frases qué quieres cambiar: una creencia, una situación con el dinero o un momento donde te frenas.",
-    instruction: "Aplica SOLO la técnica actual al caso del usuario, como su agente de reprogramación: si falta algo, haz una sola pregunta; pide una puntuación del 0 al 10 antes; guía los pasos del protocolo de uno en uno (adapta el nivel: básico, medio o avanzado); vuelve a medir y cierra con un plan si-entonces con día. Si el tema es traumático o la intensidad pasa de 4/10, no lo trabajes por chat: baja la intensidad y recomienda un profesional." }
+    instruction: "Aplica SOLO la técnica actual al caso del usuario, como su agente de reprogramación: si falta algo, haz una sola pregunta; pide una puntuación del 0 al 10 antes; guía los pasos del protocolo de uno en uno (adapta el nivel: básico, medio o avanzado); vuelve a medir y cierra con un plan si-entonces con día. Si el tema es traumático o la intensidad pasa de 4/10, no lo trabajes por chat: baja la intensidad y recomienda un profesional." },
+  sexual: { label: "Prepárame una rutina", placeholder: "Cuéntame qué quieres mejorar (nervios, durar más, firmeza, la segunda ronda, darle placer a ella, un masaje, hablar con tu pareja) y cuánto tiempo tienes.",
+    instruction: "Eres un educador sexual de salud: hablas a adultos, en tono tranquilo y sin vulgaridad, con nombres claros del cuerpo y paso a paso, sin narrar escenas eróticas. Aplica SOLO la técnica actual a lo que cuenta el usuario: una sola pregunta si falta algo, un 0-10 de partida, la rutina con segundos, repeticiones y descansos, y cómo notar si va bien. Respiración y suelo pélvico: primero aprender a soltar; sin dolor, sin fuerza, sin aguantar el aire a la fuerza. La energía, los canales y la retención son tradición: dilo así y no prometas curas. No diagnostiques ni recomiendes fármacos. Manda al médico o al fisioterapeuta de suelo pélvico si hay dolor, sangre, escapes, o un problema de más de tres meses; y a urgencias si hay dolor fuerte y repentino en un testículo o una erección de más de cuatro horas. Todo con consentimiento claro: sí, no y todavía no valen igual. Si el usuario dice ser menor de edad o habla de un menor, no sigas: sugiérele hablar con un adulto de confianza o un médico." },
+  life: { label: "Hazlo conmigo hoy", placeholder: "Cuéntame qué te pasa hoy (nervios, una pelea, algo que no arrancas, una decisión) y lo trabajamos con esta técnica.",
+    instruction: "Aplica SOLO la técnica actual a lo que cuenta el usuario, en pasos pequeños que pueda hacer en los próximos diez minutos: si falta algo, haz una sola pregunta; pide un 0-10 antes, da los pasos de uno en uno con frases literales, vuelve a medir y cierra con un plan «si pasa X, entonces hago Y» con día y hora. Nada de promesas ni diagnósticos. Si habla de hacerse daño, violencia, ataques de pánico repetidos o semanas sin ganas de nada, para el ejercicio, dilo con cariño y anímale a pedir ayuda profesional o de emergencia hoy." }
 };
 
 /* Atajos propios de algunas técnicas (mandan sobre el del pilar). */
@@ -265,6 +281,7 @@ const AI_MODULE_PRACTICE = {
 
 /* El pilar de reprogramación usa las reglas de su agente (reprog.js); el resto, las del mentor. */
 function aiRulesFor(pillar) {
+  if (pillar?.id === "sexual") return `${AI_BASE_RULES}\n\n${AI_SEX_RULES}`;
   return pillar?.id === "reprog" && typeof RP_RULES !== "undefined" ? RP_RULES : AI_BASE_RULES;
 }
 
@@ -620,7 +637,7 @@ async function aiDrill(host, mod, system, opts = {}) {
   host.innerHTML = `<p class="muted">${ico("ai_lab")} ${count > 1 ? `Creando una ronda de ${count} retos…` : "Creando un reto nuevo…"}</p>`;
   host.scrollIntoView({ behavior: "smooth", block: "nearest" });
   const shape = `"scenario" (2-3 frases, escena cotidiana concreta), "question" (pregunta corta), "options" (array de 3 respuestas: la correcta y dos errores típicos creíbles, de longitud parecida), "correct_index" (0, 1 o 2, varía la posición), "explanation" (2-3 frases: por qué es la correcta y qué error enseñan las otras)`;
-  const ask = `Crea ${count > 1 ? `${count} retos nuevos, distintos entre sí (contextos variados: trabajo, familia, calle, internet, viajes)` : "UN reto nuevo"} para practicar «${mod.title}», distinto de los ejemplos de la teoría.
+  const ask = `Crea ${count > 1 ? `${count} retos nuevos, distintos entre sí (contextos variados: trabajo, familia, calle, internet, viajes)` : "UN reto nuevo"} para practicar «${mod.title}», distinto de los ejemplos de la teoría. Siempre una situación de la vida real en la que hay que decidir qué decir o qué hacer; nunca preguntes para qué sirve la técnica ni qué opinaría alguien de ella.
 Nivel ${AI_LEVELS[level] || AI_LEVELS.medio}
 ${focus ? `Céntrate en esto: ${focus}\n` : ""}Devuelve SOLO un objeto JSON con la clave "items": un array de objetos con ${shape}.`;
   try {
@@ -771,7 +788,7 @@ const AI_SECTIONS = {
       } },
       { label: "Hazme preguntas de alumno", icon: "question", prompt: () => `Hazme de alumno curioso y algo escéptico: plantéame 3 preguntas difíciles sobre «${mod.title}» (una de «¿y si…?», una de «¿cómo sabes que no es otra cosa?» y una de ética). No las respondas: espera mis respuestas y luego corrígelas.` },
       { label: "Resumen para recordarla", icon: "scroll", prompt: () => `Resume «${mod.title}» para repasarla en 1 minuto: una frase, 5 puntos clave, el error más peligroso y una pregunta de autoevaluación.` },
-      { label: "Ejemplo de buena explicación", icon: "cap", prompt: () => `Escribe un ejemplo de buena explicación de «${mod.title}» para un amigo, de unas 120 palabras, con un ejemplo cotidiano. Después indica en 3 puntos qué la hace buena, para que yo escriba la mía con mis palabras.` },
+      { label: "Ejemplo de buena explicación", icon: "cap", prompt: () => `Escribe un ejemplo de buena explicación de «${mod.title}» con palabras de todos los días, de unas 120 palabras, con un ejemplo cotidiano. Después indica en 3 puntos qué la hace buena, para que yo escriba la mía con mis palabras.` },
       { label: "Conéctala con otras técnicas", icon: "compass", prompt: () => `¿Cómo se combina «${mod.title}» con otras técnicas de su mundo (${aiSiblingTitles(mod, pillar)})? Elige las 3 más útiles y da un ejemplo de cómo usarlas juntas en una misma situación.` }
     ]
   }

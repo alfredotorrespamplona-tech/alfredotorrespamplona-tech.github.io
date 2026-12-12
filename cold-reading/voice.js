@@ -309,15 +309,14 @@ function renderVoiceView(ws) {
   const d = vzData();
   const all = vzAllScores();
   const nScores = all.filter(x => d.scores[x.sid]).length;
-  const tabs = [["analyzer", "se_hearing", "Analizador"], ["tones", "ng_tonality_change", "Tonos y caras"], ["scores", "sound", `Partituras ${nScores}/${all.length}`], ["rhythm", "stopwatch", "Ritmo"],
-    ["scen", "compass", "Escenarios"], ["field", "map", "Ejercicios"], ["plan", "calendar", "Reto 28 días"]];
+  const tabs = [["analyzer", "se_hearing", "Analizador"], ["tones", "ng_tonality_change", "Tonos"], ["scores", "sound", "Partituras"], ["rhythm", "stopwatch", "Ritmo"],
+    ["scen", "compass", "Escenarios"], ["field", "map", "Ejercicios"], ["plan", "calendar", "28 días"]];
   ws.innerHTML = `
-    <section class="mem-hero">
+    <section class="mem-hero vz-hero">
       <div class="mem-hero-ico">${ico(vzPillar()?.icon || "sound")}</div>
       <div>
-        <span class="level-pill">Laboratorio de voz · ${vzPillar()?.modules.length || 0} técnicas · de principiante a maestro</span>
-        <h2>Tu voz, tu instrumento de influencia</h2>
-        <p class="muted">Tono, volumen, velocidad, ritmo y pausas para captar y mantener la atención. Analiza tu voz con el micrófono, practica frases con su partitura, entrena el ritmo con metrónomo y aprende qué voz usar en cada escenario.</p>
+        <h2>Laboratorio de voz</h2>
+        <p class="muted">Grábate, mira cómo suenas y aprende a cambiar el tono cuando quieras.</p>
         <div class="row-actions"><button class="btn-secondary btn-sm" id="vz-open-pillar">${ico("scroll")} Ver las técnicas</button></div>
       </div>
     </section>
