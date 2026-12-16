@@ -233,7 +233,7 @@ let navRestoring = false;
 function navSnap() {
   const s = { v: state.activeView, m: state.activeModuleId, p: state.activePillar, e: state.expandedPillar };
   if (state.activeView === "module" && state.activeModuleId) s.s = stageOf(state.activeModuleId);
-  if (state.activeView === "fear") s.f = state.miPage || "";
+  if (["fear", "mind"].includes(state.activeView)) s.f = state.miPage || "";
   return s;
 }
 
@@ -1072,6 +1072,7 @@ const VIEWS = {
   imagery: renderImageryView,
   reprog: renderReprogView,
   fear: renderFearView,
+  mind: renderFearView,
   voice: renderVoiceView,
   calib: renderCalibView,
   search: renderSearchView,
@@ -1197,6 +1198,7 @@ function renderHomeView(ws) {
         <span class="t-ico">${ico("pillar_imagery")}</span>
         <span><span class="t-name">Imaginación</span><br><span class="t-sub">Visualiza con todos los sentidos: del limón al dragón</span></span>
       </button>
+      ${mxHomeTile()}
       ${miHomeTile()}
       <button class="play-tile" style="--tc:#f5b93b" data-go="reprog">
         <span class="t-badge">${Object.keys(state.progress.reprog?.tests || {}).length}/6 tests</span>
@@ -1297,7 +1299,7 @@ function renderHomeView(ws) {
   plHomeBind(ws);
   prHomeBind(ws);
   document.getElementById("tile-d10").onclick = () => { sfx("click"); d10Popup(true); };
-  ws.querySelectorAll("[data-go]").forEach(el => { el.onclick = () => { sfx("click"); go(el.dataset.go); }; });
+  ws.querySelectorAll("[data-go]").forEach(el => { el.onclick = () => { sfx("click"); go(el.dataset.go, { miPage: "" }); }; });
   ws.querySelectorAll("[data-mod]").forEach(el => {
     el.onclick = () => {
       sfx("click");

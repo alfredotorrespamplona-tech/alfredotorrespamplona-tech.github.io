@@ -1,0 +1,569 @@
+/* ---------- Tu mente a tu favor ----------
+   Vista «mind». Comparte motor con miedo.js (caminos, test, técnicas, proceso e historial) y añade lo suyo:
+   p:<parte>, l:<lección>, tool:<herramienta>, trucos, tr:<código>, botin, libros, fe y fe:pedir (en mente-fe.js).
+   Lo que escribe la persona se guarda en progress.mente, en su dispositivo. */
+
+function mxData() {
+  const p = state.progress;
+  if (!p.mente || typeof p.mente !== "object") p.mente = {};
+  const d = p.mente;
+  for (const k of ["les", "card", "dia", "tr"]) if (!d[k] || typeof d[k] !== "object") d[k] = {};
+  for (const k of ["plans", "foco"]) if (!Array.isArray(d[k])) d[k] = [];
+  return d;
+}
+function mxLes(id) { const L = mxData().les; return L[id] || (L[id] = { a: {} }); }
+function mxOf(id) { return MX.find(x => x.id === id) || null; }
+function mxTrick(code) { return TRUCOS.find(x => x.code === code) || null; }
+function mxPartOf(f) { return MX_PARTS.find(p => p.routes.includes(f)) || MX_PARTS[0]; }
+function mxDone(part) { const L = MX.filter(l => !part || l.part === part); return [L.filter(l => state.progress.mente?.les?.[l.id]?.ok).length, L.length]; }
+function mxNum(v) { return Number(String(v || "").replace(/[^\d]/g, "")) || 0; }
+function mxMoney(n) { return Math.round(n).toLocaleString("es"); }
+
+/* Devuelve la pantalla propia de este módulo, o null si la resuelve el motor común. */
+function mxPage(ws, kind, id) {
+  if (kind === "p" && MX_PARTS.some(p => p.id === id)) return () => mxPart(ws, MX_PARTS.find(p => p.id === id));
+  if (kind === "l" && mxOf(id)) return () => mxLesson(ws, mxOf(id));
+  if (kind === "tool" && MX_TOOLS[id]) return () => mxToolPage(ws, id);
+  if (kind === "trucos") return () => mxTricks(ws);
+  if (kind === "tr" && mxTrick(id)) return () => mxTrickPage(ws, mxTrick(id));
+  if (kind === "botin") return () => mxLoot(ws);
+  if (kind === "fe") return () => (id === "pedir" ? feAsk(ws) : fePage(ws));
+  if (kind === "libros") return () => mxBooks(ws);
+  if (kind === "now") return () => mxNow(ws);
+  return null;
+}
+
+/* ---------- Portada ---------- */
+
+const MX_TESTS = [["mapavoz", "¿Desde dónde vives hoy?", "La foto completa: voz, ego, dinero, cuerpo y mente.", "compass"], ["personajes", MV_CHAR.n, MV_CHAR.sub, MV_CHAR.icon], ["cuantovale", MV_WORTH.n, MV_WORTH.sub, MV_WORTH.icon], ["quienmaneja", MV_PILOT.n, MV_PILOT.sub, MV_PILOT.icon]];
+
+function mxDoor(p) {
+  const [n, t] = mxDone(p.id);
+  return `<button type="button" class="mx-door" data-mi="p:${p.id}"><span class="mx-dico">${ico(p.icon)}</span><b>${esc(p.n)}</b><span>${esc(p.d)}</span><em>${n ? `${n} de ${t} lecciones hechas` : `${t} lecciones`}</em></button>`;
+}
+
+function mxHome(ws) {
+  const d = mxData(), m = miData(), map = m.tests.mapavoz?.last, next = MX.find(l => !d.les[l.id]?.ok), began = MX.some(l => d.les[l.id]?.ok);
+  const draft = m.draft?.f && miOf(m.draft.f)?.zone ? m.draft : null, day = d.dia[today()] || {};
+  const pending = m.log.map((x, i) => ({ x, i })).filter(o => !o.x.lived && miOf(o.x.f)?.zone).slice(-1)[0];
+  const mis = MX.find(l => d.les[l.id]?.mi && !d.les[l.id].ml), on = TRUCOS.filter(t => d.tr[t.code]?.on && !d.tr[t.code].got?.length).slice(-1)[0];
+  ws.innerHTML = `
+    <div class="mi mx">
+      <header class="mx-hero">
+        <div>
+          <h2>${MX_NAME}</h2>
+          <p>Tu mente no es tu enemiga. Es una máquina muy potente que nadie te enseñó a manejar. Aquí aprendes los controles: tu voz, tu identidad, tu atención y tus manos.</p>
+          <div class="row-actions">
+            ${next ? `<button type="button" class="btn-primary" data-mi="l:${next.id}">${began ? `Seguir: ${esc(miUncap(next.n))}` : "Empezar la primera lección"}</button>` : `<button type="button" class="btn-primary" data-mi="trucos">Meter un truco</button>`}
+            <button type="button" class="btn-secondary" data-mi="now">Mi mente me está atacando</button>
+          </div>
+        </div>
+        <div class="mx-hico">${ico(MX_ICON)}</div>
+      </header>
+
+      ${draft ? `<section class="mi-open" style="${pc(miOf(draft.f).color)}"><div><b>Lo dejaste a la mitad</b><p>${esc(miOf(draft.f).n)}</p></div><button type="button" class="btn-secondary" data-mi="proc">Seguir</button></section>` : ""}
+      ${pending ? `<section class="mi-open" style="${pc(miOf(pending.x.f).color)}"><div><b>Tu paso pendiente</b><p>${esc(pending.x.step)}</p></div><button type="button" class="btn-secondary" data-mi="done:${pending.i}">Ya lo hice</button></section>` : ""}
+      ${mis ? `<section class="mi-open" style="${pc(MX_COLOR)}"><div><b>Tu misión</b><p>${esc(mis.mi)}</p></div><button type="button" class="btn-secondary" data-mi="l:${mis.id}">Contar cómo me fue</button></section>` : ""}
+      ${on ? `<section class="mi-open" style="${pc(mxCat(on).color)}"><div><b>Truco activo: ${on.code}</b><p>${esc(on.get)}</p></div><button type="button" class="btn-secondary" data-mi="tr:${on.code}">Ver qué apareció</button></section>` : ""}
+
+      <section class="mx-doors">${MX_PARTS.map(mxDoor).join("")}
+        <button type="button" class="mx-door mx-cheat" data-mi="trucos"><span class="mx-dico">${ico("cal_game")}</span><b>Trucos</b><span>Mete un código, como en los videojuegos, y se abre una jugada que sí funciona: dinero, cosas, tiempo, gente.</span><em>${TRUCOS.length} códigos</em></button>
+        <button type="button" class="mx-door fe-door" data-mi="fe"><span class="mx-dico">${ico(FE_ICON)}</span><b>${FE_NAME}: de lo invisible a lo visible</b><span>Cómo pedir, soltar y hacer tu parte sin ir en contra de sus mandamientos.</span><em>Parte de fe, opcional</em></button>
+      </section>
+
+      <section><h3 class="mi-h">Tu práctica de hoy</h3><p class="mi-p">Tres minutos en total. Esto es lo que de verdad reprograma: un poquito, todos los días.</p>
+        <div class="mx-day">${MX_DAY.map(([a, b], i) => `<button type="button" class="mi-tick${day[i] ? " on" : ""}" data-day="${i}" aria-pressed="${!!day[i]}"><i aria-hidden="true"></i><span><b>${esc(a)}</b>${esc(b)}</span></button>`).join("")}</div>
+        <p class="mi-dim" id="mx-days">${mxDaysTxt()}</p>
+      </section>
+
+      ${map ? `<section><h3 class="mi-h">Lo que más te frena hoy</h3>${miTop(miRank(map.p).slice(0, 3), (f, v) => miBand(v))}<button type="button" class="mi-link" data-mi="res:mapavoz">Ver el resultado completo</button></section>` : ""}
+
+      <section><h3 class="mi-h">Conócete: cuatro test</h3>
+        <div class="mi-two">${MX_TESTS.map(([id, n, s, i]) => miRow(`${m.tests[id]?.last ? "res" : "test"}:${id}`, i, n, s)).join("")}</div>
+      </section>
+
+      <section><h3 class="mi-h">Tus herramientas</h3>
+        <div class="mi-two">${["plano", "carta", "foco", "frases"].map(k => miRow(`tool:${k}`, MX_TOOLS[k].icon, MX_TOOLS[k].n, MX_TOOLS[k].d)).join("")}
+          ${miRow("tecs", "books", `${miTecList().length} técnicas, paso a paso`, "Para tu voz, tu ego, tu identidad, tu mente y tu cuerpo.")}
+          ${miRow("libros", "scroll", "Textos que hablan de la mente", "Del «Bhagavad Gita» y Platón hasta hoy, en palabras sencillas.")}</div>
+      </section>
+
+      <section class="mi-seven mx-seven"><h3 class="mi-h">Haz las paces con tu voz</h3>
+        <p class="mi-p">Siete pasos guiados para pasar de enemiga a aliada. Unos quince minutos, y puedes parar y seguir después.</p>
+        <ol>${MV_STEPS.map(s => `<li><b>${esc(s.n)}</b><span>${esc(s.p)}</span></li>`).join("")}</ol>
+        <div class="row-actions"><button type="button" class="btn-primary" data-miproc="">Empezar los siete pasos</button>${miLogN() ? `<button type="button" class="btn-secondary" data-mi="hist">Mis acuerdos (${miLogN()})</button>` : ""}</div>
+      </section>
+      ${miSafe()}
+    </div>`;
+  ws.querySelectorAll("[data-day]").forEach(b => { b.onclick = () => {
+    const D = mxData().dia, rec = D[today()] || (D[today()] = {}), k = b.dataset.day, on = !rec[k];
+    if (on) rec[k] = 1; else delete rec[k];
+    Object.keys(D).sort().slice(0, -90).forEach(x => delete D[x]);
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on);
+    ws.querySelector("#mx-days").textContent = mxDaysTxt();
+    sfx(on ? "ok" : "click");
+    saveSoon();
+  }; });
+}
+
+function mxDaysTxt() {
+  const n = Object.values(mxData().dia).filter(x => Object.keys(x).length).length;
+  return n ? `Llevas ${n} ${n === 1 ? "día" : "días"} de práctica. Si un día fallas, el siguiente cuenta igual.` : "Marca lo que vayas haciendo. No tienen que ser los tres.";
+}
+
+/* ---------- Una parte ---------- */
+
+function mxPart(ws, p) {
+  const L = MX.filter(l => l.part === p.id), d = mxData(), tests = p.id === "voz" ? ["mapavoz", "personajes"] : p.id === "identidad" ? ["cuantovale"] : ["quienmaneja"];
+  ws.innerHTML = `<div class="mi mx">${miBack("", MX_NAME)}
+    <header class="mi-tech"><div class="mi-fico">${ico(p.icon)}</div><div><h2>${esc(p.n)}</h2><p>${esc(p.d)}</p></div></header>
+    <section><h3 class="mi-h">Lecciones prácticas</h3><p class="mi-p">Cada una trae la explicación sencilla, un ejercicio, una escena para decidir, cómo aplicarlo y una misión.</p>
+      <ol class="mx-les">${L.map((l, i) => `<li class="${d.les[l.id]?.ok ? "done" : ""}"><button type="button" data-mi="l:${l.id}"><span class="mi-n">${i + 1}</span>${ico(l.icon)}<span><b>${esc(l.n)}</b><span>${l.mins} min${d.les[l.id]?.ok ? " · hecha" : ""}</span></span></button></li>`).join("")}</ol></section>
+    <section><h3 class="mi-h">${p.routes.length > 1 ? "Caminos para transformarlo a fondo" : "El camino para transformarlo a fondo"}</h3><p class="mi-p">De dónde viene, qué cuida, su test y la ruta de técnicas.</p>
+      <div class="mi-grid">${p.routes.map(r => miTile(miOf(r))).join("")}</div></section>
+    <section><h3 class="mi-h">Mídete</h3><div class="mi-two">${MX_TESTS.filter(t => tests.includes(t[0])).map(([id, n, s, i]) => miRow(`${miData().tests[id]?.last ? "res" : "test"}:${id}`, i, n, s)).join("")}</div></section>
+  </div>`;
+}
+
+function mxVs(v) {
+  return `<section><table class="mx-vs"><thead><tr><th scope="col">${esc(v.a)}</th><th scope="col">${esc(v.b)}</th></tr></thead><tbody>${v.rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table></section>`;
+}
+
+/* ---------- Lección ---------- */
+
+function mxLesson(ws, l) {
+  const r = mxLes(l.id), part = MX_PARTS.find(p => p.id === l.part), L = MX.filter(x => x.part === l.part), i = L.indexOf(l), next = MX[MX.indexOf(l) + 1];
+  const tool = l.do.tool, inline = tool && tool !== "trucos";
+  ws.innerHTML = `<div class="mi mx mx-lesson">${miBack(`p:${part.id}`, part.n)}
+    <header class="mi-tech"><div class="mi-fico">${ico(l.icon)}</div><div><h2>${esc(l.n)}</h2><p>Lección ${i + 1} de ${L.length} · unos ${l.mins} minutos</p></div></header>
+    <section class="mx-idea"><p>${esc(l.idea)}</p><p class="mx-ex">${esc(l.ex)}</p>${miReadBtn()}</section>
+
+    <section><h3 class="mi-h">Lo que conviene saber</h3><ul class="mi-list mx-know">${l.know.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <p class="mi-ev mi-${l.ev} mx-ev"><i aria-hidden="true"></i>${MT_EV[l.ev]}</p></section>
+
+    <section class="card mx-do"><h3>Ejercicio: ${esc(miUncap(l.do.t))}</h3>${miStepsHtml(l.do)}
+      ${l.do.rs ? `<button type="button" class="btn-secondary" data-mirs="${l.do.rs}">Soltar el aire con el círculo</button>` : ""}
+      ${inline ? `<div class="mx-tool" id="mx-tool"></div>` : ""}
+      ${l.do.f.map(([k, lab, ph]) => miArea(k, r.a[k], ph, lab)).join("")}
+      ${l.do.f.length ? `<p class="mi-dim">Se guarda solo, en tu dispositivo.</p>` : ""}
+      ${tool === "trucos" ? `<button type="button" class="btn-secondary" data-mi="trucos">Abrir los trucos para materializar</button>` : ""}
+    </section>
+
+    <section class="card mx-sc"><h3>¿Qué harías?</h3><p class="mx-q">${esc(l.sc.q)}</p>
+      <div class="mx-opts">${l.sc.o.map((o, k) => `<button type="button" data-o="${k}">${esc(o[0])}</button>`).join("")}</div><div class="mx-fb" aria-live="polite"></div></section>
+
+    <section><h3 class="mi-h">Cómo aplicarlo</h3><dl class="mx-ap">${l.ap.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></section>
+
+    <section class="mx-mis"><h3>Tu misión de hoy</h3><p>${esc(l.mi)}</p><div id="mx-mis"></div></section>
+
+    <div class="mi-nav"><button type="button" class="btn-secondary" data-miprof>Preguntarle al profesor</button><button type="button" class="btn-primary" id="mx-ok">${r.ok ? (next ? "Siguiente lección" : "Volver al inicio") : "Terminar la lección"}</button></div>
+    <p class="mi-dim mi-foot">De dónde sale: ${esc(l.src.join(" · "))}</p></div>`;
+
+  if (inline) MX_TOOLS[tool].mount(ws.querySelector("#mx-tool"), true);
+  ws.querySelectorAll(".mx-do > .mi-lab [data-txt]").forEach(x => { x.oninput = () => { r.a[x.dataset.txt] = x.value; saveSoon(); }; });
+  const read = ws.querySelector(".mx-idea .mi-read");
+  if (read) read.onclick = () => miRead([miDot(l.n), l.idea, l.ex, "Lo que conviene saber.", ...l.know, `El ejercicio: ${miDot(miUncap(l.do.t))}`, ...l.do.st.map(([a, b], k) => `Paso ${k + 1}. ${miDot(a)} ${b}`), "Cómo aplicarlo.", ...l.ap.map(([a, b]) => `${miDot(a)} ${b}`), "Tu misión.", l.mi], read);
+
+  const fb = ws.querySelector(".mx-fb"), opts = [...ws.querySelectorAll("[data-o]")];
+  const paint = (k) => {
+    const o = l.sc.o[k];
+    opts.forEach((b, j) => { b.classList.toggle("on", j === k); b.dataset.v = j === k ? o[1] : ""; b.setAttribute("aria-pressed", j === k); });
+    fb.innerHTML = `<p class="mx-v${o[1]}"><b>${["Así te frenas.", "Vas por buen camino, pero falta.", "Eso es dirigir tu mente."][o[1]]}</b> ${esc(o[2])}</p>`;
+  };
+  opts.forEach((b, k) => { b.onclick = () => { paint(k); r.sc = k; sfx(l.sc.o[k][1] === 2 ? "success" : "click"); saveSoon(); }; });
+  if (r.sc != null) paint(r.sc);
+
+  const box = ws.querySelector("#mx-mis"), mis = () => {
+    box.innerHTML = r.ml ? `<p class="mi-up">Misión cumplida el ${esc(miDate(r.ml.d))}.</p>${r.ml.t ? `<p>${esc(r.ml.t)}</p>` : ""}<button type="button" class="mi-link" data-a="again">Hacerla otra vez</button>`
+      : r.mi ? `${miArea("ml", "", "Lo dije y no pasó nada malo", "¿Qué pasó? (si quieres)")}<button type="button" class="btn-primary" data-a="done">Ya la hice</button>`
+      : `<button type="button" class="btn-primary" data-a="go">Acepto la misión</button>`;
+    box.querySelectorAll("[data-a]").forEach(b => { b.onclick = () => {
+      const a = b.dataset.a;
+      if (a === "go" || a === "again") { r.mi = today(); delete r.ml; } else r.ml = { d: today(), t: box.querySelector("textarea").value.trim().slice(0, 300) };
+      sfx(a === "done" ? "success" : "ok");
+      persistProgress();
+      mis();
+    }; });
+  };
+  mis();
+  ws.querySelector("#mx-ok").onclick = () => {
+    const first = !r.ok;
+    r.ok = r.ok || today();
+    persistProgress();
+    if (first) { sfx("success"); toast("Lección terminada", next ? `Sigue: ${next.n}` : "Terminaste todas las lecciones. Ahora, a jugar con los trucos.", "", l.icon); }
+    go("mind", { miPage: next ? (next.part === l.part ? `l:${next.id}` : "") : "" });
+  };
+}
+
+/* ---------- Herramientas ---------- */
+
+const MX_TOOLS = {
+  plano: { n: "El plano", icon: "map", d: "Convierte el coche, o lo que quieras, en piezas con fecha.", mount: mxPlan },
+  carta: { n: "Tu carta de identidad", icon: "scroll", d: "Quién eres, escrito por ti. Para leerla cada mañana.", mount: mxCard },
+  foco: { n: "Entrena el regreso", icon: "target", d: "Uno, tres o cinco minutos para fortalecer tu atención.", mount: mxFocus },
+  frases: { n: "Traductor de tu voz", icon: "hy_critique_to_how", d: "De lo que te dice a cómo lo diría una voz aliada.", mount: mxLines },
+  ciego: { n: "Tu punto ciego", icon: "eye", d: "Comprueba que tu cerebro rellena lo que no ve.", mount: mxBlind },
+  filtro: { n: "Prueba tu filtro", icon: "search", d: "Ocho segundos para ver cómo escoge tu atención.", mount: mxFilter }
+};
+
+function mxToolPage(ws, id) {
+  const t = MX_TOOLS[id];
+  ws.innerHTML = `<div class="mi mx mx-lesson">${miBack("", MX_NAME)}<header class="mi-tech"><div class="mi-fico">${ico(t.icon)}</div><div><h2>${esc(t.n)}</h2><p>${esc(t.d)}</p></div></header><div class="mx-tool" id="mx-tool"></div></div>`;
+  t.mount(ws.querySelector("#mx-tool"));
+}
+
+/* El plano: deseo, obstáculo, plan, cuenta de meses y piezas que se van marcando. */
+function mxPlan(box) {
+  const D = mxData();
+  const list = () => {
+    box.innerHTML = `${D.plans.map((p, i) => {
+      const left = p.pz.filter(z => !z.ok), falta = Math.max(0, mxNum(p.cost) - mxNum(p.have));
+      return `<article class="card mx-plano"><h3>${esc(p.que)}</h3>${p.para ? `<p>Para ${esc(miDot(miUncap(p.para)))}</p>` : ""}
+        ${mxNum(p.cost) ? `<p class="mx-cuenta">${mxCalc(p)}</p>${falta ? `<div class="mi-prog"><i style="width:${Math.min(100, Math.round(mxNum(p.have) / mxNum(p.cost) * 100))}%"></i></div>` : ""}` : ""}
+        <div class="mx-piezas">${p.pz.map((z, k) => `<button type="button" class="mi-tick${z.ok ? " on" : ""}" data-pz="${i}:${k}" aria-pressed="${!!z.ok}"><i aria-hidden="true"></i><span>${esc(z.t)}</span></button>`).join("")}</div>
+        <p class="mi-say">${left.length ? `La siguiente pieza: <b>${esc(left[0].t)}</b>${p.cuando ? `, ${esc(miUncap(p.cuando))}` : ""}` : "<b>Todas las piezas puestas.</b> Ya existe, o falta muy poco."}</p>
+        ${p.freno ? `<p class="mi-dim">Lo que te puede frenar: ${esc(miUncap(miDot(p.freno)))} Si pasa: ${esc(miUncap(miDot(p.si || "hago la versión de dos minutos")))}</p>` : ""}
+        <div class="row-actions"><button type="button" class="btn-secondary btn-sm" data-ed="${i}">Cambiarlo</button><button type="button" class="mi-link" data-rm="${i}">Borrar</button></div></article>`;
+    }).join("")}<button type="button" class="${D.plans.length ? "btn-secondary" : "btn-primary"}" data-new>${D.plans.length ? "Hacer otro plano" : "Dibujar mi plano"}</button>`;
+    box.querySelector("[data-new]").onclick = () => { sfx("click"); form({ pz: [] }, -1); };
+    box.querySelectorAll("[data-ed]").forEach(b => { b.onclick = () => { sfx("click"); form(D.plans[b.dataset.ed], Number(b.dataset.ed)); }; });
+    box.querySelectorAll("[data-rm]").forEach(b => { b.onclick = () => { sfx("click"); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "¿Seguro? Toca otra vez"; return; } D.plans.splice(Number(b.dataset.rm), 1); persistProgress(); list(); }; });
+    box.querySelectorAll("[data-pz]").forEach(b => { b.onclick = () => { const [i, k] = b.dataset.pz.split(":"), z = D.plans[i].pz[k]; z.ok = z.ok ? "" : today(); sfx(z.ok ? "success" : "click"); persistProgress(); list(); }; });
+  };
+  const form = (p, idx) => {
+    const num = (k, lab, ph) => `<label class="mi-lab">${lab}<input type="text" inputmode="numeric" data-n="${k}" placeholder="${ph}" value="${p[k] ? mxMoney(mxNum(p[k])) : ""}"></label>`;
+    box.innerHTML = `<div class="card mx-form">${MX_PLAN.map(([k, lab, ph]) => miArea(k, p[k], ph, lab)).join("")}
+      <div class="mx-nums">${num("cost", "¿Cuánto cuesta en total?", "20.000.000")}${num("have", "¿Cuánto tienes ya?", "3.000.000")}${num("mes", "¿Cuánto puedes apartar al mes?", "500.000")}</div><p class="mx-cuenta" id="mx-calc" aria-live="polite"></p>
+      <div class="mi-lab">Las piezas, en orden. Empieza cada una con un verbo.${[0, 1, 2, 3, 4].map(k => `<input type="text" data-p="${k}" maxlength="120" aria-label="Pieza ${k + 1}" placeholder="${["Preguntar el precio real de tres", "Vender lo que no uso", "Programar el ahorro el día de pago", "Conseguir dos clientes más", "Ir a probarlo"][k]}" value="${esc(p.pz[k]?.t || "")}">`).join("")}</div>
+      ${miArea("cuando", p.cuando, "Mañana a las siete, en la mesa", "¿Cuándo y dónde haces la primera?")}
+      <p class="mi-dim">Lo del dinero es opcional y sirve para hacer la cuenta. No es asesoría financiera.</p>
+      <div class="row-actions"><button type="button" class="btn-primary" data-save>Guardar mi plano</button><button type="button" class="btn-secondary" data-no>Cancelar</button></div></div>`;
+    const q = {}, calc = () => { box.querySelectorAll("[data-n]").forEach(x => { q[x.dataset.n] = mxNum(x.value); }); box.querySelector("#mx-calc").textContent = q.cost ? mxCalc(q) : ""; };
+    box.querySelectorAll("[data-n]").forEach(x => { x.oninput = () => { const n = mxNum(x.value); x.value = n ? mxMoney(n) : ""; calc(); }; });
+    calc();
+    box.querySelector("[data-no]").onclick = () => { sfx("click"); list(); };
+    box.querySelector("[data-save]").onclick = () => {
+      const out = { d: p.d || today() };
+      box.querySelectorAll("[data-txt]").forEach(x => { out[x.dataset.txt] = x.value.trim().slice(0, 300); });
+      if (!out.que) { toast("Falta lo principal", "Escribe primero qué quieres.", "", "map"); box.querySelector("[data-txt=que]").focus(); return; }
+      calc();
+      Object.assign(out, q);
+      const old = p.pz || [];
+      out.pz = [...box.querySelectorAll("[data-p]")].map(x => x.value.trim()).filter(Boolean).map(t => ({ t, ok: old.find(z => z.t === t)?.ok || "" }));
+      if (!out.pz.length) out.pz = [{ t: "Averiguar el precio o el primer dato real", ok: "" }];
+      if (idx >= 0) D.plans[idx] = out; else D.plans.unshift(out);
+      D.plans = D.plans.slice(0, 12);
+      persistProgress();
+      sfx("success");
+      list();
+      box.scrollIntoView({ block: "start", behavior: "smooth" });
+    };
+  };
+  list();
+}
+function mxCalc(p) {
+  const falta = mxNum(p.cost) - mxNum(p.have), mes = mxNum(p.mes);
+  if (falta <= 0) return "Ya tienes lo que cuesta.";
+  if (!mes) return `Te faltan ${mxMoney(falta)}.`;
+  const n = Math.ceil(falta / mes), a = Math.floor(n / 12), r = n % 12;
+  return `Te faltan ${mxMoney(falta)}. Apartando ${mxMoney(mes)} al mes, llegas en ${n < 12 ? `${n} ${n === 1 ? "mes" : "meses"}` : `${a} ${a === 1 ? "año" : "años"}${r ? ` y ${r} ${r === 1 ? "mes" : "meses"}` : ""}`}.${n > 60 ? " ¿Muy lejos? Prueba con un modelo más sencillo, algo para vender o un ingreso más." : ""}`;
+}
+
+/* La carta de identidad: se escribe, se lee y se escucha. */
+function mxCard(box) {
+  const c = mxData().card;
+  const show = () => {
+    box.innerHTML = `<article class="mx-carta">${MX_CARD.filter(([k]) => c[k]).map(([k, lab]) => `<p><small>${esc(lab)}</small>${esc(c[k])}</p>`).join("")}<p class="mx-firma">El dinero es algo que uso. Yo soy quien lo crea.</p></article>
+      <div class="row-actions">${miReadBtn("Escucharla")}<button type="button" class="btn-secondary" data-ed>Cambiarla</button></div>`;
+    const read = box.querySelector(".mi-read");
+    if (read) read.onclick = () => miRead([...MX_CARD.filter(([k]) => c[k]).map(([k, lab]) => `${lab.replace(/…$/, "")}: ${miDot(miUncap(c[k]))}`), "El dinero es algo que uso. Yo soy quien lo crea."], read);
+    box.querySelector("[data-ed]").onclick = () => { sfx("click"); form(); };
+  };
+  const form = () => {
+    box.innerHTML = `<div class="card mx-form">${MX_CARD.map(([k, lab, ph]) => miArea(k, c[k], ph, lab)).join("")}<button type="button" class="btn-primary" data-save>Firmar mi carta</button></div>`;
+    box.querySelectorAll("[data-txt]").forEach(x => { x.oninput = () => { c[x.dataset.txt] = x.value; saveSoon(); }; });
+    box.querySelector("[data-save]").onclick = () => {
+      MX_CARD.forEach(([k]) => { c[k] = String(c[k] || "").trim(); });
+      if (!c.soy) { toast("Falta la primera línea", "Escribe quién eres, aunque sea una frase corta.", "", "scroll"); box.querySelector("[data-txt=soy]").focus(); return; }
+      c.d = today(); persistProgress(); sfx("success"); show(); box.scrollIntoView({ block: "center", behavior: "smooth" });
+    };
+  };
+  if (c.d && c.soy) show(); else form();
+}
+
+/* Atención: cuenta los regresos, no los fallos. */
+function mxFocus(box) {
+  const D = mxData();
+  const menu = () => {
+    const last = D.foco.slice(-5).reverse();
+    box.innerHTML = `<div class="mx-foco"><p>Sigue tu respiración. Cada vez que te des cuenta de que te fuiste, toca el botón y vuelve.</p>
+      <div class="row-actions">${[1, 3, 5].map(m => `<button type="button" class="${m === 1 ? "btn-primary" : "btn-secondary"}" data-m="${m}">${m} ${m === 1 ? "minuto" : "minutos"}</button>`).join("")}</div>
+      ${last.length ? `<p class="mi-dim">Tus últimas rondas: ${last.map(x => `${x.m} min, ${x.n} ${x.n === 1 ? "regreso" : "regresos"}`).join(" · ")}.</p>` : ""}</div>`;
+    box.querySelectorAll("[data-m]").forEach(b => { b.onclick = () => run(Number(b.dataset.m)); });
+  };
+  const run = (m) => {
+    sfx("click");
+    let n = 0;
+    const end = Date.now() + m * 60000;
+    box.innerHTML = `<div class="mx-foco on"><div class="mx-aro"><b>${m}:00</b></div><button type="button" class="mx-volvi">Volví<small>0</small></button><button type="button" class="mi-link" data-x>Terminar antes</button></div>`;
+    const t = box.querySelector(".mx-aro b"), aro = box.querySelector(".mx-aro");
+    const close = (full) => {
+      clearInterval(timer);
+      if (!full) { menu(); return; }
+      D.foco.push({ d: today(), m, n });
+      D.foco = D.foco.slice(-60);
+      persistProgress();
+      sfx("success");
+      box.innerHTML = `<div class="mx-foco"><p class="mx-big">${n}</p><h3>${n === 1 ? "regreso" : "regresos"}</h3><p>${n ? "Cada uno fue una repetición. Tu mente se fue y tú la trajiste: eso es dominarla." : "O estuviste muy presente, o te fuiste sin notarlo. Las dos cosas pasan. La próxima, mira con más curiosidad."}</p><button type="button" class="btn-secondary" data-x>Otra ronda</button></div>`;
+      box.querySelector("[data-x]").onclick = menu;
+    };
+    const timer = setInterval(() => {
+      if (!aro.isConnected) { clearInterval(timer); return; }
+      const s = Math.max(0, Math.round((end - Date.now()) / 1000));
+      t.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      aro.style.setProperty("--p", `${100 - s / (m * 60) * 100}%`);
+      if (!s) close(true);
+    }, 250);
+    box.querySelector(".mx-volvi").onclick = (e) => { n += 1; e.currentTarget.lastElementChild.textContent = n; sfx("click"); };
+    box.querySelector("[data-x]").onclick = () => close(false);
+  };
+  menu();
+}
+
+/* Traductor: primero lo intentas tú, después ves la versión aliada. */
+function mxLines(box, small) {
+  let i = Math.floor(Math.random() * MV_LINES.length);
+  const paint = (step) => {
+    const [f, bad, want, good] = MV_LINES[i];
+    box.innerHTML = `<div class="mx-trad"><small>La voz dice</small><p class="mx-mala">${esc(bad)}</p>
+      ${step > 0 ? `<small>Lo que quiere para ti</small><p>${esc(want)}</p>` : ""}
+      ${step > 1 ? `<small>La voz aliada diría</small><p class="mx-buena">${esc(good)}</p>` : `<p class="mi-dim">${step ? "Ahora dilo tú en voz alta, de una forma que te ayude." : "Antes de mirar: ¿qué estará tratando de cuidar?"}</p>`}
+      <div class="row-actions">${step < 2 ? `<button type="button" class="btn-primary btn-sm" data-n>${step ? "Ver una versión aliada" : "Ver qué quiere"}</button>` : `${miReadBtn("Oírla")}<button type="button" class="btn-primary btn-sm" data-o>Otra frase</button>`}</div></div>
+      ${small ? "" : `<div class="mx-dic">${MV.filter(x => MV_LINES.some(l => l[0] === x.id)).map(x => `<details><summary>${ico(x.icon)}<b>${esc(x.n)}</b></summary>${MV_LINES.filter(l => l[0] === x.id).map(l => `<p><span>${esc(l[1])}</span>${esc(l[3])}</p>`).join("")}<button type="button" class="mi-link" data-go="m:${x.id}">Abrir este camino</button></details>`).join("")}</div>`}`;
+    const n = box.querySelector("[data-n]"), o = box.querySelector("[data-o]"), read = box.querySelector(".mi-read");
+    if (n) n.onclick = () => { sfx("click"); paint(step + 1); };
+    if (o) o.onclick = () => { sfx("click"); miHush(); i = (i + 1 + Math.floor(Math.random() * (MV_LINES.length - 1))) % MV_LINES.length; paint(0); };
+    if (read) read.onclick = () => miRead([good], read);
+    box.querySelectorAll("[data-go]").forEach(b => { b.onclick = () => miGo(b.dataset.go); });
+  };
+  paint(0);
+}
+
+function mxBlind(box) {
+  box.innerHTML = `<figure class="mx-ciego"><svg viewBox="0 0 600 130" role="img" aria-label="Una cruz a la izquierda y un punto a la derecha, sobre una línea"><rect width="600" height="130" rx="14" fill="#f4f1e6"/><path d="M0 65H600" stroke="#3a6ea5" stroke-width="5"/><path d="M50 43V87M28 65H72" stroke="#111" stroke-width="8"/><circle cx="540" cy="65" r="25" fill="#c2281d"/></svg>
+    <figcaption>Ojo izquierdo tapado. El derecho, fijo en la cruz. Mueve la cabeza despacio: el punto desaparece cuando estás a unas cuatro veces la distancia que hay entre los dos. En el celular, ponlo acostado para que sea más fácil.</figcaption></figure>`;
+}
+
+function mxFilter(box) {
+  const SH = ["circulo", "cuadro", "tri"], CO = ["rojo", "azul", "verde"], svg = { circulo: `<circle cx="12" cy="12" r="10"/>`, cuadro: `<rect x="3" y="3" width="18" height="18" rx="2"/>`, tri: `<path d="M12 2L22 21H2Z"/>` };
+  const start = () => {
+    const cells = Array.from({ length: 30 }, () => [SH[Math.floor(Math.random() * 3)], CO[Math.floor(Math.random() * 3)]]), count = (s, c) => cells.filter(x => x[0] === s && x[1] === c).length;
+    const board = (hot) => `<div class="mx-board">${cells.map(([s, c]) => `<svg viewBox="0 0 24 24" class="f-${c}${hot && !(s === "tri" && c === "azul") ? " off" : ""}" aria-hidden="true">${svg[s]}</svg>`).join("")}</div>`;
+    let left = 8;
+    box.innerHTML = `<p class="mx-q">Cuenta los <b>círculos rojos</b>. <span class="mx-left">8</span></p>${board()}`;
+    const lab = box.querySelector(".mx-left"), timer = setInterval(() => {
+      if (!lab.isConnected) { clearInterval(timer); return; }
+      lab.textContent = --left;
+      if (left > 0) return;
+      clearInterval(timer);
+      const real = count("tri", "azul"), base = Math.max(0, real - Math.floor(Math.random() * 4));
+      box.innerHTML = `<p class="mx-q">Sin mirar: ¿cuántos <b>triángulos azules</b> había?</p><div class="mi-chips">${[0, 1, 2, 3].map(k => `<button type="button" data-v="${base + k}">${base + k}</button>`).join("")}</div>`;
+      box.querySelectorAll("[data-v]").forEach(b => { b.onclick = () => {
+        const ok = Number(b.dataset.v) === real;
+        sfx(ok ? "success" : "click");
+        box.innerHTML = `<p class="mx-q">Había <b>${real}</b>. ${ok ? "Acertaste. ¿Lo viste o adivinaste?" : `Dijiste ${b.dataset.v}.`}</p>${board(true)}<p>Estuvieron ocho segundos delante de ti. Tus ojos los vieron, pero tu atención estaba buscando otra cosa. Círculos rojos había ${count("circulo", "rojo")}. ¿Qué tienes hoy delante que no estás buscando?</p><button type="button" class="btn-secondary" data-x>Otra vez</button>`;
+        box.querySelector("[data-x]").onclick = () => { sfx("click"); start(); };
+      }; });
+    }, 1000);
+  };
+  box.innerHTML = `<button type="button" class="btn-primary" data-x>Empezar los ocho segundos</button>`;
+  box.querySelector("[data-x]").onclick = () => { sfx("click"); start(); };
+}
+
+/* ---------- Trucos ---------- */
+
+function mxCat(t) { return TR_CATS.find(c => c.id === t.c); }
+function mxGot() { return TRUCOS.flatMap(t => (state.progress.mente?.tr?.[t.code]?.got || []).map(g => ({ ...g, t }))); }
+function mxCode(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z]/g, ""); }
+
+function mxHud() {
+  const G = mxGot(), money = G.reduce((s, g) => s + (g.m || 0), 0), on = TRUCOS.filter(t => state.progress.mente?.tr?.[t.code]?.on).length;
+  return `<dl class="mx-hud"><div><dt>Dinero que apareció</dt><dd>${mxMoney(money)}</dd></div><div><dt>Trucos usados</dt><dd>${on}/${TRUCOS.length}</dd></div><div><dt>Cosas hechas reales</dt><dd>${G.length}</dd></div></dl>`;
+}
+
+function mxTricks(ws) {
+  ws.innerHTML = `<div class="mi mx">${miBack("", MX_NAME)}
+    <section class="mx-con"><h2>Trucos</h2><p>En el juego escribes un código y caen billetes del cielo. Aquí el código abre una jugada real, probada, que haces tú con tus manos. Y después sí: algo aparece.</p>
+      ${mxHud()}
+      <form id="mx-form" autocomplete="off"><label for="mx-code">Escribe un código</label><div><input id="mx-code" type="text" maxlength="24" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="COCHEYA"><button type="submit" class="btn-primary">Activar</button></div></form>
+      <div id="mx-msg" aria-live="polite"></div>
+      <div class="row-actions"><button type="button" class="btn-secondary btn-sm" id="mx-rand">Uno al azar</button>${mxGot().length ? `<button type="button" class="btn-secondary btn-sm" data-mi="botin">Lo que ya apareció</button>` : ""}</div>
+    </section>
+    <section><h3 class="mi-h">Las reglas del motor</h3><dl class="mx-ap">${TR_RULES.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></section>
+    ${TR_CATS.map(c => `<section style="${pc(c.color)}"><h3 class="mi-h mx-cat">${ico(c.icon)} ${esc(c.n)}</h3><div class="mx-codes">${TRUCOS.filter(t => t.c === c.id).map(t => { const r = mxData().tr[t.code]; return `<button type="button" data-mi="tr:${t.code}"><code>${t.code}</code><b>${esc(t.n)}</b><span>${esc(t.get)}</span><em>${r?.got?.length ? "Funcionó" : r?.on ? "Activo" : esc(t.t)}</em></button>`; }).join("")}</div></section>`).join("")}
+    <p class="pl-note mi-safe">${ico("warning")}<span>Son ideas generales que a mucha gente le sirven. No garantizan resultados ni son asesoría financiera, legal o médica.</span></p></div>`;
+  const inp = ws.querySelector("#mx-code"), msg = ws.querySelector("#mx-msg");
+  ws.querySelector("#mx-form").onsubmit = (e) => {
+    e.preventDefault();
+    const k = mxCode(inp.value), t = mxTrick(k), f = TR_FAKE.find(x => x.codes.includes(k));
+    if (!k) { inp.focus(); return; }
+    if (t) { mxActivate(ws, t); return; }
+    const near = f || TR_ALIAS[k] ? mxTrick(f ? f.go : TR_ALIAS[k]) : TRUCOS.find(x => k.length > 2 && (x.code.includes(k) || k.includes(x.code.slice(0, 5)) || mxCode(`${x.n} ${x.get}`).includes(k)));
+    sfx("click");
+    msg.innerHTML = `<p><b>${f ? esc(miDot(f.n)) : "Código no válido."}</b> ${f ? esc(f.t) : near ? "¿Buscabas este?" : "Mira la lista de abajo o prueba con dinero, coche, tiempo o ayuda."}</p>${near ? `<button type="button" class="btn-secondary btn-sm" data-try="${near.code}">${near.code}</button>` : ""}`;
+    const b = msg.querySelector("[data-try]");
+    if (b) b.onclick = () => mxActivate(ws, mxTrick(b.dataset.try));
+  };
+  ws.querySelector("#mx-rand").onclick = () => { const L = TRUCOS.filter(t => !mxData().tr[t.code]?.on), P = L.length ? L : TRUCOS; mxActivate(ws, P[Math.floor(Math.random() * P.length)]); };
+}
+
+/* Letrero de «truco activado» y a la ficha. */
+function mxActivate(ws, t) {
+  const b = document.createElement("div");
+  b.className = "mx-flash";
+  b.setAttribute("role", "status");
+  b.innerHTML = `<b>Truco activado</b><code>${t.code}</code>`;
+  ws.querySelector(".mi").append(b);
+  sfx("success");
+  setTimeout(() => { if (b.isConnected) go("mind", { miPage: `tr:${t.code}` }); }, 850);
+}
+
+function mxTrickPage(ws, t) {
+  const D = mxData().tr, r = D[t.code] || {}, c = mxCat(t), got = r.got || [];
+  ws.innerHTML = `<div class="mi mx mx-lesson" style="${pc(c.color)}">${miBack("trucos", "Todos los trucos")}
+    <header class="mx-con mx-tr"><code>${t.code}</code><h2>${esc(t.n)}</h2><p>${esc(t.get)}</p><ul><li>${esc(t.gain)}</li><li>Toma ${esc(t.t)}</li></ul></header>
+    <section><h3 class="mi-h">Por qué funciona</h3><p class="mx-why">${esc(t.why)}</p><p class="mi-ev mi-${t.ev} mx-ev"><i aria-hidden="true"></i>${MT_EV[t.ev]}</p></section>
+    <section class="card"><h3>La jugada</h3>${miStepsHtml(t)}${t.rs ? `<button type="button" class="btn-secondary" data-mirs="${t.rs}">Hacerlo con el círculo</button>` : ""}${t.tool ? `<button type="button" class="btn-secondary" data-mi="tool:${t.tool}">Abrir el plano y hacer la cuenta</button>` : ""}</section>
+    <section class="card mx-copy"><h3>Qué decir</h3><blockquote>${esc(t.say)}</blockquote><button type="button" class="btn-secondary btn-sm" id="mx-copy">Copiar</button></section>
+    <section class="mx-mis"><h3>${got.length ? "¿Apareció algo más?" : r.on ? "¿Qué apareció?" : "Úsalo en tu vida"}</h3>
+      ${r.on ? `${got.length ? `<ul class="mi-list mi-ok">${got.map(g => `<li>${esc(g.x)}${g.m ? ` · ${mxMoney(g.m)}` : ""} <small class="mi-dim">${esc(miDate(g.d))}</small></li>`).join("")}</ul>` : ""}
+        ${miArea("x", "", "Vendí la bicicleta vieja", "Cuéntalo en una línea")}<label class="mi-lab">¿Fue dinero? Escribe cuánto (si quieres)<input type="text" inputmode="numeric" id="mx-m" placeholder="80.000"></label>
+        <div class="row-actions"><button type="button" class="btn-primary" id="mx-got">Guardar lo que apareció</button></div><p class="mi-dim">¿Todavía nada? No está roto. Repite el paso que más pena te dio: casi siempre es ese.</p>`
+      : `<p>Al activarlo, queda en tu portada hasta que cuentes qué apareció.</p><button type="button" class="btn-primary" id="mx-on">Voy a hacerlo</button>`}</section>
+    <p class="pl-note mi-safe">${ico("warning")}<span><b>Límite del truco.</b> ${esc(t.lim)}</span></p>
+    <p class="mi-dim mi-foot">De dónde sale: ${esc(t.src)}</p></div>`;
+  ws.querySelector("#mx-copy").onclick = async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(t.say); b.textContent = "Copiado"; sfx("ok"); } catch { b.textContent = "Mantén pulsado el texto para copiarlo"; }
+  };
+  const on = ws.querySelector("#mx-on"), g = ws.querySelector("#mx-got"), m = ws.querySelector("#mx-m");
+  if (on) on.onclick = () => { D[t.code] = { ...r, on: today() }; persistProgress(); sfx("ok"); renderFearView(ws); ws.querySelector(".mx-mis").scrollIntoView({ block: "center" }); };
+  if (m) m.oninput = () => { const n = mxNum(m.value); m.value = n ? mxMoney(n) : ""; };
+  if (g) g.onclick = () => {
+    const x = ws.querySelector("[data-txt=x]").value.trim().slice(0, 200), n = mxNum(m.value);
+    if (!x && !n) { ws.querySelector("[data-txt=x]").focus(); return; }
+    r.got = [...got, { d: today(), x: x || "Dinero", m: n }].slice(-30);
+    D[t.code] = r;
+    persistProgress();
+    sfx("success");
+    toast("Apareció", "Eso no existía antes de que lo hicieras tú.", "", c.icon);
+    renderFearView(ws);
+  };
+}
+
+function mxLoot(ws) {
+  const G = mxGot().sort((a, b) => b.d.localeCompare(a.d));
+  ws.innerHTML = `<div class="mi mx mx-lesson">${miBack("trucos", "Trucos")}<section class="mx-con"><h2>Lo que hiciste aparecer</h2><p>Todo esto estaba primero en tu cabeza.</p>${mxHud()}</section>
+    ${G.length ? `<ul class="mx-loot">${G.map(g => `<li style="${pc(mxCat(g.t).color)}"><b>${esc(g.x)}</b>${g.m ? `<strong>${mxMoney(g.m)}</strong>` : ""}<span>${esc(miDate(g.d))} · ${g.t.code}</span></li>`).join("")}</ul>` : `<p>Todavía nada. Mete tu primer código.</p>`}</div>`;
+}
+
+/* ---------- Textos ---------- */
+
+function mxBooks(ws) {
+  const name = (g) => { const [k, id] = g.split(":"); return k === "t" ? miTec(id).n : k === "l" ? mxOf(id).n : k === "tool" ? MX_TOOLS[id].n : "Los trucos"; };
+  ws.innerHTML = `<div class="mi mx">${miBack("", MX_NAME)}<header class="pl-head"><h2>Textos que hablan de la mente</h2><p>Hace más de dos mil años ya se preguntaban cómo dejar de pelear con la cabeza. Aquí está la idea de cada uno en palabras sencillas, para qué te sirve hoy y, si hace falta, qué no creerle.</p></header>
+    ${[...new Set(MX_BOOKS.map(b => b.g))].map(g => `<section><h3 class="mi-h">${esc(g)}</h3><div class="mx-books">${MX_BOOKS.filter(b => b.g === g).map(b => `<article><h4>${esc(b.n)}</h4><small>${esc(b.who)}</small><p>${esc(b.idea)}</p><p><b>Hoy te sirve así.</b> ${esc(b.use)}</p>${b.care ? `<p class="mx-care"><b>Ojo.</b> ${esc(b.care)}</p>` : ""}<button type="button" class="mi-link" data-mi="${b.go}">Practicarlo: ${esc(name(b.go))}</button></article>`).join("")}</div></section>`).join("")}
+    <p class="mi-dim">Son resúmenes propios, no citas. Las fechas antiguas son aproximadas.</p></div>`;
+}
+
+/* ---------- Ayuda rápida ---------- */
+
+function mxNow(ws) {
+  const f = MV.find(x => x.id === state.mxNow), calm = "Te oigo. Y hoy decido yo.";
+  ws.innerHTML = `<div class="mi mx mi-nowp">${miBack("", MX_NAME)}
+    <header class="pl-head"><h2>Para un momento. No eres esa voz.</h2><p>Haz solo el primero. Después miras el segundo.</p></header>
+    <ol class="mi-nowl">
+      <li><h3>Suelta el aire</h3><p>Muy largo, tres veces. Con el cuerpo en alarma, cualquier insulto suena a verdad.</p><button type="button" class="btn-primary" data-mirs="suspiro">Hazlo conmigo</button></li>
+      <li><h3>Repite la frase con esto delante</h3><p>«Estoy teniendo el pensamiento de que…». Nota cómo se separa un poquito de ti.</p></li>
+      <li><h3>¿Qué te está haciendo ahora?</h3><div class="mi-chips">${MV.map(x => `<button type="button" data-n="${x.id}" class="${f === x ? "on" : ""}" aria-pressed="${f === x}">${esc(x.n)}</button>`).join("")}</div></li>
+      <li id="mx-nowf"><h3>Contéstale esto</h3><blockquote>${esc(f ? f.frase : calm)}</blockquote>${miReadBtn("Oírlo")}</li>
+      <li><h3>Mueve las manos</h3><p>Dos minutos de algo útil y pequeño: lavar un plato, mandar un mensaje, ordenar la mesa. La mente sigue al cuerpo.</p></li>
+    </ol>
+    ${f ? `<div class="row-actions"><button type="button" class="btn-secondary" data-mi="m:${f.id}">Cuando esté en calma, trabajarlo a fondo</button></div>` : ""}
+    <p class="pl-note mi-safe">${ico("warning")}<span>Si la voz te dice que te hagas daño, o no la reconoces como un pensamiento tuyo, no te quedes a solas: llama ya al 123 en Colombia, al 112 o 024 en España, o al número de tu país.</span></p></div>`;
+  ws.querySelectorAll("[data-n]").forEach(b => { b.onclick = () => { sfx("click"); state.mxNow = b.dataset.n; renderFearView(ws); ws.querySelector("#mx-nowf").scrollIntoView({ block: "center", behavior: "smooth" }); }; });
+  const read = ws.querySelector(".mi-read");
+  if (read) read.onclick = () => miRead([f ? f.frase : calm], read);
+}
+
+/* ---------- Los siete pasos con la voz ---------- */
+
+const MX_WANT = ["Que haga las cosas bien", "Que no me hagan daño", "Que me respeten", "Que descanse", "Que no me falte nada", "Que no me quede atrás"];
+const MX_JOB = ["Avisarme una vez, con datos y sin insultos", "Recordarme lo que me importa", "Defender mis límites y mi precio", "Hacerme una buena pregunta", "Celebrar lo que sí cumplo"];
+const MX_CAM = ["Es un hecho", "Es una exageración", "Es una adivinanza", "Es una frase de otra persona"];
+
+function mxStepBody(s, f, a) {
+  if (s === "nombre") {
+    if (!f) return `<p>¿Cuál se parece más a lo que te pasa?</p><div class="mi-chips">${MV.map(x => `<button type="button" data-mifear="${x.id}">${esc(x.n)}</button>`).join("")}</div>`;
+    return `<p class="mi-picked">${ico(f.icon)} <b>${esc(f.n)}</b> <button type="button" class="mi-link" id="mi-change">Cambiar</button></p>
+      ${miArea("story", a.story, f.hook.replace(/[«»]/g, ""), "La voz me dice…")}
+      <p class="mi-dim">Con sus palabras, aunque sean feas. Si prefieres no escribir, piénsalo y sigue.</p>
+      ${miScale("before", a.before, "¿Cuánto te frena ahora mismo?")}
+      <p class="pl-note" id="mi-hi"${(a.before ?? 5) >= 9 ? "" : " hidden"}>${ico("warning")}<span>Es mucho para hacerlo a solas. Haz hoy solo el paso dos, el del cuerpo, y cuéntaselo a alguien. Si esa voz viene de un trauma o un abuso, o te pide hacerte daño, no sigas aquí: busca ayuda ya.</span></p>`;
+  }
+  if (s === "cuerpo") return `<button type="button" class="btn-primary" data-mirs="suspiro">Hazlo conmigo, con el círculo</button>
+      <p>¿Dónde se siente esa frase?</p>${miChips(MI_BODY, "body", a.body)}
+      <p>Afloja ese lugar con cada salida de aire. Dile a tu cuerpo: <b>«Aquí y ahora estoy a salvo».</b></p>`;
+  if (s === "cuida") return `<p>Casi siempre cuida esto: ${esc(miUncap(f.care_))}</p><p>Pregúntale: <b>«¿Qué quieres para mí?»</b>. Si contesta con otro insulto, insiste: <b>«¿Y eso para qué?»</b>.</p>
+      ${miChips(MX_WANT, "care", a.care)}${miArea("careTxt", a.careTxt, "que no me vuelvan a comparar con mi hermano", "O con tus palabras: quiere…")}
+      <p class="mi-say">Dile: <b>«Gracias por cuidarme. La forma no me sirve. Vamos a cambiarla.»</b></p>`;
+  if (s === "historia") return `<div class="mi-lie"><div><small>Lo que te dice</small><p>${esc(f.lie)}</p></div><div><small>Lo que es verdad</small><p>${esc(f.truth)}</p></div></div>
+      <p>Vuelve a tu frase. ¿Qué es?</p>${miChips(MX_CAM, "cam", a.cam)}
+      ${miArea("truth", a.truth, "Entregué tarde dos veces este mes. Las otras diez, a tiempo", "Escribe solo lo que grabaría una cámara")}`;
+  if (s === "valor") return `${mxVs(f.vs)}<p>Mira las dos columnas. ¿En cuál estás hoy? ¿Desde dónde quieres decidir?</p>${miChips(f.vals, "val", a.val)}${miArea("valTxt", a.valTxt, "mi tranquilidad", "O con otra palabra")}
+      <p class="mi-say">Pies en el piso, espalda larga. Dilo: <b id="mi-valsay">${esc(miValTxt(a))}</b></p>`;
+  if (s === "trabajo") return `<p>Desde hoy trabaja para ti. ¿Cuál va a ser su cargo?</p>${miChips(MX_JOB, "job", a.job)}
+      ${miArea("frase", a.frase ?? f.frase, f.frase, "¿Y cómo te va a hablar? Escribe una frase que sí te creas")}
+      <p class="mi-say">Léela en voz alta, con el tono de alguien que te quiere y cree en ti.</p>`;
+  return `<p>La voz cree en pruebas. Escoge una tan pequeña que casi dé risa.</p>${miChips(f.first, "step", a.step)}${miArea("stepTxt", a.stepTxt, "Mandar el mensaje que llevo aplazando", "O la tuya")}
+      <p>¿Cuándo?</p>${miChips(MI_WHEN, "when", a.when)}
+      <p>Cierra los ojos y mírate haciéndolo, con la parte difícil incluida. Al abrirlos, mide otra vez.</p>${miScale("after", a.after, "¿Cuánto te frena ahora?")}`;
+}
+
+/* ---------- Profesor, buscador y portada de la app ---------- */
+
+const MX_RULE = "Este módulo enseña a dirigir la mente: convertir la voz crítica y el ego en aliados, pactar con la parte que sabotea, pasar de decidir con susto a decidir con calma, construir una identidad que vale más que el dinero y llevar ideas a la realidad con un plano y con actos. «La Matrix» y «los trucos» son imágenes: no afirmes que el mundo sea una simulación ni que pensar atraiga dinero u objetos. No prometas resultados, no diagnostiques, no digas que la mente cura enfermedades y no des asesoría financiera personalizada. Si la persona cree que el mundo no es real, oye voces que no son sus pensamientos, o habla de hacerse daño, no hagas técnicas: acompáñala en dos frases y dile que busque ahora a un profesional o a emergencias (123 en Colombia, 112 en España).";
+
+function mxTopic(kind, id) {
+  const base = { color: MX_COLOR, pillar: state.curriculum.pillars.find(p => p.id === "reprog") || null, rule: MX_RULE };
+  if (kind === "fe") return feTopic(base);
+  const l = kind === "l" && mxOf(id), t = kind === "tr" && mxTrick(id);
+  if (l) return { ...base, key: `x:${l.id}`, title: l.n, icon: l.icon, say: [`Esta lección se llama ${miDot(miUncap(l.n))}`, l.idea, l.ex, ...l.know, `El ejercicio: ${l.do.st.map(([a, b]) => `${miDot(a)} ${b}`).join(" ")}`, `Tu misión: ${l.mi}`, "¿Qué duda tienes?"] };
+  if (t) return { ...base, key: `x:${t.code}`, title: t.n, icon: mxCat(t).icon, color: mxCat(t).color, say: [`Este truco sirve para esto: ${t.get}`, t.why, ...t.st.map(([a, b], i) => `Paso ${i + 1}. ${miDot(a)} ${b}`), `Cuidado: ${t.lim}`, "¿Con cuál paso te ayudo?"] };
+  if (["m", "t", "test", "res", "proc", "done"].includes(kind) && (miOf(id) || miTec(id) || kind === "proc" || kind === "done")) return null;
+  return { ...base, key: "x:inicio", title: MX_NAME, icon: MX_ICON, say: ["Aquí aprendes a que tu mente trabaje para ti.", "Hay tres partes: tu voz interna y tu ego, tu identidad de excelencia y dominar la Matrix, que es una forma de decir dominar lo que tu cerebro hace solo.", "También están los trucos: jugadas reales para que aparezcan dinero, tiempo, ayuda o cosas que quieres.", "Si no sabes por dónde empezar, haz el test que se llama ¿Desde dónde vives hoy?", "¿Qué quieres lograr?"] };
+}
+
+const MX_SEARCH = [
+  { view: "mind", icon: MX_ICON, name: MX_NAME, kw: "dominar la mente matrix voz interna ego autosabotaje identidad excelencia riqueza abundancia subconsciente control mental" },
+  ...MX_PARTS.map(p => ({ view: "mind", page: `p:${p.id}`, icon: p.icon, name: p.n, kw: p.d })),
+  ...MV.map(f => ({ view: "mind", page: `m:${f.id}`, icon: f.icon, name: f.n, k: f.k, kw: `${f.to} ${f.hook} ${f.hide.join(" ")} ${f.m.join(" ")}` })),
+  ...MX.map(l => ({ view: "mind", page: `l:${l.id}`, icon: l.icon, name: l.n, kw: `${l.idea} ${l.ex} ${l.do.t}` })),
+  { view: "mind", page: "trucos", icon: "cal_game", name: "Trucos para la vida real", k: "trucos codigos cheats claves gta manifestar materializar atraer dinero facil rapido ganar plata", kw: TR_RULES.flat().join(" ") },
+  ...TRUCOS.map(t => ({ view: "mind", page: `tr:${t.code}`, icon: mxCat(t).icon, name: `${t.code}: ${miUncap(t.n)}`, kw: `truco ${t.get} ${t.why}` })),
+  ...["plano", "carta", "foco", "frases"].map(k => ({ view: "mind", page: `tool:${k}`, icon: MX_TOOLS[k].icon, name: MX_TOOLS[k].n, kw: MX_TOOLS[k].d })),
+  { view: "mind", page: "fe", icon: FE_ICON, name: `${FE_NAME}: de lo invisible a lo visible`, k: "dios fe oracion orar biblia jesus espiritual mundo espiritual sombras materializar milagro peticion cristiano", kw: FE_IDEAS.flat().join(" ") },
+  { view: "mind", page: "libros", icon: "scroll", name: "Textos que hablan de la mente", kw: MX_BOOKS.map(b => `${b.n} ${b.who}`).join(" ") }
+];
+function miEntries() { return [...MI_SEARCH, ...MX_SEARCH]; }
+function miEntryOf(v) { return v.view === "mind" ? MX_NAME : MI_NAME; }
+
+function mxHomeTile() {
+  const [n, t] = mxDone();
+  return `<button class="play-tile big" style="--tc:${MX_COLOR}" data-go="mind">
+        ${n ? `<span class="t-badge">${n}/${t} lecciones</span>` : ""}
+        <span class="t-ico">${ico(MX_ICON)}</span>
+        <span><span class="t-name">${MX_NAME}</span><br><span class="t-sub">Tu voz y tu ego de aliados, identidad de excelencia, Domina la Matrix y Trucos</span></span>
+      </button>`;
+}

@@ -377,11 +377,13 @@ function renderTestsView(ws) {
           </button>`;
         }).join("")}
         <button type="button" class="pl-item" style="${pc(MI_COLOR)}" data-testfear><span class="pl-ico">${ico(MI_ICON)}</span><span class="pl-txt"><b>El mapa de tus miedos</b><span>Cuál te frena más hoy y cómo transformarlo.</span></span><span class="pl-tag">5 min</span></button>
+        <button type="button" class="pl-item" style="${pc(MX_COLOR)}" data-testmind><span class="pl-ico">${ico(MX_ICON)}</span><span class="pl-txt"><b>¿Desde dónde vives hoy?</b><span>Tu voz interna, tu ego, el dinero y quién maneja tu mente.</span></span><span class="pl-tag">4 min</span></button>
         <button type="button" class="pl-item" style="${pc("#f5b93b")}" data-testgo="reprog"><span class="pl-ico">${ico("pillar_reprog")}</span><span class="pl-txt"><b>Seis tests de tu forma de pensar</b><span>Quién dirige tu vida, el dinero, la víctima, la abundancia… En el laboratorio de reprogramación.</span></span></button>
       </div>
     </div>`;
   ws.querySelectorAll("[data-test]").forEach(b => { b.onclick = () => { sfx("click"); tsOpen(b.dataset.test); }; });
   ws.querySelector("[data-testgo]").onclick = () => { sfx("click"); go("reprog", { rpTab: "tests" }); };
+  ws.querySelector("[data-testmind]").onclick = () => { sfx("click"); go("mind", { miPage: miData().tests.mapavoz?.last ? "res:mapavoz" : "test:mapavoz" }); };
   ws.querySelector("[data-testfear]").onclick = () => { sfx("click"); go("fear", { miPage: miData().tests.mapa?.last ? "res:mapa" : "test:mapa" }); };
 }
 

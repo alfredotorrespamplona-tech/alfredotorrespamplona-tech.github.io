@@ -102,7 +102,7 @@ function pfTopic() {
     return { key: `p:${p.id}`, title: shortName(p), icon: p.icon, color: p.color, pillar: p,
       say: [`Este módulo se llama ${shortName(p)}.`, p.description || "", `Tiene ${p.modules.length} técnicas.`, `Te recomiendo empezar por ${first.title}. ${first.essence || ""}`, "¿Sobre cuál quieres que te hable?"].filter(Boolean) };
   }
-  if (v === "fear") return miTopic();
+  if (v === "fear" || v === "mind") return miTopic();
   const info = PF_VIEWS[v] || PF_VIEWS.home;
   const pillar = state.curriculum.pillars.find(p => p.id === info.pillar) || null;
   return { key: `v:${PF_VIEWS[v] ? v : "home"}`, title: info.title, icon: pillar?.icon || "cap", color: pillar?.color || "#9b6bff", pillar, say: [...info.say, "¿Qué duda tienes?"] };
