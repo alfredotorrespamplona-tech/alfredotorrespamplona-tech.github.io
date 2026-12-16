@@ -1338,6 +1338,7 @@ function renderWorldView(ws) {
     ${tsWorldHtml(pillar)}
     ${djWorldHtml(pillar)}
     ${prWorldHtml(pillar)}
+    ${pdWorldHtml(pillar)}
     ${pfStripHtml("Te cuento de qué va este módulo y resuelvo tus dudas.")}
     <div class="node-grid" style="${pc(pillar.color)}">
       ${mods.map(m => `
@@ -1352,6 +1353,7 @@ function renderWorldView(ws) {
   `;
 
   prWorldBind(ws, pillar);
+  pdWorldBind(ws, pillar);
   tsWorldBind(ws);
   djWorldBind(ws);
   ws.querySelectorAll(".node").forEach(n => {

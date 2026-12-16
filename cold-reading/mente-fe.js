@@ -1,7 +1,7 @@
 /* ---------- Con Dios: de lo invisible a lo visible ----------
    Sección opcional de «Tu mente a tu favor», desde la fe cristiana. Va aparte de lo que tiene estudios y lo dice en pantalla.
    Referencias bíblicas resumidas con palabras propias. No promete resultados ni habla en nombre de Dios.
-   Páginas: fe (portada), fe:pedir (siete pasos guiados). Se guarda en progress.mente.fe = { i, a, ped: [{ d, que, para, acto, r, t }] }. */
+   Páginas: fe (portada), fe:pedir (siete pasos guiados) y, en mente-fe-versiculos.js, fe:versos y fe:v-<id>. Se guarda en progress.mente.fe = { i, a, ped: [{ d, que, para, acto, r, t }] }. */
 
 const FE_NAME = "Con Dios", FE_ICON = "rp_sanctuary", FE_COLOR = "#e9c46a";
 
@@ -63,12 +63,15 @@ function fePage(ws) {
       <div class="row-actions"><button type="button" class="btn-primary" data-mi="fe:pedir">${began ? "Seguir mi petición" : "Llevarle algo a Dios"}</button><button type="button" class="btn-secondary" id="fe-pray">${ico("sound")}<span>Oír la oración</span></button></div></div><div class="mx-hico">${ico(FE_ICON)}</div></header>
     <p class="fe-note">Esta parte es de fe cristiana y es opcional. Las demás partes tienen estudios o práctica detrás; esto se vive desde la fe y no se puede demostrar igual. Si no es tu camino, el resto del módulo funciona igual.</p>
 
-    <section><h3 class="mi-h">Lo que enseña la Biblia</h3><div class="mx-books fe-ideas">${FE_IDEAS.map(([a, b, r]) => `<article><h4>${esc(a)}</h4><p>${esc(b)}</p>${feRef(r)}</article>`).join("")}</div></section>
+    <section><h3 class="mi-h">Lo que enseña la Biblia</h3><div class="mx-books fe-ideas">${FE_IDEAS.map(([a, b, r], i) => `<article><h4>${esc(a)}</h4><p>${esc(b)}</p>${feRef(r)}${ptDeepBtn(`fi:${i}`)}</article>`).join("")}</div></section>
 
-    <section><h3 class="mi-h">Los siete pasos</h3><ol class="fe-steps">${FE_STEPS.map(s => `<li><b>${esc(s.n)}</b><span>${esc(s.p)}</span></li>`).join("")}</ol></section>
+    ${fvHomeHtml()}
+
+    <section><h3 class="mi-h">Los siete pasos</h3><ol class="fe-steps">${FE_STEPS.map((s, i) => `<li><b>${esc(s.n)}</b><span>${esc(s.p)}</span><p class="fe-ej">${esc(FE_EJ[i])}</p></li>`).join("")}</ol></section>
+    ${fePracHtml()}
 
     <section class="card"><h3>Examen del corazón, antes de pedir</h3><p>Toca cada pregunta y contéstala por dentro. Nadie la va a calificar.</p>
-      <div class="fe-heart">${FE_HEART.map(([q, a, r]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p>${feRef(r)}</details>`).join("")}</div></section>
+      <div class="fe-heart">${FE_HEART.map(([q, a, r], i) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p>${feRef(r)}${ptDeepBtn(`fh:${i}`)}</details>`).join("")}</div></section>
 
     <section class="mx-carta fe-prayer">${FE_PRAYER.map(x => `<p>${esc(x)}</p>`).join("")}</section>
 
@@ -82,6 +85,7 @@ function fePage(ws) {
   const pray = ws.querySelector("#fe-pray");
   if (!window.speechSynthesis) pray.remove(); else pray.onclick = () => miRead(FE_PRAYER, pray);
   feBook(ws.querySelector("#fe-ped"));
+  fePracBind(ws);
 }
 
 function feBook(box) {
@@ -99,7 +103,7 @@ function feAsk(ws) {
   const D = feData(), n = FE_STEPS.length, i = Math.min(Math.max(0, D.i || 0), n - 1), s = FE_STEPS[i], last = i === n - 1;
   ws.innerHTML = `<div class="mi mx fe mi-proc" style="${pc(FE_COLOR)}">
     <div class="mi-qtop"><button type="button" class="btn-secondary btn-sm" data-mi="fe">Guardar y salir</button><ol class="mi-dotline" aria-label="Paso ${i + 1} de ${n}">${FE_STEPS.map((_, k) => `<li class="${k < i ? "done" : k === i ? "on" : ""}"></li>`).join("")}</ol></div>
-    <section class="mi-stage"><small>Paso ${i + 1} de ${n}: ${esc(miUncap(s.n))}</small><h2 tabindex="-1">${esc(s.t)}</h2><p class="mi-lead">${esc(s.p)}</p>
+    <section class="mi-stage"><small>Paso ${i + 1} de ${n}: ${esc(miUncap(s.n))}</small><h2 tabindex="-1">${esc(s.t)}</h2><p class="mi-lead">${esc(s.p)}</p><details class="fe-ejd"><summary>Ver un ejemplo</summary><p>${esc(FE_EJ[i])}</p></details>
       ${s.rs ? `<button type="button" class="btn-secondary" data-mirs="${s.rs}">Aquietarme con el círculo</button>` : ""}
       ${s.f ? miArea(s.f[0], D.a[s.f[0]], s.f[2], s.f[1]) : ""}
       ${s.tool ? `<button type="button" class="btn-secondary" data-mi="tool:${s.tool}">Hacer la cuenta en el plano</button>` : ""}${feRef(s.r)}</section>
@@ -122,5 +126,5 @@ function feAsk(ws) {
 }
 
 function feTopic(base) {
-  return { ...base, key: "x:fe", title: FE_NAME, icon: FE_ICON, color: FE_COLOR, rule: `${FE_RULE}\nCONTENIDO DE ESTA SECCIÓN (también vale como fuente, aunque los extractos de los cerebros no hablen de la Biblia):\n- ${[...FE_IDEAS.map(([a, b, r]) => `${miDot(a)} ${b} (${r})`), ...FE_STEPS.map((s, i) => `Paso ${i + 1}, ${miUncap(s.n)}: ${s.p} (${s.r})`), ...FE_CARE.map(([a, b]) => `${miDot(a)} ${b}`)].join("\n- ")}`, say: ["Esta parte es de fe cristiana: cómo llevarle a Dios lo que quieres y hacer tu parte.", ...FE_IDEAS.map(([a, b]) => `${miDot(a)} ${b}`), "Los pasos son siete: aquietarte, agradecer, pedir claro, mirar el corazón, soltarlo, hacer cuentas y mover las manos.", "¿Qué te gustaría llevarle hoy?"] };
+  return { ...base, key: "x:fe", title: FE_NAME, icon: FE_ICON, color: FE_COLOR, rule: `${FE_RULE}\nCONTENIDO DE ESTA SECCIÓN (también vale como fuente, aunque los extractos de los cerebros no hablen de la Biblia):\n- ${[...FE_IDEAS.map(([a, b, r]) => `${miDot(a)} ${b} (${r})`), ...FE_STORIES.map(([a, b, c, r]) => `${miDot(a)} ${b} ${c} (${r})`), ...FE_STEPS.map((s, i) => `Paso ${i + 1}, ${miUncap(s.n)}: ${s.p} (${s.r})`), `Versículos con técnica, por si alguno le sirve: ${FE_VERSES.map(v => `${v[2]} («${v[5]}»)`).join("; ")}.`, ...FE_CARE.map(([a, b]) => `${miDot(a)} ${b}`)].join("\n- ")}`, say: ["Esta parte es de fe cristiana: cómo llevarle a Dios lo que quieres y hacer tu parte.", ...FE_IDEAS.map(([a, b]) => `${miDot(a)} ${b}`), "Los pasos son siete: aquietarte, agradecer, pedir claro, mirar el corazón, soltarlo, hacer cuentas y mover las manos.", "¿Qué te gustaría llevarle hoy?"] };
 }

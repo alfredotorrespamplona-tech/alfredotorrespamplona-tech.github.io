@@ -1,4 +1,4 @@
-const CACHE_NAME = "cold-reading-lab-v55";
+const CACHE_NAME = "cold-reading-lab-v56";
 const CORE_ASSETS = [
   "./",
   "index.html",
@@ -26,6 +26,7 @@ const CORE_ASSETS = [
   "brain.js",
   "voz.js",
   "prof.js",
+  "prof-temas.js",
   "practica.js",
   "grafico.js",
   "leccion.js",
@@ -37,9 +38,17 @@ const CORE_ASSETS = [
   "mente-datos.js",
   "mente-trucos.js",
   "mente-matrix.js",
+  "mente-raiz.js",
   "mente-fe.js",
   "mente-ejemplos.js",
   "mente-practica.js",
+  "mente-raiz-practica.js",
+  "mente-spec.js",
+  "miedo-ejemplos.js",
+  "mente-fe-practica.js",
+  "mente-fe-versiculos.js",
+  "pilares-practica.js",
+  "mente-herramientas.js",
   "mente-jugador.js",
   "mente-taller.js",
   "mente.js",

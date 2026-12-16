@@ -2,6 +2,8 @@
    Vista «mind». Comparte motor con miedo.js (caminos, test, técnicas, proceso e historial) y añade lo suyo:
    p:<parte>, l:<lección>, tool:<herramienta>, libros, fe y fe:pedir (en mente-fe.js), y trucos, tr:<código>, botin,
    mundo, gym y reto (en mente-jugador.js), y taller, tal:, esc:, retos y rt: (en mente-taller.js).
+   El método SPEC (spec, tool:spec) y la lista de frenos (frenos) están en mente-spec.js.
+   La parte «soltar» está en mente-raiz.js y mente-raiz-practica.js; sus herramientas, en mente-herramientas.js.
    Lo que escribe la persona se guarda en progress.mente, en su dispositivo. */
 
 function mxData() {
@@ -28,7 +30,9 @@ function mxPage(ws, kind, id) {
   if (kind === "trucos") return () => mxTricks(ws);
   if (kind === "tr" && mxTrick(id)) return () => mxTrickPage(ws, mxTrick(id));
   if (kind === "botin") return () => mxLoot(ws);
-  if (kind === "fe") return () => (id === "pedir" ? feAsk(ws) : fePage(ws));
+  if (kind === "fe") return fvRoute(ws, id) || (() => (id === "pedir" ? feAsk(ws) : fePage(ws)));
+  if (kind === "spec") return () => mxSpecPage(ws);
+  if (kind === "frenos") return () => mxFrenoPage(ws);
   if (kind === "mundo") return () => mxWorld(ws);
   if (kind === "gym") return () => mxGym(ws, id);
   if (kind === "reto") return () => mxReto(ws);
@@ -54,7 +58,7 @@ function mxHome(ws) {
   const d = mxData(), m = miData(), map = m.tests.mapavoz?.last, next = MX.find(l => !d.les[l.id]?.ok), began = MX.some(l => d.les[l.id]?.ok);
   const draft = m.draft?.f && miOf(m.draft.f)?.zone ? m.draft : null, day = d.dia[today()] || {};
   const pending = m.log.map((x, i) => ({ x, i })).filter(o => !o.x.lived && miOf(o.x.f)?.zone).slice(-1)[0];
-  const mis = MX.find(l => d.les[l.id]?.mi && !d.les[l.id].ml), on = TRUCOS.filter(t => d.tr[t.code]?.on).slice(-1)[0], rt = tlActive()[0];
+  const mis = MX.find(l => d.les[l.id]?.mi && !d.les[l.id].ml), on = TRUCOS.filter(t => d.tr[t.code]?.on).slice(-1)[0], rt = tlActive()[0], due = mxDue()[0];
   ws.innerHTML = `
     <div class="mi mx">
       <header class="mx-hero">
@@ -74,6 +78,8 @@ function mxHome(ws) {
       ${mis ? `<section class="mi-open" style="${pc(MX_COLOR)}"><div><b>Tu misión</b><p>${esc(mis.mi)}</p></div><button type="button" class="btn-secondary" data-mi="l:${mis.id}">Contar cómo me fue</button></section>` : ""}
       ${on ? `<section class="mi-open" style="${pc(mxCat(on).color)}"><div><b>Código pendiente: ${on.code}</b><p>${esc(on.get)}</p></div><button type="button" class="btn-secondary" data-mi="tr:${on.code}">Ejecutarlo</button></section>` : ""}
       ${rt ? `<section class="mi-open" style="${pc(MX_COLOR)}"><div><b>Desafío en marcha: ${esc(miUncap(rt.n))}</b><p>${esc(rt.st[rt.st.findIndex((_, i) => !d.rts[rt.id].k?.[i])] || rt.win)}</p></div><button type="button" class="btn-secondary" data-mi="rt:${rt.id}">Seguir</button></section>` : ""}
+
+      ${due ? `<section class="mi-open" style="${pc(MX_COLOR)}"><div><b>Tienes una carta</b><p>Te la escribiste el ${esc(mxLongDate(due.d))}. Ya la puedes abrir.</p></div><button type="button" class="btn-secondary" data-mi="tool:buzon">Ir a mi buzón</button></section>` : ""}
 
       <section class="mx-doors">${MX_PARTS.map(mxDoor).join("")}
         <button type="button" class="mx-door mx-cheat" data-mi="trucos"><span class="mx-dico">${ico("cal_game")}</span><b>${TR_NAME}</b><span>Trucos para doblar las reglas de la partida y dejar de vivir como un NPC.</span><em>${TRUCOS.length} códigos · Rango: ${mxRank().now[1]}</em></button>
@@ -145,11 +151,13 @@ const MX_MORE = {
   voz: [["mapavoz", "personajes"], ["tal:aliada", "esc:noche", "esc:pareja", "tal:codigo", "tool:frases", "gym"]],
   identidad: [["cuantovale"], ["tal:valor", "esc:aumento", "esc:no", "rt:sietevotos", "tool:carta", "gym"]],
   matrix: [["quienmaneja", "npcjugador"], ["tal:capas", "tal:camara", "esc:milagro", "rt:agentes7", "trucos", "reto", "tool:radar", "tool:stroop"]],
-  manifestar: [[], ["tal:filmar", "tal:sientonces", "tal:pedir", "rt:manifiesta7", "mundo", "tool:sentir", "tool:marcador", "tool:plano"]]
+  soltar: [["mapavoz"], ["esc:tresam", "esc:volver", "esc:silla", "tal:disculpa", "tal:excepcion", "rt:soltar7", "tool:valores", "tool:alter", "tool:buzon", "gym"]],
+  manifestar: [[], ["spec", "tool:spec", "frenos", "tal:spec4", "tal:destrabar", "rt:spec7", "tal:filmar", "tal:sientonces", "tal:pedir", "rt:manifiesta7", "mundo", "tool:sentir", "tool:marcador", "tool:plano"]]
 };
 const MX_PAGES = {
   trucos: [TR_ICON, TR_NAME, `${TRUCOS.length} trucos para malear la partida.`], reto: ["ladder", "De NPC a jugador en 21 días", "Una acción corta al día: ver, romper y crear."],
-  taller: ["notebook", "Taller de práctica", `${MX_TALLER.length} ejercicios y ${MX_ESC.length} conversaciones para escribir o decir tu respuesta.`], retos: ["flag", "Desafíos", `${MX_RETOS.length} desafíos de uno, tres y siete días.`],
+  taller: ["notebook", "Taller de práctica", `${tlPub(MX_TALLER).length} ejercicios y ${MX_ESC.length} conversaciones para escribir o decir tu respuesta.`], retos: ["flag", "Desafíos", `${tlPub(MX_RETOS).length} desafíos de uno, tres y siete días.`],
+  spec: ["crown", "El método SPEC, paso a paso", "Selecciona, proyecta, espera y recibe: las cuatro letras de Helene Hadsell."], frenos: ["lock", "Lo que frena que se vuelva real", `${MX_FRENOS.length} cosas que conviene evitar, y qué hacer en su lugar.`],
   gym: ["stopwatch", "Gimnasio de la mente", "Ejercicios de uno a diez minutos."], mundo: ["globe", "Manifestar en todos los idiomas", "Qué dice cada cultura, qué sirve y qué no."]
 };
 /* Nombre de cualquier página del módulo, para los enlaces. */
@@ -234,6 +242,7 @@ function mxLesson(ws, l) {
 
 const MX_TOOLS = {
   plano: { n: "El plano", icon: "map", d: "Convierte el coche, o lo que quieras, en piezas con fecha.", mount: mxPlan },
+  spec: { n: "Mi SPEC", icon: "crown", d: "Un deseo en cuatro letras, con lo que toca cada día.", mount: mxSpecTool },
   carta: { n: "Tu carta de identidad", icon: "scroll", d: "Quién eres, escrito por ti. Para leerla cada mañana.", mount: mxCard },
   foco: { n: "Entrena el regreso", icon: "target", d: "Uno, tres o cinco minutos para fortalecer tu atención.", mount: mxFocus },
   frases: { n: "Traductor de tu voz", icon: "hy_critique_to_how", d: "De lo que te dice a cómo lo diría una voz aliada.", mount: mxLines },
@@ -243,9 +252,12 @@ const MX_TOOLS = {
   radar: { n: "Radar de elecciones", icon: "rp_autopilot", d: "Cuenta cuándo escoges tú y cuándo sale solo.", mount: mxRadar },
   moneda: { n: "La moneda que te lee", icon: "dice", d: "Lánzala y descubre qué querías de verdad.", mount: mxCoin },
   sentir: { n: "Entra en la escena", icon: "im_multisense_stack", d: "Dos minutos guiados para vivir por dentro lo que quieres y el paso de mañana.", mount: mxFeel },
-  marcador: { n: "Tu marcador", icon: "chart", d: "Un número, una meta y tu avance a la vista.", mount: mxScore }
+  marcador: { n: "Tu marcador", icon: "chart", d: "Un número, una meta y tu avance a la vista.", mount: mxScore },
+  valores: { n: "Tus cinco valores", icon: "rp_values", d: "Escoge de a dos hasta saber qué manda en tu vida.", mount: mxVals },
+  alter: { n: "Tu alter ego", icon: "rp_ae_powers", d: "Arma tu personaje, enciéndelo y anota qué hizo distinto.", mount: mxAlter },
+  buzon: { n: "Buzón del futuro", icon: "im_future_self", d: "Cartas para quien vas a ser, con fecha para abrirlas.", mount: mxBuzon }
 };
-const MX_TOOLS_HOME = ["plano", "sentir", "marcador", "carta", "foco", "frases", "radar", "stroop", "moneda"];
+const MX_TOOLS_HOME = ["spec", "plano", "valores", "alter", "buzon", "sentir", "marcador", "carta", "foco", "frases", "radar", "stroop", "moneda"];
 
 function mxToolPage(ws, id) {
   const t = MX_TOOLS[id];
@@ -425,7 +437,7 @@ function mxFilter(box) {
 
 function mxBooks(ws) {
   ws.innerHTML = `<div class="mi mx">${miBack("", MX_NAME)}<header class="pl-head"><h2>Textos que hablan de la mente</h2><p>Hace más de dos mil años ya se preguntaban cómo dejar de pelear con la cabeza. Aquí está la idea de cada uno en palabras sencillas, para qué te sirve hoy y, si hace falta, qué no creerle.</p></header>
-    ${[...new Set(MX_BOOKS.map(b => b.g))].map(g => `<section><h3 class="mi-h">${esc(g)}</h3><div class="mx-books">${MX_BOOKS.filter(b => b.g === g).map(b => `<article><h4>${esc(b.n)}</h4><small>${esc(b.who)}</small><p>${esc(b.idea)}</p><p><b>Hoy te sirve así.</b> ${esc(b.use)}</p>${b.care ? `<p class="mx-care"><b>Ojo.</b> ${esc(b.care)}</p>` : ""}<button type="button" class="mi-link" data-mi="${b.go}">Practicarlo: ${esc(mxName(b.go))}</button></article>`).join("")}</div></section>`).join("")}
+    ${[...new Set(MX_BOOKS.map(b => b.g))].map(g => `<section><h3 class="mi-h">${esc(g)}</h3><div class="mx-books">${MX_BOOKS.filter(b => b.g === g).map(b => `<article><h4>${esc(b.n)}</h4><small>${esc(b.who)}</small><p>${esc(b.idea)}</p><p><b>Hoy te sirve así.</b> ${esc(b.use)}</p>${b.care ? `<p class="mx-care"><b>Ojo.</b> ${esc(b.care)}</p>` : ""}<button type="button" class="mi-link" data-mi="${b.go}">Practicarlo: ${esc(mxName(b.go))}</button>${ptDeepBtn(`b:${MX_BOOKS.indexOf(b)}`)}</article>`).join("")}</div></section>`).join("")}
     <p class="mi-dim">Son resúmenes propios, no citas. Las fechas antiguas son aproximadas.</p></div>`;
 }
 
@@ -489,14 +501,16 @@ const MX_RULE = "Este módulo enseña a dirigir la mente: convertir la voz crít
 
 function mxTopic(kind, id) {
   const base = { color: MX_COLOR, pillar: state.curriculum.pillars.find(p => p.id === "reprog") || null, rule: MX_RULE };
-  if (kind === "fe") return feTopic(base);
+  if (kind === "fe") return fvTopic(base, id) || feTopic(base);
+  if (kind === "spec" || (kind === "tool" && id === "spec")) return { ...base, key: "x:spec", title: "El método SPEC", icon: "crown", rule: `${MX_RULE}\nSPEC es de Helene Hadsell (Select, Project, Expect, Collect; en español, SPER). Que ganara todos los concursos es su testimonio y su publicidad, no un hecho comprobado. Ajuste de la app: en la P se imagina también el próximo paso.\n- ${MX_SPEC.map(s => `${s.l}, ${s.n}: ${s.r} Pasos: ${s.st.join(" ")} Evita: ${s.no}`).join("\n- ")}`, say: ["SPEC son cuatro letras: selecciona, proyecta, espera y recibe.", ...MX_SPEC.map(s => `${miDot(s.n)} ${s.r} ${s.st.join(" ")}`), "¿Qué quieres escoger tú?"] };
+  if (kind === "frenos") return { ...base, key: "x:frenos", title: "Lo que frena que se vuelva real", icon: "lock", rule: `${MX_RULE}\nLISTA DE FRENOS DE LA APP:\n- ${MX_FRENOS.map(f => `${f[2]}: ${f[4]} En cambio: ${f[5]}`).join("\n- ")}\nNO FRENAN: ${MX_NOFRENA.map(([a, b]) => `${miDot(a)} ${b}`).join(" ")}`, say: ["Casi nunca falta deseo: sobra freno.", ...MX_FRENOS.map(f => `${miDot(f[2])} En cambio: ${miUncap(f[5])}`), "¿Cuál te pasa a ti?"] };
   const l = kind === "l" && mxOf(id), t = kind === "tr" && mxTrick(id);
   if (l) return { ...base, key: `x:${l.id}`, title: l.n, icon: l.icon, say: [`Esta lección se llama ${miDot(miUncap(l.n))}`, l.idea, l.ex, ...l.know, `El ejercicio: ${l.do.st.map(([a, b]) => `${miDot(a)} ${b}`).join(" ")}`, `Tu misión: ${l.mi}`, "¿Qué duda tienes?"] };
   if (t) return { ...base, key: `x:${t.code}`, title: t.n, icon: mxCat(t).icon, color: mxCat(t).color, say: [`Este truco sirve para esto: ${t.get}`, t.why, ...t.st.map(([a, b], i) => `Paso ${i + 1}. ${miDot(a)} ${b}`), `Cuidado: ${t.lim}`, "¿Con cuál paso te ayudo?"] };
   const w = kind === "tal" ? MX_TALLER.find(x => x.id === id) : kind === "esc" ? MX_ESC.find(x => x.id === id) : kind === "rt" ? MX_RETOS.find(x => x.id === id) : null;
-  if (w) return { ...base, key: `x:${kind}:${w.id}`, title: w.n, icon: w.icon, say: [w.d, ...(kind === "tal" ? [`La consigna es: ${w.q}`, `Un ejemplo: ${w.L[0][0]} Podría quedar así: ${w.L[0][1]}`, `Para revisarla: ${w.ck.join(". ")}.`] : kind === "esc" ? [`Empieza así: ${w.L[0][0]}`, `En automático dirías: ${w.L[0][1]}`, `Como jugador: ${w.L[0][2]}`, w.L[0][3]] : w.st.map((s, i) => (w.st.length > 1 ? `Día ${i + 1}. ${s}` : s))), "¿En qué te ayudo?"] };
+  if (w) return { ...base, ...(w.fe ? { color: FE_COLOR, rule: FE_RULE } : {}), key: `x:${kind}:${w.id}`, title: w.n, icon: w.icon, say: [w.d, ...(kind === "tal" ? [`La consigna es: ${w.q}`, `Un ejemplo: ${w.L[0][0]} Podría quedar así: ${w.L[0][1]}`, `Para revisarla: ${w.ck.join(". ")}.`] : kind === "esc" ? [`Empieza así: ${w.L[0][0]}`, `En automático dirías: ${w.L[0][1]}`, `Como jugador: ${w.L[0][2]}`, w.L[0][3]] : w.st.map((s, i) => (w.st.length > 1 ? `Día ${i + 1}. ${s}` : s))), "¿En qué te ayudo?"] };
   if (["m", "t", "test", "res", "proc", "done"].includes(kind) && (miOf(id) || miTec(id) || kind === "proc" || kind === "done")) return null;
-  return { ...base, key: "x:inicio", title: MX_NAME, icon: MX_ICON, say: ["Aquí aprendes a que tu mente trabaje para ti.", "Hay cuatro partes: tu voz interna y tu ego, tu identidad de excelencia, dominar la Matrix, que es dominar lo que tu cerebro hace solo, y manifestar en serio.", "También está el Modo jugador: trucos para salir del automático y doblar las reglas que sí se dejan doblar.",
+  return { ...base, key: "x:inicio", title: MX_NAME, icon: MX_ICON, say: ["Aquí aprendes a que tu mente trabaje para ti.", "Hay cinco partes: tu voz interna y tu ego, tu identidad de excelencia, dominar la Matrix, que es dominar lo que tu cerebro hace solo, manifestar en serio, y soltar y volver a construir: perdonar, despedirte, cambiar una creencia y escoger para dónde vas.", "También está el Modo jugador: trucos para salir del automático y doblar las reglas que sí se dejan doblar.",
     "Si no sabes por dónde empezar, haz el test que se llama ¿Desde dónde vives hoy?", "¿Qué quieres lograr?"] };
 }
 
@@ -517,7 +531,11 @@ const MX_SEARCH = [
   ...MX_GYM.flatMap(x => x.L.map((e, i) => ({ view: "mind", page: `gym:${x.id}-${i}`, icon: x.icon, name: e[0], kw: `ejercicio ${x.n} ${e[2]}` }))),
   ...TRUCOS.map(t => ({ view: "mind", page: `tr:${t.code}`, icon: mxCat(t).icon, name: `${t.code}: ${miUncap(t.n)}`, kw: `truco ${t.get} ${t.why}` })),
   ...MX_TOOLS_HOME.map(k => ({ view: "mind", page: `tool:${k}`, icon: MX_TOOLS[k].icon, name: MX_TOOLS[k].n, kw: MX_TOOLS[k].d })),
-  { view: "mind", page: "fe", icon: FE_ICON, name: `${FE_NAME}: de lo invisible a lo visible`, k: "dios fe oracion orar biblia jesus espiritual mundo espiritual sombras materializar milagro peticion cristiano", kw: FE_IDEAS.flat().join(" ") },
+  { view: "mind", page: "fe", icon: FE_ICON, name: `${FE_NAME}: de lo invisible a lo visible`, k: "dios fe oracion orar biblia jesus espiritual mundo espiritual sombras materializar milagro peticion cristiano", kw: [...FE_IDEAS.flat(), ...FE_STORIES.flat()].join(" ") },
+  { view: "mind", page: "spec", icon: "crown", name: "El método SPEC, paso a paso", k: "spec sper helene helen hellen hadsell seleccionar proyectar esperar recibir recoger concursos manifestar", kw: MX_SPEC.map(s => `${s.en} ${s.n} ${s.r} ${s.st.join(" ")}`).join(" ") },
+  { view: "mind", page: "frenos", icon: "lock", name: "Lo que frena que se vuelva real", k: "frenos impide impiden bloquea bloqueos evitar errores manifestacion manifestar no llega", kw: MX_FRENOS.map(f => `${f[2]} ${f[3]} ${f[5]}`).join(" ") },
+  { view: "mind", page: "fe:versos", icon: "scroll", name: "Versículos con técnica", k: "versiculos biblia dios pasajes salmos proverbios memorizar", kw: FE_VG.map(g => g[1]).join(" ") },
+  ...FE_VERSES.map(v => ({ view: "mind", page: `fe:v-${v[0]}`, icon: "scroll", name: `${v[2]}: ${miUncap(v[5])}`, k: `versiculo biblia ${v[2]}`, kw: `${v[3]} ${v[4]}` })),
   { view: "mind", page: "libros", icon: "scroll", name: "Textos que hablan de la mente", kw: MX_BOOKS.map(b => `${b.n} ${b.who}`).join(" ") }
 ];
 function miEntries() { return [...MI_SEARCH, ...MX_SEARCH]; }
@@ -528,7 +546,7 @@ function mxHomeTile() {
   return `<button class="play-tile big" style="--tc:${MX_COLOR}" data-go="mind">
         ${n ? `<span class="t-badge">${n}/${t} lecciones</span>` : ""}
         <span class="t-ico">${ico(MX_ICON)}</span>
-        <span><span class="t-name">${MX_NAME}</span><br><span class="t-sub">Tu voz y tu ego de aliados, identidad de excelencia, la Matrix, manifestar y Modo jugador</span></span>
+        <span><span class="t-name">${MX_NAME}</span><br><span class="t-sub">Tu voz y tu ego de aliados, identidad de excelencia, la Matrix, manifestar, soltar y Modo jugador</span></span>
       </button>`;
 }
 
@@ -538,13 +556,13 @@ function mxHomeTile() {
 function sdGroups() {
   const V = (v, page) => (state.activeView === v ? (state.miPage || "") === page : false), P = state.progress;
   const it = (view, page, icon, n, kw = "", tag = "") => ({ view, page, icon, n, kw, tag, on: V(view, page) });
-  const part = (p) => { const [a, b] = mxDone(p.id), L = MX.filter(l => l.part === p.id); return [{ ...it("mind", `p:${p.id}`, p.icon, p.n, p.d, `${a}/${b}`), head: p.id }, ...L.map(l => it("mind", `l:${l.id}`, l.icon, l.n, l.idea, P.mente?.les?.[l.id]?.ok ? "✓" : "")).map(x => ({ ...x, sub: p.id }))]; };
+  const part = (p) => { const [a, b] = mxDone(p.id), L = MX.filter(l => l.part === p.id); return [{ ...it("mind", `p:${p.id}`, p.icon, p.n, p.d, `${a}/${b}`), head: p.id }, ...L.map(l => it("mind", `l:${l.id}`, l.icon, l.n, l.idea, P.mente?.les?.[l.id]?.ok ? "✓" : "")).concat(p.id === "manifestar" ? ["spec", "frenos"].map(k => it("mind", k, ...MX_PAGES[k])) : []).map(x => ({ ...x, sub: p.id }))]; };
   const [a, b] = mxDone(), used = TRUCOS.filter(t => P.mente?.tr?.[t.code]?.n).length, fears = miFears(), seen = fears.filter(f => P.miedo?.tests?.[f.id]?.last || Object.keys(P.miedo?.steps?.[f.id] || {}).length).length;
   return [
-    { id: "x:mente", n: MX_NAME, icon: MX_ICON, color: MX_COLOR, view: "mind", page: "", tag: `${a}/${b}`, meta: `${b} lecciones · ${miN(true)} técnicas`, pct: Math.round(a / b * 100), L: [...MX_PARTS.flatMap(part), { label: "Taller de práctica", icon: "notebook", head: "taller" }, { ...it("mind", "taller", "notebook", "Ver todo el taller", "practica ejercicios"), sub: "taller" }, ...MX_ESC.map(x => ({ ...it("mind", `esc:${x.id}`, x.icon, x.n, "conversacion practica", P.mente?.esc?.[x.id]?.n ? "✓" : ""), sub: "taller" })), ...MX_TALLER.map(x => ({ ...it("mind", `tal:${x.id}`, x.icon, x.n, `practica ${x.d}`, P.mente?.tal?.[x.id]?.n ? "✓" : ""), sub: "taller" })), { label: "Desafíos", icon: "flag", head: "retos" }, { ...it("mind", "retos", "flag", "Ver todos los desafíos", "reto"), sub: "retos" }, ...MX_RETOS.map(x => ({ ...it("mind", `rt:${x.id}`, x.icon, x.n, `desafio reto ${x.d}`, P.mente?.rts?.[x.id]?.win?.length ? "✓" : ""), sub: "retos" })), it("mind", "gym", "stopwatch", "Gimnasio de la mente", "ejercicios"), it("mind", "reto", "ladder", "De NPC a jugador en 21 días", "reto"), it("mind", "mundo", "globe", "Manifestar en todos los idiomas", "materializar culturas"), it("mind", "tecs", "books", "Técnicas paso a paso", "ejercicios"), it("mind", "libros", "scroll", "Textos que hablan de la mente")] },
+    { id: "x:mente", n: MX_NAME, icon: MX_ICON, color: MX_COLOR, view: "mind", page: "", tag: `${a}/${b}`, meta: `${b} lecciones · ${miN(true)} técnicas`, pct: Math.round(a / b * 100), L: [...MX_PARTS.flatMap(part), { label: "Taller de práctica", icon: "notebook", head: "taller" }, { ...it("mind", "taller", "notebook", "Ver todo el taller", "practica ejercicios"), sub: "taller" }, ...MX_ESC.map(x => ({ ...it("mind", `esc:${x.id}`, x.icon, x.n, "conversacion practica", P.mente?.esc?.[x.id]?.n ? "✓" : ""), sub: "taller" })), ...tlPub(MX_TALLER).map(x => ({ ...it("mind", `tal:${x.id}`, x.icon, x.n, `practica ${x.d}`, P.mente?.tal?.[x.id]?.n ? "✓" : ""), sub: "taller" })), { label: "Desafíos", icon: "flag", head: "retos" }, { ...it("mind", "retos", "flag", "Ver todos los desafíos", "reto"), sub: "retos" }, ...tlPub(MX_RETOS).map(x => ({ ...it("mind", `rt:${x.id}`, x.icon, x.n, `desafio reto ${x.d}`, P.mente?.rts?.[x.id]?.win?.length ? "✓" : ""), sub: "retos" })), it("mind", "gym", "stopwatch", "Gimnasio de la mente", "ejercicios"), it("mind", "reto", "ladder", "De NPC a jugador en 21 días", "reto"), it("mind", "mundo", "globe", "Manifestar en todos los idiomas", "materializar culturas"), it("mind", "tecs", "books", "Técnicas paso a paso", "ejercicios"), it("mind", "libros", "scroll", "Textos que hablan de la mente")] },
     { id: "x:trucos", n: `${TR_NAME} (trucos)`, icon: TR_ICON, color: TR_COLOR, view: "mind", page: "trucos", tag: `${used}/${TRUCOS.length}`, meta: `${TRUCOS.length} códigos · ${mxRank().now[1]}`, pct: Math.round(used / TRUCOS.length * 100), L: TR_CATS.flatMap(c => [{ label: c.n, icon: c.icon, head: c.id }, ...TRUCOS.filter(t => t.c === c.id).map(t => ({ ...it("mind", `tr:${t.code}`, c.icon, t.n, `${t.code} ${t.get}`, P.mente?.tr?.[t.code]?.n ? "✓" : ""), sub: c.id }))]) },
     { id: "x:miedo", n: MI_NAME, icon: MI_ICON, color: MI_COLOR, view: "fear", page: "", tag: `${seen}/${fears.length}`, meta: `${fears.length} miedos · ${miN(false)} técnicas`, pct: Math.round(seen / fears.length * 100), L: [...fears.map(f => it("fear", `m:${f.id}`, f.icon, f.n, `${f.k} ${f.to}`)), it("fear", "tecs", "books", "Técnicas paso a paso", "ejercicios")] },
-    { id: "x:dios", n: `${FE_NAME} (fe, opcional)`, icon: FE_ICON, color: FE_COLOR, view: "mind", page: "fe", tag: "", meta: "De lo invisible a lo visible", pct: 0, L: [it("mind", "fe", FE_ICON, "De lo invisible a lo visible", "dios fe biblia orar espiritual"), it("mind", "fe:pedir", "notebook", "Pedir paso a paso", "oracion peticion")] }
+    { id: "x:dios", n: `${FE_NAME} (fe, opcional)`, icon: FE_ICON, color: FE_COLOR, view: "mind", page: "fe", tag: "", meta: "De lo invisible a lo visible", pct: 0, L: [it("mind", "fe", FE_ICON, "De lo invisible a lo visible", "dios fe biblia orar espiritual"), it("mind", "fe:pedir", "notebook", "Pedir paso a paso", "oracion peticion"), it("mind", "fe:versos", "scroll", "Versículos con técnica", "biblia salmos pasajes"), ...[...MX_TALLER.map(x => ["tal", x]), ...MX_RETOS.map(x => ["rt", x])].filter(([, x]) => x.fe).map(([k, x]) => it("mind", `${k}:${x.id}`, x.icon, x.n, `fe dios ${x.d}`))] }
   ];
 }
 function miN(z) { const G = MT_GROUPS.filter(g => miOpen(g) && (z ? g.zone || g.id === "cuerpo" : !g.zone)).map(g => g.id); return MT.filter(t => miOpen(t) && G.includes(t.g)).length; }
@@ -573,7 +591,7 @@ function sdRender(nav, q) {
   }
 }
 
-/* Las mismas cuatro puertas, como mundos en la Base. */
+/* Los mismos grupos, como mundos en la Base. */
 function sdWorlds() {
   return sdGroups().map(g => `<button class="world-card" style="${pc(g.color)}" data-sd="${g.id}"><div><div class="w-roman">Módulo</div><div class="w-name"><span class="w-ico">${ico(g.icon)}</span> ${esc(g.n)}</div><div class="w-meta">${esc(g.meta)}</div></div>${g.id === "x:dios" ? "" : `<div class="ring" style="--p:${g.pct}"><span class="ring-num">${g.pct}%</span></div>`}</button>`).join("");
 }

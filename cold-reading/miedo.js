@@ -29,6 +29,7 @@ function miFears() { return MD.filter(miOpen); }
 /* La vista que le toca a cada página: cada camino y cada test vive en su módulo. */
 function miView(page) {
   const [k, id] = page.split(":"), d = miData();
+  if (["tal", "esc", "rt", "l", "taller", "retos", "spec", "frenos"].includes(k)) return "mind";
   const f = ["m", "test", "res"].includes(k) ? miOf(id) || [MV_CHAR, MV_WORTH, MV_PILOT, TR_TEST].find(x => x.id === id) : k === "proc" ? miOf(d.draft?.f) : k === "done" ? miOf(d.log[Number(id)]?.f) : null;
   if (f) return f.zone ? "mind" : "fear";
   return id === "mapavoz" || miMind() ? "mind" : "fear";
@@ -219,6 +220,7 @@ function miFear(ws, f) {
       </section>
 
       <section class="mi-force"><small>Tu frase</small><blockquote>${esc(f.frase)}</blockquote></section>
+      ${mdPracHtml(f)}
 
       <section class="mi-cols">
         <div><h3>Señales de que está cambiando</h3><ul class="mi-list mi-ok">${f.signs.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
@@ -228,7 +230,8 @@ function miFear(ws, f) {
       <p class="pl-note mi-safe">${ico("warning")}<span><b>Cuándo pedir ayuda.</b> ${esc(f.help)}</span></p>
     </div>`;
   const read = ws.querySelector(".mi-read");
-  if (read) read.onclick = () => miRead([`${f.n}. Se transforma en ${f.to}.`, f.hook, "¿Qué intenta cuidar?", f.care_, "¿De dónde suele venir?", f.root, "El círculo que lo mantiene vivo.", ...f.loop.map(miDot), f.zone ? "Lo que te dice:" : "Lo que te dice el miedo:", f.lie, "Lo que es verdad:", f.truth, f.zone ? "El camino, paso a paso." : "La transmutación, paso a paso.", ...f.route.flatMap((r, i) => [`Paso ${i + 1}. ${r[1]}.`, r[2]]), "Tu frase.", f.frase, "Si vuelve.", f.back], read);
+  if (read) read.onclick = () => miRead([`${f.n}. Se transforma en ${f.to}.`, f.hook, "¿Qué intenta cuidar?", f.care_, "¿De dónde suele venir?", f.root, "El círculo que lo mantiene vivo.", ...f.loop.map(miDot), ...(MD_EJ[f.id] ? ["Así se ve en la vida.", ...MD_EJ[f.id].map(([a, b]) => `${miDot(a)} ${b}`)] : []), f.zone ? "Lo que te dice:" : "Lo que te dice el miedo:", f.lie, "Lo que es verdad:", f.truth, f.zone ? "El camino, paso a paso." : "La transmutación, paso a paso.", ...f.route.flatMap((r, i) => [`Paso ${i + 1}. ${r[1]}.`, r[2]]), "Tu frase.", f.frase, "Si vuelve.", f.back], read);
+  mdPracBind(ws, f);
   ws.querySelectorAll("[data-mistep]").forEach(b => { b.onclick = () => {
     const S = miData().steps, rec = S[f.id] || (S[f.id] = {}), k = b.dataset.mistep, on = !rec[k];
     if (on) rec[k] = today(); else delete rec[k];
@@ -562,7 +565,7 @@ function miTopic() {
 /* El módulo, cada miedo y cada técnica aparecen en el buscador de la app. */
 const MI_SEARCH = [
   { view: "fear", icon: MI_ICON, name: MI_NAME, kw: "miedo miedos transmutar transformar ansiedad nervios panico temor inseguridad valentia valor coraje superar vencer angustia test mapa" },
-  ...MD.map(f => ({ view: "fear", page: `m:${f.id}`, icon: f.icon, name: f.n, k: f.k, kw: `${f.to} ${f.hook} ${f.hide.join(" ")} ${f.m.join(" ")} ${f.adult ? "sexo impotencia ereccion eyaculacion orgasmo cama pareja" : ""}` })),
+  ...MD.map(f => ({ view: "fear", page: `m:${f.id}`, icon: f.icon, name: f.n, k: f.k, kw: `${f.to} ${f.hook} ${f.hide.join(" ")} ${f.m.join(" ")} ${(MD_DES[f.id] || []).join(" ")} ${f.adult ? "sexo impotencia ereccion eyaculacion orgasmo cama pareja" : ""}` })),
   ...MT.map(t => { const z = MT_GROUPS.find(g => g.id === t.g).zone; return { view: z ? "mind" : "fear", page: `t:${t.id}`, icon: t.icon, name: t.n, kw: `${z ? "mente" : "miedo"} ${t.w} ${t.when}` }; })
 ];
 
