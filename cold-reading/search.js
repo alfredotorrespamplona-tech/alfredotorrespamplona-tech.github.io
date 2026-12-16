@@ -84,6 +84,7 @@ function srchIndex() {
   ];
   games.forEach(({ g, kind }) => add({ type: "game", g, kind, where: kind === "memory" ? "Gimnasio de memoria" : "Gimnasio de los sentidos", text: `${g.name} ${g.sub || ""} ${g.tip || ""}`, w: 6 }));
   SRCH_VIEWS.forEach(v => add({ type: "view", v, where: "Sección de la app", text: `${v.name} ${v.kw}`, w: 6 }));
+  MI_SEARCH.forEach(v => { add({ type: "view", v, where: MI_NAME, text: v.name, w: 10 }); add({ type: "view", v, where: "De qué trata", text: v.kw, w: 5, about: true }); if (v.k) add({ type: "view", v, where: "También se busca como", text: v.k, w: 12 }); });
   srchIndexCache = out;
   return out;
 }
@@ -92,7 +93,7 @@ function srchKey(e) {
   if (e.type === "mod") return `mod:${e.mod.id}`;
   if (e.type === "case") return `case:${e.c.id}`;
   if (e.type === "game") return `game:${e.kind}:${e.g.id}`;
-  return `view:${e.v.view}`;
+  return `view:${e.v.view}${e.v.page ? `/${e.v.page}` : ""}`;
 }
 
 /* Devuelve resultados agrupados por destino, con las secciones donde aparece cada término. */
@@ -125,7 +126,7 @@ function srchRun(q, type = "all") {
     g.spots.sort((a, b) => b.hit - a.hit);
     return { ...g, cover, final: Math.min(g.score, 40) * cover * cover };
   });
-  return res.filter(r => r.cover >= (terms.length > 2 ? 0.5 : 0.99) || r.final > 6).sort((a, b) => b.final - a.final).slice(0, 30);
+  return res.filter(r => r.cover >= (terms.length > 2 ? 0.5 : 0.99) || r.final > 6).sort((a, b) => b.final - a.final || b.spots[0].hit - a.spots[0].hit).slice(0, 30);
 }
 
 function srchSnippet(text, terms) {
@@ -167,7 +168,7 @@ function srchOpen(e, spot) {
     if (e.kind === "memory") go("memory", { memGameId: e.g.id, memCircuit: null });
     else go("senses", { senFocus: e.g.sense });
   } else {
-    go(e.v.view);
+    go(e.v.view, e.v.view === "fear" ? { miPage: e.v.page || "" } : {});
   }
 }
 
@@ -185,7 +186,7 @@ function srchCardHtml(r, terms, idx) {
     crumb = `${ico(e.kind === "memory" ? "sh_mind_palace" : "pillar_senses")} ${esc(e.where)}`;
   } else {
     icon = e.v.icon; title = e.v.name; color = "#9b6bff";
-    crumb = `${ico("home")} Sección de la app`;
+    crumb = e.v.page ? `${ico(MI_ICON)} ${MI_NAME}` : `${ico("home")} Sección de la app`;
   }
   const spots = r.spots.filter((s, k, arr) => arr.findIndex(x => x.e.where === s.e.where) === k).slice(0, 4);
   const best = spots[0];
@@ -269,6 +270,7 @@ function srchCatalog(q) {
   for (const p of state.curriculum.pillars) for (const m of p.modules) lines.push(`${m.id} | ${shortName(p)} | ${m.title}`);
   (state.cases || []).forEach(c => lines.push(`${c.id} | Casos | ${c.title}`));
   SRCH_VIEWS.forEach(v => lines.push(`view:${v.view} | Sección | ${v.name}`));
+  MI_SEARCH.forEach(v => lines.push(`view:fear${v.page ? `/${v.page}` : ""} | ${MI_NAME} | ${v.name}`));
   // Las técnicas que más se parecen en la búsqueda local llevan además su idea clave.
   const near = srchRun(q, "mod").slice(0, 10).map(r => `${r.entry.mod.id}: ${r.entry.mod.essence || ""}`);
   return { lines, near };
@@ -287,6 +289,7 @@ async function srchAi(host, q) {
   for (const p of state.curriculum.pillars) for (const m of p.modules) byId.set(m.id, { type: "mod", mod: m, pillar: p });
   (state.cases || []).forEach((c, i) => byId.set(c.id, { type: "case", c, i }));
   SRCH_VIEWS.forEach(v => byId.set(`view:${v.view}`, { type: "view", v }));
+  MI_SEARCH.forEach(v => byId.set(`view:fear${v.page ? `/${v.page}` : ""}`, { type: "view", v }));
   let data;
   try {
     if (aiIsDemo()) {

@@ -102,6 +102,7 @@ function pfTopic() {
     return { key: `p:${p.id}`, title: shortName(p), icon: p.icon, color: p.color, pillar: p,
       say: [`Este módulo se llama ${shortName(p)}.`, p.description || "", `Tiene ${p.modules.length} técnicas.`, `Te recomiendo empezar por ${first.title}. ${first.essence || ""}`, "¿Sobre cuál quieres que te hable?"].filter(Boolean) };
   }
+  if (v === "fear") return miTopic();
   const info = PF_VIEWS[v] || PF_VIEWS.home;
   const pillar = state.curriculum.pillars.find(p => p.id === info.pillar) || null;
   return { key: `v:${PF_VIEWS[v] ? v : "home"}`, title: info.title, icon: pillar?.icon || "cap", color: pillar?.color || "#9b6bff", pillar, say: [...info.say, "¿Qué duda tienes?"] };
@@ -127,7 +128,7 @@ async function pfBrain(t, q, topic, sex = false) {
   if (!BR.pack) return [];
   const last = pfThread().msgs.filter(m => m.role === "user").slice(-2, -1)[0]?.text || "";
   const name = t.key.startsWith("v:") ? "" : t.title;
-  const parts = topic ? [[t.mod || t.key.startsWith("p:") ? t.title : t.pillar ? shortName(t.pillar) : t.title, 1], [t.mod?.essence, 0.35]] : [[q, 1], [last, 0.3], [name, 0.3]];
+  const parts = topic ? [[t.mod || /^[pf]:/.test(t.key) ? t.title : t.pillar ? shortName(t.pillar) : t.title, 1], [t.mod?.essence, 0.35]] : [[q, 1], [last, 0.3], [name, 0.3]];
   return brSearch(parts, sex ? "sexual" : t.pillar?.id, 6, t.mod?.sources || []);
 }
 
@@ -149,7 +150,7 @@ function pfSystem(t, found = [], topic = false, sexQ = null) {
   let ctx;
   if (t.mod) ctx = aiModuleContext(t.mod, t.pillar);
   else if (t.key.startsWith("p:")) ctx = `El alumno está viendo el módulo «${t.title}»: ${t.pillar.description || ""}\nTécnicas del módulo:\n- ${t.pillar.modules.map(m => `${m.title}: ${m.essence || ""}`).join("\n- ")}`;
-  else ctx = `El alumno está en la pantalla «${t.title}» de la app. ${t.say.join(" ")}${t.pillar ? `\nTécnicas relacionadas: ${t.pillar.modules.map(m => m.title).join("; ")}.` : `\nMódulos de la app: ${state.curriculum.pillars.map(shortName).join("; ")}.`}`;
+  else ctx = `El alumno está en la pantalla «${t.title}» de la app. ${t.say.join(" ")}${t.pillar ? `\nTécnicas relacionadas: ${t.pillar.modules.map(m => m.title).join("; ")}.${t.rule ? `\n${t.rule}` : ""}` : `\nMódulos de la app: ${state.curriculum.pillars.map(shortName).join("; ")}.`}`;
   return `${rules}\n\n${ctx}${sexQ ? pfSexHint(sexQ) : ""}${pfExercise()}${pfBrainPrompt(found, topic)}
 
 AHORA ERES EL PROFESOR y hablas EN VOZ ALTA con tu alumno. Estas reglas mandan sobre el formato anterior:

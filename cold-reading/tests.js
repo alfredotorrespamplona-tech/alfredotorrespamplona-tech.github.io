@@ -376,11 +376,13 @@ function renderTestsView(ws) {
             <span class="pl-tag">${run?.a?.length ? `Lo dejaste en la ${run.a.length + 1} de ${x.items.length}` : last ? `Hecho el ${esc(tsDate(last.d))}` : `${x.mins} min`}</span>
           </button>`;
         }).join("")}
+        <button type="button" class="pl-item" style="${pc(MI_COLOR)}" data-testfear><span class="pl-ico">${ico(MI_ICON)}</span><span class="pl-txt"><b>El mapa de tus miedos</b><span>Cuál te frena más hoy y cómo transformarlo.</span></span><span class="pl-tag">5 min</span></button>
         <button type="button" class="pl-item" style="${pc("#f5b93b")}" data-testgo="reprog"><span class="pl-ico">${ico("pillar_reprog")}</span><span class="pl-txt"><b>Seis tests de tu forma de pensar</b><span>Quién dirige tu vida, el dinero, la víctima, la abundancia… En el laboratorio de reprogramación.</span></span></button>
       </div>
     </div>`;
   ws.querySelectorAll("[data-test]").forEach(b => { b.onclick = () => { sfx("click"); tsOpen(b.dataset.test); }; });
   ws.querySelector("[data-testgo]").onclick = () => { sfx("click"); go("reprog", { rpTab: "tests" }); };
+  ws.querySelector("[data-testfear]").onclick = () => { sfx("click"); go("fear", { miPage: miData().tests.mapa?.last ? "res:mapa" : "test:mapa" }); };
 }
 
 function tsDate(d) { const x = new Date(`${d}T12:00`); return x.toLocaleDateString("es", { day: "numeric", month: "short" }); }

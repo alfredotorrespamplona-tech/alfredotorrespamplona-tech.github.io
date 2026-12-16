@@ -233,6 +233,7 @@ let navRestoring = false;
 function navSnap() {
   const s = { v: state.activeView, m: state.activeModuleId, p: state.activePillar, e: state.expandedPillar };
   if (state.activeView === "module" && state.activeModuleId) s.s = stageOf(state.activeModuleId);
+  if (state.activeView === "fear") s.f = state.miPage || "";
   return s;
 }
 
@@ -249,7 +250,7 @@ function navRestore(snap) {
   navRestoring = true;
   try {
     if (snap.m && snap.s) state.moduleStage[snap.m] = snap.s;
-    go(snap.v, { activeModuleId: snap.m, activePillar: snap.p, expandedPillar: snap.e });
+    go(snap.v, { activeModuleId: snap.m, activePillar: snap.p, expandedPillar: snap.e, miPage: snap.f || "" });
   } finally {
     navRestoring = false;
   }
@@ -296,7 +297,7 @@ function updateHomeFab() {
 
 function bindShellActions() {
   document.querySelectorAll("#topbar-nav .nav-pill[data-view]").forEach(btn => {
-    btn.onclick = () => { if (btn.dataset.view === "daily") d10Popup(true); else go(btn.dataset.view, { planPick: "", planList: false, nowOpen: "", testOpen: "", testResult: "", dojoOpen: "" }); };
+    btn.onclick = () => { if (btn.dataset.view === "daily") d10Popup(true); else go(btn.dataset.view, { planPick: "", planList: false, nowOpen: "", testOpen: "", testResult: "", dojoOpen: "", miPage: "" }); };
   });
   document.getElementById("btn-menu").onclick = (e) => {
     e.stopPropagation();
@@ -1070,6 +1071,7 @@ const VIEWS = {
   senses: renderSensesView,
   imagery: renderImageryView,
   reprog: renderReprogView,
+  fear: renderFearView,
   voice: renderVoiceView,
   calib: renderCalibView,
   search: renderSearchView,
@@ -1195,6 +1197,7 @@ function renderHomeView(ws) {
         <span class="t-ico">${ico("pillar_imagery")}</span>
         <span><span class="t-name">Imaginación</span><br><span class="t-sub">Visualiza con todos los sentidos: del limón al dragón</span></span>
       </button>
+      ${miHomeTile()}
       <button class="play-tile" style="--tc:#f5b93b" data-go="reprog">
         <span class="t-badge">${Object.keys(state.progress.reprog?.tests || {}).length}/6 tests</span>
         <span class="t-ico">${ico("pillar_reprog")}</span>
