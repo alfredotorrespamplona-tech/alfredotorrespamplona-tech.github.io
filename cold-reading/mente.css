@@ -274,7 +274,62 @@
 .jg-marc form .btn-sm { min-height: 50px; }
 .jg-line2 { width: 100%; max-width: 520px; height: auto; }
 
+/* Taller, conversaciones y desafíos (mente-taller.js) */
+.tl-ej { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; }
+.tl-ej article { padding: 20px; border-radius: 20px; background: #221a45; }
+.tl-ej h4 { margin-bottom: 8px; font-size: 18px; font-weight: 800; line-height: 1.3; }
+.tl-ej p { font-size: 16.5px; line-height: 1.55; color: #e6e1fb; }
+.tl-des { display: grid; gap: 6px; }
+.tl-des .mi-tick, .tl-ck .mi-tick { align-items: flex-start; padding: 10px 0; color: #e6e1fb; text-align: left; font-size: 16.5px; font-weight: 400; line-height: 1.5; }
+.tl-des .mi-tick i, .tl-ck .mi-tick i { flex: none; margin-top: 1px; }
+.tl-des .mi-tick b { display: block; color: #fff; }
+.tl-stage { display: grid; gap: 18px; padding: clamp(20px, 5vw, 34px); border-radius: 24px; background: #0d2b29; scroll-margin-top: 84px; }
+.tl-stage > * { min-width: 0; }
+.tl-stage > small { font-size: 15px; font-weight: 700; color: #a9cfc0; }
+.tl-stage h3 { font-size: clamp(23px, 5.6vw, 31px); font-weight: 900; line-height: 1.25; text-wrap: balance; }
+.tl-stage [tabindex="-1"]:focus { outline: none; }
+.tl-stage > p { max-width: 62ch; font-size: 17px; line-height: 1.55; }
+.tl-field { display: grid; gap: 8px; justify-items: start; }
+.tl-field label { font-size: 17px; font-weight: 700; line-height: 1.4; }
+.tl-field textarea { width: 100%; padding: 14px 16px; border: 2px solid var(--border-strong); border-radius: 14px; background: #0f0a20; color: var(--text); font: inherit; font-size: 17px; line-height: 1.5; resize: vertical; }
+.tl-field textarea:focus { outline: none; border-color: var(--mx); }
+.tl-field textarea::placeholder { color: #9d94c9; }
+.tl-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.tl-two > div { padding: 18px 20px; border-radius: 18px; background: #2a2150; }
+.tl-two small, .tl-rev small { display: block; margin-bottom: 4px; font-size: 14.5px; font-weight: 700; color: #cfc8f2; }
+.tl-two p { font-size: 17.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.tl-two .tl-ref { background: #14513f; }
+.tl-two .tl-ref small, .tl-rev .tl-ref small { color: #a6ecc9; }
+.tl-two .tl-auto { background: #3a1c2c; }
+.tl-two .tl-auto small { color: #ffb3a8; }
+.tl-ck { display: grid; }
+.tl-ck > b { font-size: 16.5px; }
+.tl-coach { display: grid; gap: 10px; justify-items: start; font-size: 16.5px; line-height: 1.55; }
+.tl-chat { display: grid; gap: 10px; }
+.tl-bub { justify-self: start; max-width: min(88%, 560px); padding: 13px 18px; border-radius: 20px 20px 20px 5px; background: #2a2150; font-size: 17.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.tl-bub.me { justify-self: end; border-radius: 20px 20px 5px 20px; background: #14513f; }
+.tl-tip { justify-self: center; max-width: 52ch; font-size: 15.5px; line-height: 1.5; color: #ffd75e; text-align: center; }
+.tl-rev { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.tl-rev li { display: grid; gap: 10px; }
+.tl-rev li + li { padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.tl-rev p { font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
+.tl-own { display: grid; gap: 12px; }
+.tl-own article { display: grid; gap: 6px; padding: 16px 20px; border-radius: 18px; background: var(--surface-2); font-size: 16.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.tl-own small { font-size: 14.5px; color: #cfc8f2; }
+.tl-dias { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.tl-dias li { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; padding: 18px 20px; border-radius: 18px; background: var(--surface-2); }
+.tl-dias li > div { display: grid; gap: 12px; grid-column: -2 / -1; min-width: 0; }
+.tl-dias li > b { min-width: 52px; font-size: 16.5px; line-height: 1.5; color: #cfc8f2; }
+.tl-dias p { font-size: 17px; line-height: 1.5; }
+.tl-dias .now { background: #14513f; }
+.tl-dias .now > b { color: #fff; }
+.tl-dias .done > b, .tl-dias small { color: var(--mx); }
+.tl-dias small { font-size: 14.5px; }
+.tl-dias .tl-nt { font-size: 16px; color: #cfc8f2; overflow-wrap: anywhere; }
+.tl-dias .btn-primary { justify-self: start; }
+
 @media (max-width: 620px) {
+  .tl-dias li { grid-template-columns: 1fr; }
   .mx-hero { grid-template-columns: 1fr; }
   .mx-hico { grid-row: 1; }
   .mx-hico .ico { width: 84px; }

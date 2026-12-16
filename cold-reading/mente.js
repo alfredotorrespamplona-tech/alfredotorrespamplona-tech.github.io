@@ -1,7 +1,7 @@
 /* ---------- Tu mente a tu favor ----------
    Vista «mind». Comparte motor con miedo.js (caminos, test, técnicas, proceso e historial) y añade lo suyo:
    p:<parte>, l:<lección>, tool:<herramienta>, libros, fe y fe:pedir (en mente-fe.js), y trucos, tr:<código>, botin,
-   mundo, gym y reto (en mente-jugador.js).
+   mundo, gym y reto (en mente-jugador.js), y taller, tal:, esc:, retos y rt: (en mente-taller.js).
    Lo que escribe la persona se guarda en progress.mente, en su dispositivo. */
 
 function mxData() {
@@ -32,6 +32,10 @@ function mxPage(ws, kind, id) {
   if (kind === "mundo") return () => mxWorld(ws);
   if (kind === "gym") return () => mxGym(ws, id);
   if (kind === "reto") return () => mxReto(ws);
+  if (kind === "taller") return () => tlHome(ws);
+  if (kind === "retos") return () => tlRetos(ws);
+  const own = { tal: [MX_TALLER, tlTaller], esc: [MX_ESC, tlEsc], rt: [MX_RETOS, tlReto] }[kind], it = own?.[0].find(x => x.id === id);
+  if (it) return () => own[1](ws, it);
   if (kind === "libros") return () => mxBooks(ws);
   if (kind === "now") return () => mxNow(ws);
   return null;
@@ -50,7 +54,7 @@ function mxHome(ws) {
   const d = mxData(), m = miData(), map = m.tests.mapavoz?.last, next = MX.find(l => !d.les[l.id]?.ok), began = MX.some(l => d.les[l.id]?.ok);
   const draft = m.draft?.f && miOf(m.draft.f)?.zone ? m.draft : null, day = d.dia[today()] || {};
   const pending = m.log.map((x, i) => ({ x, i })).filter(o => !o.x.lived && miOf(o.x.f)?.zone).slice(-1)[0];
-  const mis = MX.find(l => d.les[l.id]?.mi && !d.les[l.id].ml), on = TRUCOS.filter(t => d.tr[t.code]?.on).slice(-1)[0];
+  const mis = MX.find(l => d.les[l.id]?.mi && !d.les[l.id].ml), on = TRUCOS.filter(t => d.tr[t.code]?.on).slice(-1)[0], rt = tlActive()[0];
   ws.innerHTML = `
     <div class="mi mx">
       <header class="mx-hero">
@@ -69,6 +73,7 @@ function mxHome(ws) {
       ${pending ? `<section class="mi-open" style="${pc(miOf(pending.x.f).color)}"><div><b>Tu paso pendiente</b><p>${esc(pending.x.step)}</p></div><button type="button" class="btn-secondary" data-mi="done:${pending.i}">Ya lo hice</button></section>` : ""}
       ${mis ? `<section class="mi-open" style="${pc(MX_COLOR)}"><div><b>Tu misión</b><p>${esc(mis.mi)}</p></div><button type="button" class="btn-secondary" data-mi="l:${mis.id}">Contar cómo me fue</button></section>` : ""}
       ${on ? `<section class="mi-open" style="${pc(mxCat(on).color)}"><div><b>Código pendiente: ${on.code}</b><p>${esc(on.get)}</p></div><button type="button" class="btn-secondary" data-mi="tr:${on.code}">Ejecutarlo</button></section>` : ""}
+      ${rt ? `<section class="mi-open" style="${pc(MX_COLOR)}"><div><b>Desafío en marcha: ${esc(miUncap(rt.n))}</b><p>${esc(rt.st[rt.st.findIndex((_, i) => !d.rts[rt.id].k?.[i])] || rt.win)}</p></div><button type="button" class="btn-secondary" data-mi="rt:${rt.id}">Seguir</button></section>` : ""}
 
       <section class="mx-doors">${MX_PARTS.map(mxDoor).join("")}
         <button type="button" class="mx-door mx-cheat" data-mi="trucos"><span class="mx-dico">${ico("cal_game")}</span><b>${TR_NAME}</b><span>Trucos para doblar las reglas de la partida y dejar de vivir como un NPC.</span><em>${TRUCOS.length} códigos · Rango: ${mxRank().now[1]}</em></button>
@@ -81,7 +86,7 @@ function mxHome(ws) {
       </section>
 
       <section><h3 class="mi-h">Entrena</h3>
-        <div class="mi-two">${miRow("reto", "ladder", "De NPC a jugador en 21 días", mxRetoTxt())}${miRow("gym", "stopwatch", "Gimnasio de la mente", `${MX_GYM.reduce((a, x) => a + x.L.length, 0)} ejercicios de uno a diez minutos.${mxGymN() ? ` Llevas ${mxGymN()}.` : ""}`)}${miRow("mundo", "globe", "Manifestar en todos los idiomas", "Qué dice cada cultura, qué sirve y qué no.")}${miRow("tecs", "books", `${miTecList().length} técnicas, paso a paso`, "Para tu voz, tu ego, tu identidad, la Matrix y volver real lo que quieres.")}</div>
+        <div class="mi-two">${mxGoRow("taller")}${mxGoRow("retos")}${miRow("reto", "ladder", "De NPC a jugador en 21 días", mxRetoTxt())}${miRow("gym", "stopwatch", "Gimnasio de la mente", `${MX_GYM.reduce((a, x) => a + x.L.length, 0)} ejercicios de uno a diez minutos.${mxGymN() ? ` Llevas ${mxGymN()}.` : ""}`)}${miRow("mundo", "globe", "Manifestar en todos los idiomas", "Qué dice cada cultura, qué sirve y qué no.")}${miRow("tecs", "books", `${miTecList().length} técnicas, paso a paso`, "Para tu voz, tu ego, tu identidad, la Matrix y volver real lo que quieres.")}</div>
       </section>
 
       ${map ? `<section><h3 class="mi-h">Lo que más te frena hoy</h3>${miTop(miRank(map.p).slice(0, 3), (f, v) => miBand(v))}<button type="button" class="mi-link" data-mi="res:mapavoz">Ver el resultado completo</button></section>` : ""}
@@ -126,7 +131,7 @@ function mxPart(ws, p) {
   const les = (l) => `<li class="${d.les[l.id]?.ok ? "done" : ""}"><button type="button" data-mi="l:${l.id}"><span class="mi-n">${L.indexOf(l) + 1}</span>${ico(l.icon)}<span><b>${esc(l.n)}</b><span>${l.mins} min${d.les[l.id]?.ok ? " · hecha" : ""}</span></span></button></li>`, deep = L.filter(l => l.lv === 2);
   ws.innerHTML = `<div class="mi mx">${miBack("", MX_NAME)}
     <header class="mi-tech"><div class="mi-fico">${ico(p.icon)}</div><div><h2>${esc(p.n)}</h2><p>${esc(p.d)}</p></div></header>
-    <section><h3 class="mi-h">Lecciones prácticas</h3><p class="mi-p">Cada una trae la explicación sencilla, un ejercicio, una escena para decidir, cómo aplicarlo y una misión.</p>
+    <section><h3 class="mi-h">Lecciones prácticas</h3><p class="mi-p">Cada una trae la explicación sencilla, ejemplos, un ejercicio, una escena para decidir y desafíos de tres niveles.</p>
       <ol class="mx-les">${L.filter(l => l.lv !== 2).map(les).join("")}</ol>${deep.length ? `<h4 class="mi-h4">Un nivel más adentro</h4><ol class="mx-les">${deep.map(les).join("")}</ol>` : ""}</section>
     ${rows.length ? `<section><h3 class="mi-h">Practica esta parte</h3><div class="mi-two">${rows.map(mxGoRow).join("")}</div></section>` : ""}
     <section><h3 class="mi-h">${p.routes.length > 1 ? "Caminos para transformarlo a fondo" : "El camino para transformarlo a fondo"}</h3><p class="mi-p">De dónde viene, qué cuida, su test y la ruta de técnicas.</p>
@@ -137,18 +142,19 @@ function mxPart(ws, p) {
 
 /* Lo que acompaña a cada parte: [test, páginas para practicar]. */
 const MX_MORE = {
-  voz: [["mapavoz", "personajes"], ["tool:frases", "gym"]],
-  identidad: [["cuantovale"], ["tool:carta", "gym"]],
-  matrix: [["quienmaneja", "npcjugador"], ["trucos", "reto", "tool:radar", "tool:stroop"]],
-  manifestar: [[], ["mundo", "tool:sentir", "tool:marcador", "tool:plano"]]
+  voz: [["mapavoz", "personajes"], ["tal:aliada", "esc:noche", "esc:pareja", "tal:codigo", "tool:frases", "gym"]],
+  identidad: [["cuantovale"], ["tal:valor", "esc:aumento", "esc:no", "rt:sietevotos", "tool:carta", "gym"]],
+  matrix: [["quienmaneja", "npcjugador"], ["tal:capas", "tal:camara", "esc:milagro", "rt:agentes7", "trucos", "reto", "tool:radar", "tool:stroop"]],
+  manifestar: [[], ["tal:filmar", "tal:sientonces", "tal:pedir", "rt:manifiesta7", "mundo", "tool:sentir", "tool:marcador", "tool:plano"]]
 };
 const MX_PAGES = {
   trucos: [TR_ICON, TR_NAME, `${TRUCOS.length} trucos para malear la partida.`], reto: ["ladder", "De NPC a jugador en 21 días", "Una acción corta al día: ver, romper y crear."],
+  taller: ["notebook", "Taller de práctica", `${MX_TALLER.length} ejercicios y ${MX_ESC.length} conversaciones para escribir o decir tu respuesta.`], retos: ["flag", "Desafíos", `${MX_RETOS.length} desafíos de uno, tres y siete días.`],
   gym: ["stopwatch", "Gimnasio de la mente", "Ejercicios de uno a diez minutos."], mundo: ["globe", "Manifestar en todos los idiomas", "Qué dice cada cultura, qué sirve y qué no."]
 };
 /* Nombre de cualquier página del módulo, para los enlaces. */
 function mxName(g) { const [k, id] = g.split(":"); return k === "t" ? miTec(id).n : k === "l" ? mxOf(id).n : k === "tool" ? MX_TOOLS[id].n : k === "tr" ? mxTrick(id).n : MX_PAGES[g][1]; }
-function mxGoRow(g) { const t = g.startsWith("tool:") && MX_TOOLS[g.slice(5)]; return t ? miRow(g, t.icon, t.n, t.d) : miRow(g, ...MX_PAGES[g]); }
+function mxGoRow(g) { if (/^(tal|esc|rt):/.test(g)) return tlRow(g); const t = g.startsWith("tool:") && MX_TOOLS[g.slice(5)]; return t ? miRow(g, t.icon, t.n, t.d) : miRow(g, ...MX_PAGES[g]); }
 
 function mxVs(v) {
   return `<section><table class="mx-vs"><thead><tr><th scope="col">${esc(v.a)}</th><th scope="col">${esc(v.b)}</th></tr></thead><tbody>${v.rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</tbody></table></section>`;
@@ -165,6 +171,7 @@ function mxLesson(ws, l) {
 
     <section><h3 class="mi-h">Lo que conviene saber</h3><ul class="mi-list mx-know">${l.know.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       <p class="mi-ev mi-${l.ev} mx-ev"><i aria-hidden="true"></i>${MT_EV[l.ev]}</p></section>
+    ${tlExamples(l)}
 
     <section class="card mx-do"><h3>Ejercicio: ${esc(miUncap(l.do.t))}</h3>${miStepsHtml(l.do)}
       ${l.do.rs ? `<button type="button" class="btn-secondary" data-mirs="${l.do.rs}">Soltar el aire con el círculo</button>` : ""}
@@ -176,10 +183,12 @@ function mxLesson(ws, l) {
 
     <section class="card mx-sc"><h3>¿Qué harías?</h3><p class="mx-q">${esc(l.sc.q)}</p>
       <div class="mx-opts">${l.sc.o.map((o, k) => `<button type="button" data-o="${k}">${esc(o[0])}</button>`).join("")}</div><div class="mx-fb" aria-live="polite"></div></section>
+    ${tlLinks(l.id, MX_LINK)}
 
     <section><h3 class="mi-h">Cómo aplicarlo</h3><dl class="mx-ap">${l.ap.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></section>
 
     <section class="mx-mis"><h3>Tu misión de hoy</h3><p>${esc(l.mi)}</p><div id="mx-mis"></div></section>
+    ${tlDesHtml(l)}
 
     <div class="mi-nav"><button type="button" class="btn-secondary" data-miprof>Preguntarle al profesor</button><button type="button" class="btn-primary" id="mx-ok">${r.ok ? (next ? "Siguiente lección" : "Volver al inicio") : "Terminar la lección"}</button></div>
     <p class="mi-dim mi-foot">De dónde sale: ${esc(l.src.join(" · "))}</p></div>`;
@@ -187,8 +196,9 @@ function mxLesson(ws, l) {
   if (inline) MX_TOOLS[tool].mount(ws.querySelector("#mx-tool"), true);
   ws.querySelectorAll(".mx-do > .mi-lab [data-txt]").forEach(x => { x.oninput = () => { r.a[x.dataset.txt] = x.value; saveSoon(); }; });
   const read = ws.querySelector(".mx-idea .mi-read");
-  if (read) read.onclick = () => miRead([miDot(l.n), l.idea, l.ex, "Lo que conviene saber.", ...l.know, `El ejercicio: ${miDot(miUncap(l.do.t))}`, ...l.do.st.map(([a, b], k) => `Paso ${k + 1}. ${miDot(a)} ${b}`), "Cómo aplicarlo.", ...l.ap.map(([a, b]) => `${miDot(a)} ${b}`), "Tu misión.", l.mi], read);
+  if (read) read.onclick = () => miRead([miDot(l.n), l.idea, l.ex, "Lo que conviene saber.", ...l.know, "Así se ve en la vida.", ...MX_EJ[l.id].map(([a, b]) => `${miDot(a)} ${b}`), `El ejercicio: ${miDot(miUncap(l.do.t))}`, ...l.do.st.map(([a, b], k) => `Paso ${k + 1}. ${miDot(a)} ${b}`), "Cómo aplicarlo.", ...l.ap.map(([a, b]) => `${miDot(a)} ${b}`), "Tu misión.", l.mi], read);
 
+  tlBindDes(ws, l);
   const fb = ws.querySelector(".mx-fb"), opts = [...ws.querySelectorAll("[data-o]")];
   const paint = (k) => {
     const o = l.sc.o[k];
@@ -483,6 +493,8 @@ function mxTopic(kind, id) {
   const l = kind === "l" && mxOf(id), t = kind === "tr" && mxTrick(id);
   if (l) return { ...base, key: `x:${l.id}`, title: l.n, icon: l.icon, say: [`Esta lección se llama ${miDot(miUncap(l.n))}`, l.idea, l.ex, ...l.know, `El ejercicio: ${l.do.st.map(([a, b]) => `${miDot(a)} ${b}`).join(" ")}`, `Tu misión: ${l.mi}`, "¿Qué duda tienes?"] };
   if (t) return { ...base, key: `x:${t.code}`, title: t.n, icon: mxCat(t).icon, color: mxCat(t).color, say: [`Este truco sirve para esto: ${t.get}`, t.why, ...t.st.map(([a, b], i) => `Paso ${i + 1}. ${miDot(a)} ${b}`), `Cuidado: ${t.lim}`, "¿Con cuál paso te ayudo?"] };
+  const w = kind === "tal" ? MX_TALLER.find(x => x.id === id) : kind === "esc" ? MX_ESC.find(x => x.id === id) : kind === "rt" ? MX_RETOS.find(x => x.id === id) : null;
+  if (w) return { ...base, key: `x:${kind}:${w.id}`, title: w.n, icon: w.icon, say: [w.d, ...(kind === "tal" ? [`La consigna es: ${w.q}`, `Un ejemplo: ${w.L[0][0]} Podría quedar así: ${w.L[0][1]}`, `Para revisarla: ${w.ck.join(". ")}.`] : kind === "esc" ? [`Empieza así: ${w.L[0][0]}`, `En automático dirías: ${w.L[0][1]}`, `Como jugador: ${w.L[0][2]}`, w.L[0][3]] : w.st.map((s, i) => (w.st.length > 1 ? `Día ${i + 1}. ${s}` : s))), "¿En qué te ayudo?"] };
   if (["m", "t", "test", "res", "proc", "done"].includes(kind) && (miOf(id) || miTec(id) || kind === "proc" || kind === "done")) return null;
   return { ...base, key: "x:inicio", title: MX_NAME, icon: MX_ICON, say: ["Aquí aprendes a que tu mente trabaje para ti.", "Hay cuatro partes: tu voz interna y tu ego, tu identidad de excelencia, dominar la Matrix, que es dominar lo que tu cerebro hace solo, y manifestar en serio.", "También está el Modo jugador: trucos para salir del automático y doblar las reglas que sí se dejan doblar.",
     "Si no sabes por dónde empezar, haz el test que se llama ¿Desde dónde vives hoy?", "¿Qué quieres lograr?"] };
@@ -496,6 +508,11 @@ const MX_SEARCH = [
   { view: "mind", page: "trucos", icon: TR_ICON, name: `${TR_NAME}: trucos para la simulación`, k: "trucos codigos cheats claves gta npc jugador simulacion malear doblar hackear realidad juego", kw: TR_RULES.flat().join(" ") },
   { view: "mind", page: "reto", icon: "ladder", name: "De NPC a jugador en 21 días", k: "npc jugador reto 21 dias despertar", kw: MX_21.map(x => x[1]).join(" ") },
   { view: "mind", page: "mundo", icon: "globe", name: "Manifestar en todos los idiomas", k: "manifestar materializar idiomas culturas japon china rusia ley de la atraccion sankalpa transurfing", kw: MX_WORLD.flatMap(g => g.L.map(x => `${x[0]} ${x[1]} ${x[2]} ${x[4]}`)).join(" ") },
+  { view: "mind", page: "taller", icon: "notebook", name: "Taller de práctica", k: "practica practicar ejercicios situaciones ejemplos conversaciones", kw: "escribir decir comparar" },
+  { view: "mind", page: "retos", icon: "flag", name: "Desafíos", k: "desafio reto challenge", kw: "un dia tres dias siete dias" },
+  ...MX_TALLER.map(x => ({ view: "mind", page: `tal:${x.id}`, icon: x.icon, name: x.n, kw: `practica ${x.d} ${x.L.map(l => l[0]).join(" ")}` })),
+  ...MX_ESC.map(x => ({ view: "mind", page: `esc:${x.id}`, icon: x.icon, name: x.n, kw: `practica conversacion ${x.d} ${x.L.map(l => l[0]).join(" ")}` })),
+  ...MX_RETOS.map(x => ({ view: "mind", page: `rt:${x.id}`, icon: x.icon, name: x.n, kw: `desafio reto ${x.d} ${x.st.join(" ")}` })),
   { view: "mind", page: "gym", icon: "stopwatch", name: "Gimnasio de la mente", kw: "ejercicios mentales cortos atencion percepcion voz identidad cuerpo crear" },
   ...MX_GYM.flatMap(x => x.L.map((e, i) => ({ view: "mind", page: `gym:${x.id}-${i}`, icon: x.icon, name: e[0], kw: `ejercicio ${x.n} ${e[2]}` }))),
   ...TRUCOS.map(t => ({ view: "mind", page: `tr:${t.code}`, icon: mxCat(t).icon, name: `${t.code}: ${miUncap(t.n)}`, kw: `truco ${t.get} ${t.why}` })),
@@ -524,7 +541,7 @@ function sdGroups() {
   const part = (p) => { const [a, b] = mxDone(p.id), L = MX.filter(l => l.part === p.id); return [{ ...it("mind", `p:${p.id}`, p.icon, p.n, p.d, `${a}/${b}`), head: p.id }, ...L.map(l => it("mind", `l:${l.id}`, l.icon, l.n, l.idea, P.mente?.les?.[l.id]?.ok ? "✓" : "")).map(x => ({ ...x, sub: p.id }))]; };
   const [a, b] = mxDone(), used = TRUCOS.filter(t => P.mente?.tr?.[t.code]?.n).length, fears = miFears(), seen = fears.filter(f => P.miedo?.tests?.[f.id]?.last || Object.keys(P.miedo?.steps?.[f.id] || {}).length).length;
   return [
-    { id: "x:mente", n: MX_NAME, icon: MX_ICON, color: MX_COLOR, view: "mind", page: "", tag: `${a}/${b}`, meta: `${b} lecciones · ${miN(true)} técnicas`, pct: Math.round(a / b * 100), L: [...MX_PARTS.flatMap(part), it("mind", "gym", "stopwatch", "Gimnasio de la mente", "ejercicios"), it("mind", "reto", "ladder", "De NPC a jugador en 21 días", "reto"), it("mind", "mundo", "globe", "Manifestar en todos los idiomas", "materializar culturas"), it("mind", "tecs", "books", "Técnicas paso a paso", "ejercicios"), it("mind", "libros", "scroll", "Textos que hablan de la mente")] },
+    { id: "x:mente", n: MX_NAME, icon: MX_ICON, color: MX_COLOR, view: "mind", page: "", tag: `${a}/${b}`, meta: `${b} lecciones · ${miN(true)} técnicas`, pct: Math.round(a / b * 100), L: [...MX_PARTS.flatMap(part), { label: "Taller de práctica", icon: "notebook", head: "taller" }, { ...it("mind", "taller", "notebook", "Ver todo el taller", "practica ejercicios"), sub: "taller" }, ...MX_ESC.map(x => ({ ...it("mind", `esc:${x.id}`, x.icon, x.n, "conversacion practica", P.mente?.esc?.[x.id]?.n ? "✓" : ""), sub: "taller" })), ...MX_TALLER.map(x => ({ ...it("mind", `tal:${x.id}`, x.icon, x.n, `practica ${x.d}`, P.mente?.tal?.[x.id]?.n ? "✓" : ""), sub: "taller" })), { label: "Desafíos", icon: "flag", head: "retos" }, { ...it("mind", "retos", "flag", "Ver todos los desafíos", "reto"), sub: "retos" }, ...MX_RETOS.map(x => ({ ...it("mind", `rt:${x.id}`, x.icon, x.n, `desafio reto ${x.d}`, P.mente?.rts?.[x.id]?.win?.length ? "✓" : ""), sub: "retos" })), it("mind", "gym", "stopwatch", "Gimnasio de la mente", "ejercicios"), it("mind", "reto", "ladder", "De NPC a jugador en 21 días", "reto"), it("mind", "mundo", "globe", "Manifestar en todos los idiomas", "materializar culturas"), it("mind", "tecs", "books", "Técnicas paso a paso", "ejercicios"), it("mind", "libros", "scroll", "Textos que hablan de la mente")] },
     { id: "x:trucos", n: `${TR_NAME} (trucos)`, icon: TR_ICON, color: TR_COLOR, view: "mind", page: "trucos", tag: `${used}/${TRUCOS.length}`, meta: `${TRUCOS.length} códigos · ${mxRank().now[1]}`, pct: Math.round(used / TRUCOS.length * 100), L: TR_CATS.flatMap(c => [{ label: c.n, icon: c.icon, head: c.id }, ...TRUCOS.filter(t => t.c === c.id).map(t => ({ ...it("mind", `tr:${t.code}`, c.icon, t.n, `${t.code} ${t.get}`, P.mente?.tr?.[t.code]?.n ? "✓" : ""), sub: c.id }))]) },
     { id: "x:miedo", n: MI_NAME, icon: MI_ICON, color: MI_COLOR, view: "fear", page: "", tag: `${seen}/${fears.length}`, meta: `${fears.length} miedos · ${miN(false)} técnicas`, pct: Math.round(seen / fears.length * 100), L: [...fears.map(f => it("fear", `m:${f.id}`, f.icon, f.n, `${f.k} ${f.to}`)), it("fear", "tecs", "books", "Técnicas paso a paso", "ejercicios")] },
     { id: "x:dios", n: `${FE_NAME} (fe, opcional)`, icon: FE_ICON, color: FE_COLOR, view: "mind", page: "fe", tag: "", meta: "De lo invisible a lo visible", pct: 0, L: [it("mind", "fe", FE_ICON, "De lo invisible a lo visible", "dios fe biblia orar espiritual"), it("mind", "fe:pedir", "notebook", "Pedir paso a paso", "oracion peticion")] }

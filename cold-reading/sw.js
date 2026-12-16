@@ -1,4 +1,4 @@
-const CACHE_NAME = "cold-reading-lab-v54";
+const CACHE_NAME = "cold-reading-lab-v55";
 const CORE_ASSETS = [
   "./",
   "index.html",
@@ -38,7 +38,10 @@ const CORE_ASSETS = [
   "mente-trucos.js",
   "mente-matrix.js",
   "mente-fe.js",
+  "mente-ejemplos.js",
+  "mente-practica.js",
   "mente-jugador.js",
+  "mente-taller.js",
   "mente.js",
   "mente.css",
   "planes.js",

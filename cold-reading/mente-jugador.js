@@ -29,7 +29,7 @@ function mxTricks(ws) {
       <div id="mx-msg" aria-live="polite"></div>
       <div class="row-actions"><button type="button" class="btn-secondary btn-sm" data-mi="tr:${td.code}">Código de hoy: ${esc(miUncap(td.n))}</button><button type="button" class="btn-secondary btn-sm" id="mx-rand">Uno al azar</button>${mxGot().length ? `<button type="button" class="btn-secondary btn-sm" data-mi="botin">Lo que ya doblé</button>` : ""}</div>
     </section>
-    <div class="mi-two">${miRow("reto", "ladder", "De NPC a jugador en 21 días", mxRetoTxt())}${miRow(`${miData().tests.npcjugador?.last ? "res" : "test"}:npcjugador`, TR_TEST.icon, TR_TEST.n, TR_TEST.sub)}</div>
+    <div class="mi-two">${miRow("reto", "ladder", "De NPC a jugador en 21 días", mxRetoTxt())}${mxGoRow("retos")}${mxGoRow("taller")}${miRow(`${miData().tests.npcjugador?.last ? "res" : "test"}:npcjugador`, TR_TEST.icon, TR_TEST.n, TR_TEST.sub)}</div>
     ${TR_CATS.map(c => `<section style="${pc(c.color)}"><h3 class="mi-h mx-cat">${ico(c.icon)} ${esc(c.n)}</h3><p class="mi-p">${esc(c.d)}</p><div class="mx-codes">${TRUCOS.filter(t => t.c === c.id).map(t => { const r = D[t.code]; return `<button type="button" data-mi="tr:${t.code}"><code>${t.code}</code><b>${esc(t.n)}</b><span>${esc(t.get)}</span><em>${r?.n ? `Ejecutado ${r.n} ${r.n === 1 ? "vez" : "veces"}` : r?.on ? "Pendiente" : esc(t.t)}</em></button>`; }).join("")}</div></section>`).join("")}
     <section><h3 class="mi-h">Cómo funciona el motor</h3><dl class="mx-ap">${TR_RULES.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></section></div>`;
   const inp = ws.querySelector("#mx-code"), msg = ws.querySelector("#mx-msg");
@@ -70,9 +70,11 @@ function mxTrickPage(ws, t) {
     <div id="jg-run"></div>
     <section><h3 class="mi-h">Qué es lo que dobla</h3><p class="mx-why">${esc(t.why)}</p><p class="mi-ev mi-${t.ev} mx-ev"><i aria-hidden="true"></i>${MT_EV[t.ev]}</p></section>
     <section class="card"><h3>La secuencia</h3>${miStepsHtml(t)}</section>
+    <section><h3 class="mi-h">Así lo ejecutaron</h3><div class="tl-ej">${TR_EJ[t.code].map(x => `<article><p>${esc(x)}</p></article>`).join("")}</div></section>
     ${t.tool ? `<section class="card"><h3>${esc(MX_TOOLS[t.tool].n)}</h3><div class="mx-tool" id="mx-tool"></div></section>` : ""}
     <section class="mi-force"><small>Frase de mando</small><blockquote>${esc(t.say)}</blockquote></section>
     <section><h3 class="mi-h">Sube de nivel</h3><ol class="jg-up">${[`${miDot(t.n)} Tal como está arriba.`, ...t.up].map((x, i) => `<li class="${i < lv || r.n > 2 ? "done" : i === lv ? "now" : ""}"><b>Nivel ${i + 1}</b><span>${esc(x)}</span></li>`).join("")}</ol></section>
+    ${tlLinks(t.code, TR_LINK)}
     ${got.length ? `<section><h3 class="mi-h">Lo que ya doblaste con este</h3><ul class="mi-list mi-ok">${got.slice(-6).reverse().map(g => `<li>${esc(g.x)}${g.m ? ` · ${mxMoney(g.m)}` : ""} <small class="mi-dim">${esc(miDate(g.d))}</small></li>`).join("")}</ul></section>` : ""}
     <p class="pl-note mi-safe">${ico("warning")}<span><b>Límite del truco.</b> ${esc(t.lim)}</span></p>
     <p class="mi-dim mi-foot">De dónde sale: ${esc(t.src)}</p></div>`;

@@ -282,12 +282,12 @@ function miTecPage(ws, t) {
     <section class="mi-cols"><div><h3>Por qué funciona</h3><p>${esc(t.why)}</p></div><div><h3>Cuándo usarla</h3><p>${esc(t.when)}</p><p class="mi-ev mi-${t.ev}"><i aria-hidden="true"></i>${MT_EV[t.ev]} · ${t.mins > 1 ? `unos ${t.mins} minutos` : "un minuto"}</p></div></section>
     <section><h3 class="mi-h">Paso a paso</h3><div class="card">${miStepsHtml(t)}</div></section>
     <section class="mi-force"><small>Para decirte</small><blockquote>${esc(t.say)}</blockquote></section>
-    <section class="mi-cols"><div><h3>Así se ve en la vida</h3><p>${esc(t.ex)}</p></div><div><h3>Cuidado</h3><p>${esc(t.no)}</p></div></section>
+    <section class="mi-cols"><div><h3>Así se ve en la vida</h3><p>${esc(t.ex)}</p>${MT_EJ[t.id] ? `<p>${esc(MT_EJ[t.id])}</p>` : ""}</div><div><h3>Cuidado</h3><p>${esc(t.no)}</p></div></section>
     ${fears.length ? `<section><h3 class="mi-h">Ayuda a transformar</h3><div class="mi-grid">${fears.map(miTile).join("")}</div></section>` : ""}
     <section class="mi-foot">${mods.length ? `<p>Para profundizar: ${mods.map(x => `<button type="button" class="mi-link" data-mod="${x.mod.id}">${esc(prName(x.mod))}</button>`).join(" ")}</p>` : ""}<p class="mi-dim">De dónde sale: ${esc(t.src.join(" · "))}</p></section>
   </div>`;
   const read = ws.querySelector(".mi-read");
-  if (read) read.onclick = () => miRead([`${miDot(t.n)} ${t.w}`, t.why, t.when, "Paso a paso.", ...t.st.map(([a, b], i) => `Paso ${i + 1}. ${miDot(a)} ${b}`), "Para decirte:", t.say, "Así se ve en la vida.", t.ex, "Cuidado.", t.no], read);
+  if (read) read.onclick = () => miRead([`${miDot(t.n)} ${t.w}`, t.why, t.when, "Paso a paso.", ...t.st.map(([a, b], i) => `Paso ${i + 1}. ${miDot(a)} ${b}`), "Para decirte:", t.say, "Así se ve en la vida.", t.ex, MT_EJ[t.id], "Cuidado.", t.no], read);
 }
 
 /* ---------- Test ---------- */
