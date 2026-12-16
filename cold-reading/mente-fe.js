@@ -61,7 +61,7 @@ function fePage(ws) {
   ws.innerHTML = `<div class="mi mx fe" style="${pc(FE_COLOR)}">${miBack("", MX_NAME)}
     <header class="fe-hero"><div><h2>De lo invisible a lo visible</h2><p>Cómo pedir, confiar y construir lo que quieres sin pasar por encima de Dios ni de nadie.</p>
       <div class="row-actions"><button type="button" class="btn-primary" data-mi="fe:pedir">${began ? "Seguir mi petición" : "Llevarle algo a Dios"}</button><button type="button" class="btn-secondary" id="fe-pray">${ico("sound")}<span>Oír la oración</span></button></div></div><div class="mx-hico">${ico(FE_ICON)}</div></header>
-    <p class="fe-note">Esta parte es de fe cristiana y es opcional. Los trucos tienen estudios o práctica detrás; esto se vive desde la fe y no se puede demostrar igual. Si no es tu camino, el resto del módulo funciona igual.</p>
+    <p class="fe-note">Esta parte es de fe cristiana y es opcional. Las demás partes tienen estudios o práctica detrás; esto se vive desde la fe y no se puede demostrar igual. Si no es tu camino, el resto del módulo funciona igual.</p>
 
     <section><h3 class="mi-h">Lo que enseña la Biblia</h3><div class="mx-books fe-ideas">${FE_IDEAS.map(([a, b, r]) => `<article><h4>${esc(a)}</h4><p>${esc(b)}</p>${feRef(r)}</article>`).join("")}</div></section>
 
@@ -75,7 +75,7 @@ function fePage(ws) {
     <section><h3 class="mi-h">Mi cuaderno de oración</h3><div id="fe-ped"></div></section>
 
     <section class="mi-cols"><div><h3>Señales de que vas por buen camino</h3><ul class="mi-list mi-ok">${FE_SIGNS.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
-      <div><h3>Para seguir construyendo</h3><div class="fe-links">${miRow("tool:plano", "map", "El plano", "La cuenta y las piezas.")}${miRow("trucos", "cal_game", "Trucos", "Jugadas honestas para hacer tu parte.")}${miRow("l:i1", "rp_values", "Tú no tienes precio", "La lección sobre tu valor y el dinero.")}</div></div></section>
+      <div><h3>Para seguir construyendo</h3><div class="fe-links">${miRow("tool:plano", "map", "El plano", "La cuenta y las piezas.")}${miRow("p:manifestar", "sparkles", "Manifestar en serio", "Lo que ayuda a pasar de la idea al hecho.")}${miRow("l:i1", "rp_values", "Tú no tienes precio", "La lección sobre tu valor y el dinero.")}</div></div></section>
 
     <section><h3 class="mi-h">Cuidado con esto</h3><dl class="mx-ap">${FE_CARE.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></section>
     <p class="mi-dim">Los pasajes están resumidos con palabras propias. Léelos completos en tu Biblia. Para preguntas profundas, habla con alguien de tu comunidad en quien confíes.</p></div>`;

@@ -29,7 +29,7 @@ function miFears() { return MD.filter(miOpen); }
 /* La vista que le toca a cada página: cada camino y cada test vive en su módulo. */
 function miView(page) {
   const [k, id] = page.split(":"), d = miData();
-  const f = ["m", "test", "res"].includes(k) ? miOf(id) || [MV_CHAR, MV_WORTH, MV_PILOT].find(x => x.id === id) : k === "proc" ? miOf(d.draft?.f) : k === "done" ? miOf(d.log[Number(id)]?.f) : null;
+  const f = ["m", "test", "res"].includes(k) ? miOf(id) || [MV_CHAR, MV_WORTH, MV_PILOT, TR_TEST].find(x => x.id === id) : k === "proc" ? miOf(d.draft?.f) : k === "done" ? miOf(d.log[Number(id)]?.f) : null;
   if (f) return f.zone ? "mind" : "fear";
   return id === "mapavoz" || miMind() ? "mind" : "fear";
 }
@@ -299,7 +299,7 @@ function miTest(id) {
     return { id, n: "El mapa de tus miedos", sub: "Contesta como eres, no como te gustaría ser. No hay respuestas malas.", items: [0, 1].flatMap(k => L.map(f => [f.id, f.m[k]])), dims: L.map(f => [f.id, f.n]) };
   }
   if (id === "mapavoz") return { id, n: "¿Desde dónde vives hoy?", sub: "Piensa en el último mes. Contesta como eres, no como te gustaría ser.", items: [0, 1].flatMap(k => MV.map(f => [f.id, f.m[k]])), dims: MV.map(f => [f.id, f.n]) };
-  const g = [MD_STYLE, MD_FUEL, MV_CHAR, MV_WORTH, MV_PILOT].find(x => x.id === id);
+  const g = [MD_STYLE, MD_FUEL, MV_CHAR, MV_WORTH, MV_PILOT, TR_TEST].find(x => x.id === id);
   if (g) return { ...g, full: g, sub: g.zone ? `${g.sub} Contesta lo que haces casi siempre.` : "Contesta lo que haces casi siempre, no lo que te gustaría hacer.", dims: g.dims.map(x => [x.id, x.n]) };
   const f = miOf(id);
   return f && { id, n: f.n, sub: "Piensa en las últimas semanas. Contesta lo primero que sientas.", items: f.items.map((x, i) => [MD_PLACES[i >> 1].id, x]), dims: MD_PLACES.map(x => [x.id, x.n]), fear: f };

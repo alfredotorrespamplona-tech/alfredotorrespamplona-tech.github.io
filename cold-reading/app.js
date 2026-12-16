@@ -1000,6 +1000,7 @@ function renderSidebar() {
   nav.innerHTML = "";
   const q = state.sidebarFilter;
 
+  sdRender(nav, q);
   for (const pillar of state.curriculum.pillars) {
     const mods = pillar.modules.filter(m => moduleMatches(m, q));
     if (q && !mods.length) continue;
@@ -1270,6 +1271,7 @@ function renderHomeView(ws) {
 
     <h3 class="section-title">${ico("globe")} Mundos <span class="muted small">— entra por donde quieras, no hay orden obligatorio</span></h3>
     <div class="world-grid">
+      ${sdWorlds()}
       ${state.curriculum.pillars.map(p => {
         const stars = p.modules.reduce((a, m) => a + masteryCount(m.id), 0);
         const max = p.modules.length * 4;
@@ -1307,6 +1309,7 @@ function renderHomeView(ws) {
       go("module", { activeModuleId: el.dataset.mod, expandedPillar: findModule(el.dataset.mod).pillar.id });
     };
   });
+  ws.querySelectorAll("[data-sd]").forEach(el => { el.onclick = () => { const g = sdGroups().find(x => x.id === el.dataset.sd); sdOpen(g, g.id); }; });
   ws.querySelectorAll("[data-world]").forEach(el => {
     el.onclick = () => { sfx("click"); go("world", { activePillar: el.dataset.world, expandedPillar: el.dataset.world }); };
   });
