@@ -102,18 +102,19 @@ function senForModule(modId) {
 
 /* ---------- Sonido (Web Audio) ---------- */
 
-function senAudio() {
+function senAudio(secs = 0) {
   if (!state.senCtx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     state.senCtx = new AC();
   }
-  if (state.senCtx.state === "suspended") state.senCtx.resume();
+  batWake(state.senCtx);
+  batRest(state.senCtx, secs);
   return state.senCtx;
 }
 
 function senTone(freq, start, dur, gain = 0.18, pan = 0) {
-  const ctx = senAudio();
+  const ctx = senAudio(start + dur);
   if (!ctx) return;
   const t0 = ctx.currentTime + start;
   const osc = ctx.createOscillator();
@@ -136,7 +137,7 @@ function senTone(freq, start, dur, gain = 0.18, pan = 0) {
 }
 
 function senNoise(start, dur, gain = 0.12, pan = 0) {
-  const ctx = senAudio();
+  const ctx = senAudio(start + dur);
   if (!ctx) return;
   const len = Math.floor(ctx.sampleRate * dur);
   const buf = ctx.createBuffer(1, len, ctx.sampleRate);

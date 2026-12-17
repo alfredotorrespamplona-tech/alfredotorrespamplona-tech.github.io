@@ -407,7 +407,7 @@ function vzRenderReport(host, m, scen) {
       chart?.head(audio.currentTime);
       if (audio.currentTime > stopAt) { stopAt = Infinity; audio.pause(); }
       running = !audio.paused;
-      if (running) requestAnimationFrame(follow);
+      if (running) batFrame(follow);
     };
     audio.onplay = () => { if (!running) follow(); };
     audio.onseeked = () => { if (!running) chart?.head(audio.currentTime); };

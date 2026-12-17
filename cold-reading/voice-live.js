@@ -243,7 +243,7 @@ function vzScope(cv, { base = null, win = 7, onStats = null, scen = null } = {})
     }
     if (onStats && performance.now() - lastStats > 250) { lastStats = performance.now(); onStats(vzLiveStats(F, b, T, hi)); }
   };
-  const loop = () => { if (!on || !cv.isConnected) return; draw(); requestAnimationFrame(loop); };
+  const loop = () => { if (!on || !cv.isConnected) return; draw(); batFrame(loop); };
   requestAnimationFrame(loop);
   return { stop() { on = false; }, draw };
 }
@@ -517,7 +517,7 @@ function vzHum(M, onTime) {
     g.gain.setValueAtTime(0, ctx.currentTime); g.gain.setValueCurveAtTime(a, t0, M.sec);
     mix.connect(g).connect(ctx.destination);
     o.start(t0); vib.start(t0); o.stop(t0 + M.sec + 0.05); vib.stop(t0 + M.sec + 0.05);
-    const tick = () => { if (VZ.hum !== ctx) return; onTime?.(ctx.currentTime - t0); requestAnimationFrame(tick); };
+    const tick = () => { if (VZ.hum !== ctx) return; onTime?.(ctx.currentTime - t0); batFrame(tick); };
     o.onended = () => { ctx.close().catch(() => {}); if (VZ.hum === ctx) { VZ.hum = null; onTime?.(-1); } };
     VZ.hum = ctx;
     requestAnimationFrame(tick);
@@ -550,7 +550,7 @@ function vzTrainer(host, P) {
     if (VZ.live) { vzMicStop(); return; }
     vzHumStop(); out.innerHTML = ""; btn.disabled = true; draw();
     const auto = vzAutoStop(1.3 + (M.pauses ? 0.5 : 0)), live = vzPhraseLive(M); let on = true;
-    const loop = () => { if (!on || !VZ.live || !cv.isConnected) return; const s = live(VZ.frames); draw(s || {}); requestAnimationFrame(loop); };
+    const loop = () => { if (!on || !VZ.live || !cv.isConnected) return; const s = live(VZ.frames); draw(s || {}); batFrame(loop); };
     vzMicStart({
       maxSec: Math.max(9, M.sec * 2.5 + 3), onFrame: auto,
       onStop: () => {

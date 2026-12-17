@@ -514,16 +514,17 @@ function rsMini(ex, size = 64) {
 /* ---------- Sonido y vibración ---------- */
 
 const RSA = { ctx: null, sea: null };
-function rsAudio() {
+function rsAudio(secs = 0) {
   try {
     RSA.ctx ||= new (window.AudioContext || window.webkitAudioContext)();
-    if (RSA.ctx.state === "suspended") RSA.ctx.resume();
+    batWake(RSA.ctx);
+    batRest(RSA.ctx, secs, () => RSA.sea);
   } catch { return null; }
   return RSA.ctx;
 }
 /* Un cuenco: la nota y dos armónicos que se apagan. */
 function rsBowl(f, vol = 0.16, long = 1.6, at = 0) {
-  const ctx = rsAudio();
+  const ctx = rsAudio(at + long);
   if (!ctx) return;
   const t = ctx.currentTime + at;
   [[1, 1, 1], [2.71, 0.3, 0.6], [4.8, 0.12, 0.35]].forEach(([m, g, l]) => {
@@ -565,6 +566,7 @@ function rsSeaOff() {
   if (!s) return;
   RSA.sea = null;
   s.g.gain.setTargetAtTime(0.0001, RSA.ctx.currentTime, 0.2);
+  batRest(RSA.ctx, 1.5, () => RSA.sea);
   setTimeout(() => { try { s.src.stop(); } catch { /* ya parado */ } }, 1200);
 }
 function rsSeaGo(k, secs) {
@@ -637,7 +639,7 @@ function rsAskClose() {
 }
 
 function rsShut() {
-  cancelAnimationFrame(RSX.raf); clearInterval(RSX.iv);
+  rsDrawStop(); clearInterval(RSX.iv);
   RSX.run = false;
   rsSeaOff(); prHush();
   if (navigator.vibrate) try { navigator.vibrate(0); } catch { /* nada */ }
@@ -738,9 +740,11 @@ async function rsRun() {
           <defs><radialGradient id="rs-g"><stop offset="0%" stop-color="var(--rc)" stop-opacity=".95"/><stop offset="70%" stop-color="var(--rc)" stop-opacity=".5"/><stop offset="100%" stop-color="var(--rc)" stop-opacity=".16"/></radialGradient></defs>
           <circle cx="200" cy="200" r="192" class="rs-tot0"/><circle cx="200" cy="200" r="192" class="rs-tot" pathLength="1" transform="rotate(-90 200 200)"/>
           <g class="rs-arcs"></g>
-          <circle cx="200" cy="200" r="120" class="rs-halo h3"/><g class="rs-petals">${Array.from({ length: 8 }, (_, i) => { const [x, y] = rsPt(48, i * 45); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="60"/>`; }).join("")}</g><circle cx="200" cy="200" r="64" class="rs-orb" fill="url(#rs-g)"/>
-          <g class="rs-beadg"><circle cx="200" cy="38" r="15" class="rs-bead"/></g>
         </svg>
+        <svg class="rs-ring rs-lay h3" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="144" class="rs-halo"/></svg>
+        <svg class="rs-ring rs-lay rs-petals" viewBox="0 0 400 400" aria-hidden="true"><g transform="translate(200 200) scale(1.24) translate(-200 -200)">${Array.from({ length: 8 }, (_, i) => { const [x, y] = rsPt(48, i * 45); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="60"/>`; }).join("")}</g></svg>
+        <svg class="rs-ring rs-lay rs-orb" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="86" fill="url(#rs-g)"/></svg>
+        <svg class="rs-ring rs-lay rs-beadg" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="38" r="23" class="rs-bglow"/><circle cx="200" cy="38" r="15" class="rs-bead"/></svg>
         <div class="rs-mid"><b class="rs-num"></b><span class="rs-ph" role="status"></span></div>
       </div>
       <div class="rs-sidebox">
@@ -759,6 +763,7 @@ async function rsRun() {
     <div class="rs-opts" role="group" aria-label="Sonidos">${rsOptsHtml()}</div>
     <div class="rs-ask" hidden><div><p>¿Lo dejas aquí?</p><div class="row-actions"><button type="button" class="btn-primary" data-a="go">Seguir</button><button type="button" class="btn-secondary" data-a="out">Salir</button></div></div></div>`;
   const q = s => el.querySelector(s);
+  RSX.lay = [".h3", ".rs-petals", ".rs-orb", ".rs-beadg"].map(q); RSX.drawn = 0; RSX.drawnI = -1;
   q(".rs-x").onclick = rsAskClose;
   q('[data-a="go"]').onclick = () => { q(".rs-ask").hidden = true; if (RSX.paused) rsPause(); };
   q('[data-a="out"]').onclick = () => rsFinish(false);
@@ -774,12 +779,22 @@ async function rsRun() {
   if (rsData().opt.sea) rsSeaOn();
   RSX.last = performance.now();
   rsEnter(0);
-  cancelAnimationFrame(RSX.raf); clearInterval(RSX.iv);
+  rsDrawStop(); clearInterval(RSX.iv);
   RSX.iv = setInterval(rsTick, 200); // si la pantalla se apaga, la cuenta sigue
   rsFrame();
   if (waves && rsData().opt.voice) prSpeak(`${RS_WAVE.warm[0]}. ${RS_WAVE.warm[1]}`, { rate: 0.95 });
-  RSX.lock = await navigator.wakeLock?.request("screen").catch(() => null) || null;
+  rsAwake();
 }
+
+/* La pantalla se queda encendida solo mientras el ejercicio corre; en pausa puede apagarse. */
+async function rsAwake() {
+  if (RSX.lock && !RSX.lock.released) return;
+  const lock = await navigator.wakeLock?.request("screen").catch(() => null) || null;
+  if (!RSX.run || RSX.paused || (RSX.lock && !RSX.lock.released)) lock?.release().catch(() => {}); else RSX.lock = lock;
+}
+function rsDrawStop() { clearTimeout(RSX.rt); cancelAnimationFrame(RSX.raf); }
+/* El círculo se mueve despacio: unos 30 cuadros por segundo se ven igual que 120. */
+function rsDrawNext() { rsDrawStop(); RSX.rt = setTimeout(() => { RSX.raf = requestAnimationFrame(rsFrame); }, 20); }
 
 /* Un bucle de respiración sin final (las olas). */
 function rsLoop(ph, n, cue) {
@@ -837,21 +852,22 @@ function rsTarget(st) { return st.k === "in" ? st.full : st.k === "hold" || st.k
 
 function rsFrame() {
   if (!RSX.run) return;
-  RSX.raf = requestAnimationFrame(rsFrame);
-  const dt = rsTick();
+  if (!RSX.paused) rsDrawNext(); // en pausa no hay nada que mover
+  rsTick();
   if (!RSX.run) return;
   const { st, el } = RSX, t = Math.min(1, RSX.el0 / st.s), soft = 0.5 - 0.5 * Math.cos(Math.PI * t);
   const fast = st.k === "squeeze" || st.k === "push" || st.k === "rest" ? Math.min(1, RSX.el0 / Math.min(0.7, st.s)) : soft;
   RSX.v = RSX.v0 + (rsTarget(st) - RSX.v0) * fast;
   const v = RSX.v + (st.k === "hold" || st.k === "push" ? 0.025 * Math.sin(performance.now() / 260) : 0);
-  // el círculo
-  RSX.arcs.forEach((a, i) => { const f = st.cyc ? (i < st.pi ? 1 : i > st.pi ? 0 : t) : 1 - t; a.style.strokeDasharray = `${f} 2`; a.style.opacity = f ? 1 : 0; });
-  const sp = RSX.spans[st.cyc ? st.pi : 0], ang = st.cyc ? sp.a0 + (sp.a1 - sp.a0) * t : 360 * (1 - t);
-  el.querySelector(".rs-beadg").setAttribute("transform", `rotate(${ang} 200 200)`);
-  const grow = 0.56 + 0.66 * v;
-  el.querySelector(".rs-petals").setAttribute("transform", `translate(200 200) rotate(${(26 * v).toFixed(1)}) scale(${grow.toFixed(3)}) translate(-200 -200)`);
-  el.querySelector(".rs-orb").setAttribute("r", 46 + 40 * v);
-  el.querySelector(".h3").setAttribute("r", 78 + 66 * v);
+  // Lo que se mueve en cada cuadro son capas ya pintadas: solo cambia su transform, y eso no gasta casi nada.
+  const sp = RSX.spans[st.cyc ? st.pi : 0], ang = st.cyc ? sp.a0 + (sp.a1 - sp.a0) * t : 360 * (1 - t), lay = RSX.lay;
+  lay[3].style.transform = `rotate(${ang.toFixed(2)}deg)`;
+  lay[1].style.transform = `rotate(${(26 * v).toFixed(1)}deg) scale(${((0.56 + 0.66 * v) / 1.24).toFixed(3)})`;
+  lay[2].style.transform = `scale(${((46 + 40 * v) / 86).toFixed(3)})`;
+  lay[0].style.transform = `scale(${((78 + 66 * v) / 144).toFixed(3)})`;
+  // Lo que obliga a pintar de nuevo (el arco y el cuerpo) va unas 12 veces por segundo, o al cambiar de paso.
+  const now = performance.now(), slow = RSX.paused || now - RSX.drawn > 75 || RSX.drawnI !== RSX.i;
+  if (slow) RSX.arcs.forEach((a, i) => { const f = st.cyc ? (i < st.pi ? 1 : i > st.pi ? 0 : t) : 1 - t; a.style.strokeDasharray = `${f} 2`; a.style.opacity = f ? 1 : 0; });
   // el número
   const left = Math.ceil((st.s - RSX.el0) * RSX.mult - 0.001), num = st.s < 1.6 && st.rep ? st.rep : Math.max(1, left);
   if (RSX.sec !== num) {
@@ -865,11 +881,15 @@ function rsFrame() {
   }
   if (RSX.total) {
     const gone = st.t0 + RSX.el0;
-    el.querySelector(".rs-tot").style.strokeDasharray = `${Math.min(1, gone / RSX.total)} 2`;
-    el.querySelector(".rs-left").textContent = rsClock((RSX.total - gone) * RSX.mult);
-  } else el.querySelector(".rs-left").textContent = rsClock(RSX.spent);
-  RSX.scene?.draw(el, { k: st.k, t, v: Math.max(0, Math.min(1, RSX.v)), st, dt, now: performance.now(), mem: RSX.mem });
+    if (slow) el.querySelector(".rs-tot").style.strokeDasharray = `${Math.min(1, gone / RSX.total)} 2`;
+    rsLeft(el, rsClock((RSX.total - gone) * RSX.mult));
+  } else rsLeft(el, rsClock(RSX.spent));
+  if (!slow) return;
+  RSX.scene?.draw(el, { k: st.k, t, v: Math.max(0, Math.min(1, RSX.v)), st, dt: Math.min(0.3, (now - RSX.drawn) / 1000), now, mem: RSX.mem });
+  RSX.drawn = now; RSX.drawnI = RSX.i;
 }
+
+function rsLeft(el, txt) { const b = el.querySelector(".rs-left"); if (b.textContent !== txt) b.textContent = txt; }
 
 function rsPause() {
   if (!RSX.run) return;
@@ -879,7 +899,10 @@ function rsPause() {
   b.innerHTML = rsIco(RSX.paused ? "play" : "pause");
   b.setAttribute("aria-label", RSX.paused ? "Seguir" : "Pausa");
   RSX.el.classList.toggle("rs-paused", RSX.paused);
-  if (RSX.paused) { prHush(); rsSeaOff(); } else if (rsData().opt.sea) { rsSeaOn(); rsSeaGo(RSX.st.k, 2); }
+  if (RSX.paused) { prHush(); rsSeaOff(); RSX.lock?.release().catch(() => {}); RSX.lock = null; return; }
+  if (rsData().opt.sea) { rsSeaOn(); rsSeaGo(RSX.st.k, 2); }
+  rsDrawNext();
+  rsAwake();
 }
 
 /* Salta a la repetición o al bloque de al lado. */
@@ -890,6 +913,7 @@ function rsJump(d) {
   sfx("flip");
   if (to === undefined) { rsFinish(true); return; }
   rsEnter(to);
+  if (RSX.paused) rsDrawNext();
 }
 function rsPace(k) {
   RSX.mult = Math.max(0.6, Math.min(1.8, RSX.mult * k));
@@ -938,7 +962,7 @@ async function rsFinish(full) {
   const { ex, el, done } = RSX, secs = Math.round(RSX.spent || 0), was = RSX.run;
   if (!was || (!full && secs < 45)) { rsShut(); return; }
   RSX.run = false;
-  cancelAnimationFrame(RSX.raf); clearInterval(RSX.iv);
+  rsDrawStop(); clearInterval(RSX.iv);
   rsSeaOff();
   RSX.lastWaves = RSX.waves;
   RSX.lock?.release?.().catch?.(() => {});
@@ -1096,4 +1120,4 @@ function rsGuided(host, mod, d, done) {
 }
 
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-rs]"); if (b) { sfx("click"); rsOpen(b.dataset.rs); } });
-document.addEventListener("visibilitychange", async () => { if (!document.hidden && RSX.run && rsIsOpen()) RSX.lock = await navigator.wakeLock?.request("screen").catch(() => null) || null; });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && RSX.run && !RSX.paused && rsIsOpen()) rsAwake(); });

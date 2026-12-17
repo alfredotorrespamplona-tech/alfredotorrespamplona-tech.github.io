@@ -927,7 +927,7 @@ function runConfetti() {
     }
     if (confettiParts.length) requestAnimationFrame(step);
     else {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.width = canvas.height = 0; // suelta la memoria de la capa
       confettiRunning = false;
     }
   };
@@ -963,6 +963,7 @@ function sfx(kind) {
   if (!state.progress.game?.sound) return;
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    batWake(audioCtx);
     let t = audioCtx.currentTime;
     for (const [freq, dur] of SFX[kind] || []) {
       const osc = audioCtx.createOscillator();
@@ -977,6 +978,7 @@ function sfx(kind) {
       osc.stop(t + dur + 0.02);
       t += dur * 0.85;
     }
+    batRest(audioCtx, 1);
   } catch {
     // Sin audio disponible: el juego sigue en silencio
   }

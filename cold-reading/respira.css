@@ -14,9 +14,12 @@ body.rs-open { overflow: hidden; }
 
 /* La sesión */
 .rs-play { flex: 1; display: grid; place-items: center; align-content: center; gap: 10px; width: 100%; max-width: 980px; margin: 0 auto; min-height: 0; }
-.rs-ringbox { position: relative; width: min(86vw, 400px, 46vh); aspect-ratio: 1; }
+.rs-ringbox { position: relative; overflow: hidden; width: min(86vw, 400px, 46vh); aspect-ratio: 1; }
 .has-scene .rs-ringbox { width: min(80vw, 400px, 37vh); }
 .rs-ring { width: 100%; height: 100%; display: block; overflow: visible; }
+/* Capas que solo se mueven (el navegador las pinta una vez) */
+.rs-lay { position: absolute; inset: 0; will-change: transform; pointer-events: none; }
+.rs-bglow { fill: var(--rc); opacity: 0.35; }
 .rs-tot0, .rs-tot { fill: none; stroke-width: 4; }
 .rs-tot0 { stroke: rgba(255, 255, 255, 0.1); }
 .rs-tot { stroke: rgba(255, 255, 255, 0.75); stroke-linecap: round; stroke-dasharray: 0 2; }
@@ -24,15 +27,14 @@ body.rs-open { overflow: hidden; }
 .rs-arc0 { opacity: 0.26; }
 .rs-arc { stroke-dasharray: 0 2; opacity: 0; }
 .rs-asec { fill: #fff; font-size: 17px; font-weight: 800; text-anchor: middle; paint-order: stroke; stroke: rgba(11, 8, 32, 0.6); stroke-width: 3px; font-variant-numeric: tabular-nums; }
-.rs-bead { fill: #fff; stroke: #0b0820; stroke-width: 5; filter: drop-shadow(0 0 10px var(--rc)); }
+.rs-bead { fill: #fff; stroke: #0b0820; stroke-width: 5; }
 .rs-halo { fill: var(--rc); }
-.rs-halo.h2 { opacity: 0.13; }
-.rs-halo.h3 { opacity: 0.08; }
+.h3 .rs-halo { opacity: 0.08; }
 .rs-mid { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; pointer-events: none; padding: 24%; }
 .rs-num { font-size: clamp(58px, 17vw, 92px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 3px 22px rgba(11, 8, 32, 0.65); }
 .rs-ph { margin-top: 4px; font-size: clamp(16px, 4.6vw, 21px); font-weight: 700; line-height: 1.2; text-wrap: balance; text-shadow: 0 2px 14px rgba(11, 8, 32, 0.85); }
 .rs-sidebox { display: grid; justify-items: center; gap: 8px; width: 100%; min-width: 0; }
-.rs-scenebox { width: min(86vw, 340px); display: grid; place-items: center; }
+.rs-scenebox { contain: layout; width: min(86vw, 340px); display: grid; place-items: center; }
 .rs-scene { width: 100%; max-height: 24vh; display: block; }
 .rs-scene.tall { max-height: 27vh; }
 /* El cuerpo sentado se recorta por las rodillas: que se desvanezca en vez de cortarse en seco. */
@@ -110,8 +112,8 @@ body.rs-open { overflow: hidden; }
 .fg-spot circle { fill: none; stroke: #ffe08a; stroke-width: 4; transform-box: fill-box; transform-origin: center; }
 .fg-spot circle + circle { fill: #ffe08a; stroke: rgba(11, 8, 32, 0.65); stroke-width: 3; }
 @media (prefers-reduced-motion: no-preference) {
-  .fg-spot circle:first-child { animation: fgPing 1.8s ease-out infinite; }
-  .fg-go { animation: fgGo 1.8s ease-in-out infinite; }
+  .fg-spot circle:first-child { animation: fgPing 1.8s ease-out 6; }
+  .fg-go { animation: fgGo 1.8s ease-in-out 6; }
 }
 @keyframes fgPing { from { transform: scale(0.5); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
 @keyframes fgGo { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }

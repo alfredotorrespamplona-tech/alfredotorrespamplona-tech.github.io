@@ -1,4 +1,4 @@
-const CACHE_NAME = "cold-reading-lab-v57";
+const CACHE_NAME = "cold-reading-lab-v58";
 const CORE_ASSETS = [
   "./",
   "index.html",
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   "planes.css",
   "respira.css",
   "app.js",
+  "bateria.js",
   "memory.js",
   "senses.js",
   "imagery.js",
@@ -83,6 +84,13 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// Guarda la copia solo si cambió: así abrir la app no reescribe todo el almacenamiento cada vez.
+async function keep(req, res) {
+  const cache = await caches.open(CACHE_NAME), old = await cache.match(req), tag = res.headers.get("etag");
+  if (old && tag && old.headers.get("etag") === tag) { res.body?.cancel(); return; }
+  await cache.put(req, res);
+}
+
 // Red primero para código y datos (así ves siempre la versión nueva); caché como respaldo offline.
 // Caché primero para imágenes/GIFs pesados. Solo se guardan respuestas correctas (nunca un 404).
 self.addEventListener("fetch", (event) => {
@@ -106,10 +114,7 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(req)
       .then((res) => {
-        if (res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-        }
+        if (res.ok) event.waitUntil(keep(req, res.clone()).catch(() => {}));
         return res;
       })
       .catch(() => caches.match(req))
