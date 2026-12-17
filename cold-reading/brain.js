@@ -610,8 +610,8 @@ function brFind(list, key) {
 }
 
 const BR_INDEX = /panorama|\b[ií]ndice|auditor[ií]a|^index\b/i; // páginas que solo dicen dónde está cada cosa
-async function brSearch(parts, pillarId = "", k = 6, cited = []) {
-  const brains = BR.pack?.brains || [];
+async function brSearch(parts, pillarId = "", k = 6, cited = [], only = null) { // only = ids de los cerebros donde buscar
+  const brains = (BR.pack?.brains || []).filter(b => !only || only.includes(b.id));
   const names = new Set((cited.join(" ").match(/[a-z0-9][a-z0-9_-]{5,}/g) || []));
   const weights = new Map();
   parts.forEach(([text, w]) => srchTerms(text || "").forEach(t => {
@@ -672,7 +672,7 @@ async function brSearch(parts, pillarId = "", k = 6, cited = []) {
     perPage.set(key, times + 1);
     const chunk = await brChunk(r.b, r.cid).catch(() => null);
     if (!chunk) continue;
-    out.push({ brain: r.b.name, title: r.b.pages[r.pid][0], head: chunk[0], text: chunk[1] });
+    out.push({ id: r.b.id, pid: r.pid, cid: r.cid, brain: r.b.name, title: r.b.pages[r.pid][0], head: chunk[0], text: chunk[1] });
     if (out.length >= k) break;
   }
   return out;

@@ -57,6 +57,7 @@ const PF_VIEWS = {
   cheat: { title: "La chuleta", say: ["Aquí están todas las fórmulas de un módulo en una sola página.", "Míralas justo antes de usarlas. Escoge una sola para hoy y dila con tus palabras."] },
   levels: { title: "Tu avance por niveles", say: ["Las técnicas van del nivel uno, que es lo básico, al nivel cuatro, que es para expertos.", "Termina las del nivel uno antes de saltar: las de arriba se apoyan en esas."] },
   routine: { title: "Rutina de hoy", say: ["La app escoge por ti lo que más te conviene hoy: una técnica de tu módulo más flojo, un caso y unas tarjetas de repaso.", "Hazlo en orden. Si hoy tienes poco tiempo, haz solo lo primero."] },
+  brains: { title: "Tus repositorios", say: ["Este módulo contesta solo con lo que hay en los repositorios que cargaste, aunque la app no trabaje ese tema.", "Escribe tu pregunta arriba. Si sale algo, debajo verás de qué página viene y puedes leerla completa."] },
   search: { title: "Buscador", say: ["Escribe lo que te pasa con tus palabras y te encuentro la técnica que te sirve."] }
 };
 
@@ -308,11 +309,12 @@ function pfListen() {
 
 function pfHearing(on) {
   document.getElementById("prof-panel")?.classList.toggle("hearing", on);
+  document.getElementById("rq-mic")?.classList.toggle("on", on && !!PF.sink);
   pfMood(on ? "listen" : "idle");
 }
 
 function pfListenNative(SR) {
-  const input = document.getElementById("prof-input");
+  const input = document.getElementById((PF.sink && document.getElementById("rq-q")) ? "rq-q" : "prof-input"), send = PF.sink || pfAsk;
   const r = new SR();
   r.lang = /^es/i.test(navigator.language || "") ? navigator.language : "es-ES";
   r.interimResults = true; r.continuous = false;
@@ -323,7 +325,7 @@ function pfListenNative(SR) {
     PF.rec = null;
     pfHearing(false);
     if (drop) return;
-    if (text) { PF.misses = 0; input.value = ""; pfAsk(text); return; }
+    if (text) { PF.misses = 0; input.value = ""; send(text); return; }
     if (failed === "not-allowed" || failed === "service-not-allowed") { PF.hands = false; pfNote("No tengo permiso para usar el micrófono. Actívalo en el candado de la barra del navegador, o escríbeme."); }
     else if (failed === "network") { PF.hands = false; pfNote("Para escucharte necesito internet. Escríbeme tu duda."); }
     else if (failed !== "aborted") { PF.misses += 1; if (PF.misses > 1) PF.hands = false; pfNote("No te oí. Pulsa el micrófono y habla, o escríbeme."); }
@@ -334,6 +336,7 @@ function pfListenNative(SR) {
 }
 
 async function pfListenGroq() {
+  const send = PF.sink || pfAsk;
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
   catch { pfNote("No tengo permiso para usar el micrófono. Escríbeme tu duda."); return; }
@@ -358,7 +361,8 @@ async function pfListenGroq() {
       const res = await aiFetch(`${GROQ_BASE}/audio/transcriptions`, { method: "POST", headers: { Authorization: `Bearer ${aiCfg().groqKey.trim()}` }, body: fd });
       const text = res.ok ? ((await res.json()).text || "").trim() : "";
       if (!text) throw new AiError("No pude entender el audio. Inténtalo otra vez o escríbeme.");
-      pfAsk(text);
+      pfMood("idle");
+      send(text);
     } catch (e) { pfMood("idle"); pfNote(e.message); }
   };
   PF.rec = { stop: () => rec.state !== "inactive" && rec.stop(), cancel: () => { drop = true; if (rec.state !== "inactive") rec.stop(); } };
@@ -376,7 +380,7 @@ function pfThread() {
 }
 
 function pfNote(text) {
-  const el = document.getElementById("prof-note");
+  const el = (!PF.open && document.getElementById("rq-note")) || document.getElementById("prof-note");
   if (!el) { toast("Profesor", text, "", "prof_idle"); return; }
   el.textContent = text;
   clearTimeout(PF.noteT);
@@ -565,6 +569,7 @@ function pfToggleSettings(open = !PF.settings) {
 function pfRefreshBrain() {
   if (PF.settings) pfToggleSettings(true);
   if (PF.open) pfPaintTopic();
+  rqRefresh();
 }
 
 function pfPaintQuick() {
@@ -668,6 +673,7 @@ function pfIsOpen() { return PF.open; }
 function pfOpen(what = "open") {
   pfMount();
   PF.topic = pfTopic();
+  PF.sink = null;
   PF.open = true;
   document.getElementById("prof-panel").hidden = false;
   document.getElementById("prof-fab-wrap").hidden = true;
@@ -698,12 +704,14 @@ function pfClose() {
   document.getElementById("prof-fab-wrap").hidden = false;
   document.getElementById("prof-fab").focus({ preventScroll: true });
   ptPaint(pfTopic()); // por si acaba de poner su clave
+  rqRefresh();
 }
 
 /* Al cambiar de pantalla: el profesor cambia de tema. */
 function pfSync() {
   pfMount();
   const t = pfTopic();
+  if (PF.sink && state.activeView !== "brains") { PF.rec?.cancel(); PF.sink = null; } // estaba dictando en «Tus repositorios»
   ptPaint(t);
   const hint = document.getElementById("prof-hint");
   clearTimeout(PF.hintT);

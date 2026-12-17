@@ -6,6 +6,7 @@
 const SRCH_STOP = new Set("de la el los las un una unos unas y o u que en a para con por como del al se lo le mi me es son quiero busco buscar tecnica tecnicas modulo donde esta cual algo sobre cuando hay mas muy cosa cosas eso esto ese esta este".split(" "));
 
 const SRCH_VIEWS = [
+  { view: "brains", icon: "books", name: "Pregúntale a tus repositorios", kw: "repositorio repositorios repos cerebros cerebro segundo tercer apuntes notas carpetas biblioteca preguntar preguntas fuentes temas archivos locales" },
   { view: "plans", icon: "calendar", name: "Planes de 21 días", kw: "plan planes cambiar vida 21 dias meta habitos mision diario seguimiento objetivo ansiedad calma pareja trabajo dinero amigos limites" },
   { view: "now", icon: "warning", name: "Lo necesito ahora", kw: "ahora urgente ayuda emergencia nervios ansiedad pelea discusion humillacion decir que no prisa estafa dormir perdon publico bloqueado que digo" },
   { view: "tests", icon: "clipboard", name: "Tests y plan de acción", kw: "test tests prueba examen cuestionario diagnostico resultado plan accion persuasion negociacion pnl imaginacion como soy puntuacion debilidades fortalezas" },
@@ -168,7 +169,7 @@ function srchOpen(e, spot) {
     if (e.kind === "memory") go("memory", { memGameId: e.g.id, memCircuit: null });
     else go("senses", { senFocus: e.g.sense });
   } else {
-    go(e.v.view, ["fear", "mind"].includes(e.v.view) ? { miPage: e.v.page || "" } : {});
+    go(e.v.view, ["fear", "mind", "brains"].includes(e.v.view) ? { miPage: e.v.page || "" } : {});
   }
 }
 

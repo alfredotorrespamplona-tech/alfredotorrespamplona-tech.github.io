@@ -233,7 +233,7 @@ let navRestoring = false;
 function navSnap() {
   const s = { v: state.activeView, m: state.activeModuleId, p: state.activePillar, e: state.expandedPillar };
   if (state.activeView === "module" && state.activeModuleId) s.s = stageOf(state.activeModuleId);
-  if (["fear", "mind"].includes(state.activeView)) s.f = state.miPage || "";
+  if (["fear", "mind", "brains"].includes(state.activeView)) s.f = state.miPage || "";
   return s;
 }
 
@@ -1077,6 +1077,7 @@ const VIEWS = {
   voice: renderVoiceView,
   calib: renderCalibView,
   search: renderSearchView,
+  brains: renderReposView,
   silent: renderSilentLabView,
   simulator: renderSimulatorView,
   verbal: renderVerbalLabView,
@@ -1200,6 +1201,7 @@ function renderHomeView(ws) {
         <span><span class="t-name">Imaginación</span><br><span class="t-sub">Visualiza con todos los sentidos: del limón al dragón</span></span>
       </button>
       ${mxHomeTile()}
+      ${rqHomeTile()}
       ${miHomeTile()}
       <button class="play-tile" style="--tc:#f5b93b" data-go="reprog">
         <span class="t-badge">${Object.keys(state.progress.reprog?.tests || {}).length}/6 tests</span>

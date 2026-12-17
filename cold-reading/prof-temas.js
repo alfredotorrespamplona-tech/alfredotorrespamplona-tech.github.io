@@ -7,7 +7,7 @@
 
 const PT_EV = { N1: "Esto está bien estudiado: hay varios estudios serios que lo apoyan.", N2: "Hay algunos estudios a favor. Funciona en muchas personas, no en todas.", N3: "Es una práctica útil con poca prueba directa. Pruébala y mira qué te pasa a ti.", N4: "Esto es una idea, no algo probado. Tómala como una imagen para pensar." };
 /* Pantallas donde el bloque estorba: retos contra el reloj o con respuesta, y las que ya son un chat. Ahí queda el botón flotante. */
-const PT_OFF = new Set(["daily", "surprise", "challenges", "flash", "silent", "boss", "ai", "search"]);
+const PT_OFF = new Set(["daily", "surprise", "challenges", "flash", "silent", "boss", "ai", "search", "brains"]);
 const PT_OWN_L = ["n10", "n11", "n12", "n13"], PT_OWN_T = ["spec", "cuadrospec", "gestodia", "buscafreno"];
 
 function ptQ(label, icon, ask, local) { return { label, icon, ask, local: local || null }; }
