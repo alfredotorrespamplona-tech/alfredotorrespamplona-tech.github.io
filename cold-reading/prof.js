@@ -400,10 +400,23 @@ function pfPaintThread() {
   if (!host || !PF.topic) return;
   const th = pfThread();
   host.innerHTML = th.msgs.map(pfMsgHtml).join("");
+  document.getElementById("prof-bar").hidden = !th.msgs.length;
   host.querySelectorAll("[data-replay]").forEach(b => { b.onclick = () => { if (!pfCfg().speak) { pfSet({ speak: true }); pfPaintControls(); } pfSpeakMsg(Number(b.dataset.replay)); }; });
   host.querySelectorAll("[data-also]").forEach(b => { b.onclick = () => { const [i, k] = b.dataset.also.split("-"), x = th.msgs[i].also[k]; pfClose(); srchOpen(x.e); }; });
   const last = host.lastElementChild;
   if (last) host.scrollTop = Math.max(0, last.offsetTop - host.offsetTop - 8);
+}
+
+/* Borra la conversación de este tema y deja al profesor listo para empezar otra. */
+function pfReset() {
+  sfx("click");
+  pfShut();
+  PF.rec?.cancel?.();
+  PF.threads[PF.topic.key] = { msgs: [], convo: [] };
+  pfPaintThread();
+  pfPaintQuick();
+  pfNote("Borré la conversación. Pregúntame lo que quieras.");
+  document.getElementById("prof-input")?.focus({ preventScroll: true });
 }
 
 function pfSpeakMsg(i) {
@@ -620,6 +633,7 @@ function pfMount() {
       </header>
       <div class="prof-settings" id="prof-settings" hidden></div>
       <div class="prof-nokey" id="prof-nokey" hidden>${ico("lock")} <span>Puedo darte la clase. Para responder a cualquier duda necesito tu clave gratis de la IA.</span> <button class="btn-secondary btn-sm" type="button">Ponerla</button></div>
+      <div class="prof-bar" id="prof-bar" hidden><button class="prof-reset" id="prof-reset" type="button">${RQ_TRASH} Empezar de nuevo</button></div>
       <div class="prof-thread" id="prof-thread" aria-live="polite"></div>
       <div class="prof-ctl" id="prof-ctl" hidden><button class="btn-secondary btn-sm" id="prof-pause" type="button">❚❚ Pausa</button><button class="btn-secondary btn-sm" id="prof-stop" type="button">■ Callar</button></div>
       <div class="prof-note" id="prof-note" role="status"></div>
@@ -636,6 +650,7 @@ function pfMount() {
   $("prof-fab").onclick = () => { sfx("click"); pfOpen(); };
   $("prof-hint").onclick = () => { sfx("click"); pfOpen("lesson"); };
   $("prof-close").onclick = pfClose;
+  $("prof-reset").onclick = pfReset;
   $("prof-gear").onclick = () => pfToggleSettings();
   $("prof-nokey").querySelector("button").onclick = () => {
     pfToggleSettings(true);

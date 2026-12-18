@@ -159,15 +159,31 @@ function rqPaint() {
   const host = document.getElementById("rq-thread");
   if (!host) return;
   const L = rqLog(), now = L.filter(m => m.talk === RQ.talk && RQ.talk), old = L.filter(m => !now.includes(m));
-  host.innerHTML = `${RQ.busy ? `<article class="rq-ans wait"><h3>${esc(RQ.busy)}</h3><p role="status">Buscando en tus repositorios…</p></article>` : ""}
+  const bar = now.length || RQ.busy ? `<div class="rq-bar"><span>Conversación${now.length ? ` (${now.length})` : ""}</span><button type="button" class="rq-reset" data-rqnew${RQ.busy ? " disabled" : ""}>${RQ_TRASH} Empezar de nuevo</button></div>` : "";
+  host.innerHTML = `${bar}${RQ.busy ? `<article class="rq-ans wait"><h3>${esc(RQ.busy)}</h3><p role="status">Buscando en tus repositorios…</p></article>` : ""}
     ${now.map((m, i) => rqCard(m, i === 0 && !RQ.busy)).join("")}
-    ${now.length && !RQ.busy ? `<button type="button" class="mi-link" data-rqnew>Empezar otra conversación</button>` : ""}
     ${old.length ? `<details class="rq-old"><summary>Preguntas anteriores (${old.length})</summary>${old.map(m => rqCard(m, false, true)).join("")}<button type="button" class="mi-link" data-rqclear>Borrar las anteriores</button></details>` : ""}`;
   rqBindCards(host);
   const on = (s, fn) => { const b = host.querySelector(s); if (b) b.onclick = fn; };
-  on("[data-rqnew]", () => { sfx("click"); RQ.talk = 0; rqPaint(); document.getElementById("rq-q").focus(); });
+  on("[data-rqnew]", () => rqReset());
   on("[data-rqclear]", () => { sfx("click"); RQ.log = now; rqSave(); rqPaint(); });
 }
+
+/* Borra la conversación de ahora y deja todo listo para empezar otra. */
+function rqReset() {
+  if (RQ.busy) return;
+  sfx("click");
+  miHush();
+  const talk = RQ.talk;
+  RQ.log = rqLog().filter(m => m.talk !== talk);
+  RQ.talk = 0;
+  rqSave();
+  rqPaint();
+  const q = document.getElementById("rq-q");
+  if (q) { q.value = ""; q.focus({ preventScroll: true }); q.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  toast("Tus repositorios", "Borré esa conversación. Empieza otra cuando quieras.", "", RQ_ICON);
+}
+const RQ_TRASH = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
 
 /* «[2]» se vuelve un botón que abre esa fuente. */
 function rqBody(m) {
@@ -177,7 +193,7 @@ function rqCard(m, last, fold = false) {
   const src = m.src.length ? `<div class="rq-src"><h4>${m.ai ? "De dónde sale" : "Lo que encontré"}</h4>${m.src.map((s, i) => `<details data-src="${s.n}"${!m.ai && i === 0 && last ? " open" : ""}><summary><i>${s.n}</i><span><b>${esc(s.t)}</b><small>${esc(s.r)}${s.h && s.h !== s.t ? ` · ${esc(s.h)}` : ""}</small></span></summary>${s.x.split("\n").filter(Boolean).map(p => `<p>${esc(p)}</p>`).join("")}<button type="button" class="mi-link" data-rqopen="${esc(s.id)}" data-rqt="${esc(s.t)}">Leer la página completa</button></details>`).join("")}</div>` : "";
   const body = `${m.err ? `<p class="ai-err">${ico("warning")} ${esc(m.err)}</p>` : ""}${m.a ? `<div class="rq-text">${rqBody(m)}</div>` : ""}
     <div class="rq-acts">${m.a && m.ai ? `${miReadBtn("Oírlo")}<button type="button" class="mi-link" data-rqcopy>Copiar</button>` : ""}</div>${src}
-    ${last && aiHasKey() && m.ai && m.src.length ? `<div class="rq-next">${[["Profundiza más", "Profundiza en esto: explica el porqué y los detalles que faltan."], ["Más fácil", "Explícalo más fácil, como para alguien de 12 años."], ["Un ejemplo", "Dame un ejemplo de la vida diaria de esto."], ["¿Cómo lo aplico?", "¿Cómo aplico esto hoy, paso a paso?"]].map(([a, b]) => `<button type="button" data-rqnext="${esc(b)}">${esc(a)}</button>`).join("")}</div>` : ""}`;
+    ${last && m.src.length && !m.none ? `<div class="rq-next"><button type="button" class="rq-more" data-rqmore="1">${ico("se_sight")} Buscar más en mis repositorios</button>${aiHasKey() && m.ai ? [["Profundiza más", "Profundiza en esto: explica el porqué y los detalles que faltan."], ["Más fácil", "Explícalo más fácil, como para alguien de 12 años."], ["Un ejemplo", "Dame un ejemplo de la vida diaria de esto."], ["¿Cómo lo aplico?", "¿Cómo aplico esto hoy, paso a paso?"]].map(([a, b]) => `<button type="button" data-rqnext="${esc(b)}">${esc(a)}</button>`).join("") : ""}</div>` : ""}`;
   return fold ? `<details class="rq-ans fold" data-at="${m.at}"><summary>${esc(m.q)}</summary>${body}</details>` : `<article class="rq-ans" data-at="${m.at}"><h3>${esc(m.q)}</h3>${body}</article>`;
 }
 function rqPlain(m) { return m.a.replace(/\s*\[\d{1,2}\]/g, "").replace(/^\s*#{1,4}\s*/gm, "").replace(/\*\*/g, ""); }
@@ -188,6 +204,7 @@ function rqBindCards(host) {
     el.querySelectorAll("[data-cite]").forEach(b => { b.onclick = () => { const d = el.querySelector(`[data-src="${b.dataset.cite}"]`); d.open = true; d.scrollIntoView({ block: "center", behavior: "smooth" }); }; });
     el.querySelectorAll("[data-rqopen]").forEach(b => { b.onclick = () => { const p = rqFind(b.dataset.rqopen, b.dataset.rqt); if (p) rqGo(p); else toast("Tus repositorios", "Esa página ya no está cargada en este aparato.", "", RQ_ICON); }; });
     el.querySelectorAll("[data-rqnext]").forEach(b => { b.onclick = () => rqAsk(b.dataset.rqnext, { follow: true }); });
+    el.querySelectorAll("[data-rqmore]").forEach(b => { b.onclick = () => rqAsk("Busca más información sobre esto en mis repositorios.", { follow: true, more: true }); });
     const read = el.querySelector(".mi-read"), copy = el.querySelector("[data-rqcopy]");
     if (read) read.onclick = () => miRead(rqPlain(m).split("\n").map(x => x.replace(/^\s*[-•]\s*/, "")), read);
     if (copy) copy.onclick = async () => { try { await navigator.clipboard.writeText(`${m.q}\n\n${rqPlain(m)}`); copy.textContent = "Copiado"; } catch { toast("Tus repositorios", "Este navegador no me deja copiar.", "", RQ_ICON); } };
@@ -206,19 +223,19 @@ async function rqPlan(q, prev) {
 }
 
 /* Los mejores trozos. page = la página elegida va primero y completa (hasta 8 trozos). */
-async function rqSearch(q, plan, page, sex) {
-  const ids = rqOn().map(b => b.id), out = [], seen = new Set(), k = aiHasKey() ? 10 : 6;
+async function rqSearch(q, plan, page, sex, skip = null) {
+  const ids = rqOn().map(b => b.id), out = [], seen = new Set(skip || []), k = aiHasKey() ? 10 : 6, x2 = skip ? Math.ceil(skip.size / k) + 2 : 1; // al buscar más, se mira más hondo cada vez
   const add = (L) => L.forEach(x => { const key = `${x.id}|${x.cid}`; if (!seen.has(key) && out.length < k && !rqHideTitle(x.title)) { seen.add(key); out.push(x); } });
   if (page) {
     const b = page.b, L = [];
     for (let cid = b.starts[page.pid]; cid < Math.min(b.starts[page.pid + 1], b.starts[page.pid] + 8); cid++) { const c = await brChunk(b, cid).catch(() => null); if (c) L.push({ id: b.id, pid: page.pid, cid, brain: b.name, title: b.pages[page.pid][0], head: c[0], text: c[1] }); }
     add(L);
-    if (page.solo) return out;
+    if (page.solo || (skip && out.length >= k)) return out;
   }
   const fav = sex ? "sexual" : "";
-  if (plan) add((await brSearch([[plan.main, 1], [plan.also, 0.45], [plan.q, 0.35]], fav, 7, [], ids)));
-  if (!plan || out.length < 5) add(await brSearch([[q, 1]], fav, k, [], ids));
-  if (plan?.also && out.length < 4) for (const w of plan.also.split(/[,;]| {2,}/).slice(0, 4)) add(await brSearch([[w, 1]], fav, 3, [], ids));
+  if (plan) add((await brSearch([[plan.main, 1], [plan.also, 0.45], [plan.q, 0.35]], fav, 7 * x2, [], ids)));
+  if (!plan || out.length < 5) add(await brSearch([[q, 1]], fav, k * x2, [], ids));
+  if (plan?.also && out.length < 4) for (const w of plan.also.split(/[,;]| {2,}/).slice(0, 4)) add(await brSearch([[w, 1]], fav, 3 * x2, [], ids));
   return out;
 }
 
@@ -235,7 +252,7 @@ function rqAsk(q, opt = {}) {
   if (state.activeView !== "brains" || state.miPage) go("brains", { miPage: "" }); else rqPaint();
   document.getElementById("rq-thread")?.scrollIntoView({ block: "start", behavior: "smooth" });
   rqRun(q, opt).catch(e => ({ a: "", src: [], err: e.message || "Algo falló al buscar." })).then(r => {
-    rqLog().unshift({ at: Date.now(), talk: RQ.talk, q, ...r });
+    rqLog().unshift({ at: Date.now(), talk: RQ.talk, q: r.label || q, ...r });
     RQ.busy = "";
     rqSave();
     rqPaint();
@@ -243,8 +260,8 @@ function rqAsk(q, opt = {}) {
   return true;
 }
 
-async function rqRun(q, { follow = false, page = null }) {
-  const prev = rqLog().filter(m => m.talk === RQ.talk && m.a).slice(0, 2), base = prev[0], full = follow && base ? `${base.base || base.q} ${q}` : q;
+async function rqRun(q, { follow = false, page = null, more = false }) {
+  const prev = rqLog().filter(m => m.talk === RQ.talk && (m.a || m.src.length) && !m.none).slice(0, 2), base = prev[0], full = follow && base ? `${base.base || base.q} ${q}` : q;
   const sex = PF_SEX.test(srchNorm(full));
   if (sex && PF_MINOR.test(srchNorm(full))) return { a: "De eso no hablo: si hay menores de por medio, no sigo. Si te preocupa algo que le pasa a un menor, habla con un adulto de confianza o con un profesional, y si alguien está en peligro, llama a emergencias.", src: [] };
   if (sex && !rsAdult()) return { a: "Ese tema es educación sexual para adultos. Vuelve a preguntármelo y confirma que tienes 18 años o más.", src: [] };
@@ -252,16 +269,23 @@ async function rqRun(q, { follow = false, page = null }) {
   // Al seguir con lo mismo, se busca por el tema de antes y no por «dame un ejemplo».
   const topic = follow && base ? base.base || base.q : q, plan = page ? null : await rqPlan(follow ? `${topic}. ${q}` : q, base?.q);
   const same = follow && base?.page ? { b: rqAll().find(b => b.id === base.page[0]), pid: base.page[1] } : null;
-  const found = await rqSearch(topic, plan, page || (same?.b ? same : null), sex);
-  const keep = { base: topic, ...(page ? { page: [page.b.id, page.pid] } : same?.b ? { page: base.page } : {}) };
-  const src = found.map((x, i) => ({ n: i + 1, id: x.id, r: x.brain, t: x.title, h: x.head, x: x.text }));
+  const talk = rqLog().filter(m => m.talk === RQ.talk), skip = more ? new Set(talk.flatMap(m => m.seen || m.src.map(s => `${s.id}|${s.c}`))) : null;
+  const found = await rqSearch(topic, plan, page || (same?.b ? same : null), sex, skip);
+  const keep = { label: more ? `Más sobre «${topic.replace(/[¿?]/g, "").trim()}»` : undefined, seen: found.map(x => `${x.id}|${x.cid}`), base: topic, ...(page ? { page: [page.b.id, page.pid] } : same?.b ? { page: base.page } : {}) };
+  const src = found.map((x, i) => ({ n: i + 1, id: x.id, c: x.cid, r: x.brain, t: x.title, h: x.head, x: x.text }));
   const where = rqOn().length < rqAll().length ? "en los repositorios que marcaste" : "en tus repositorios";
-  if (!found.length) return { ...keep, a: `No encontré nada sobre eso ${where}. Prueba con otra palabra, o mira la lista de temas para ver qué hay.`, src: [] };
+  if (!found.length && more) return { ...keep, none: true, a: `Ya te mostré todo lo que encontré sobre «${topic}» ${where}. Prueba a preguntarlo con otras palabras o a marcar más repositorios.`, src: [] };
+  if (!found.length) return { ...keep, none: true, a: `No encontré nada sobre eso ${where}. Prueba con otra palabra, o mira la lista de temas para ver qué hay.`, src: [] };
   if (!aiHasKey()) return { ...keep, a: "", src };
-  const system = `${sex ? `${AI_SEX_RULES}\n\n` : ""}${RQ_RULES}\n\nEXTRACTOS:\n${found.map((x, i) => `[${i + 1}] ${x.brain}, «${x.title}»${x.head ? `, ${x.head}` : ""}:\n${x.text}`).join("\n\n")}\nFIN DE LOS EXTRACTOS.\n\nResponde en 120 a 350 palabras. Si te piden profundizar o pasos, puedes llegar a 500. Recuerda: solo lo que dicen los extractos, con su número entre corchetes.`;
-  const convo = prev.filter(m => m.ai).reverse().flatMap(m => [{ role: "user", content: m.q }, { role: "assistant", content: rqPlain(m).slice(0, 1500) }]);
+  const system = `${sex ? `${AI_SEX_RULES}\n\n` : ""}${RQ_RULES}\n\nEXTRACTOS:\n${found.map((x, i) => `[${i + 1}] ${x.brain}, «${x.title}»${x.head ? `, ${x.head}` : ""}:\n${x.text}`).join("\n\n")}\nFIN DE LOS EXTRACTOS.\n\n${more ? "Quiere MÁS información sobre el mismo tema. Estos extractos son NUEVOS: no los habías usado. Cuenta solo lo nuevo que aportan; no repitas lo que ya le dijiste. " : ""}Responde con todo el detalle útil que tengan los extractos: de 200 a 450 palabras, y hasta 700 si te piden profundizar, pasos o más información. Recuerda: solo lo que dicen los extractos, con su número entre corchetes.`;
+  const convo = prev.filter(m => m.ai && m.a).reverse().flatMap(m => [{ role: "user", content: m.q }, { role: "assistant", content: rqPlain(m).slice(0, 1200) }]);
   try {
-    const raw = String(await aiChat([{ role: "system", content: system }, ...convo, { role: "user", content: q }], { maxTokens: 1600, temperature: 0.2 }));
+    // Si el pedido no cabe en el límite gratis de Groq (413), se intenta con menos extractos.
+    const ask = (sys, max) => aiChat([{ role: "system", content: sys }, ...convo, { role: "user", content: q }], { maxTokens: max, temperature: 0.2 });
+    const raw = String(await ask(system, 2000).catch(e => {
+      if (!/\b413\b|too large|tokens per minute/i.test(e.message)) throw e;
+      return ask(system.replace(/\n\n\[(\d+)\] [\s\S]*?(?=\n\n\[\d+\] |\nFIN DE LOS EXTRACTOS)/g, (x, n) => Number(n) > 6 ? "" : x), 1400);
+    }));
     const a = raw.replace(/【(\d{1,2})[^】]*】/g, "[$1]").replace(/\[(\d{1,2}(?:\s*[,y]\s*\d{1,2})+)\]/g, (m, x) => x.match(/\d+/g).map(n => `[${n}]`).join(""));
     const used = new Set([...a.matchAll(/\[(\d{1,2})\]/g)].map(m => Number(m[1])));
     return { ...keep, ai: true, a, src: used.size ? src.filter(s => used.has(s.n)) : src.slice(0, 3) };

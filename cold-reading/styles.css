@@ -1544,3 +1544,10 @@ html, body { overscroll-behavior-y: contain; }
   .ico.ico-off { filter: grayscale(1) brightness(0.6) !important; }
   .mini-dots i:not(.on) .ico, .star:not(.on) .ico { opacity: 0.2; }
 }
+
+/* «Empezar de nuevo» dentro del chat del profesor */
+.prof-bar { display: flex; justify-content: flex-end; padding: 6px 10px 0; }
+.prof-bar[hidden] { display: none; }
+.prof-reset { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 12px; border: 0; border-radius: 12px; background: transparent; color: #c7b8ff; font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+.prof-reset svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.prof-reset:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
