@@ -15,6 +15,7 @@ import { fichaAtajo } from './atajosscreen.js';
 import { DIBUJO_LANZA, VOZ } from './loro.js';
 import { sonar } from './sonidos.js';
 import { quieto } from './vivo.js';
+import { planDelDia, sonidoById } from './pronunciacion.js';
 
 const fill = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter(k => k != null && k !== false));
 const say = (t, rate = 0.9) => speak(t, { rate });
@@ -43,7 +44,7 @@ export function ofrecer(opts = {}, intentos = 40) {
   }, 1100);
 }
 
-export function abrirDesafio({ alCerrar } = {}) {
+export function abrirDesafio({ alCerrar, alSonido } = {}) {
   if (abierta) return;
   stopSpeaking();
   let m = null, terminada = false, orden = ORDENES.inicio;
@@ -125,7 +126,8 @@ export function abrirDesafio({ alCerrar } = {}) {
       h('p.muted', {}, m.antes ? `Sigue de la anterior: ${m.antes.title}.` : 'Cinco ejercicios cortos al día, en orden: los de mañana siguen de los de hoy.', racha > 1 ? h('b', {}, ` 🔥 ${racha} días seguidos.`) : null),
       h('ol.desafio-lista', {}, m.pasos.map((p, i) => h('li', { class: i < d.paso ? 'hecho' : i === d.paso ? 'va' : '' }, h('span.desafio-num', {}, i < d.paso ? '✓' : String(i + 1)), h('span', {}, `${p.icon} ${p.nombre}`)))),
       h('button.primary.wide.desafio-ya', { onclick: () => paso(d.paso) }, d.paso ? `⚡ Seguir en el ejercicio ${d.paso + 1}` : '⚡ ¡A la orden! Empezar'),
-      d.paso === 0 && m.hoy.rank < s.rank ? h('button.link.wide', { onclick: () => { D.empezarEn(D.primeroDe(s.rank)); inicio(); toast(`La secuencia sigue desde el nivel ${mi.code}`, 'good'); } }, `¿Muy fácil? Seguir desde mi nivel (${mi.code})`) : null);
+      d.paso === 0 && m.hoy.rank < s.rank ? h('button.link.wide', { onclick: () => { D.empezarEn(D.primeroDe(s.rank)); inicio(); toast(`La secuencia sigue desde el nivel ${mi.code}`, 'good'); } }, `¿Muy fácil? Seguir desde mi nivel (${mi.code})`) : null,
+      botonSonido());
     ordenar(d.paso ? 'seguir' : 'inicio', 3);
   }
 
@@ -373,6 +375,14 @@ export function abrirDesafio({ alCerrar } = {}) {
     mostrar();
   }
 
+  // v97: el plan de pronunciación del día (el sonido que más le falla), unido al desafío.
+  function botonSonido() {
+    if (!alSonido) return null;
+    const s = store.get();
+    const plan = planDelDia(s.pron, s.practica?.pairs || {}, store.todayIso());
+    return h('button.wide', { onclick: () => { cerrar(); alSonido(); } }, `🗣 Su sonido del día: ${sonidoById(plan.sonido).label}`);
+  }
+
   // ------------------------------------------------------------------ Misión cumplida
   function fin() {
     terminada = true;
@@ -386,7 +396,8 @@ export function abrirDesafio({ alCerrar } = {}) {
       h('p', {}, `Hoy ganó: ${m.hoy.icon} `, h('b', {}, m.hoy.title), racha > 1 ? ` · 🔥 ${racha} días seguidos` : ''),
       h('div.card.desafio-manana', {}, h('small.muted', {}, 'Mañana sigue'), h('b', {}, `${m.sigue.icon} ${m.sigue.title}`), h('small.muted', {}, 'Empieza recordando lo de hoy.')),
       h('button.primary.wide', { onclick: cerrar }, 'Listo'),
-      h('button.wide', { onclick: () => inicio() }, '➕ Hacer otra misión ahora'));
+      h('button.wide', { onclick: () => inicio() }, '➕ Hacer otra misión ahora'),
+      botonSonido());
     cuerpo.scrollTop = 0;
     ordenar('fin', 2);
     kiko.classList.add('feliz');

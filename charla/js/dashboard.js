@@ -1,5 +1,6 @@
 // Portada: lo primero que se ve al abrir la app. Resume el día (meta, racha, semana) y lleva
 // directo a lo que toca: seguir la charla, repasar, la lección de gramática o el mapa.
+import { resumen as pronResumen } from './pronunciacion.js';
 import { temaDe } from './colores.js';
 import { PIECES } from './escuchar.js';
 import { isDue as isTestDue, daysUntilNext } from './nivel.js';
@@ -144,6 +145,11 @@ export function diaryLabel(s = store.get(), now = new Date()) {
   if (list.some(e => store.todayIso(new Date(e.at)) === store.todayIso(now))) return 'Hoy ✓';
   return list.length ? `${list.length} ${list.length === 1 ? 'día' : 'días'}` : 'Empezar';
 }
+// v97: la ficha de Pronunciación: su última prueba o, si no la hizo, cómo le va con los pares.
+export function pronLabel(s = store.get()) {
+  const r = pronResumen(s.pron, s.practica?.pairs || {});
+  return r.pct != null ? `${r.pct} % se le entiende` : pairsLabel(s) === '13 grupos de sonidos' ? 'Empezar' : pairsLabel(s);
+}
 export function pairsLabel(s = store.get()) {
   const p = s.practica?.pairs || {};
   let ok = 0, n = 0;
@@ -266,7 +272,7 @@ export function dashboard(go) {
     group('Oírse, escribir y pronunciar', 'Pulir lo que dice: grabarse, escribir y separar sonidos',
       tile({ icon: '🎙', tint: 'red', title: 'Grabarse', value: clipsLabel(s), sub: 'oírse y comparar', badge: 'grabarse', onclick: go.grabarse }),
       tile({ icon: '✍', tint: 'green', title: 'Diario', value: diaryLabel(s, now), sub: 'escribir y corregir', badge: 'diario', onclick: go.diario }),
-      tile({ icon: '👂', tint: 'blue', title: 'Sonidos parecidos', value: pairsLabel(s), sub: 'ship / sheep, work / walk, thirteen / thirty…', badge: 'sonidos', onclick: go.sonidos, wide: true })),
+      tile({ icon: '🗣', tint: 'blue', title: 'Pronunciación', value: pronLabel(s), sub: 'Cada palabra en color, pares, acento, su prueba semanal…', badge: 'pronunciacion', onclick: () => go.pronunciacion(), wide: true })),
     group('Palabras y frases', 'Lo que se repasa cada día',
       tile({ icon: '📇', tint: 'violet', title: 'Mil palabras', value: `${deck.learned}/${deck.total}`, sub: deck.toStudy ? `${deck.toStudy} para hoy` : 'al día', badge: 'mil', onclick: go.mil, accent: deck.toStudy > 0 }),
       tile({ icon: '🧠', tint: 'violet', title: 'Repaso', value: due ? `${due} ${due === 1 ? 'tarjeta' : 'tarjetas'}` : 'Al día', sub: due ? 'Le toca hoy' : 'Nada pendiente', badge: 'review', onclick: go.review, accent: due > 0 }),

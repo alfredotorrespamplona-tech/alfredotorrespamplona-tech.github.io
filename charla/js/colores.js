@@ -9,7 +9,7 @@ export const TEMAS = ['violeta', 'aqua', 'rosa', 'azul', 'verde', 'sol', 'fucsia
 export const TEMA_SECCION = {
   cover: 'violeta', map: 'violeta', ruta: 'verde',
   listen: 'aqua', mock: 'sol', ofertas: 'verde', tecnicas: 'fucsia',
-  grabarse: 'rosa', diario: 'azul', sonidos: 'violeta',
+  grabarse: 'rosa', diario: 'azul', sonidos: 'violeta', pronunciacion: 'violeta',
   mil: 'violeta', review: 'rosa', essentials: 'aqua', vocab: 'verde',
   grammar: 'azul', levels: 'fucsia',
   nivel: 'verde', errors: 'rosa', stats: 'azul', settings: 'violeta',

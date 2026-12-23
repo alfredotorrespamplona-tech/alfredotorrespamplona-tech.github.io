@@ -2043,3 +2043,33 @@ button.profe-enviar { background: var(--brand-grad); color: var(--on); border: 0
 .rec-card .rec-horas { flex-wrap: wrap; gap: 8px; }
 .rec-card .rec-hora { width: auto; min-width: 110px; flex: 0 1 auto; }
 .rec-card .rec-hora.hidden { display: none; }
+
+/* v97 · Pronunciación */
+.pron .pron-big { font-size: 1.25rem; line-height: 1.9; }
+.pron-lector .row { margin: 6px 0; }
+.pron-oido { min-height: 1.2em; }
+.pron-nota { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 6px 0; }
+.pron-nota b { font-size: 1.6rem; }
+.pron-nota.grande b { font-size: 2.4rem; }
+.pron-nota.good b { color: var(--good); } .pron-nota.warn b { color: var(--warn); } .pron-nota.bad b { color: var(--bad); }
+.pron-fallos { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 8px; }
+.pron-fallos li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.pron-sonido { font-size: .8rem; font-weight: 700; padding: 2px 8px; border-radius: var(--pill); background: var(--brand-50); color: var(--brand-ink); }
+.pron-consejo { flex-basis: 100%; }
+.pron-flojo { display: grid; gap: 2px; margin: 8px 0; }
+.pron-sub { display: block; margin-top: 8px; }
+.pron-barras { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; align-items: end; height: 120px; margin-top: 8px; }
+.pron-barra { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 2px; min-width: 0; }
+.pron-barra-col { width: 70%; max-width: 26px; border-radius: 4px 4px 0 0; background: var(--brand); }
+.pron-barra-col.good { background: var(--good); } .pron-barra-col.warn { background: var(--warn); } .pron-barra-col.bad { background: var(--bad); }
+.pron-barra-col.nada { background: var(--line); }
+.pron-barra-val { font-size: .7rem; font-weight: 700; }
+.pron-barra small { font-size: .6rem; white-space: nowrap; overflow: hidden; max-width: 100%; }
+.pron-silabas { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.pron-silaba { font-size: 1.2rem; padding: 10px 14px; min-width: 52px; }
+.pron-silaba.fuerte { background: var(--good-50); color: var(--good); font-weight: 800; text-transform: uppercase; }
+.pron-silaba.floja { opacity: .6; }
+.pron-silaba.mal { background: var(--bad-50); color: var(--bad); opacity: 1; }
+.pron-input { width: 100%; margin-bottom: 8px; }
+.pron-ellos { background: var(--brand-50); border-color: transparent; }
+.pron-plan { margin: 8px 0; }

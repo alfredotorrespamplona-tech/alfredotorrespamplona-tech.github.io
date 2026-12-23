@@ -17,6 +17,7 @@ export const PREGUNTAS = {
   tecnica: ['¿Cómo se hace este ejercicio paso a paso?', 'Deme un ejemplo', '¿Y si todavía no me sale?'],
   grabarse: ['¿En qué me fijo cuando me oigo?', '¿Cómo dejo de decir «eeeh» al hablar?', '¿Cómo pronuncio los finales en -ed?'],
   diario: ['¿Cómo empiezo a escribir si no sé qué decir?', '¿Cómo cuento en inglés lo que hice ayer?', '¿Cómo uno dos ideas en una frase?'],
+  pronunciacion: ['¿Cómo pongo la lengua para la «th»?', '¿Por qué me sale «b» cuando digo «v»?', '¿Qué es el acento de una palabra?', '¿Cuándo sube la voz al final de una pregunta?'],
   sonidos: ['¿Cómo pongo la boca para la «th»?', '¿En qué se diferencian «ship» y «sheep»?', '¿Cuándo suena la «e» del final?'],
   mil: ['¿Cómo memorizo palabras sin que se me olviden?', '¿Cuándo uso «make» y cuándo «do»?', 'Deme un truco para recordar esta palabra'],
   conj: ['¿En qué se diferencian «although» y «but»?', '¿Cuándo uso «since» y cuándo «for»?', '¿Cómo uso «unless»?'],

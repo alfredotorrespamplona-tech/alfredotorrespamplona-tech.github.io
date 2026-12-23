@@ -70,6 +70,7 @@ import { escucharScreen } from './escucharscreen.js';
 import { entrevistaScreen } from './entrevistascreen.js';
 import { nivelScreen } from './nivelscreen.js';
 import { diarioScreen, grabarseScreen, paresScreen, errorDrill } from './practicascreen.js';
+import { pronunciacionScreen, notaDeCharlaCard } from './pronunciacionscreen.js';
 import { ofertasScreen, offerScreen, guionScreen } from './ofertascreen.js';
 import { setPeopleNav, characterSheet, contactsScreen, relationLine, levelFraction, nextDiscovery } from './people.js';
 setPeopleNav({ home, chooseMission, isOpen: p => coins.isPlaceOpen(store.get(), p) });
@@ -147,7 +148,7 @@ function routes() {
     resume: resumeDraft,
     review: () => startReview({ home: cover }),
     grammar: () => gramatica(cover),
-    desafio: () => abrirDesafio({ alCerrar: refreshIdle }),
+    desafio: () => abrirDesafio(desafioOpts()),
     essentials: () => essentials({ home: cover }),
     vocab: () => openVocab({ home: cover }),
     errors: () => bitacora.bitacoraScreen({ back: cover }),
@@ -164,6 +165,7 @@ function routes() {
     diario: () => diarioScreen({ home: cover }),
     grabarse: () => grabarseScreen({ home: cover }),
     sonidos: () => paresScreen({ home: cover }),
+    pronunciacion: (parte = '') => pronunciacionScreen({ home: cover, parte: typeof parte === 'string' ? parte : '' }),   // v97
     ofertas: () => ofertasScreen({ home: cover }),
     // Las tareas del plan de hoy (coach.js) abren su pantalla.
     coach: (key, arg) => ({
@@ -801,10 +803,12 @@ function summary(session) {
     sum.rankProposal ? rankProposalCard(sum.rankProposal, home) : null,
     coachBox,
     vocabBox,
+    notaDeCharlaCard(session, () => mount(summaryEl)),   // v97: nota de pronunciación con sus propias frases
     h('button.wide', { onclick: () => openTranscript(sum.transcript, { character: session.character, learnerName: s.name, title: `${session.character.name} · ${session.mission.name}`, date: sum.date }) }, '📜 Ver la conversación'),
     h('div.row.wide', {},
       h('button.primary', { onclick: () => chooseMission(session.place, session.character) }, 'Otra vez'),
       h('button', { onclick: home }, 'Inicio'))));
+  const summaryEl = document.getElementById('app').firstElementChild;   // v97: para volver desde la nota de pronunciación
 
   // Coach + memoria + palabras sugeridas (CoachSessionFeedback + ConversationMessageSummary)
   chatJson('session_feedback', P.sessionFeedbackMessages({
@@ -1165,6 +1169,8 @@ function recordatoriosCard() {
 // ---------------- Sincronizar teléfono y computadora (v50) ----------------
 // Pantallas donde se puede cambiar el avance sin molestar (no a mitad de una charla o un ejercicio).
 const idleScreen = () => !!document.querySelector('#app > .dashboard, #app > .home, #app > .settings');
+// v97: el desafío lleva también al plan de pronunciación del día.
+const desafioOpts = () => ({ alCerrar: refreshIdle, alSonido: () => pronunciacionScreen({ home: cover, parte: 'plan' }) });
 function refreshIdle() {
   const y = window.scrollY;
   if (document.querySelector('#app > .dashboard')) cover();
@@ -1308,7 +1314,7 @@ document.addEventListener('visibilitychange', () => {
     else if (document.querySelector('#app > .home')) home();
     else return;
     window.scrollTo(0, y);
-    ofrecer({ alCerrar: refreshIdle });
+    ofrecer(desafioOpts());
   }
 });
 window.addEventListener('pagehide', noteAway);
@@ -1403,7 +1409,7 @@ export function boot() {
   const pedida = leccionPedida();
   if (pedida && s.onboarded) { return openLesson(pedida, () => gramatica(cover)); }
   if (recent && away.screen === 'convo' && s.onboarded && s.draft) return resumeDraft(s.draft);
-  if (s.onboarded) ofrecer({ alCerrar: refreshIdle });   // v92: el desafío diario
+  if (s.onboarded) ofrecer(desafioOpts());   // v92: el desafío diario
   if (recent && away.screen === 'home' && s.onboarded) { markNav('map'); return home(); }
   if (recent && away.screen === 'mil' && s.onboarded) return milScreen({ home: cover });
   cover();

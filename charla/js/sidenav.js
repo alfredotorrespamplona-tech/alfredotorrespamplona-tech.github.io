@@ -21,7 +21,7 @@ export const SIDE_NAV = [
   { title: 'Oírse y escribir', items: [
     { key: 'grabarse', icon: '🎙', label: 'Grabarse' },
     { key: 'diario', icon: '✍', label: 'Diario' },
-    { key: 'sonidos', icon: '👂', label: 'Sonidos parecidos' },
+    { key: 'pronunciacion', icon: '🗣', label: 'Pronunciación' },   // v97: adentro están los sonidos parecidos
   ] },
   { title: 'Palabras y frases', items: [
     { key: 'mil', icon: '📇', label: 'Mil palabras' },

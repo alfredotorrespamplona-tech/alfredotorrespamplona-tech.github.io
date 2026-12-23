@@ -6,7 +6,8 @@
 
 // Hoja 1 (iconos_secciones.png): una por sección del menú, con el mismo nombre que en sidenav.js.
 export const SECTION_BADGES = ['cover', 'ruta', 'map', 'listen', 'mock', 'ofertas', 'tecnicas', 'grabarse', 'diario', 'sonidos',
-  'mil', 'review', 'essentials', 'vocab', 'grammar', 'levels', 'nivel', 'errors', 'stats', 'settings'];
+  'mil', 'review', 'essentials', 'vocab', 'grammar', 'levels', 'nivel', 'errors', 'stats', 'settings',
+  'pronunciacion'];   // v97: ficha suelta (hecha a partir de la de sonidos)
 // Hoja 2 (iconos_tecnicas.png): una por técnica (mismo id que en tecnicas.js) y cuatro de logros.
 export const TECH_BADGES = ['dictado', 'prediccion', 'sombra', 'jam', 'crece', 'capas', 'cuento', 'ida', 'islas', 'imprevisto',
   'responder', 'ensenar', 'telarana', 'consigo', 'pensar', 'pausas', 'racha', 'puntos', 'record', 'ideas',
