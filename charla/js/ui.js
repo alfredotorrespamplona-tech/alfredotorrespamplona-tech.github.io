@@ -85,12 +85,12 @@ export function buzz(kind = 'tap', quiet = false) {
   } catch {}
 }
 
-export function toast(msg, kind = '') {
+export function toast(msg, kind = '', ms = 2600) {
   if (kind === 'good' || kind === 'bad') buzz(kind, true);
   const t = h('div.toast', { class: kind }, msg);
   document.body.appendChild(t);
   requestAnimationFrame(() => t.classList.add('show'));
-  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2600);
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, ms);
 }
 
 export function spinner(text = '') { return h('div.loading', {}, h('span.spin'), text ? h('span', {}, text) : null); }

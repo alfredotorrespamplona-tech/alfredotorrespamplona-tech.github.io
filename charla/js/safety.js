@@ -65,8 +65,18 @@ export function spendCard(s) {
       : 'Es solo un aviso. El tope se cambia en Ajustes.'));
 }
 
-export function storageText(s) {
+export function storageText(s, failed = store.saveFailed()) {
+  if (failed) return '❌ El último guardado falló: ' + saveErrorReason(failed) + ' Haga una copia de seguridad ahora y libere espacio en el teléfono.';
   if (s.storagePersisted === true) return '✅ El teléfono guarda sus datos de forma permanente.';
   if (s.storagePersisted === false) return '⚠️ El navegador podría borrar sus datos si le falta espacio. Instale Charla («Agregar a pantalla principal») y guarde copias.';
   return 'Guarde copias de vez en cuando: sus datos viven solo en este teléfono.';
+}
+
+// v100: lo que se le dice cuando el guardado falla (el aviso de la app y la línea de Ajustes).
+export function saveErrorReason(e) {
+  return store.isQuotaError(e) ? 'el navegador se quedó sin espacio.' : 'el navegador no deja guardar datos.';
+}
+export const SAVE_ALERT_EVERY_MS = 120000;
+export function saveAlertText(e) {
+  return '⚠️ No se pudo guardar su avance: ' + saveErrorReason(e) + ' Haga una copia en Ajustes para no perderlo.';
 }

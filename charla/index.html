@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <!-- v100: la página solo corre su propio código y solo habla con Groq y DeepSeek (las claves no pueden salir a otro sitio). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.groq.com https://api.deepseek.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Practique inglés hablando con personajes en lugares de la vida real.">
   <meta name="author" content="Leonardo Torres">
@@ -16,31 +18,12 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="preload" href="vendor/nunito/nunito.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script>
-    // Modo claro u oscuro antes de pintar (sin destello). Lo mismo hace js/theme.js al arrancar.
-    try {
-      var t = ((JSON.parse(localStorage.getItem('charla.v1') || '{}').settings) || {}).theme || 'light';
-      if (t !== 'auto') document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
-    } catch (e) { document.documentElement.dataset.theme = 'light'; }
-  </script>
+  <script src="js/tema-inicial.js"></script>
 </head>
 <body>
   <main id="app"></main>
   <noscript>Charla necesita JavaScript. Ábrala en Chrome.</noscript>
   <script type="module" src="js/app.js"></script>
-  <script>
-    // El modo sin conexión solo funciona en https (o en localhost para pruebas).
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-      // La primera vez, la página no pasa por el service worker y la voz natural usaría un solo núcleo:
-      // se recarga una vez cuando él toma el control.
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!self.crossOriginIsolated && !sessionStorage.getItem('charla.coi')) {
-          sessionStorage.setItem('charla.coi', '1');
-          location.reload();
-        }
-      });
-    }
-  </script>
+  <script src="js/registro-sw.js"></script>
 </body>
 </html>

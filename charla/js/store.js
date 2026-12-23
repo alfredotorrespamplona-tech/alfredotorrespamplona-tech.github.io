@@ -193,8 +193,27 @@ function merge(s) {
 const saveListeners = new Set();
 export function onSave(fn) { saveListeners.add(fn); return () => saveListeners.delete(fn); }
 
+// v100: si el guardado falla, la app lo dice en pantalla (antes solo quedaba en la consola y el avance se perdía sin aviso).
+// Con el navegador lleno, primero suelta lo que es solo caché (respuestas guardadas de la IA) y lo intenta otra vez.
+export const SPARE_KEYS = ['charla.ia-cache'];
+export const isQuotaError = e => !!e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014);
+const saveErrorListeners = new Set();
+export function onSaveError(fn) { saveErrorListeners.add(fn); return () => saveErrorListeners.delete(fn); }
+let lastSaveError = null;
+export const saveFailed = () => lastSaveError;
+
 export function save(quiet = false) {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn('No se pudo guardar', e); }
+  const text = JSON.stringify(state);
+  let err = null;
+  try { localStorage.setItem(KEY, text); } catch (e) { err = e; }
+  if (err && isQuotaError(err)) {
+    try { for (const k of SPARE_KEYS) localStorage.removeItem(k); localStorage.setItem(KEY, text); err = null; } catch (e) { err = e; }
+  }
+  lastSaveError = err;
+  if (err) {
+    console.warn('No se pudo guardar', err);
+    for (const fn of saveErrorListeners) { try { fn(err); } catch {} }
+  }
   if (!quiet) for (const fn of saveListeners) { try { fn(); } catch {} }
 }
 

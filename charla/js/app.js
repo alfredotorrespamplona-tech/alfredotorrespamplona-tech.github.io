@@ -1050,6 +1050,7 @@ function settings({ back = home } = {}) {
     h('label', {}, 'Modelo de DeepSeek'), model, modelList,
     h('p.muted', {}, 'Por defecto deepseek-flash. Puede poner otro modelo compatible.'),
     h('label', {}, 'Dirección de la API de DeepSeek'), baseUrl,
+    h('p.muted', {}, '🔒 Por seguridad, Charla solo se conecta con api.deepseek.com y api.groq.com: otra dirección no funcionará.'),
     h('h3', {}, 'Nivel de inglés'),
     h('p.muted', {}, '🔓 Los 6 niveles están abiertos, igual que todos los lugares, temas y lecciones: elija el que quiera. El nivel solo cambia cómo le hablan (velocidad, ayudas, vocabulario).'),
     levelEd.el,
@@ -1404,6 +1405,13 @@ export function boot() {
   try { pomo.init(); } catch {}
   sync.watchStore();
   runSync();
+  // v100: si el teléfono no deja guardar, se avisa en pantalla (como mucho cada 2 minutos).
+  let avisoGuardado = 0;
+  store.onSaveError(e => {
+    if (Date.now() - avisoGuardado < safety.SAVE_ALERT_EVERY_MS) return;
+    avisoGuardado = Date.now();
+    toast(safety.saveAlertText(e), 'bad', 7000);
+  });
   // v95: el aviso del teléfono abre ?leccion=<id> → directo a esa lección de gramática.
   detectarApk();
   const pedida = leccionPedida();

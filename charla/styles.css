@@ -1454,6 +1454,7 @@ button.primary.recording, button.recording { background: linear-gradient(135deg,
 .sheet::before { top: 14px; }
 .toast { font-weight: 650; background: linear-gradient(120deg, #4a2be0, #8a22c9); }
 .toast.good { background: #14794c; } .toast.bad { background: #c01f3a; }
+.toast.good, .toast.bad { color: #fff; } /* v100: la regla .bad (letra roja) le ganaba al blanco y el aviso rojo no se leía */
 
 /* ---------- Menú de computadora: violeta, para que resalten las fichas ---------- */
 @media (min-width: 1024px) {
