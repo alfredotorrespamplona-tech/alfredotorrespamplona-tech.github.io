@@ -43,7 +43,7 @@ export function atajosTab(ctx) {
     h('div.card', {}, h('b', {}, `⚡ Domina ${total.got} de ${total.total}`), progressBar(total.got / total.total)),
     toca ? h('button.card.next-lesson', { onclick: () => abrirAtajo(toca, ctx) }, h('small.muted', {}, 'Le toca'), h('b', {}, `${toca.icon} ${toca.title}`), h('small.muted', {}, `Nivel ${toca.level}`)) : h('p.good', {}, '🌟 Domina todos los atajos. Manténgalos vivos con el reto.'),
     h('div.atajo-botones', {},
-      h('button.wide', { onclick: () => runQuiz({ title: '⚡ Reto relámpago', items: A.reto(store.get()), back: ctx.volver, otra: () => A.reto(store.get()), cierre: ['🌟 ¡Reto superado!', 'Mezclar temas cuesta más y por eso graba más. Haga otro mañana.'] }) }, '⚡ Reto relámpago: 10 mezcladas'),
+      h('button.wide', { onclick: () => runQuiz({ title: '⚡ Reto relámpago', items: T.withKinds(A.reto(store.get())), back: ctx.volver, otra: () => T.withKinds(A.reto(store.get())), cierre: ['🌟 ¡Reto superado!', 'Mezclar temas cuesta más y por eso graba más. Haga otro mañana.'] }) }, '⚡ Reto relámpago: 10 mezcladas'),
       h('button.wide', { onclick: () => mapaScreen(ctx) }, '🗺 El Mapa: del español al inglés')),
     h('details.card.method', {}, h('summary', {}, h('b', {}, '💡 7 trucos para aprender cualquier regla')),
       A.TRUCOS.map(([ic, t, d]) => h('p', {}, h('b', {}, `${ic} ${t}. `), d))),
@@ -57,13 +57,15 @@ export function abrirAtajo(a, ctx) {
   const best = s.temario?.best?.[a.id], dicho = s.temario?.say?.[a.id];
   const antes = A.ATAJOS[a.n - 1], sigue = A.ATAJOS[a.n + 1];
   const temas = a.topics.map(T.topicById).filter(Boolean);
+  // v108: como una lección: primero unir frases, después las preguntas de varias formas.
+  const probar = () => [T.matchItem(tema), ...T.withKinds(A.preguntas(a))];
   mount(h('div.screen.grammar.temario.atajo', {},
     h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: () => { stopSpeaking(); ui.nivel = a.level; ctx.volver(); } }, '←'), h('h2', {}, `${a.icon} Atajo ${a.n + 1}`)),
     h('p.muted', {}, `Nivel ${a.level} · ${a.n + 1} de ${A.ATAJOS.length}`,
       best != null ? h('span', { class: best >= T.PASS ? 'good' : '' }, ` · su mejor nota: ${best >= T.PASS ? '✓ ' : ''}${pct(best)}`) : null,
       dicho != null ? h('span', { class: dicho >= T.PASS ? 'good' : '' }, ` · dicha: ${pct(dicho)}`) : null),
     ...fichaAtajo(a),
-    h('button.primary.wide', { onclick: () => runQuiz({ title: a.title, items: A.preguntas(a), topic: tema, back: aqui, startChat: ctx.startChat, otra: () => A.preguntas(a), cierre: ['🌟 ¡Atajo dominado!', 'Lea otra vez el truco y repita.'] }) }, '✍ Probarlo'),
+    h('button.primary.wide', { onclick: () => runQuiz({ title: a.title, items: probar(), topic: tema, back: aqui, startChat: ctx.startChat, otra: probar, cierre: ['🌟 ¡Atajo dominado!', 'Lea otra vez el truco y repita.'] }) }, '✍ Probarlo'),
     h('button.wide', { onclick: () => runSay({ topic: tema, back: aqui, startChat: ctx.startChat }) }, '🎤 Dígalo usted'),
     ctx.startChat ? h('button.wide', { onclick: () => ctx.startChat(T.practiceMission(tema)) }, '🗣 Charlar usando esto') : null,
     temas.map(t => h('button.wide', { onclick: () => topicScreen(t, { back: aqui, startChat: ctx.startChat }) }, `📖 El tema completo: ${t.title.split(' → ')[0]}`)),

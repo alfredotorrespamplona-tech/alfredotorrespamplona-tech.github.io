@@ -714,6 +714,21 @@ mark.piece.en { background: var(--good-50); }
 .tile-answer.right { border-color: var(--good); border-style: solid; }
 .tile-answer.wrong { border-color: var(--bad); border-style: solid; }
 .tile { padding: 8px 12px; min-height: 0; width: auto; border-radius: 12px; font-weight: 600; }
+/* v108: tocar la palabra que está mal y el recuadro de la respuesta fijo abajo (como en Busuu) */
+.spot { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.spot-word { width: auto; min-height: 44px; padding: 8px 12px; border-radius: 12px; font-size: 1.05rem; font-weight: 600; }
+.spot-word.right { background: var(--good); color: #fff; border-color: var(--good); text-decoration: line-through; }
+.spot-word.slip { background: var(--bad-50); color: var(--bad); border-color: var(--bad); text-decoration: line-through; }
+.spot-word.wrong { background: var(--bad); color: #fff; border-color: var(--bad); }
+.spot-word:disabled { opacity: 1; }
+.quiz-fb { position: sticky; bottom: 0; z-index: 5; margin: 14px -16px -40px; padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0; border-top: 3px solid var(--line); background: var(--surface); box-shadow: 0 -8px 24px rgba(40, 20, 90, .14);
+  animation: fb-up .22s ease-out; }
+.quiz-fb.ok { border-top-color: var(--good); background: color-mix(in srgb, var(--good-50) 70%, var(--surface)); }
+.quiz-fb.no { border-top-color: var(--bad); background: color-mix(in srgb, var(--bad-50) 70%, var(--surface)); }
+.quiz-fb > p:first-child { font-size: 1.15rem; font-weight: 800; margin-top: 0; }
+@keyframes fb-up { from { transform: translateY(30px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .quiz-fb { animation: none; } }
 .big-score { font-size: 2.6rem; font-weight: 800; color: var(--brand); }
 .verb-head, .verb-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .verb-head { font-size: .78rem; color: var(--muted); font-weight: 650; padding: 8px 12px 0; }

@@ -87,33 +87,63 @@ export const sayHint = q => q.en.replace('___', '…');
 // ---- v107 · Ejercicios como en Busuu: cada pregunta del tema se practica de una forma distinta ----
 // kind: 'choice' (elegir lo que falta), 'listen' (oír y elegir lo que oyó), 'tf' (¿está bien o tiene un error?),
 // 'order' (ordenar las palabras), 'type' (escribir lo que falta). Sin kind, runQuiz lo trata como 'choice'.
-const KIND_ORDER = ['match', 'choice', 'listen', 'tf', 'order', 'type', 'dialog'];   // reconocer → armar → producir
-const KIND_CYCLE = ['choice', 'listen', 'tf', 'order', 'type'];                       // 10 preguntas → 2 de cada una
+// v108: 'spot' (tocar la palabra que está mal), 'dictation' (oír y escribir la frase entera) y 'speak' (oírla y repetirla).
+const KIND_ORDER = ['match', 'choice', 'listen', 'tf', 'spot', 'order', 'type', 'dictation', 'speak', 'dialog'];   // reconocer → armar → producir
+const KIND_CYCLE = ['choice', 'listen', 'tf', 'order', 'type', 'spot', 'dictation', 'speak'];   // 10 preguntas → todas; elegir y oír, dos veces
 const pieces = full => String(full || '').trim().replace(/[.!?]+$/, '').split(/\s+/).filter(Boolean);
 export const canOrder = q => { const n = pieces(q.full).length; return n >= 3 && n <= 10; };
 
+// Al oído no se distinguen: con estas opciones, «oír y elegir» sería adivinar (their/there/they're…).
+const SOUNDALIKE = ["there their they're", "your you're", "its it's", "whose who's", 'to too two', 'for four', 'by buy bye',
+  'no know', 'hear here', 'one won', 'our hour', 'weather whether', 'wood would', 'right write', 'new knew', 'past passed', 'aloud allowed']
+  .map(g => new Set(g.split(' ')));
+export function canHear(q) {
+  const o = [q.answer, ...q.wrong].map(x => low(x).replace(/[’‘]/g, "'"));
+  return !o.some((a, i) => o.some((b, j) => j > i && SOUNDALIKE.some(g => g.has(a) && g.has(b))));
+}
+const FITS = { order: canOrder, listen: canHear };
+const anyOf = (list, rnd) => list[Math.floor(rnd() * list.length)];
+
 export function withKinds(items, rnd = Math.random) {
   const want = items.map((_, i) => KIND_CYCLE[i % KIND_CYCLE.length]);
-  const pool = shuffle(items, rnd);
-  const nOrder = want.filter(k => k === 'order').length;
-  const ordered = pool.filter(canOrder).slice(0, nOrder);
-  const rest = pool.filter(q => !ordered.includes(q));
-  // Si no hay suficientes frases para ordenar, esos turnos pasan a elegir.
-  const kinds = [...want.filter(k => k !== 'order'), ...Array(nOrder - ordered.length).fill('choice')];
+  const left = shuffle(items, rnd);
+  // Primero los turnos que piden algo de la frase (ordenar, oír); si ninguna sirve, ese turno pasa a elegir.
+  const picked = [...want].sort((a, b) => !!FITS[b] - !!FITS[a]).map(k => {
+    const j = FITS[k] ? left.findIndex(FITS[k]) : 0;
+    return j < 0 ? ['choice', left.shift()] : [k, left.splice(j, 1)[0]];
+  });
   let tf = rnd() < 0.5 ? 0 : 1;
-  const out = [...ordered.map(q => ({ ...q, kind: 'order' })), ...rest.map((q, i) => {
-    const kind = kinds[i];
-    if (kind !== 'tf') return { ...q, kind };
+  const out = picked.map(([kind, q]) => {
     // Verdadero/falso: la mitad de las veces la frase bien hecha; la otra, con una opción equivocada en el hueco.
-    const right = tf++ % 2 === 0;
-    return { ...q, kind, right, shown: right ? q.full : q.en.replace('___', q.wrong[Math.floor(rnd() * q.wrong.length)]) };
-  })];
+    if (kind === 'tf') { const right = tf++ % 2 === 0; return { ...q, kind, right, shown: right ? q.full : q.en.replace('___', anyOf(q.wrong, rnd)) }; }
+    // La palabra que está mal: siempre con una opción equivocada en el hueco.
+    if (kind === 'spot') { const slip = anyOf(q.wrong, rnd); return { ...q, kind, slip, shown: q.en.replace('___', slip) }; }
+    return { ...q, kind };
+  });
   return out.sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
 }
 
-// Emparejar: los ejemplos del tema, en inglés y en español, para unir de a dos.
-export const matchItem = (topic, rnd = Math.random) => ({ kind: 'match', topic: topic.id,
-  pairs: shuffle(topic.ex, rnd).slice(0, 4).map(([en, es]) => ({ en, es })) });
+// Tocar la palabra que está mal: las palabras de la frase y cuáles son las culpables (las de la opción equivocada
+// que no están en la respuesta; si son las mismas palabras en otro orden, todas las de la opción).
+const bare = w => low(w).replace(/[’‘]/g, "'").replace(/[^a-z0-9']/g, '');
+export function spotWords(q) {
+  const from = q.en.indexOf('___'), to = from + q.slip.length;
+  const words = [...q.shown.matchAll(/\S+/g)].map(m => ({ w: m[0], a: m.index, b: m.index + m[0].length }));
+  const key = new Set(q.answer.split(/\s+/).map(bare));
+  const span = words.map((x, k) => (x.a < to && x.b > from ? k : -1)).filter(k => k >= 0);
+  const bad = span.filter(k => !key.has(bare(words[k].w)));
+  return { words: words.map(x => x.w), bad: bad.length ? bad : span };
+}
+
+// Emparejar: los ejemplos del tema, en inglés y en español, para unir de a dos. Si trae menos de 4, se completa
+// con frases de sus preguntas (sin repetir ni el inglés ni el español).
+export function matchItem(topic, rnd = Math.random) {
+  const en = new Set(), es = new Set();
+  const pairs = [...shuffle(topic.ex, rnd), ...shuffle(topic.quiz || [], rnd).map(q => { const x = asQuestion(q); return [x.full, x.es]; })]
+    .filter(([a, b]) => !en.has(low(a)) && !es.has(low(b)) && en.add(low(a)) && es.add(low(b)))
+    .slice(0, 4).map(([a, b]) => ({ en: a, es: b }));
+  return { kind: 'match', topic: topic.id, pairs };
+}
 
 // La lección del tema: emparejar, las 10 preguntas de cinco formas y, con IA, un diálogo corto al final.
 export const lessonSet = (topic, { rnd = Math.random, dialog = false } = {}) =>
@@ -143,6 +173,19 @@ export function typeCheck(q, typed) {
   if (!t) return { ok: false, typo: false };
   if (t === a || t === normalize(q.full)) return { ok: true, typo: false };
   const typo = a.length >= 5 && oneEdit(t, a);
+  return { ok: typo, typo };
+}
+
+// Oír y escribir la frase entera: vale la misma frase (con contracciones y números ya abiertos). Una letra de más,
+// de menos o cambiada en hasta dos palabras de 4 letras o más vale, con aviso; nunca en la parte del tema,
+// porque ahí la letra suele ser justo el error (went/want).
+export function dictCheck(q, typed) {
+  const a = normalize(q.full).split(' '), b = normalize(typed).split(' ').filter(Boolean);
+  if (!b.length) return { ok: false, typo: false };
+  if (a.join(' ') === b.join(' ')) return { ok: true, typo: false };
+  const key = new Set(normalize(q.answer).split(' '));
+  const diff = a.length === b.length ? a.map((w, k) => [w, b[k]]).filter(([w, t]) => w !== t) : null;
+  const typo = !!diff && diff.length <= 2 && diff.every(([w, t]) => w.length >= 4 && !key.has(w) && oneEdit(w, t));
   return { ok: typo, typo };
 }
 
