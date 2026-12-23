@@ -2038,3 +2038,8 @@ button.profe-enviar { background: var(--brand-grad); color: var(--on); border: 0
   *, *::before, *::after { animation: none !important; }
   .aire, .e-vuela, .e-carro, .e-bus, .e-fugaz { display: none !important; }
 }
+
+/* v95 · Recordatorios */
+.rec-card .rec-horas { flex-wrap: wrap; gap: 8px; }
+.rec-card .rec-hora { width: auto; min-width: 110px; flex: 0 1 auto; }
+.rec-card .rec-hora.hidden { display: none; }

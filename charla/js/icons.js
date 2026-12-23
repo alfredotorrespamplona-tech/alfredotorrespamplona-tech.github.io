@@ -15,6 +15,8 @@ export const ICONS = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/>' + dot(12, 8),
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>',
   speaker: '<path d="M4 9.5h3l4.5-4v13L7 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/>',
+  bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  'bell-off': '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0M3.5 3.5l17 17"/>',
   coin: '<ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5.5c0 1.7 3.1 3 7 3s7-1.3 7-3V6.5M5 12v5.5c0 1.7 3.1 3 7 3s7-1.3 7-3V12"/>',
   star: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
   'star-fill': '<path fill="currentColor" d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
@@ -136,7 +138,7 @@ const MAP = {
   '🕸': 'globe', '👀': 'eye', '🗓': 'calendar', '🍽': 'utensils', '📈': 'rise', '🔤': 'book', '🕳': 'search',   // v52
   '🌙': 'moon', '🌗': 'moon',   // v53
   '←': 'back', '✕': 'close', '❌': 'x-circle', '✓': 'check', '✅': 'check-circle', '⬜': 'circle', 'ⓘ': 'info', 'ℹ': 'info',
-  '🎤': 'mic', '🎙': 'mic', '🔊': 'speaker', '🪙': 'coin', '⭐': 'star-fill', '★': 'star-fill', '☆': 'star', '🌟': 'star',
+  '🎤': 'mic', '🎙': 'mic', '🔊': 'speaker', '🔔': 'bell', '🔕': 'bell-off', '🪙': 'coin', '⭐': 'star-fill', '★': 'star-fill', '☆': 'star', '🌟': 'star',
   '🔒': 'lock', '🔓': 'unlock', '💡': 'bulb', '🧊': 'shield', '🎯': 'target', '🗣': 'speak', '🔥': 'flame', '⚠': 'alert',
   '💬': 'chat', '💭': 'chat', '📜': 'doc', '📋': 'doc', '📰': 'doc', '↩': 'undo', '📝': 'pencil', '✏': 'pencil', '✍': 'pencil',
   '👋': 'smile', '🙂': 'smile', '🧸': 'smile', '😕': 'frown', '😤': 'frown', '😱': 'frown', '😬': 'frown', '😴': 'bed',

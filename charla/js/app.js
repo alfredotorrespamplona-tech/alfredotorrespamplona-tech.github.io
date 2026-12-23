@@ -52,7 +52,9 @@ import { tecnicasScreen } from './tecnicasscreen.js';
 import { TECHNIQUES } from './tecnicas.js';
 import { expectSection, registerTitle } from './badges.js';
 import { rutaScreen, openStep, nextStepInfo } from './rutascreen.js';
-import { grammarScreen, homeLabel as grammarLabel } from './grammarscreen.js';
+import { grammarScreen, homeLabel as grammarLabel, openLesson } from './grammarscreen.js';
+import * as rec from './recordatorios.js';
+const { detectarApk, leccionPedida } = rec;
 import * as safety from './safety.js';
 import { spendStatus, usd, PRICES } from './budget.js';
 import * as bitacora from './bitacora.js';
@@ -1095,6 +1097,7 @@ function settings({ back = home } = {}) {
         back();
       },
     }, 'Guardar'),
+    recordatoriosCard(),
     spendSettings(s, u, again),
     h('div.card', {}, h('b', {}, '📒 Mi bitácora de errores'),
       h('p.muted', {}, 'Los errores de sus charlas que el coach vigila, y los de su cerebro de inglés. Desde aquí se marcan como resueltos y se copian para el cerebro.'),
@@ -1111,6 +1114,51 @@ function settings({ back = home } = {}) {
       h('p.muted', {}, 'Al volver a la app se revisa sola si hay una versión nueva y se actualiza.'),
       h('button.small', { onclick: () => checkForUpdate({ manual: true, beforeReload: noteAway }) }, '🔄 Buscar actualización')),
     firma()));
+}
+
+// ---------------- Recordatorios de estudio (v95) ----------------
+// Se eligen aquí; quien avisa es el APK 1.4.0. Cada aviso trae un botón para estudiar UNA lección de gramática.
+function recordatoriosCard() {
+  const c = rec.config();
+  const out = h('p.muted', {}, rec.resumen(c));
+  const onBox = h('input', { type: 'checkbox', checked: c.on });
+  const veces = h('select', { 'aria-label': 'Avisos por día' },
+    Array.from({ length: rec.MAX }, (_, i) => h('option', { value: i + 1, selected: i + 1 === c.veces }, `${i + 1} ${i ? 'veces' : 'vez'} al día`)));
+  const horas = c.horas.map((v, i) => h('input.rec-hora', { type: 'time', value: v, 'aria-label': `Hora del aviso ${i + 1}` }));
+  const filaHoras = h('div.row.rec-horas', {}, horas);
+  const sonido = h('select', { 'aria-label': 'Sonido del aviso' }, rec.SONIDOS.map(([v, t]) => h('option', { value: v, selected: v === c.sonido }, t)));
+  const leer = () => ({ on: onBox.checked, veces: +veces.value, horas: horas.map((x, i) => x.value || c.horas[i]), sonido: sonido.value });
+  const pintar = () => {
+    horas.forEach((x, i) => x.classList.toggle('hidden', i >= +veces.value));
+    setText(out, rec.resumen(leer()));
+  };
+  veces.onchange = pintar;
+  onBox.onchange = pintar;
+  horas.forEach(x => { x.onchange = pintar; });
+  pintar();
+  const tieneApk = rec.apkConAvisos();
+  const enviar = probar => {
+    const cfg = leer();
+    rec.guardar(cfg);
+    if (!tieneApk) {
+      toast('Guardado. Para que suenen, abra Charla desde la app de Android 1.4 (vea abajo cómo instalarla).');
+      return;
+    }
+    location.href = rec.enlaceApk(cfg, { probar });
+  };
+  return h('div.card.rec-card', {}, h('b', {}, '🔔 Recordatorios para estudiar'),
+    h('p.muted', {}, 'Le aviso a las horas que elija, con sonido. Cada aviso le propone una lección de gramática distinta y trae el botón «📚 Estudiar este tema», que la abre directo.'),
+    h('label.check', {}, onBox, ' Avisarme para estudiar'),
+    h('label', {}, '¿Cuántas veces al día?'), veces,
+    h('label', {}, '¿A qué horas?'), filaHoras,
+    h('label', {}, 'Sonido'), sonido,
+    out,
+    h('div.row', {},
+      h('button.small.primary', { onclick: () => enviar(false) }, '💾 Guardar en el teléfono'),
+      h('button.small', { onclick: () => enviar(true) }, '🔔 Probar un aviso ahora')),
+    tieneApk
+      ? h('small.muted', {}, 'En Xiaomi: Ajustes del teléfono → Apps → Charla → active «Inicio automático» y en Batería elija «Sin restricciones», o el teléfono puede callar los avisos.')
+      : h('small.muted', {}, 'Los avisos los da la app de Android 1.4 (una página web no puede sonar con la app cerrada). Descárguela en Chrome desde alfredotorrespamplona-tech.github.io/charla/Charla.apk, instálela encima de la que tiene y vuelva aquí desde esa app.'));
 }
 
 // ---------------- Sincronizar teléfono y computadora (v50) ----------------
@@ -1349,6 +1397,10 @@ export function boot() {
   try { pomo.init(); } catch {}
   sync.watchStore();
   runSync();
+  // v95: el aviso del teléfono abre ?leccion=<id> → directo a esa lección de gramática.
+  detectarApk();
+  const pedida = leccionPedida();
+  if (pedida && s.onboarded) { return openLesson(pedida, () => gramatica(cover)); }
   if (recent && away.screen === 'convo' && s.onboarded && s.draft) return resumeDraft(s.draft);
   if (s.onboarded) ofrecer({ alCerrar: refreshIdle });   // v92: el desafío diario
   if (recent && away.screen === 'home' && s.onboarded) { markNav('map'); return home(); }
