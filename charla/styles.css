@@ -1514,10 +1514,10 @@ body, .tema-violeta, body[data-tema="violeta"] { --mundo: url("scenes/mundos/vio
 .tema-verde, body[data-tema="verde"] { --mundo: url("scenes/mundos/verde.svg"); --barra: url("scenes/mundos/verde-barra.svg"); --pie: url("scenes/mundos/verde-pie.svg"); --velo: 3, 66, 56; --piso: #05422c; }
 .tema-sol, body[data-tema="sol"] { --mundo: url("scenes/mundos/sol.svg"); --barra: url("scenes/mundos/sol-barra.svg"); --pie: url("scenes/mundos/sol-pie.svg"); --velo: 255, 214, 70; --piso: #cf7410; }
 .tema-fucsia, body[data-tema="fucsia"] { --mundo: url("scenes/mundos/fucsia.svg"); --barra: url("scenes/mundos/fucsia-barra.svg"); --pie: url("scenes/mundos/fucsia-pie.svg"); --velo: 62, 8, 110; --piso: #3a0c62; }
-body { --lejos: url("scenes/mundos/ciudad-dia-lejos.svg"); --cerca: url("scenes/mundos/ciudad-dia-cerca.svg"); --suelo: #34519a; --cielo: linear-gradient(180deg, #0b4fbf 0%, #1463d2 46%, #3aa4ee 72%, #9ae0fb 100%); --astro: #fff3b0; }
-body[data-hora="amanecer"] { --lejos: url("scenes/mundos/ciudad-amanecer-lejos.svg"); --cerca: url("scenes/mundos/ciudad-amanecer-cerca.svg"); --suelo: #26315f; --cielo: linear-gradient(180deg, #4a2a9c 0%, #8d34a6 44%, #e8566f 72%, #ffc06a 100%); --astro: #ffe9a0; }
-body[data-hora="atardecer"] { --lejos: url("scenes/mundos/ciudad-atardecer-lejos.svg"); --cerca: url("scenes/mundos/ciudad-atardecer-cerca.svg"); --suelo: #33205c; --cielo: linear-gradient(180deg, #3b1a8f 0%, #862398 42%, #e0406a 70%, #ff9f4d 100%); --astro: #ffd76a; }
-body[data-hora="noche"] { --lejos: url("scenes/mundos/ciudad-noche-lejos.svg"); --cerca: url("scenes/mundos/ciudad-noche-cerca.svg"); --suelo: #120d3d; --cielo: linear-gradient(180deg, #0a0a35 0%, #1e1670 46%, #43289f 78%, #6a39bd 100%); --astro: #fdf0c0; }
+body { --lejos: url("scenes/mundos/ciudad-dia-lejos.svg"); --cerca: url("scenes/mundos/ciudad-dia-cerca.svg"); --suelo: #11285a; --cielo: linear-gradient(180deg, #0b4fbf 0%, #1463d2 46%, #3aa4ee 72%, #9ae0fb 100%); --astro: #fff3b0; }
+body[data-hora="amanecer"] { --lejos: url("scenes/mundos/ciudad-amanecer-lejos.svg"); --cerca: url("scenes/mundos/ciudad-amanecer-cerca.svg"); --suelo: #160f33; --cielo: linear-gradient(180deg, #4a2a9c 0%, #8d34a6 44%, #e8566f 72%, #ffc06a 100%); --astro: #ffe9a0; }
+body[data-hora="atardecer"] { --lejos: url("scenes/mundos/ciudad-atardecer-lejos.svg"); --cerca: url("scenes/mundos/ciudad-atardecer-cerca.svg"); --suelo: #140a2e; --cielo: linear-gradient(180deg, #3b1a8f 0%, #862398 42%, #e0406a 70%, #ff9f4d 100%); --astro: #ffd76a; }
+body[data-hora="noche"] { --lejos: url("scenes/mundos/ciudad-noche-lejos.svg"); --cerca: url("scenes/mundos/ciudad-noche-cerca.svg"); --suelo: #08061f; --cielo: linear-gradient(180deg, #0a0a35 0%, #1e1670 46%, #43289f 78%, #6a39bd 100%); --astro: #fdf0c0; }
 
 /* ---------- El fondo de cada pantalla: su color en el aire y su horizonte abajo ---------- */
 body::before { background:
@@ -1772,8 +1772,10 @@ b, strong { font-weight: 800; }
 .home-header { --b: 0px; padding-bottom: 128px; background: var(--cielo); }
 .escena { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .escena > i { position: absolute; display: block; }
-.e-astro { right: 52px; bottom: calc(var(--b) + 152px); width: 58px; height: 58px; border-radius: 50%; background: var(--astro); box-shadow: 0 0 0 15px color-mix(in srgb, var(--astro) 32%, transparent), 0 0 70px 44px color-mix(in srgb, var(--astro) 38%, transparent); translate: calc(var(--gx, 0) * -5px) calc(var(--gy, 0) * -4px); animation: astro 6s ease-in-out infinite alternate; }
+.e-astro { right: 52px; bottom: calc(var(--b) + 152px); width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 42% 40%, #fffdf2, var(--astro) 62%); box-shadow: 0 0 18px 6px color-mix(in srgb, var(--astro) 70%, transparent), 0 0 80px 46px color-mix(in srgb, var(--astro) 30%, transparent); translate: calc(var(--gx, 0) * -5px) calc(var(--gy, 0) * -4px); animation: astro 6s ease-in-out infinite alternate; }
 .home-header .e-astro { right: 34%; bottom: 96px; width: 44px; height: 44px; }
+/* De noche, luna creciente: la sombra interior dibuja la media luna y el resplandor sigue su forma. */
+body[data-hora="noche"] .e-astro { background: transparent; box-shadow: inset -12px 7px 0 0 var(--astro); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--astro) 70%, transparent)); }
 @keyframes astro { from { scale: .95; } to { scale: 1.06; } }
 .e-nubes { top: 34px; left: 0; width: calc(100% + 480px); height: 150px; opacity: .5; background: url("scenes/mundos/nubes.svg") 0 0 / 480px 150px repeat-x; translate: calc(var(--gx, 0) * -10px) 0; animation: nubes 70s linear infinite; }
 body[data-hora="amanecer"] .e-nubes { opacity: .34; }
@@ -1789,8 +1791,7 @@ body[data-hora="noche"] .e-nubes { top: 0; height: 220px; width: calc(100% + 20p
 .e-vuela { left: 0; bottom: calc(var(--b) + 122px); width: 150px; height: 32px; background: url("scenes/mundos/avion.svg") center / contain no-repeat; animation: cruza 34s linear 3s infinite both; }
 .home-header .e-vuela { bottom: 94px; }
 body[data-hora="amanecer"] .e-vuela { width: 64px; background-image: url("scenes/mundos/aves.svg"); animation-duration: 22s; }
-body[data-hora="atardecer"] .e-vuela { width: 40px; height: 56px; background-image: url("scenes/mundos/globo.svg"); animation-duration: 46s; }
-body[data-hora="noche"] .e-vuela { width: 58px; height: 40px; background-image: url("scenes/mundos/ovni.svg"); animation-duration: 40s; }
+body[data-hora="noche"] .e-vuela { background-image: url("scenes/mundos/avion-noche.svg"); animation-duration: 40s; }
 @keyframes cruza { 0% { transform: translate(-180px, 10px); } 25% { transform: translate(calc(25vw - 110px), -6px); } 50% { transform: translate(calc(50vw - 40px), 8px); } 75%, 100% { transform: translate(calc(100vw + 40px), -8px); } }
 .e-fugaz { display: none !important; right: 8%; top: 30px; width: 90px; height: 2.5px; border-radius: 9px; background: linear-gradient(90deg, #fff, transparent); }
 body[data-hora="noche"] .e-fugaz { display: block !important; animation: fugaz 8s ease-in 2s infinite both; }
