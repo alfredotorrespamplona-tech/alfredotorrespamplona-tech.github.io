@@ -56,6 +56,15 @@ function normalizeExtras(out) {
   // done = pasos hechos (id -> fecha AAAA-MM-DD), por lo que hizo o porque lo marcó a mano.
   const r = obj(out.ruta);
   out.ruta = { started: { ...obj(r.started) }, done: { ...obj(r.done) }, seeded: { ...obj(r.seeded) } };
+  // v103: plan de estudio (nivel meta, días de la semana 0-6 con 0 = domingo, y desde cuándo). Viene de copias: se valida.
+  // v104: y la hora a la que piensa estudiar (HH:MM, o '' si no eligió).
+  const pl = obj(out.plan);
+  out.plan = {
+    target: /^(A1|A2|B1|B2|C1|C2)$/.test(pl.target) ? pl.target : '',
+    days: Array.isArray(pl.days) ? [...new Set(pl.days.map(Number).filter(d => Number.isInteger(d) && d >= 0 && d <= 6))].sort() : [],
+    start: /^\d{4}-\d{2}-\d{2}$/.test(pl.start) ? pl.start : '',
+    hour: /^([01]\d|2[0-3]):[0-5]\d$/.test(pl.hour) ? pl.hour : '',
+  };
   out.ofertas = Array.isArray(out.ofertas) ? out.ofertas.filter(o => o && o.id && Array.isArray(o.questions)).map(o => ({ ...o, answers: { ...obj(o.answers) } })).slice(0, 10) : [];
 }
 
@@ -108,7 +117,7 @@ const DEFAULT = {
   drills: { done: {}, mine: [], inbox: [] }, // Taller de frases: veces hecho, creados con IA, frases traídas de las charlas
   grammar: { best: {} },   // Gramática por piezas: mejor nota (0..1) de cada lección
   tecnicas: emptyTecnicas(), // Técnicas avanzadas (ver arriba)
-  temario: { best: {}, exam: {}, say: {} }, // Temario por nivel: mejor nota de cada tema (práctica y «Dígalo usted») y del examen de cada nivel
+  temario: { best: {}, exam: {}, say: {}, unit: {} }, // Temario por nivel: mejor nota de cada tema (práctica y «Dígalo usted»), del repaso de cada unidad (v102) y del examen de cada nivel
   myErrors: [],            // bitácora del teléfono: errores de las charlas (se copian al cerebro en el PC)
   errorStatus: {},         // id de un error del cerebro -> 'resuelto' marcado desde el teléfono
   usageMonth: null,        // { month: 'AAAA-MM', usd, calls, warned } gasto del mes para el tope
@@ -132,6 +141,7 @@ const DEFAULT = {
   activity: {},            // v46: { 'AAAA-MM-DD': { talk, listen, diary, record, sounds, tecnica, mock, offer, words, errors, test } }
   coach: { date: '', tasks: [] }, // v46: las tareas del plan de hoy (se eligen una vez al día)
   ruta: { started: {}, done: {}, seeded: {} }, // v52: la ruta por niveles (ver normalizeExtras)
+  plan: { target: '', days: [], start: '', hour: '' },   // v103: plan de estudio (ver normalizeExtras); los minutos son dailyGoal
   desafio: {},             // v92: el desafío diario (por dónde va la secuencia; ver desafio.js)
   pron: {},                // v97: el módulo de Pronunciación (sonidos, semanas, pruebas; ver pronunciacion.js)
   ofertas: [],             // v46: ofertas de trabajo preparadas (preguntas, palabras, respuestas)
@@ -176,8 +186,8 @@ function merge(s) {
   if (!out.rerolls || typeof out.rerolls !== 'object') out.rerolls = { date: '', used: 0 };
   if (!Array.isArray(out.myErrors)) out.myErrors = [];
   if (!out.grammar || typeof out.grammar !== 'object' || !out.grammar.best) out.grammar = { best: {} };
-  if (!out.temario || typeof out.temario !== 'object') out.temario = { best: {}, exam: {}, say: {} };
-  out.temario = { best: { ...(out.temario.best || {}) }, exam: { ...(out.temario.exam || {}) }, say: { ...(out.temario.say || {}) } };
+  if (!out.temario || typeof out.temario !== 'object') out.temario = { best: {}, exam: {}, say: {}, unit: {} };
+  out.temario = { best: { ...(out.temario.best || {}) }, exam: { ...(out.temario.exam || {}) }, say: { ...(out.temario.say || {}) }, unit: { ...(out.temario.unit || {}) } };
   if (!out.errorStatus || typeof out.errorStatus !== 'object') out.errorStatus = {};
   if (!out.backup || typeof out.backup !== 'object') out.backup = { last: 0, snoozeUntil: 0 };
   out.tecnicas = normalizeTecnicas(out.tecnicas);
@@ -253,7 +263,7 @@ export function importJson(text) {
 
 // ---------------- Sincronización (v50) ----------------
 // Lo propio de cada aparato no viaja: las claves de IA y la voz (cada teléfono tiene otras voces y otro ritmo).
-export const DEVICE_SETTINGS = ['apiKey', 'groqKey', 'groqKeys', 'voiceURI', 'voiceEngine', 'naturalVoice', 'paceMs', 'lipUnitMs', 'voiceWords', 'theme', 'motion', 'sounds', 'profe', 'micMode', 'micDevice'];
+export const DEVICE_SETTINGS = ['apiKey', 'groqKey', 'groqKeys', 'voiceURI', 'voiceEngine', 'naturalVoice', 'paceMs', 'lipUnitMs', 'voiceWords', 'theme', 'motion', 'sounds', 'profe', 'micMode', 'micDevice', 'fonemas'];
 const DEVICE_FIELDS = ['storagePersisted', 'groqPause'];
 export function syncSnapshot() {
   const copy = structuredClone(state);
@@ -306,3 +316,24 @@ export function logInto(activity, kind, n = 1, iso = todayIso()) {
   return out;
 }
 export function logActivity(kind, n = 1) { update(s => { s.activity = logInto(s.activity, kind, n); }); }
+
+// v104: suma tiempo de estudio a la meta de hoy (daily) y al día en la actividad (secs), para los minutos de la
+// semana del plan. Se usa dentro de update(); todo lo que cuenta minutos pasa por aquí.
+export function addSeconds(s, secs, today = todayIso()) {
+  const n = Math.round(Math.max(0, secs || 0));
+  if (!n) return;
+  if (s.daily?.date !== today) s.daily = { date: today, seconds: 0 };
+  s.daily.seconds += n;
+  s.activity = logInto(s.activity, 'secs', n, today);
+}
+
+// v103: estudio de la ruta (temas, repasos, lecciones): suma a los minutos de hoy (la meta diaria del plan) y anota el día.
+// shortcut: tope de 20 min por cuestionario por si el teléfono quedó abierto; para medir exacto, contar solo el tiempo en pantalla.
+export const STUDY_CAP_S = 1200;
+export function logStudy(kind, secs) {
+  const today = todayIso();
+  update(s => {
+    addSeconds(s, Math.min(secs || 0, STUDY_CAP_S), today);
+    s.activity = logInto(s.activity, kind, 1, today);
+  });
+}

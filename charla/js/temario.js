@@ -10,6 +10,21 @@ import { normalize, localCheck } from './drills.js';
 export const LEVELS = { A1, A2, B1, B2, C1, C2 };
 export const CODES = Object.keys(LEVELS);
 export const PASS = 0.8;        // nota para dar un tema o un examen por aprobado
+
+// v104 · Estrellas de una nota (como al terminar una lección de Busuu): 3 sin errores, 2 aprobado, 1 a medio camino.
+// Sirve también para las lecciones de piezas (grammar.js usa el mismo 80 %).
+export const starsFor = p => p >= 1 ? 3 : p >= PASS ? 2 : p >= 0.5 ? 1 : 0;
+// Al repetir algo ya hecho: su mejor nota antes de empezar y, al final, si la superó. prev = la nota de antes.
+const pc = x => Math.round(x * 100);
+export const beatAsk = prev => prev == null ? '' : pc(prev) >= 100
+  ? '🏁 Su mejor nota: 100 % · ¿Lo repite sin errores?'
+  : `🏁 Su mejor nota: ${pc(prev)} % · ¿Puede superarla?`;
+export function beatLine(prev, now) {
+  if (prev == null) return '';
+  if (pc(now) > pc(prev)) return `🏆 ¡Nuevo récord! Antes tenía ${pc(prev)} %.`;
+  if (pc(now) === pc(prev)) return `Igualó su mejor nota (${pc(prev)} %).`;
+  return `Su mejor nota sigue en ${pc(prev)} %. Cada intento lo afirma.`;
+}
 export const EXAM_SIZE = 20;    // preguntas del examen del nivel
 export const SAY_SIZE = 6;      // frases por ronda de «Dígalo usted»
 
@@ -70,8 +85,10 @@ export function sayCheck(q, said) {
 export const sayHint = q => q.en.replace('___', '…');
 
 // Examen del nivel: una pregunta de cada tema y, si faltan, una segunda de los temas que más tienen.
-export function examSet(code, n = EXAM_SIZE, rnd = Math.random) {
-  const pools = shuffle(levelTopics(code), rnd).map(t => shuffle(t.quiz.map(q => asQuestion(q, t)), rnd));
+export const examSet = (code, n = EXAM_SIZE, rnd = Math.random) => mixSet(levelTopics(code), n, rnd);
+// v102: lo mismo para cualquier lista de temas (el repaso de cada unidad de la ruta).
+export function mixSet(topics, n = EXAM_SIZE, rnd = Math.random) {
+  const pools = shuffle(topics.filter(Boolean), rnd).map(t => shuffle(t.quiz.map(q => asQuestion(q, t)), rnd));
   const out = [];
   while (out.length < n && pools.some(p => p.length)) {
     for (const p of pools) { if (out.length >= n) break; const q = p.shift(); if (q) out.push(q); }

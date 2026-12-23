@@ -5,10 +5,11 @@ import * as store from './store.js';
 import { chatJson, hasAI as aiReady } from './llm.js';
 import * as P from './prompts.js';
 import { RANKS } from './data.js';
-import { h, mount, sheet, closeSheet, toast, spinner, progressBar, setText, buzz } from './ui.js';
+import { h, mount, sheet, closeSheet, toast, spinner, progressBar, setText, buzz, stars } from './ui.js';
+import { starsFor, beatAsk, beatLine } from './temario.js';
 import { Listener, speak, stopSpeaking, canListen } from './speech.js';
 import { wordStates, verdict } from './pronounce.js';
-import { addVocab } from './words.js';
+import { addVocab, phrasesCard } from './words.js';
 import * as G from './grammar.js';
 import { sendToWorkshop } from './workshop.js';
 import { atajosTab } from './atajosscreen.js';
@@ -119,6 +120,8 @@ function runPuzzle({ title, items, lessonId = null, back, done }) {
   const screen = h('div.screen.drill.puzzle', {});
   const score = { got: 0, max: 0 };
   const missed = [];
+  const t0 = Date.now();
+  const prev = lessonId ? store.get().grammar?.best?.[lessonId] ?? null : null;   // v104: «¿Puede superarla?»
   let i = 0;
   const leave = () => { listener.abort?.(); stopSpeaking(); back(); };
   mount(screen);
@@ -127,6 +130,7 @@ function runPuzzle({ title, items, lessonId = null, back, done }) {
     h('div.topbar', {}, h('button.icon', { 'aria-label': 'Salir', onclick: leave }, '✕'), h('h2', {}, title)),
     progressBar(i / items.length),
     h('p.muted.drill-step', {}, `${i + 1} de ${items.length} · ${step}`),
+    i === 0 && prev != null ? h('p.beat-ask', {}, beatAsk(prev)) : null,
   ];
 
   function show() {
@@ -230,6 +234,7 @@ function runPuzzle({ title, items, lessonId = null, back, done }) {
   function finish() {
     const pct = score.max ? score.got / score.max : 0;
     let nextL = null;
+    store.logStudy('gramatica', (Date.now() - t0) / 1000);
     if (lessonId) {
       store.update(s => {
         s.grammar = s.grammar || { best: {} };
@@ -248,12 +253,15 @@ function runPuzzle({ title, items, lessonId = null, back, done }) {
     fill(screen,
       h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: done }, '←'), h('h2', {}, title)),
       h('div.card.center', {},
+        stars(starsFor(pct), 'big'),
         h('div.big-score', {}, `${Math.round(pct * 100)} %`),
         h('p', {}, `${score.got} de ${score.max} piezas y frases bien a la primera.`),
-        h('p', { class: pct >= G.PASS ? 'good' : 'muted' }, pct >= G.PASS ? '🌟 ¡Lección aprobada!' : `Para aprobar hace falta el ${G.PASS * 100} %. Repítala: así se vuelve automático.`)),
+        h('p', { class: pct >= G.PASS ? 'good' : 'muted' }, pct >= G.PASS ? '🌟 ¡Lección aprobada!' : `Para aprobar hace falta el ${G.PASS * 100} %. Repítala: así se vuelve automático.`),
+        prev != null ? h('p.beat', {}, beatLine(prev, pct)) : null),
       missed.length ? h('div.card', {}, h('b', {}, 'Para repasar'),
         missed.map(x => h('p', {}, h('button.tiny', { 'aria-label': 'Escuchar', onclick: () => say(x.en) }, '🔊'), ' ', x.en, h('br'), h('small.muted', {}, x.es))),
         h('button.small', { onclick: toReview }, '📒 Llevarlas al repaso')) : null,
+      phrasesCard(items.map(x => ({ en: x.en, es: x.es })), 'grammar'),
       nextL ? h('button.primary.wide', { onclick: () => lessonIntro(nextL, done) }, `Siguiente: ${nextL.title}`) : null,
       h('button.wide', { onclick: () => runPuzzle({ title, items: G.shuffle(items), lessonId, back, done }) }, 'Repetir'),
       h('button.wide', { onclick: done }, 'Volver'));

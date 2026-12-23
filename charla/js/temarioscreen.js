@@ -4,10 +4,10 @@
 import * as store from './store.js';
 import { chatJson, hasAI as aiReady } from './llm.js';
 import * as P from './prompts.js';
-import { h, mount, toast, progressBar, setText, buzz, sheet, spinner } from './ui.js';
+import { h, mount, toast, progressBar, setText, buzz, sheet, spinner, stars } from './ui.js';
 import { speak, stopSpeaking, Listener, canListen } from './speech.js';
 import { wordStates, tokens } from './pronounce.js';
-import { addVocab } from './words.js';
+import { addVocab, phrasesCard } from './words.js';
 import * as T from './temario.js';
 import * as G from './grammar.js';
 import { openLesson } from './grammarscreen.js';
@@ -133,10 +133,15 @@ export function levelExam(code, { back, startChat }) {
 
 // ---------------- Preguntas (práctica de un tema o examen) ----------------
 // otra(): preguntas nuevas al repetir. cierre: [si aprueba, si no], para lo que no es un tema (atajos y reto).
-export function runQuiz({ title, items, topic = null, level = null, back, startChat, otra = null, cierre = null }) {
+// onScore(nota): guarda la nota en otro lado (v102: el repaso de cada unidad de la ruta); muestra los temas flojos.
+// best: su mejor nota de antes (v104, para «¿Puede superarla?»); si no viene, la del tema o del examen.
+export function runQuiz({ title, items, topic = null, level = null, back, startChat, otra = null, cierre = null, onScore = null, best = null }) {
   stopSpeaking();
+  const s0 = store.get();
+  const prev = best ?? (topic ? s0.temario?.best?.[topic.id] : level ? s0.temario?.exam?.[level] : null) ?? null;
   const screen = h('div.screen.drill.temario-quiz', {});
   const answers = [];
+  const t0 = Date.now();
   let i = 0;
   mount(screen);
   const leave = () => { stopSpeaking(); back(); };
@@ -175,6 +180,7 @@ export function runQuiz({ title, items, topic = null, level = null, back, startC
       h('div.topbar', {}, h('button.icon', { 'aria-label': 'Salir', onclick: leave }, '✕'), h('h2', {}, title)),
       progressBar(i / items.length),
       h('p.muted.drill-step', {}, `${i + 1} de ${items.length}`),
+      i === 0 && prev != null ? h('p.beat-ask', {}, T.beatAsk(prev)) : null,
       h('p.sentence.es', {}, q.es),
       sentence,
       h('div.options', {}, opts),
@@ -185,19 +191,23 @@ export function runQuiz({ title, items, topic = null, level = null, back, startC
     const r = T.examResult(answers);
     if (topic) saveBest('best', topic.id, r.pct);
     if (level) saveBest('exam', level, r.pct);
+    onScore?.(r.pct);
+    store.logStudy('temario', (Date.now() - t0) / 1000);
     buzz(r.pct >= T.PASS ? 'good' : 'tap');
     const missed = answers.filter(a => !a.ok).map(a => a.q);
     const again = level ? T.examSet(level) : otra ? otra() : T.shuffle(items);
-    const weak = level ? r.weak.map(T.topicById).filter(Boolean) : [];
+    const weak = level || onScore ? r.weak.map(T.topicById).filter(Boolean) : [];
     const verdict = cierre ? (r.pct >= T.PASS ? cierre[0] : cierre[1]) : r.pct >= T.PASS
       ? (level ? `🌟 ¡Nivel ${level} aprobado en gramática!` : '🌟 ¡Tema aprobado!')
       : `Para aprobar hace falta el ${T.PASS * 100} %. ${level ? 'Repase los temas de abajo y vuelva a intentarlo.' : 'Lea otra vez la ficha y repita.'}`;
     fill(screen,
       h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: back }, '←'), h('h2', {}, title)),
       h('div.card.center', {},
+        stars(T.starsFor(r.pct), 'big'),
         h('div.big-score', {}, pct(r.pct)),
         h('p', {}, `${r.got} de ${r.total} bien.`),
-        h('p', { class: r.pct >= T.PASS ? 'good' : 'muted' }, verdict)),
+        h('p', { class: r.pct >= T.PASS ? 'good' : 'muted' }, verdict),
+        prev != null ? h('p.beat', {}, T.beatLine(prev, r.pct)) : null),
       weak.length ? h('div.card', {}, h('b', {}, 'Temas para repasar'),
         weak.map(t => {
           const x = r.byTopic[t.id];
@@ -210,9 +220,11 @@ export function runQuiz({ title, items, topic = null, level = null, back, startC
         missed.map(q => h('p', {}, listen(q.full), ' ', q.full, h('br'), h('small.muted', {}, q.es),
           T.explain(q) ? h('small.why', {}, '💡 ', T.explain(q)) : null)),
         reviewButton(missed)) : null,
+      phrasesCard(answers.map(a => ({ en: a.q.full, es: a.q.es })), 'temario'),
       topic ? h('button.primary.wide', { onclick: () => runSay({ topic, back, startChat }) }, '🎤 Ahora dígalas usted') : null,
       topic && startChat ? h('button.wide', { onclick: () => startChat(T.practiceMission(topic)) }, '🗣 Ahora úselo hablando') : null,
-      h('button.wide', { onclick: () => runQuiz({ title, items: again, topic, level, back, startChat, otra, cierre }) }, level ? 'Otro examen' : 'Repetir'),
+      h('button.wide', { onclick: () => runQuiz({ title, items: again, topic, level, back, startChat, otra, cierre, onScore,
+        best: Math.max(prev ?? 0, r.pct) }) }, level ? 'Otro examen' : 'Repetir'),
       h('button.wide', { onclick: back }, 'Volver'));
   }
 
@@ -231,6 +243,7 @@ export function runSay({ topic, back, startChat, items = T.saySet(topic) }) {
   mount(screen);
   const leave = () => { listener.abort(); stopSpeaking(); back(); };
   const title = topic.title.split(' → ')[0];
+  const prev = store.get().temario?.say?.[topic.id] ?? null;
 
   function show() {
     if (i >= items.length) return finish();
@@ -299,6 +312,7 @@ export function runSay({ topic, back, startChat, items = T.saySet(topic) }) {
       h('div.topbar', {}, h('button.icon', { 'aria-label': 'Salir', onclick: leave }, '✕'), h('h2', {}, `🎤 ${title}`)),
       progressBar(i / items.length),
       h('p.muted.drill-step', {}, `${i + 1} de ${items.length} · dígala completa en inglés`),
+      i === 0 && prev != null ? h('p.beat-ask', {}, T.beatAsk(prev)) : null,
       h('p.sentence.es', {}, q.es),
       hint, controls, result);
   }
@@ -314,8 +328,10 @@ export function runSay({ topic, back, startChat, items = T.saySet(topic) }) {
     fill(screen,
       h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: back }, '←'), h('h2', {}, `🎤 ${title}`)),
       h('div.card.center', {},
+        stars(T.starsFor(score), 'big'),
         h('div.big-score', {}, pct(score)),
         h('p', {}, `Dijo bien ${okCount} de ${items.length}.${hints ? ` Con pista: ${hints} (cuentan la mitad).` : ''}`),
+        prev != null ? h('p.beat', {}, T.beatLine(prev, score)) : null,
         h('p', { class: score >= T.PASS ? 'good' : 'muted' }, score >= T.PASS
           ? '🌟 ¡Ya lo dice usted solo! Ahora úselo en una charla.'
           : 'Escuche las frases de abajo, repítalas en voz alta y haga otra ronda: cada vez salen otras.')),
@@ -323,6 +339,7 @@ export function runSay({ topic, back, startChat, items = T.saySet(topic) }) {
         missed.map(q => h('p', {}, listen(q.full), ' ', q.full, h('br'), h('small.muted', {}, q.es),
           T.explain(q) ? h('small.why', {}, '💡 ', T.explain(q)) : null)),
         reviewButton(missed)) : null,
+      phrasesCard(items.map(q => ({ en: q.full, es: q.es })), 'temario'),
       startChat ? h('button.primary.wide', { onclick: () => startChat(T.practiceMission(topic)) }, '🗣 Ahora úselo en una charla') : null,
       h('button.wide', { onclick: () => runSay({ topic, back, startChat }) }, 'Otra ronda'),
       h('button.wide', { onclick: back }, 'Volver'));

@@ -20,7 +20,7 @@ export const SECTION_HELP = [
       'Para estudiar con descansos, toque ⏱ (Pomodoro): el relojito sigue arriba en cada sección.',
       'Vuelva cada día: la racha 🔥 cuenta los días seguidos.'], 'dashboard'),
   S('ruta', 'Mi ruta', '🧭',
-    'El camino de su nivel, paso a paso: un tema de gramática, frases y palabras, otro tema, una técnica y una charla para usar lo aprendido. Al final, el examen del nivel.',
+    'El camino de su nivel, paso a paso: un tema de gramática, frases y palabras, otro tema, una técnica, una charla para usar lo aprendido y un repaso corto que cierra la unidad. Al final, el examen del nivel.',
     ['A1', 'C2'], 'Empiece por su nivel (lo pone en Ajustes o lo mide con «Su nivel del mes»). Nada tiene candado.',
     ['Mire su nivel arriba y el paso que sigue, resaltado.',
       'Toque el paso: se abre lo que toca hacer.',

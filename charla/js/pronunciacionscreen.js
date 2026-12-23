@@ -11,6 +11,7 @@ import { tokens } from './pronounce.js';
 import { paresScreen } from './practicascreen.js';
 import { pairGroupById } from './practica.js';
 import * as P from './pronunciacion.js';
+import * as F from './fonemas.js';
 
 const fill = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter(k => k != null && k !== false));
 const topbar = (title, onBack) => h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: onBack }, '←'), h('h2', {}, title));
@@ -20,6 +21,8 @@ const hoy = () => store.todayIso();
 const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const fecha = iso => new Date(iso + 'T12:00:00').toLocaleDateString('es', { day: 'numeric', month: 'short' });
 const puedeOir = () => canListen || whisperOn();
+// v101: el análisis de sonidos está activado en este aparato (necesita la grabación, o sea Whisper).
+const conFonemas = () => !!store.get().settings.fonemas && F.fonemasEstado().state !== 'unsupported';
 
 // Guarda en s.pron (y cuenta como práctica de sonidos de hoy).
 function guardar(fn) {
@@ -115,7 +118,9 @@ export function lector(frase, { es = '', onNota = null, soloGrabar = false, guar
         const nuevo = s && !vistos.has(s.id); if (s) vistos.add(s.id);
         return h('li', {},
           h('button.tiny', { onclick: () => decir(x.w, 0.7) }, `🔊 ${x.w}`),
-          x.omitida || !x.oyo ? h('span.muted', {}, ' no se oyó (¿la saltó?)') : h('span.muted', {}, ` sonó «${x.oyo}»`),
+          x.omitida || !x.oyo ? h('span.muted', {}, ' no se oyó (¿la saltó?)') : x.oyo !== x.w ? h('span.muted', {}, ` sonó «${x.oyo}»`) : null,
+          x.fono ? h('span.muted', {}, x.fono.oido === 'SIL' ? ` no se oyó la /${F.ipa(x.fono.f)}/` : ` se oyó /${F.ipa(x.fono.oido)}/ en vez de /${F.ipa(x.fono.f)}/`) : null,
+          x.fonos ? h('span.pron-fonos', { 'aria-label': 'sus sonidos' }, '/', x.fonos.map(p => h('span', { class: p.ok ? 'ok' : 'miss' }, F.ipa(p.f))), '/') : null,
           s ? h('span.pron-sonido', {}, s.label) : null,
           variasPalabras ? h('button.tiny', { onclick: () => fill(solo, h('small.muted', {}, `Practique «${x.w}» sola:`), lector(x.w, { guardarNota })) }, '🎯 Practicarla') : null,
           nuevo ? h('small.muted.pron-consejo', {}, s.consejo) : null);
@@ -141,16 +146,25 @@ export function lector(frase, { es = '', onNota = null, soloGrabar = false, guar
       if (soloGrabar) { setText(oido, r.audio ? 'Listo: oiga su versión y después la nativa.' : 'No se grabó nada.'); return; }
       if (!r.text) { setText(oido, r.error || 'No se oyó nada. Intente otra vez, un poco más fuerte.'); return; }
       setText(oido, `Se entendió: «${r.text}»`);
-      const res = P.calificar(frase, r.text);
-      intentos++; mejor = Math.max(mejor, res.nota);
+      let res = P.calificar(frase, r.text);
+      intentos++;
+      if (r.audio && conFonemas()) {   // primero la nota por texto; el análisis de sonidos tarda unos segundos
+        pintar(res); mostrarNota(res);
+        setText(mic, '🔍 Analizando sonidos…'); mic.disabled = true;
+        try { res = P.combinar(res, await F.analizarGrabacion(r.audio, tokens(frase))); }
+        catch (e) { setText(oido, `Se entendió: «${r.text}» (los sonidos no se pudieron analizar: ${e.message})`); }
+        if (!mic.isConnected) return;
+      }
+      mejor = Math.max(mejor, res.nota);
       pintar(res); mostrarNota(res);
       buzz(res.nota >= 75 ? 'good' : 'bad');
       if (guardarNota) guardar(p => P.registrar(p, res));
       onNota?.(res);
     } catch (e) { if (mic.isConnected) setText(oido, e.message); }
-    finally { if (mic.isConnected) { setText(mic, soloGrabar ? '🎤 Grabarme' : '🎤 Leer en voz alta'); mic.classList.remove('recording'); } }
+    finally { if (mic.isConnected) { mic.disabled = false; setText(mic, soloGrabar ? '🎤 Grabarme' : '🎤 Leer en voz alta'); mic.classList.remove('recording'); } }
   } }, soloGrabar ? '🎤 Grabarme' : '🎤 Leer en voz alta');
   const sinMic = !soloGrabar && !puedeOir();
+  if (!soloGrabar && conFonemas() && whisperOn()) F.cargarFonemas();   // se va cargando mientras lee la frase
   return h('div.card.pron-lector', {},
     linea, es ? h('small.muted', {}, es) : null,
     h('div.row', {},
@@ -247,7 +261,7 @@ export function pronunciacionScreen({ home, parte = '' }) {
   const fila = (icon, nombre, sub, onclick) => h('button.pack', { onclick },
     h('span.pack-icon', {}, icon), h('span.pack-body', {}, h('span.pack-name', {}, nombre), h('small.muted', {}, sub)), h('small.muted', {}, '›'));
   mount(h('div.screen.practica.pron', {},
-    topbar('🗣 Pronunciación', () => { soltar(); home(); }),
+    topbar('🗣 Pronunciación', () => { soltar(); F.soltarFonemas(); home(); }),
     h('div.card.pron-resumen', {},
       ult ? h('div.pron-nota', { class: P.etiqueta(ult.pct).cls }, h('b', {}, `${ult.pct} %`), h('span', {}, `Su última prueba: ${P.etiqueta(ult.pct).texto}`))
         : h('p', {}, 'Lea en voz alta y Charla le dice qué palabras se entendieron (verde), cuáles a medias (ámbar) y cuáles no (rojo), y qué sonido falló.'),
@@ -259,6 +273,7 @@ export function pronunciacionScreen({ home, parte = '' }) {
       h('span.pack-body', {}, h('span.pack-name', {}, `Plan de hoy: ${P.sonidoById(plan.sonido).label}`),
         h('small.muted', {}, listo ? 'Hecho por hoy. Puede repetirlo si quiere.' : `${hechos.filter(x => plan.pasos.some(s => s.id === x)).length} de ${plan.pasos.length} pasos · ${plan.porFallos ? 'es el sonido que más le falla' : 'uno distinto cada día hasta conocer sus fallos'}`)),
       h('small.muted', {}, '›')),
+    fonemasTarjeta(),
     h('div.packs', {},
       fila('🎤', 'Leer y puntuar', 'Cada palabra en color y el sonido que falló', () => leerScreen(self)),
       fila('👂', 'Pares mínimos', 'ship / sheep, very / berry: oír, elegir y decir', () => paresScreen({ home: self })),
@@ -269,6 +284,32 @@ export function pronunciacionScreen({ home, parte = '' }) {
       fila('📖', 'Diccionario de pronunciación', 'Escriba o diga cualquier palabra y le da su nota', () => diccionarioScreen(self)),
       fila('💼', 'Situaciones reales', 'Entrevista, viaje, médico… con nota al final', () => situacionesScreen(self)),
       fila('🔤', 'Sus sonidos', 'Cómo va en cada sonido difícil y cómo se hace', () => sonidosScreen(self)))));
+}
+
+// v101: activar o apagar el análisis de sonidos (opcional: la primera vez descarga ~140 MB).
+function fonemasTarjeta() {
+  const nombre = h('span.pack-name', {}, ''), sub = h('small.muted', {}, '');
+  const pintarla = () => {
+    const on = !!store.get().settings.fonemas, e = F.fonemasEstado();
+    setText(nombre, on && e.state !== 'error' ? 'Análisis de sonidos: activo' : 'Análisis de sonidos (como ELSA)');
+    setText(sub, e.state === 'unsupported' ? 'Este navegador no puede correrlo.'
+      : e.state === 'loading' ? `Preparando el modelo… ${e.pct} % (no cierre la app)`
+      : e.state === 'error' ? `No se pudo: ${e.error}. Toque para intentarlo otra vez.`
+      : !on ? 'Escucha cada sonido, no solo la palabra: le dice cuál falló (/s/ en vez de /θ/). Descarga única de unos 140 MB, mejor con wifi.'
+      : !whisperOn() ? 'Necesita Whisper (clave de Groq en Ajustes) para grabar su voz.'
+      : 'Cada vez que lee en voz alta aquí, le dice qué sonido falló. Toque para apagarlo.');
+  };
+  const tarjeta = h('button.pack.pron-fonemas', { onclick: () => {
+    const e = F.fonemasEstado();
+    if (e.state === 'unsupported' || e.state === 'loading') return;
+    const on = !!store.get().settings.fonemas && e.state !== 'error';
+    store.update(s => { s.settings.fonemas = !on; });
+    if (on) F.soltarFonemas(); else F.cargarFonemas();
+    pintarla();
+  } }, h('span.pack-icon', {}, '🔍'), h('span.pack-body', {}, nombre, sub), h('small.muted', {}, '›'));
+  const quitar = F.onFonemas(() => (tarjeta.isConnected ? pintarla() : quitar()));
+  pintarla();
+  return tarjeta;
 }
 
 // ---------------- 1. Leer y puntuar ----------------

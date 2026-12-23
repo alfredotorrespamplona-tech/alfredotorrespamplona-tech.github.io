@@ -66,7 +66,8 @@ export function weekSummary(activity, now = new Date()) {
   const up = rows.filter(r => r.now > r.before).sort((a, b) => (b.now - b.before) - (a.now - a.before))[0];
   const most = rows.slice().sort((a, b) => b.now - a.now)[0];
   let text;
-  if (!total) text = 'Esta semana todavía no hay práctica. Empiece por el plan de hoy.';
+  // La gramática de la ruta (v103) no es una habilidad del resumen, pero sí es práctica.
+  if (!total) text = countWeek(activity, start, ['temario', 'gramatica']) ? 'Esta semana estudió gramática. Ahora úsela: empiece por el plan de hoy.' : 'Esta semana todavía no hay práctica. Empiece por el plan de hoy.';
   else {
     const good = up ? `mejoró en ${up.name.toLowerCase()} (${up.now} ${up.now === 1 ? 'vez' : 'veces'}, antes ${up.before})` : `lo que más practicó fue ${most.name.toLowerCase()} (${most.now} ${most.now === 1 ? 'vez' : 'veces'})`;
     text = `Esta semana ${good}.${missing.length ? ` Le falta ${listEs(missing)}.` : ' ¡Tocó todas las habilidades!'}`;

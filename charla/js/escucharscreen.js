@@ -30,10 +30,7 @@ function recordListen(piece, score, seconds) {
     if (score != null) s.activity = store.logInto(s.activity, 'listen');
     e.today.seconds += seconds;
     e.seconds = (e.seconds || 0) + seconds;
-    if (seconds > 0) {
-      if (s.daily?.date !== today) s.daily = { date: today, seconds: 0 };
-      s.daily.seconds += seconds;
-    }
+    store.addSeconds(s, seconds, today);
   });
 }
 

@@ -148,9 +148,7 @@ export function finishSession(session) {
     }
     st.coins += coinsEarned;
     // Meta diaria: minutos de charla de hoy.
-    const today = store.todayIso();
-    if (st.daily?.date !== today) st.daily = { date: today, seconds: 0 };
-    st.daily.seconds += stats.durationSec;
+    store.addSeconds(st, stats.durationSec);
   });
 
   // Nivel inicial: la autoevaluación es solo un punto de partida; la primera charla de verdad lo ajusta.

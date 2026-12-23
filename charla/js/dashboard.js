@@ -18,6 +18,7 @@ import { speak } from './speech.js';
 import * as C from './coach.js';
 import { daysLeft, daysText } from './oferta.js';
 import * as R from './ruta.js';
+import { planBlock, weakBlock } from './rutascreen.js';
 import { TECHNIQUES } from './tecnicas.js';
 import { themeToggle } from './theme.js';
 import { badgeImg } from './badges.js';
@@ -201,6 +202,7 @@ export function dashboard(go) {
   // v52: el primer paso de cada día es el siguiente de su ruta por niveles.
   R.syncRoute();
   const rp = R.nextStepInfo(store.get());
+  const unit = rp.next ? rp.route.units.find(u => u.n === rp.next.unit) : null;
   const rutaRow = rp.next ? [{ icon: '🧭', title: 'Un paso de su ruta', detail: `${rp.code} · ${rp.next.title}`, done: R.doneToday(store.get(), store.todayIso(now)) > 0, key: 'ruta' }] : [];
   const rows = [...rutaRow, ...tasks, ...base];
   const rowsDone = rows.filter(r => r.done).length;
@@ -237,17 +239,25 @@ export function dashboard(go) {
           h('div.dash-stat', {}, h('b', {}, `⭐ ${s.points}`), h('small', {}, 'puntos')),
           h('div.dash-stat', {}, h('b', {}, String(s.history.length)), h('small', {}, s.history.length === 1 ? 'charla' : 'charlas')))),
       loro(now)),
-    cta,
-    draft ? h('button.secondary.wide.dash-map', { onclick: go.map }, '🗺️ Ir al mapa de la ciudad') : null,
-    desafioCard(store.get(), now, go),
+    // v102: el curso arriba de todo, como Busuu: la unidad en la que va, sus lecciones en fila y «Continuar».
     h('section.card.dash-ruta.tema.tema-verde', {},
       h('div.dash-week-head', {}, h('b.with-badge', {}, badgeImg('ruta', 'mini-badge'), `Mi ruta · nivel ${rp.code}`), h('small.muted', {}, `${rp.count} de ${rp.total} pasos`)),
       progressBar(rp.pct, rp.count === rp.total ? 'var(--good)' : ''),
-      rp.next ? h('button.dash-plan-row', { onclick: go.rutaNext },
-        h('span.dash-check', {}, ''),
-        h('span.dash-plan-text', {}, h('b', {}, `${rp.next.icon} ${rp.next.title}`), h('small', {}, `Siguiente paso · ${rp.next.sub}`)),
-        h('span.dash-go', {}, '›')) : h('p', {}, `🎉 Terminó la ruta de ${rp.code}.`),
+      unit ? h('p.ruta-unit-name', {}, h('b', {}, `Unidad ${unit.n} de ${rp.route.units.length}`), ` · ${unit.title}`)
+        : rp.next ? h('p.ruta-unit-name', {}, h('b', {}, 'Final del nivel')) : null,
+      unit ? h('div.dash-days.ruta-strip', {}, unit.steps.map((st, k) => {
+        const done = rp.done.has(st.id), toca = st.id === rp.next.id;
+        return h('div.dash-day', { class: [done ? 'done' : '', toca ? 'today' : ''].join(' '), title: st.title, 'aria-label': `${k + 1}. ${st.title}${done ? ': hecho' : toca ? ': le toca' : ''}` },
+          h('span', {}, String(k + 1)), h('i', {}, done ? '✓' : st.icon));
+      })) : null,
+      rp.next ? h('button.primary.wide.ruta-continue', { onclick: go.rutaNext },
+        h('span', {}, '▶ Continuar'), h('small', {}, `${R.focusOf(rp.next)}: ${rp.next.title} · ≈ ${R.STEP_MIN[rp.next.kind]} min`)) : h('p', {}, `🎉 Terminó la ruta de ${rp.code}.`),
+      planBlock(store.get(), rp, rp.code, () => dashboard(go)),
+      weakBlock(store.get(), id => go.rutaStep({ kind: 'topic', ref: id })),
       h('button.link', { onclick: go.ruta }, 'Ver toda la ruta por niveles')),
+    cta,
+    draft ? h('button.secondary.wide.dash-map', { onclick: go.map }, '🗺️ Ir al mapa de la ciudad') : null,
+    desafioCard(store.get(), now, go),
     h('section.card.dash-plan.tema.tema-rosa', {},
       h('div.dash-week-head', {}, h('b', {}, 'Plan de hoy'), h('small.muted', {}, rowsDone === rows.length ? '¡Todo listo! 🎉' : `${rowsDone} de ${rows.length} listo`)),
       h('small.muted.dash-focus', {}, `Foco de hoy: ${C.focusName(now).toLowerCase()} · el plan cambia según sus errores y lo que deja de hacer`),

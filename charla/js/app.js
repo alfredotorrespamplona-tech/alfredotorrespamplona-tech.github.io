@@ -54,7 +54,7 @@ import { expectSection, registerTitle } from './badges.js';
 import { rutaScreen, openStep, nextStepInfo } from './rutascreen.js';
 import { grammarScreen, homeLabel as grammarLabel, openLesson } from './grammarscreen.js';
 import * as rec from './recordatorios.js';
-const { detectarApk, leccionPedida } = rec;
+const { detectarApk, leccionPedida, planPedido } = rec;
 import * as safety from './safety.js';
 import { spendStatus, usd, PRICES } from './budget.js';
 import * as bitacora from './bitacora.js';
@@ -159,6 +159,7 @@ function routes() {
     tecnicas: () => techniques(cover),
     ruta: () => ruta(cover),
     rutaNext: () => { const n = nextStepInfo(); if (n.next) openStep(n.next, () => ruta(cover), rutaGo(cover)); else ruta(cover); },
+    rutaStep: st => openStep(st, cover, rutaGo(cover)),   // v103: un tema flojo desde la portada
     listen: () => escucharScreen({ home: cover }),
     mock: () => entrevistaScreen({ home: cover }),
     nivel: () => nivelScreen({ home: cover }),
@@ -1132,7 +1133,7 @@ function recordatoriosCard() {
   const horas = c.horas.map((v, i) => h('input.rec-hora', { type: 'time', value: v, 'aria-label': `Hora del aviso ${i + 1}` }));
   const filaHoras = h('div.row.rec-horas', {}, horas);
   const sonido = h('select', { 'aria-label': 'Sonido del aviso' }, rec.SONIDOS.map(([v, t]) => h('option', { value: v, selected: v === c.sonido }, t)));
-  const leer = () => ({ on: onBox.checked, veces: +veces.value, horas: horas.map((x, i) => x.value || c.horas[i]), sonido: sonido.value });
+  const leer = () => ({ on: onBox.checked, veces: +veces.value, horas: horas.map((x, i) => x.value || c.horas[i]), sonido: sonido.value, plan: rec.config().plan });
   const pintar = () => {
     horas.forEach((x, i) => x.classList.toggle('hidden', i >= +veces.value));
     setText(out, rec.resumen(leer()));
@@ -1154,6 +1155,9 @@ function recordatoriosCard() {
   return h('div.card.rec-card', {}, h('b', {}, '🔔 Recordatorios para estudiar'),
     h('p.muted', {}, 'Le aviso a las horas que elija, con sonido. Cada aviso le propone una lección de gramática distinta y trae el botón «📚 Estudiar este tema», que la abre directo.'),
     h('p.muted', {}, '🔤 Además trae 5 palabras de Mil palabras, en orden y desde la primera que aún no ha visto. Con «✅ Ya las vi · otras 5» pasa a las siguientes ahí mismo (necesita la app de Android 1.5).'),
+    h('p.muted', {}, store.get().plan?.hour
+      ? `📅 Aviso de su plan de estudio (${store.get().plan.hour}, solo los días del plan): ${c.plan ? 'prendido' : 'apagado'}. Se cambia en Mi ruta → Ajustar mi plan${rec.apkConPlan() ? '' : ' y necesita la app de Android 1.7'}.`
+      : '📅 Si arma su plan de estudio (Mi ruta) con una hora, también le aviso a esa hora los días que eligió (app de Android 1.7).'),
     h('label.check', {}, onBox, ' Avisarme para estudiar'),
     h('label', {}, '¿Cuántas veces al día?'), veces,
     h('label', {}, '¿A qué horas?'), filaHoras,
@@ -1164,7 +1168,10 @@ function recordatoriosCard() {
       h('button.small', { onclick: () => enviar(true) }, '🔔 Probar un aviso ahora')),
     tieneApk
       ? h('small.muted', {}, 'En Xiaomi: Ajustes del teléfono → Apps → Charla → active «Inicio automático» y en Batería elija «Sin restricciones», o el teléfono puede callar los avisos.')
-      : h('small.muted', {}, 'Los avisos los da la app de Android 1.4 (una página web no puede sonar con la app cerrada). Descárguela en Chrome desde alfredotorrespamplona-tech.github.io/charla/Charla.apk, instálela encima de la que tiene y vuelva aquí desde esa app.'));
+      : h('small.muted', {}, 'Los avisos los da la app de Android de Charla (una página web no puede sonar con la app cerrada). Descárguela en Chrome desde alfredotorrespamplona-tech.github.io/charla/Charla.apk, instálela encima de la que tiene y vuelva aquí desde esa app.'),
+    tieneApk && !rec.apkConPlan()
+      ? h('small.muted', {}, 'Hay una app de Android nueva (1.7) con el aviso del plan de estudio. Descárguela otra vez en Chrome desde alfredotorrespamplona-tech.github.io/charla/Charla.apk e instálela encima: no pierde nada.')
+      : null);
 }
 
 // ---------------- Sincronizar teléfono y computadora (v50) ----------------
@@ -1416,6 +1423,7 @@ export function boot() {
   detectarApk();
   const pedida = leccionPedida();
   if (pedida && s.onboarded) { return openLesson(pedida, () => gramatica(cover)); }
+  if (planPedido() && s.onboarded) return ruta(cover);   // v104: el aviso del plan abre su ruta en el paso que sigue
   if (recent && away.screen === 'convo' && s.onboarded && s.draft) return resumeDraft(s.draft);
   if (s.onboarded) ofrecer(desafioOpts());   // v92: el desafío diario
   if (recent && away.screen === 'home' && s.onboarded) { markNav('map'); return home(); }

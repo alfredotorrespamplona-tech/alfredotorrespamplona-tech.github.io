@@ -127,14 +127,53 @@ export function findVocab(text) {
   return store.get().vocab.find(v => v.text.toLowerCase() === t);
 }
 
-export function addVocab(item) {
+export function addVocab(item, quiet = false) {
   if (findVocab(item.text)) return false;
   store.update(s => s.vocab.unshift({
     id: crypto.randomUUID?.() || String(Date.now() + Math.random()),
     score: 0, createdAt: Date.now(), lastUsed: 0, lastReviewed: 0, ...item,
   }));
-  toast('⭐ Guardada: ' + item.text, 'good');
+  if (!quiet) toast('⭐ Guardada: ' + item.text, 'good');
   return true;
+}
+
+// v104 · «Palabras y frases de esta lección» (el resumen de vocabulario de Busuu al terminar): todas las frases
+// de la lección, sin repetir, para oírlas otra vez y llevar al repaso una por una o todas juntas.
+// list: [{ en, es }]; source: de dónde salen (temario, grammar).
+export function phrasesCard(list, source) {
+  const seen = new Set();
+  const items = list.filter(x => {
+    const k = x?.en?.trim().toLowerCase();
+    return k && !seen.has(k) && seen.add(k);
+  });
+  if (!items.length) return null;
+  const save = (x, quiet) => addVocab({ text: x.en, translation: x.es, type: 'Phrase', source }, quiet);
+  const rows = items.map(x => {
+    const star = h('button.tiny.phrase-star', { onclick: () => { save(x); refresh(); } });
+    return { x, star, el: h('div.phrase-row', {},
+      h('button.tiny', { 'aria-label': 'Escuchar', onclick: () => speak(x.en, { rate: 0.9 }) }, '🔊'),
+      h('span.phrase-text', {}, x.en, h('br'), h('small.muted', {}, x.es)),
+      star) };
+  });
+  const all = h('button.small', { onclick: () => {
+    const n = rows.filter(r => save(r.x, true)).length;
+    toast(n ? `⭐ ${n} ${n === 1 ? 'frase guardada' : 'frases guardadas'} en su repaso` : 'Ya estaban todas en su repaso', n ? 'good' : '');
+    refresh();
+  } }, '📒 Guardar todas en el repaso');
+  function refresh() {
+    for (const { x, star } of rows) {
+      const on = !!findVocab(x.en);
+      star.disabled = on;
+      setText(star, on ? '⭐' : '☆');
+      star.setAttribute('aria-label', on ? 'Ya está en su repaso' : 'Guardar en el repaso');
+    }
+    all.disabled = rows.every(r => r.star.disabled);
+  }
+  refresh();
+  return h('details.card.lesson-phrases', {},
+    h('summary', {}, h('b', {}, `📋 Palabras y frases de esta lección (${items.length})`)),
+    h('small.muted', {}, 'Escúchelas otra vez. ☆ = llevarla a su repaso (⭐ ya está).'),
+    rows.map(r => r.el), all);
 }
 
 export function tierBadge(score) {

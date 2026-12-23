@@ -11,6 +11,7 @@
 //   8. Situaciones reales con nota al final, y la nota de pronunciación de cada charla.
 import { tokens, similarity } from './pronounce.js';
 import { PAIR_GROUPS, groupScore } from './practica.js';
+import { malo, sonidoDeFono } from './fonemas.js';
 
 // ------------------------------------------------------------------------------------------------
 // Los sonidos que más cuestan a quien habla español. clave(palabra) dice cómo suena ese punto de la palabra
@@ -237,11 +238,27 @@ export function calificar(objetivo, oido) {
     }
     i = f;
   }
+  return resumir(palabras);
+}
+function resumir(palabras) {
   const puntos = palabras.reduce((a, p) => a + (p.estado === 'ok' ? 1 : p.estado === 'close' ? 0.5 : 0), 0);
-  const nota = obj.length ? Math.round((puntos / obj.length) * 100) : 0;
+  const nota = palabras.length ? Math.round((puntos / palabras.length) * 100) : 0;
   const fallos = {};
   for (const p of palabras) if (p.sonido) fallos[p.sonido] = (fallos[p.sonido] || 0) + 1;
   return { nota, palabras, fallos };
+}
+
+// v101: suma el análisis de sonidos (fonemas.js) a la nota por texto. Cada palabra lleva sus fonemas (fonos, con
+// ok) y el primero que falló (fono). Una palabra que se entendió pero con un sonido mal pasa a ámbar; nunca sube
+// una palabra: si el reconocedor no la entendió, a la gente tampoco le quedaría clara.
+export function combinar(res, fon) {
+  if (!fon || fon.length !== res.palabras.length) return res;
+  return resumir(res.palabras.map((x, i) => {
+    if (!fon[i] || x.omitida) return x;
+    const fonos = fon[i].map(p => ({ ...p, ok: !malo(p) })), k = fonos.findIndex(p => !p.ok);
+    if (k < 0) return { ...x, fonos };
+    return { ...x, fonos, fono: fonos[k], estado: x.estado === 'ok' ? 'close' : x.estado, sonido: sonidoDeFono(x.w, fonos, k) || x.sonido };
+  }));
 }
 
 // Etiqueta de un porcentaje (parecida a la de las apps de pronunciación, en palabras sencillas).

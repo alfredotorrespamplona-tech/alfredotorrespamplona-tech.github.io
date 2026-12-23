@@ -27,11 +27,7 @@ const clock = ms => { const s = Math.round(ms / 1000); return `${Math.floor(s / 
 // Suma tiempo a la meta del día (los minutos de práctica).
 function addDailySeconds(seconds) {
   if (!(seconds > 0)) return;
-  store.update(s => {
-    const today = store.todayIso();
-    if (s.daily?.date !== today) s.daily = { date: today, seconds: 0 };
-    s.daily.seconds += Math.round(seconds);
-  });
+  store.update(s => store.addSeconds(s, seconds));
 }
 
 // Guardar frases en su repaso.

@@ -1081,6 +1081,37 @@ button.recording { background: var(--brand-700, var(--brand)); color: #fff; }
 .ruta-how summary { cursor: pointer; }
 .dash-ruta { display: flex; flex-direction: column; gap: 6px; }
 .dash-ruta .dash-plan-row { border-top: 0; }
+/* v102: el curso como Busuu: la unidad, sus lecciones en fila y «Continuar». */
+.ruta-unit-name { margin: 2px 0 0; }
+.dash-days.ruta-strip { grid-template-columns: repeat(auto-fit, minmax(32px, 1fr)); }
+.ruta-strip .dash-day i { font-size: .95rem; }
+.ruta-strip .dash-day:not(.done) i { color: color-mix(in srgb, var(--k, var(--brand)) 70%, var(--text)); }
+.ruta-continue { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; margin-top: 4px; }
+.ruta-continue span { font-size: 1.08rem; }
+.ruta-continue small { font-weight: 500; opacity: .92; }
+.ruta-plan { margin: 2px 0 0; font-size: .9rem; color: var(--muted); }
+/* v103: plan de estudio y temas flojos (como Busuu) */
+.ruta-planbox { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.ruta-planbox .link { padding-left: 0; }
+.ruta-weak { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.plan-sheet { display: flex; flex-direction: column; gap: 8px; }
+.plan-sheet label { font-weight: 650; margin-top: 4px; }
+.plan-sheet .ruta-plan small { display: block; margin-top: 4px; }
+.plan-sheet .plan-hora { width: auto; min-width: 130px; align-self: flex-start; }
+.plan-week { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 2px; }
+.plan-week .bar { height: 6px; }
+.lesson-phrases summary { cursor: pointer; }
+.lesson-phrases .phrase-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
+.lesson-phrases .phrase-text { flex: 1; }
+.lesson-phrases .phrase-star:disabled { opacity: 1; }
+.lesson-phrases > button.small { margin-top: 8px; }
+.focus-chip { display: inline-block; padding: 1px 8px; border-radius: var(--pill); background: var(--line); font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.ruta-step .stars { justify-content: flex-start; margin-top: 2px; }
+.beat-ask { font-weight: 600; color: var(--warn); margin: 2px 0 6px; }
+.beat { font-weight: 600; }
+.ruta-strength { display: flex; flex-direction: column; gap: 6px; }
+.strength-bar { display: flex; gap: 2px; height: 8px; border-radius: var(--pill); overflow: hidden; }
+.strength-bar i { display: block; min-width: 6px; }
 .gap-pause { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 28px 16px; }
 .check-row { display: block; padding: 4px 0; line-height: 1.4; }
 .self-log p { margin: 4px 0; }
@@ -1545,7 +1576,9 @@ body[data-tema="sol"] .topbar > button, body[data-tema="sol"] .topbar > button.i
 .home-header .hello { font-weight: 900; text-shadow: 0 2px 12px rgba(14, 8, 70, .45); }
 
 /* El botón grande: sube un poco sobre el paisaje y le pasa un brillo. */
-button.primary.dash-cta { position: relative; overflow: hidden; margin-top: -46px; padding: 18px 22px 20px; border: 4px solid var(--surface); border-radius: 30px; font-size: 1.32rem; font-weight: 900; letter-spacing: -.02em; background: linear-gradient(120deg, #ffe14d 0%, #ffc02e 48%, #ff9a3d 100%); box-shadow: 0 6px 0 #c9720a, 0 18px 34px rgba(230, 130, 20, .45); z-index: 1; }
+button.primary.dash-cta { position: relative; overflow: hidden; padding: 18px 22px 20px; border: 4px solid var(--surface); border-radius: 30px; font-size: 1.32rem; font-weight: 900; letter-spacing: -.02em; background: linear-gradient(120deg, #ffe14d 0%, #ffc02e 48%, #ff9a3d 100%); box-shadow: 0 6px 0 #c9720a, 0 18px 34px rgba(230, 130, 20, .45); z-index: 1; }
+/* v103: solo sube sobre el paisaje si va justo bajo la cabecera; desde v102 la ruta va en medio. */
+.dash-hero + button.primary.dash-cta { margin-top: -46px; }
 button.primary.dash-cta:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 #c9720a; }
 .dash-cta::after { content: ''; position: absolute; inset: -20% auto -20% -30%; width: 22%; transform: skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75), transparent); animation: brillo 5.5s ease-in-out infinite; pointer-events: none; }
 @keyframes brillo { 0%, 62% { transform: translateX(0) skewX(-18deg); } 88%, 100% { transform: translateX(720%) skewX(-18deg); } }
@@ -2057,6 +2090,9 @@ button.profe-enviar { background: var(--brand-grad); color: var(--on); border: 0
 .pron-fallos li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
 .pron-sonido { font-size: .8rem; font-weight: 700; padding: 2px 8px; border-radius: var(--pill); background: var(--brand-50); color: var(--brand-ink); }
 .pron-consejo { flex-basis: 100%; }
+.pron-fonos { font-size: .9rem; letter-spacing: .05em; }   /* v101: la palabra en sonidos, el que falló en rojo */
+.pron-fonos .ok { color: var(--muted); }
+.pron-fonos .miss { color: var(--bad); font-weight: 800; text-decoration: underline; }
 .pron-flojo { display: grid; gap: 2px; margin: 8px 0; }
 .pron-sub { display: block; margin-top: 8px; }
 .pron-barras { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; align-items: end; height: 120px; margin-top: 8px; }
