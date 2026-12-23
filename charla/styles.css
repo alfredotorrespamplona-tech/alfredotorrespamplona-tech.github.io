@@ -1812,7 +1812,10 @@ body[data-hora="noche"] .e-fugaz { display: block !important; animation: fugaz 8
 .loro { position: absolute; right: 12px; bottom: 34px; width: 132px; height: 148px; z-index: 2; touch-action: manipulation; }
 .loro:active:not(:disabled) { transform: none; }
 .loro-svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 88%; animation: respira 2.8s ease-in-out infinite; }
-.loro-svg .b { stroke: #fff; stroke-width: 6; stroke-linejoin: round; paint-order: stroke; }
+/* v106: contorno de tinta oscura (no de calcomanía blanca) y un borde de luz dorada que lo despega del fondo de noche. */
+.loro-svg { filter: drop-shadow(0 0 1.2px rgba(255, 228, 140, .95)) drop-shadow(0 7px 9px rgba(8, 2, 30, .45)); }
+.loro-svg .b { stroke: #1c0b3d; stroke-width: 4.5; stroke-linejoin: round; paint-order: stroke; }
+.l-humo, .l-vena { display: none; }
 .loro-svg g[class], .loro-svg path[class] { transform-box: fill-box; }
 .l-capa { transform-origin: 50% 0; animation: capa 3.1s ease-in-out infinite; }
 @keyframes capa { 50% { transform: skewX(4deg) scaleX(1.05); } }
@@ -1845,7 +1848,27 @@ body[data-hora="noche"] .e-fugaz { display: block !important; animation: fugaz 8
 .loro-asoma { position: fixed; right: 10px; bottom: -6px; width: 124px; height: 158px; z-index: 55; pointer-events: none; animation: asoma .5s cubic-bezier(.3, 1.5, .5, 1) backwards; transition: transform .4s ease-in; }
 .loro-asoma.fuera { transform: translateY(190px); }
 @keyframes asoma { from { transform: translateY(190px) rotate(14deg); } }
-
+/* v106 · Enojado: vapor por los lados del casco, la vena en la frente, ojos entrecerrados, aura roja y tiembla de rabia. */
+.enojado :is(.l-humo, .l-vena) { display: inline; }
+.enojado .l-humo .h { transform-origin: 80% 90%; opacity: 0; animation: humo 1.2s ease-out infinite; }
+.enojado .l-humo .h1 { animation-delay: .4s; }
+.enojado .l-humo .h2 { animation-delay: .8s; }
+@keyframes humo { 0% { transform: translate(6px, 6px) scale(.3); opacity: 1; } 55% { opacity: .9; } 100% { transform: translate(-26px, -58px) scale(2.1); opacity: 0; } }
+.enojado .l-vena { transform-origin: center; animation: vena .5s ease-in-out infinite alternate; }
+@keyframes vena { to { transform: scale(1.25); } }
+.enojado .l-parpado { animation: none; transform: scaleY(.5); }
+.enojado .loro-svg { filter: drop-shadow(0 0 1.2px rgba(255, 200, 160, .95)) drop-shadow(0 0 12px rgba(255, 40, 60, .7)); animation: tiembla 1.7s linear infinite; }
+@keyframes tiembla { 0%, 34%, 100% { transform: none; } 4%, 12%, 20%, 28% { transform: translateX(-2.5px) rotate(-1.5deg); } 8%, 16%, 24% { transform: translateX(2.5px) rotate(1.5deg); } }
+.rabieta .loro-svg { animation: pisoton .3s ease-in-out 3; }
+@keyframes pisoton { 50% { transform: translateY(-10px) scale(.96, 1.05); } 80% { transform: translateY(2px) scale(1.06, .92); } }
+/* La copia que vuela por la ciudad (loro.js, volar). Va entre los edificios de atrás y los de adelante. */
+.escena > .e-kiko { left: 0; bottom: 0; width: 132px; height: 148px; opacity: 0; }
+.e-kiko .l-ala { animation: aletea .12s ease-in-out infinite alternate; }
+.e-kiko .loro-svg { animation: none; }
+:root[data-ligero] .loro-svg { filter: none; }
+/* Sin movimiento, el vapor se queda quieto pero se ve. */
+:root[data-quieto] .enojado .l-humo .h { opacity: .9; }
+@media (prefers-reduced-motion: reduce) { .enojado .l-humo .h { opacity: .9; } }
 /* ---------- Mundos que se mueven: una figura viva en cada ficha y en cada barra ---------- */
 .dash-tile, .topbar { isolation: isolate; }
 .dash-tile::before, .topbar::before { content: ''; position: absolute; z-index: -1; pointer-events: none; background: center / contain no-repeat; }
