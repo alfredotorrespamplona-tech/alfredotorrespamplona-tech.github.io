@@ -27,47 +27,72 @@ function guardar(fn) {
 }
 
 // ---------------- grabar, oír y soltar ----------------
-let oyente = null;                  // el que está escuchando ahora (se corta al salir)
-let urls = [];
-let sonando = null;
-function soltar() {
-  try { oyente?.abort(); } catch {}
+// Un solo micrófono a la vez: si otro lector de la misma pantalla empieza a escuchar, el anterior se corta sin
+// calificar lo que alcanzó a oír. Al salir de la pantalla, soltar() corta todo.
+let oyente = null;                  // el que está escuchando ahora
+const urls = new Map();             // grabación → su URL (una por grabación, se sueltan al salir)
+let sonando = null, acabar = null;  // el audio que suena y cómo darlo por terminado
+function cortar() {
+  if (!oyente) return;
+  oyente.cortado = true;
+  try { oyente.abort(); } catch {}
   oyente = null;
+}
+function callar() {
   try { sonando?.pause(); } catch {}
   sonando = null;
-  urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+  const fin = acabar; acabar = null; fin?.(false);
+}
+function soltar() {
+  cortar(); callar();
+  urls.forEach(u => URL.revokeObjectURL(u)); urls.clear();
   stopSpeaking();
 }
+// La voz nativa (corta cualquier grabación que esté sonando).
+const decir = (texto, rate) => { callar(); return speak(texto, { rate }); };
+// Toca una grabación. Resuelve true si sonó entera y false si otra cosa la cortó (así «Yo y luego nativa» no se pisa).
 function tocar(blob) {
+  callar(); stopSpeaking();
   return new Promise(res => {
-    try { sonando?.pause(); } catch {}
-    const url = URL.createObjectURL(blob); urls.push(url);
-    const a = new Audio(url); sonando = a;
-    a.onended = a.onerror = () => res();
-    a.play().catch(() => res());
+    if (!urls.has(blob)) urls.set(blob, URL.createObjectURL(blob));
+    const a = new Audio(urls.get(blob));
+    let listo = false;
+    const fin = ok => { if (listo) return; listo = true; if (sonando === a) { sonando = null; acabar = null; } res(ok); };
+    sonando = a; acabar = fin;
+    a.onended = () => fin(true);
+    a.onerror = () => fin(false);
+    a.play().catch(() => fin(false));
   });
 }
 // Escucha una vez: con Whisper guarda también el audio. soloGrabar = sin reconocedor (solo el audio).
+// Devuelve { l: el oyente, r: la promesa con lo que oyó }; si otro lo corta, l.cortado queda en true.
 function escuchar({ onInterim, soloGrabar = false } = {}) {
+  cortar(); callar(); stopSpeaking();
   const lang = store.get().settings.targetLang || 'en-US';
-  if (soloGrabar || whisperOn()) {
-    oyente = new WhisperListener();
-    return oyente.start({ lang, keepAudio: true, transcribeAudio: !soloGrabar, firstWordMs: WAIT_FIRST_WORD_MS, pauseMs: sendPauseMs(), onInterim });
-  }
-  oyente = new Listener();
-  return oyente.start({ lang, onInterim });
+  const conAudio = soloGrabar || whisperOn();
+  const l = conAudio ? new WhisperListener() : new Listener();
+  oyente = l;
+  const r = l.start(conAudio
+    ? { lang, keepAudio: true, transcribeAudio: !soloGrabar, firstWordMs: WAIT_FIRST_WORD_MS, pauseMs: sendPauseMs(), onInterim }
+    : { lang, onInterim });
+  r.then(() => { if (oyente === l) oyente = null; }, () => { if (oyente === l) oyente = null; });
+  return { l, r };
 }
+const SIN_MIC = 'Este navegador no reconoce voz. Active Whisper (clave de Groq en Ajustes) o use Chrome.';
+const avisoSinMic = () => h('p.muted.pron-aviso', {}, `🎤 ${SIN_MIC}`);
 
 // ---------------- 1. el lector: lee, puntúa y se oye ----------------
 // Una frase con sus palabras pintadas. onNota(resultado) se llama cada vez que la lee.
 export function lector(frase, { es = '', onNota = null, soloGrabar = false, guardarNota = true } = {}) {
   const palabras = frase.split(/\s+/).filter(Boolean);
-  const spans = palabras.map(w => h('button.pron-word', { onclick: () => speak(w.replace(/[^A-Za-z'’-]/g, ''), { rate: 0.7 }) }, w));
+  const spans = palabras.map(w => h('button.pron-word', { onclick: () => decir(w.replace(/[^A-Za-z'’-]/g, ''), 0.7) }, w));
   const linea = h('p.pron-line.pron-big', {}, spans.flatMap((s, i) => (i ? [' ', s] : [s])));
   const oido = h('p.muted.pron-oido', {}, '');
   const nota = h('div', {});
   const yo = h('div.row.pron-yo', {});
-  let audio = null;
+  const solo = h('div.pron-solo', {});       // para practicar una palabra suelta
+  const variasPalabras = tokens(frase).length > 1;
+  let audio = null, mio = null, intentos = 0, mejor = 0;
   const pintar = r => {
     let k = 0;
     palabras.forEach((w, i) => {
@@ -84,48 +109,54 @@ export function lector(frase, { es = '', onNota = null, soloGrabar = false, guar
     const vistos = new Set();
     fill(nota,
       h('div.pron-nota', { class: et.cls }, h('b', {}, `${r.nota} %`), h('span', {}, et.texto)),
+      intentos > 1 ? h('small.muted', {}, `Intento ${intentos} · su mejor nota con esta frase: ${mejor} %`) : null,
       malas.length ? h('ul.pron-fallos', {}, malas.map(x => {
         const s = x.sonido && P.sonidoById(x.sonido);
         const nuevo = s && !vistos.has(s.id); if (s) vistos.add(s.id);
         return h('li', {},
-          h('button.tiny', { onclick: () => speak(x.w, { rate: 0.7 }) }, `🔊 ${x.w}`),
-          x.oyo ? h('span.muted', {}, ` sonó «${x.oyo}»`) : h('span.muted', {}, ' no se entendió'),
+          h('button.tiny', { onclick: () => decir(x.w, 0.7) }, `🔊 ${x.w}`),
+          x.omitida || !x.oyo ? h('span.muted', {}, ' no se oyó (¿la saltó?)') : h('span.muted', {}, ` sonó «${x.oyo}»`),
           s ? h('span.pron-sonido', {}, s.label) : null,
+          variasPalabras ? h('button.tiny', { onclick: () => fill(solo, h('small.muted', {}, `Practique «${x.w}» sola:`), lector(x.w, { guardarNota })) }, '🎯 Practicarla') : null,
           nuevo ? h('small.muted.pron-consejo', {}, s.consejo) : null);
-      })) : h('p.good', {}, '✓ Se entendieron todas las palabras.'));
+      })) : h('p.good', {}, '✓ Se entendieron todas las palabras.'),
+      solo);
   };
   const botonesYo = () => fill(yo, audio ? [
     h('button.small', { onclick: () => tocar(audio) }, '▶ Yo'),
-    h('button.small', { onclick: () => speak(frase, { rate: 0.9 }) }, '🔊 Nativa'),
-    h('button.small', { onclick: async () => { await tocar(audio); await speak(frase, { rate: 0.9 }); } }, '🔁 Yo y luego nativa'),
+    h('button.small', { onclick: () => decir(frase, 0.9) }, '🔊 Nativa'),
+    h('button.small', { onclick: async () => { if (await tocar(audio)) speak(frase, { rate: 0.9 }); } }, '🔁 Yo y luego nativa'),
   ] : null);
   const mic = h('button.primary.wide', { onclick: async () => {
-    if (oyente?.active) { oyente.stop(); return; }
-    stopSpeaking();
+    if (mio?.active) { mio.stop(); return; }
     setText(mic, '⏹ Listo'); mic.classList.add('recording');
     setText(oido, soloGrabar ? 'Grabando… lea la frase y toque «Listo».' : 'Escuchando…');
     try {
-      const r = await escuchar({ soloGrabar, onInterim: t => setText(oido, t || 'Escuchando…') });
+      const { l, r: espera } = escuchar({ soloGrabar, onInterim: t => { if (!mio?.cortado) setText(oido, t || 'Escuchando…'); } });
+      mio = l;
+      const r = await espera;
       if (!mic.isConnected) return;
+      if (l.cortado) { setText(oido, ''); return; }   // otro micrófono de la pantalla tomó el turno
       if (r.audio) { audio = r.audio; botonesYo(); }
       if (soloGrabar) { setText(oido, r.audio ? 'Listo: oiga su versión y después la nativa.' : 'No se grabó nada.'); return; }
       if (!r.text) { setText(oido, r.error || 'No se oyó nada. Intente otra vez, un poco más fuerte.'); return; }
       setText(oido, `Se entendió: «${r.text}»`);
       const res = P.calificar(frase, r.text);
+      intentos++; mejor = Math.max(mejor, res.nota);
       pintar(res); mostrarNota(res);
       buzz(res.nota >= 75 ? 'good' : 'bad');
       if (guardarNota) guardar(p => P.registrar(p, res));
       onNota?.(res);
-    } catch (e) { setText(oido, e.message); }
+    } catch (e) { if (mic.isConnected) setText(oido, e.message); }
     finally { if (mic.isConnected) { setText(mic, soloGrabar ? '🎤 Grabarme' : '🎤 Leer en voz alta'); mic.classList.remove('recording'); } }
   } }, soloGrabar ? '🎤 Grabarme' : '🎤 Leer en voz alta');
   const sinMic = !soloGrabar && !puedeOir();
   return h('div.card.pron-lector', {},
     linea, es ? h('small.muted', {}, es) : null,
     h('div.row', {},
-      h('button.tiny', { onclick: () => speak(frase, { rate: 0.9 }) }, '🔊 Oír'),
-      h('button.tiny', { onclick: () => speak(frase, { rate: 0.6 }) }, '🐢 Despacio')),
-    sinMic ? h('p.muted', {}, 'Este navegador no reconoce voz. Active Whisper (clave de Groq en Ajustes) o use Chrome.') : mic,
+      h('button.tiny', { onclick: () => decir(frase, 0.9) }, '🔊 Oír'),
+      h('button.tiny', { onclick: () => decir(frase, 0.6) }, '🐢 Despacio')),
+    sinMic ? h('p.muted', {}, SIN_MIC) : mic,
     oido, nota, yo);
 }
 
@@ -148,29 +179,42 @@ function rondaFrases({ titulo, items, back, alTerminar, guardarNota = true }) {
     const l = lector(it.en, { es: it.es, guardarNota, onNota: r => { resultados[i] = r; sig.hidden = false; } });
     fill(cuerpo,
       it.ellos ? h('div.card.pron-ellos', {}, h('small.muted', {}, 'Le dicen:'), h('p', {}, h('b', {}, it.ellos)),
-        h('button.tiny', { onclick: () => speak(it.ellos, { rate: 0.95 }) }, '🔊 Otra vez')) : null,
+        h('button.tiny', { onclick: () => decir(it.ellos, 0.95) }, '🔊 Otra vez')) : null,
       it.ellos ? h('small.muted', {}, 'Usted responde:') : null,
       l, sig,
       h('button.link', { onclick: () => { i++; mostrar(); } }, 'Saltar'));
-    if (it.ellos) speak(it.ellos, { rate: 0.95 });
+    if (it.ellos) decir(it.ellos, 0.95);
   };
   mount(h('div.screen.practica.pron', {}, topbar(titulo, salir), avance, cuerpo));
   mostrar();
 }
 
 // La pantalla final de una ronda: nota, sonidos flojos con su consejo y qué hacer ahora.
-function finalRonda({ titulo, res, back, otraVez, extra = null }) {
+// repetir = otra ronda solo con las frases que fallaron (null si no hubo).
+function finalRonda({ titulo, res, back, otraVez, extra = null, repetir = null }) {
   soltar();
   const et = P.etiqueta(res.pct);
+  const nada = res.leidas === 0;
   mount(h('div.screen.practica.pron', {},
     topbar(titulo, back),
-    h('div.card.ok-card', {}, h('div.pron-nota.grande', { class: et.cls }, h('b', {}, `${res.pct} %`), h('span', {}, et.texto))),
+    nada ? h('div.card', {}, h('b', {}, 'No leyó ninguna frase'),
+      h('p.muted', {}, 'Las saltó todas, así que esta vez no hay nota ni se guardó nada. Cuando quiera, vuelva a intentarlo: no hay reloj.'))
+      : h('div.card.ok-card', {}, h('div.pron-nota.grande', { class: et.cls }, h('b', {}, `${res.pct} %`), h('span', {}, et.texto)),
+        res.leidas < res.total ? h('small.muted', {}, `Leyó ${res.leidas} de ${res.total} frases; la nota es de esas.`) : null),
     res.flojos.length ? h('div.card', {}, h('b', {}, '🎯 Los sonidos que más le fallaron'),
       res.flojos.map(id => { const s = P.sonidoById(id); return h('div.pron-flojo', {}, h('b', {}, s.label), h('small.muted', {}, s.consejo)); })) : null,
     extra,
     h('div.row', {},
+      repetir ? h('button', { onclick: repetir }, '🎯 Repetir las que fallaron') : null,
       otraVez ? h('button', { onclick: otraVez }, '🔁 Otra vez') : null,
       h('button.primary', { onclick: back }, 'Listo'))));
+}
+// Una ronda solo con las frases que quedaron por debajo de «se le entiende»; se encadena hasta que salgan todas.
+function repasoDe(titulo, items, rs, back) {
+  const malas = P.frasesConFallos(items, rs);
+  if (!malas.length) return null;
+  return () => rondaFrases({ titulo, items: malas, back,
+    alTerminar: r2 => finalRonda({ titulo, res: P.resultadoPrueba(r2), back, repetir: repasoDe(titulo, malas, r2, back) }) });
 }
 
 // Barras por semana (de la más vieja a la de esta semana).
@@ -198,6 +242,8 @@ export function pronunciacionScreen({ home, parte = '' }) {
   const plan = P.planDelDia(p, pares(), hoy());
   const hechos = P.hechosHoy(p, hoy());
   const listo = plan.pasos.every(x => hechos.includes(x.id));
+  const tasas = P.resumen(p, pares());
+  const conTasa = (sub, pct) => (pct == null ? sub : `${sub} · lleva ${pct} % bien`);
   const fila = (icon, nombre, sub, onclick) => h('button.pack', { onclick },
     h('span.pack-icon', {}, icon), h('span.pack-body', {}, h('span.pack-name', {}, nombre), h('small.muted', {}, sub)), h('small.muted', {}, '›'));
   mount(h('div.screen.practica.pron', {},
@@ -217,8 +263,8 @@ export function pronunciacionScreen({ home, parte = '' }) {
       fila('🎤', 'Leer y puntuar', 'Cada palabra en color y el sonido que falló', () => leerScreen(self)),
       fila('👂', 'Pares mínimos', 'ship / sheep, very / berry: oír, elegir y decir', () => paresScreen({ home: self })),
       fila('📊', 'Prueba de pronunciación', '10 frases: su porcentaje y su avance por semana', () => pruebaScreen(self)),
-      fila('🎯', 'Acento de la palabra', 'PHOtograph o phoTOgraphy: toque la sílaba fuerte', () => acentoScreen(self)),
-      fila('↗', 'Entonación', '¿La frase sube o baja al final?', () => entonacionScreen(self)),
+      fila('🎯', 'Acento de la palabra', conTasa('PHOtograph o phoTOgraphy: toque la sílaba fuerte', tasas.acento), () => acentoScreen(self)),
+      fila('↗', 'Entonación', conTasa('¿La frase sube o baja al final?', tasas.entona), () => entonacionScreen(self)),
       fila('🔁', 'Escucharse', 'Grábese y oiga su voz y enseguida la nativa', () => escucharseScreen(self)),
       fila('📖', 'Diccionario de pronunciación', 'Escriba o diga cualquier palabra y le da su nota', () => diccionarioScreen(self)),
       fila('💼', 'Situaciones reales', 'Entrevista, viaje, médico… con nota al final', () => situacionesScreen(self)),
@@ -227,14 +273,30 @@ export function pronunciacionScreen({ home, parte = '' }) {
 
 // ---------------- 1. Leer y puntuar ----------------
 const TODAS = () => [...P.PRUEBA, ...Object.values(P.FRASES_SONIDO).flat().map(en => ({ en, es: '' }))];
+// La siguiente frase: no repite las últimas 15 y, la mitad de las veces, trae una de los sonidos que más le cuestan.
+let vistas = [];
+function otraFrase() {
+  const nuevas = l => l.filter(f => !vistas.includes(f.en));
+  let lista = nuevas(TODAS());
+  const debiles = P.flojos(pron(), pares()).slice(0, 2);
+  if (debiles.length && Math.random() < 0.5) {
+    const suyas = nuevas(debiles.flatMap(id => (P.FRASES_SONIDO[id] || []).map(en => ({ en, es: '', sonido: id }))));
+    if (suyas.length) lista = suyas;
+  }
+  if (!lista.length) { vistas = []; lista = TODAS(); }
+  const f = shuffle(lista)[0];
+  vistas = [...vistas, f.en].slice(-15);
+  return f;
+}
 function leerScreen(back, frase = null) {
   soltar();
   const self = f => leerScreen(back, f);
-  const f = frase || shuffle(TODAS())[0];
+  const f = frase || otraFrase();
   const propia = h('input.pron-input', { type: 'text', placeholder: 'O escriba su propia frase en inglés', autocapitalize: 'sentences', autocomplete: 'off', spellcheck: 'false' });
   mount(h('div.screen.practica.pron', {},
     topbar('🎤 Leer y puntuar', () => { soltar(); back(); }),
     h('small.muted', {}, 'Lea la frase con calma. Toque cualquier palabra para oírla sola.'),
+    f.sonido ? h('small.muted', {}, `Esta frase trabaja ${P.sonidoById(f.sonido).label}, que le está costando.`) : null,
     lector(f.en, { es: f.es }),
     h('div.row', {}, h('button', { onclick: () => self(null) }, 'Otra frase')),
     h('div.card', {}, propia, h('button.small', { onclick: () => {
@@ -255,13 +317,21 @@ function pruebaScreen(back) {
       h('p.muted', {}, 'Hágala una vez por semana: así ve su avance. Lea a su ritmo; no hay reloj.')),
     h('div.card', {}, h('b', {}, '📈 Su mejor prueba de cada semana'), barras(P.pruebasPorSemana(p, 8), 'Todavía no ha hecho la prueba.')),
     p.pruebas.length ? h('small.muted', {}, `Pruebas hechas: ${p.pruebas.length}`) : null,
+    puedeOir() ? null : avisoSinMic(),
     h('button.primary.wide', { disabled: puedeOir() ? null : true, onclick: () => rondaFrases({
       titulo: '📊 Prueba', items: P.PRUEBA, back: () => pruebaScreen(back),
       alTerminar: rs => {
         const res = P.resultadoPrueba(rs);
-        if (rs.some(Boolean)) guardar(x => P.guardarPrueba(x, res));
+        const hecha = rs.some(Boolean);
+        if (hecha) guardar(x => P.guardarPrueba(x, res));
+        const cmp = hecha ? P.comparaPrueba(pron()) : null;
         finalRonda({ titulo: '📊 Su resultado', res, back: () => pruebaScreen(back), otraVez: () => pruebaScreen(back),
-          extra: h('div.card', {}, h('b', {}, '📈 Semana a semana'), barras(P.pruebasPorSemana(pron(), 8)),
+          repetir: repasoDe('🎯 Repaso de la prueba', P.PRUEBA, rs, () => pruebaScreen(back)),
+          extra: h('div.card', {},
+            cmp?.delta != null ? h('p', {}, cmp.delta > 0 ? `📈 Subió ${cmp.delta} puntos desde su prueba anterior (${cmp.antes} %).`
+              : cmp.delta < 0 ? `Bajó ${-cmp.delta} puntos desde su prueba anterior (${cmp.antes} %). Es normal que varíe de un día a otro: mire la tendencia de las semanas.`
+                : `Igual que su prueba anterior (${cmp.antes} %).`) : null,
+            h('b', {}, '📈 Semana a semana'), barras(P.pruebasPorSemana(pron(), 8)),
             h('button.small', { onclick: () => planScreen(back) }, '🎯 Ir al plan de hoy')) });
       } }) }, 'Empezar la prueba')));
 }
@@ -293,20 +363,20 @@ function acentoScreen(back, lista = null, alTerminar = null) {
       const ok = k === x.fuerte;
       if (ok) bien++;
       buzz(ok ? 'good' : 'bad');
-      guardar(p => { p.acento = [p.acento[0] + (ok ? 1 : 0), p.acento[1] + 1]; return p; });
+      guardar(p => P.registrarAcento(p, ok));
       sil.forEach((b, j) => b.classList.add(j === x.fuerte ? 'fuerte' : 'floja'));
       if (!ok) sil[k].classList.add('mal');
-      speak(x.palabra, { rate: 0.75 });
+      decir(x.palabra, 0.75);
       fill(resp,
         h('p', {}, ok ? '✓ Bien.' : 'No: la fuerza va en otra sílaba.', ' Se dice ', h('b', {}, x.escrito)),
-        h('div.row', {}, h('button.tiny', { onclick: () => speak(x.palabra, { rate: 0.75 }) }, '🔊 Otra vez')),
+        h('div.row', {}, h('button.tiny', { onclick: () => decir(x.palabra, 0.75) }, '🔊 Otra vez')),
         lector(x.palabra, { es: x.es }),
         h('button.primary', { onclick: () => { i++; mostrar(); } }, i + 1 < ronda.length ? 'Siguiente' : 'Ver el resultado'));
     } }, s));
     fill(cuerpo,
       h('div.card', {}, h('p.muted', {}, `${x.es}. ¿Qué sílaba suena más fuerte?`), h('div.pron-silabas', {}, sil),
         h('small.muted', {}, 'Si no está seguro, toque 🔊 y escuche dónde «pega» la voz.'),
-        h('div.row', {}, h('button.tiny', { onclick: () => speak(x.palabra, { rate: 0.7 }) }, '🔊 Oírla'))),
+        h('div.row', {}, h('button.tiny', { onclick: () => decir(x.palabra, 0.7) }, '🔊 Oírla'))),
       resp);
   };
   mount(h('div.screen.practica.pron', {}, topbar('🎯 Acento de la palabra', () => { soltar(); back(); }),
@@ -341,6 +411,7 @@ function entonacionScreen(back) {
       const ok = sube === x.sube;
       if (ok) bien++;
       buzz(ok ? 'good' : 'bad');
+      guardar(p => P.registrarEntonacion(p, ok));
       fill(resp,
         h('p', {}, ok ? '✓ Bien. ' : 'No. ', P.porQueEntona(x)),
         h('small.muted', {}, 'Ahora dígala usted con esa melodía:'),
@@ -349,7 +420,7 @@ function entonacionScreen(back) {
     };
     fill(cuerpo,
       h('div.card', {}, h('p.pron-big', {}, h('b', {}, x.en)),
-        h('div.row', {}, h('button.tiny', { onclick: () => speak(x.en, { rate: 0.85 }) }, '🔊 Oírla')),
+        h('div.row', {}, h('button.tiny', { onclick: () => decir(x.en, 0.85) }, '🔊 Oírla')),
         h('p.muted', {}, 'Al final, ¿la voz sube o baja?'),
         h('div.row', {}, h('button', { onclick: () => elegir(true) }, '↗ Sube'), h('button', { onclick: () => elegir(false) }, '↘ Baja'))),
       resp);
@@ -361,7 +432,7 @@ function entonacionScreen(back) {
 // ---------------- 5. Escucharse ----------------
 function escucharseScreen(back) {
   soltar();
-  const f = shuffle(TODAS())[0];
+  const f = otraFrase();
   const conTexto = whisperOn();
   mount(h('div.screen.practica.pron', {},
     topbar('🔁 Escucharse', () => { soltar(); back(); }),
@@ -385,7 +456,11 @@ function planScreen(back) {
     if (paso.id === 'pares') { marcar('pares'); paresScreen({ home: self, group: paso.grupo }); return; }
     if (paso.id === 'frases') {
       rondaFrases({ titulo: `🎤 ${s.label}`, items: paso.frases.map(en => ({ en, es: '' })), back: self,
-        alTerminar: rs => { if (rs.some(Boolean)) marcar('frases'); finalRonda({ titulo: `🎤 ${s.label}`, res: P.resultadoPrueba(rs), back: self }); } });
+        alTerminar: rs => {
+          if (rs.some(Boolean)) marcar('frases');
+          finalRonda({ titulo: `🎤 ${s.label}`, res: P.resultadoPrueba(rs), back: self,
+            repetir: repasoDe(`🎤 ${s.label}`, paso.frases.map(en => ({ en, es: '' })), rs, self) });
+        } });
       return;
     }
     acentoScreen(self, paso.palabras, () => { marcar('acento'); toast('Paso hecho'); self(); });
@@ -417,11 +492,16 @@ function diccionarioScreen(back, palabra = '') {
   const input = h('input.pron-input', { type: 'text', value: palabra, placeholder: 'Escriba una palabra en inglés', autocapitalize: 'off', autocomplete: 'off', spellcheck: 'false',
     onkeydown: e => { if (e.key === 'Enter') buscar(); } });
   const buscar = () => { const w = tokens(input.value)[0]; if (!w) { toast('Escriba una palabra en inglés'); return; } self(w); };
+  let mio = null;
   const dictar = h('button', { disabled: puedeOir() ? null : true, onclick: async () => {
-    if (oyente?.active) { oyente.stop(); return; }
+    if (mio?.active) { mio.stop(); return; }
     setText(dictar, '⏹ Listo');
-    try { const r = await escuchar({}); const w = tokens(r.text || '')[0]; if (w) self(w); else toast('No se oyó la palabra'); }
-    catch (e) { toast(e.message); } finally { if (dictar.isConnected) setText(dictar, '🎤 Decirla'); }
+    try {
+      const { l, r: espera } = escuchar({}); mio = l;
+      const r = await espera;
+      if (l.cortado || !dictar.isConnected) return;
+      const w = tokens(r.text || '')[0]; if (w) self(w); else toast('No se oyó la palabra');
+    } catch (e) { if (dictar.isConnected) toast(e.message); } finally { if (dictar.isConnected) setText(dictar, '🎤 Decirla'); }
   } }, '🎤 Decirla');
   const ficha = h('div', {});
   if (palabra) {
@@ -433,7 +513,7 @@ function diccionarioScreen(back, palabra = '') {
     fill(ficha,
       h('div.card', {},
         h('h2', {}, palabra), sig,
-        h('div.row', {}, h('button.tiny', { onclick: () => speak(palabra, { rate: 0.85 }) }, '🔊 Oír'), h('button.tiny', { onclick: () => speak(palabra, { rate: 0.55 }) }, '🐢 Despacio')),
+        h('div.row', {}, h('button.tiny', { onclick: () => decir(palabra, 0.85) }, '🔊 Oír'), h('button.tiny', { onclick: () => decir(palabra, 0.55) }, '🐢 Despacio')),
         ac ? h('p', {}, '🎯 Acento: ', h('b', {}, ac.escrito)) : null,
         sons.length ? h('div', {}, h('b', {}, 'Los sonidos a cuidar'), sons.map(s => h('div.pron-flojo', {}, h('b', {}, s.label), h('small.muted', {}, s.consejo))))
           : h('p.muted', {}, 'No tiene ninguno de los sonidos que más cuestan: dígala tranquilo.')),
@@ -453,12 +533,13 @@ function situacionesScreen(back) {
   mount(h('div.screen.practica.pron', {},
     topbar('💼 Situaciones reales', back),
     h('small.muted', {}, 'La otra persona dice su parte en voz alta y usted lee la suya. Al final, su nota de pronunciación.'),
+    puedeOir() ? null : avisoSinMic(),
     h('div.packs', {}, P.SITUACIONES.map(s => h('button.pack', { disabled: puedeOir() ? null : true, onclick: () => rondaFrases({
       titulo: `${s.icon} ${s.titulo}`, items: s.lineas, back: self,
       alTerminar: rs => {
         const res = P.notaDeCharla(rs);
         if (rs.some(Boolean)) guardar(x => P.guardarCharla(x, res.pct));
-        finalRonda({ titulo: `${s.icon} ${s.titulo}`, res, back: self, otraVez: () => self() });
+        finalRonda({ titulo: `${s.icon} ${s.titulo}`, res, back: self, otraVez: () => self(), repetir: repasoDe(`${s.icon} ${s.titulo}`, s.lineas, rs, self) });
       } }) },
       h('span.pack-icon', {}, s.icon), h('span.pack-body', {}, h('span.pack-name', {}, s.titulo), h('small.muted', {}, `${s.lineas.length} frases`)), h('small.muted', {}, '›'))))));
 }
@@ -469,13 +550,22 @@ function sonidosScreen(back) {
   const self = () => sonidosScreen(back);
   const p = pron(), pp = pares();
   const debiles = P.flojos(p, pp, 1);
+  const t = P.resumen(p, pp);
+  const respuestas = n => `(${n} ${n === 1 ? 'respuesta' : 'respuestas'})`;
+  // Primero los flojos; después, del que menos acierta al que más; al final, los que aún no ha practicado.
+  const acierto = s => { const [b, n] = p.sonidos[s.id] || [0, 0]; return n ? b / n : 2; };
+  const orden = s => debiles.indexOf(s.id) + 1 || 99;
   mount(h('div.screen.practica.pron', {},
     topbar('🔤 Sus sonidos', back),
+    t.acento != null || t.entona != null ? h('div.card', {},
+      t.acento != null ? h('div', {}, '🎯 Acento de la palabra: ', h('b', {}, `${t.acento} % bien`), h('small.muted', {}, ` ${respuestas(p.acento[1])}`)) : null,
+      t.entona != null ? h('div', {}, '↗ Entonación: ', h('b', {}, `${t.entona} % bien`), h('small.muted', {}, ` ${respuestas(p.entona[1])}`)) : null) : null,
     h('small.muted', {}, 'Los que más le cuestan van primero. Toque uno para practicarlo.'),
-    h('div.packs', {}, [...P.SONIDOS].sort((a, b) => (debiles.indexOf(a.id) + 1 || 99) - (debiles.indexOf(b.id) + 1 || 99)).map(s => {
+    h('div.packs', {}, [...P.SONIDOS].sort((a, b) => orden(a) - orden(b) || acierto(a) - acierto(b)).map(s => {
       const [b, n] = p.sonidos[s.id] || [0, 0];
       return h('button.pack', { onclick: () => rondaFrases({ titulo: `🎤 ${s.label}`, items: P.FRASES_SONIDO[s.id].map(en => ({ en, es: '' })), back: self,
         alTerminar: rs => finalRonda({ titulo: `🎤 ${s.label}`, res: P.resultadoPrueba(rs), back: self,
+          repetir: repasoDe(`🎤 ${s.label}`, P.FRASES_SONIDO[s.id].map(en => ({ en, es: '' })), rs, self),
           extra: s.grupo ? h('button.small', { onclick: () => paresScreen({ home: self, group: s.grupo }) }, '👂 Pares mínimos de este sonido') : null }) }) },
         h('span.pack-icon', {}, '🔤'),
         h('span.pack-body', {}, h('span.pack-name', {}, s.label), h('small.muted', {}, s.consejo)),
@@ -496,6 +586,6 @@ export function notaDeCharlaCard(session, volver) {
       alTerminar: rs => {
         const res = P.notaDeCharla(rs);
         if (rs.some(Boolean)) guardar(x => P.guardarCharla(x, res.pct));
-        finalRonda({ titulo: '🗣 Su charla', res, back: volver });
+        finalRonda({ titulo: '🗣 Su charla', res, back: volver, repetir: repasoDe('🗣 Su charla', frases.map(en => ({ en, es: '' })), rs, volver) });
       } }) }, '🎤 Leer mis frases'));
 }

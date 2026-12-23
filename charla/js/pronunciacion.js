@@ -9,7 +9,7 @@
 //   6. Plan del día según los sonidos que más le fallan (va también en el desafío diario).
 //   7. Diccionario: cualquier palabra, con sus sonidos difíciles, su acento y su nota.
 //   8. Situaciones reales con nota al final, y la nota de pronunciación de cada charla.
-import { tokens, similarity, compareWords } from './pronounce.js';
+import { tokens, similarity } from './pronounce.js';
 import { PAIR_GROUPS, groupScore } from './practica.js';
 
 // ------------------------------------------------------------------------------------------------
@@ -21,6 +21,8 @@ const TH_VOZ = new Set(['the', 'this', 'that', 'these', 'those', 'they', 'them',
   'though', 'thus', 'with', 'without', 'within', 'mother', 'father', 'brother', 'other', 'another', 'others', 'weather',
   'whether', 'together', 'rather', 'either', 'neither', 'clothes', 'breathe', 'bathe', 'smooth', 'themselves', 'therefore', 'further']);
 const H_MUDA = /^(hour|honest|honor|honour|heir)/;
+// «i» corta aunque termine en «e» muda (live no es «laiv»).
+const I_CORTA = new Set(['live', 'lives', 'lived', 'give', 'gives', 'given', 'forgive', 'river', 'city', 'women', 'minute', 'pretty', 'village', 'visit', 'busy']);
 const Z_SUENA = new Set(['is', 'was', 'his', 'has', 'as', 'does', 'these', 'those', 'because', 'easy', 'busy', 'music', 'visit', 'reason', 'season', 'cousin', 'present', 'result', 'example', 'exam', 'exactly', 'please', 'choose', 'lose', 'news', 'always', 'reasons', 'business', 'husband', 'thousand', 'design']);
 
 export const SONIDOS = [
@@ -42,9 +44,9 @@ export const SONIDOS = [
     consejo: 'No diga «e» antes: es «school», no «eschool»; «Spain», no «España». Empiece con la «s» ya sonando: ssss-pain.' },
   { id: 'ed', label: '«-ed» del pasado', grupo: 'ed', clave: w => (/[a-z]{2,}ed$/.test(w) && !/(need|seed|feed|speed|red|bed|shed|bleed|indeed)$/.test(w) ? 'ed' : ''),
     consejo: 'El pasado casi nunca suena «-ed»: worked = «workt», played = «pleid». Solo suena «-id» después de t o d: wanted, needed.' },
-  { id: 'ii', label: '«i» corta o larga', grupo: 'i-ii', clave: w => (/ee|ea|ie(?!w)/.test(w) ? 'larga' : /i[bcdfgklmnpstvxz](?![aeiouy])/.test(w) ? 'corta' : ''),
+  { id: 'ii', label: '«i» corta o larga', grupo: 'i-ii', clave: w => (/ee|ea|ie(?!w)/.test(w) ? 'larga' : /i[bcdfgklmnpstvxz](?![aeiouy])/.test(w) || I_CORTA.has(w) ? 'corta' : ''),
     consejo: 'La «i» corta es floja, casi «e»: ship, live. La larga se estira sonriendo: sheep, leave. Si las dice igual, cambia la palabra.' },
-  { id: 'er', label: '«er / ir / ur»', grupo: 'er-or', clave: w => (/(ir|(?<!o)ur)(?![aeiouy])|ear[nl]|earch|^wor|[^aeiou]er(?![aeiouy])/.test(w) ? 'er' : ''),
+  { id: 'er', label: '«er / ir / ur»', grupo: 'er-or', clave: w => (/(ir|(?<!o)ur)(?![aeiouyr])|ear[nl]|earch|^wor|[^aeiou]er(?![aeiouyr])/.test(w) ? 'er' : ''),
     consejo: 'Ni «e» ni «o»: la boca casi quieta y la lengua hacia atrás, «errr»: work, bird, first, nurse.' },
   { id: 'uh', label: '«u» floja (cut)', grupo: 'a-uh', clave: w => (/^[^aeiou]*u[bcdfgklmnpst]{1,2}$|^(love|money|come|some|son|done|one|mother|brother|other|nothing|enough|young|cousin|does|month|front)/.test(w) ? 'uh' : ''),
     consejo: 'Esa «u» suena como una «a» corta y floja, con la boca medio cerrada: cut, but, love, money. No es «u» española.' },
@@ -61,28 +63,180 @@ export function sonidosDe(palabra) {
   return w ? SONIDOS.filter(s => s.clave(w)).map(s => s.id) : [];
 }
 
-// Qué sonido tumbó la palabra: el primero cuya clave cambia entre lo que quiso decir y lo que se oyó.
+// Qué sonido tumbó la palabra. Si se oyó la palabra sin su final (works → work), el final; si no, el primero cuya
+// clave cambia entre lo que quiso decir y lo que se oyó, o el que aparece de más en lo oído (berry → very: la «v»).
 // Si no se oyó nada parecido, el primero de los difíciles que tiene. null si la palabra no tiene ninguno.
 export function sonidoFallado(objetivo, oido = '') {
   const w = tokens(objetivo)[0] || '', x = tokens(oido)[0] || '';
   const suyos = SONIDOS.filter(s => s.clave(w));
-  if (!suyos.length) return null;
-  if (x) { const roto = suyos.find(s => s.clave(w) !== s.clave(x)); if (roto) return roto.id; }
-  return suyos[0].id;
+  if (x) {
+    if (x.length < w.length && w.startsWith(x) && x.length >= 2) return sonidoById('ed').clave(w) ? 'ed' : 'fin';
+    const roto = suyos.find(s => s.clave(w) !== s.clave(x)); if (roto) return roto.id;
+    const otro = SONIDOS.find(s => s.grupo && s.clave(x) && !s.clave(w)); if (otro) return otro.id;
+  }
+  return suyos.length ? suyos[0].id : null;
+}
+
+// ------------------------------------------------------------------------------------------------
+// v98: lo que el reconocedor escribe distinto aunque usted lo dijo bien. Sin esto, «3» por «three», «It's» por
+// «It is» o «there» por «their» salían en rojo.
+// ------------------------------------------------------------------------------------------------
+// Suenan igual: el reconocedor elige una al azar.
+const HOMOFONOS = [
+  'their there theyre', 'to two too', 'for four fore', 'right write', 'here hear', 'by buy bye', 'know no', 'knew new',
+  'see sea', 'i eye', 'would wood', 'your youre', 'its it\'s', 'one won', 'hour our', 'ate eight', 'weak week', 'meat meet',
+  'son sun', 'flour flower', 'wear where', 'whether weather', 'piece peace', 'break brake', 'mail male', 'sale sail',
+  'pair pear', 'plain plane', 'road rode', 'whole hole', 'wait weight', 'way weigh', 'tail tale', 'blue blew', 'dear deer',
+  'fair fare', 'hi high', 'not knot', 'night knight', 'allowed aloud', 'cell sell', 'cent scent sent', 'grate great',
+  'heal heel', 'herd heard', 'hire higher', 'in inn', 'made maid', 'passed past', 'rain reign', 'role roll', 'sight site cite',
+  'some sum', 'stair stare', 'steal steel', 'threw through', 'waist waste', 'which witch', 'whos whose', 'be bee', 'or oar',
+  'seen scene', 'so sew', 'tea tee', 'won\'t wont', 'we\'ll wheel', 'aisle isle i\'ll', 'ant aunt', 'band banned', 'board bored',
+];
+const HOMO = new Map();
+for (const g of HOMOFONOS) for (const w of g.split(' ')) HOMO.set(w, g.split(' ')[0]);
+HOMO.set('they\'re', 'their'); HOMO.set('you\'re', 'your'); HOMO.set('who\'s', 'whos');
+// La misma palabra escrita de otra forma (inglés británico, abreviaturas).
+const VARIANTES = { ok: 'okay', alright: 'allright', colour: 'color', colours: 'colors', favourite: 'favorite', favour: 'favor',
+  honour: 'honor', neighbour: 'neighbor', neighbours: 'neighbors', centre: 'center', theatre: 'theater', metre: 'meter',
+  litre: 'liter', realise: 'realize', organise: 'organize', apologise: 'apologize', travelling: 'traveling', travelled: 'traveled',
+  cancelled: 'canceled', grey: 'gray', programme: 'program', cheque: 'check', mr: 'mister', mrs: 'missus', dr: 'doctor', mum: 'mom' };
+// Contracciones: «I'm» vale lo mismo que «I am» (y «gonna» que «going to»).
+const CONTRAE = { "i'm": 'iam', "you're": 'youare', "we're": 'weare', "they're": 'theyare', "he's": 'heis hehas', "she's": 'sheis shehas',
+  "it's": 'itis ithas', "that's": 'thatis', "there's": 'thereis', "what's": 'whatis', "where's": 'whereis', "who's": 'whois',
+  "how's": 'howis', "here's": 'hereis', "let's": 'letus', "i've": 'ihave', "you've": 'youhave', "we've": 'wehave', "they've": 'theyhave',
+  "i'll": 'iwill', "you'll": 'youwill', "he'll": 'hewill', "she'll": 'shewill', "we'll": 'wewill', "they'll": 'theywill', "it'll": 'itwill',
+  "i'd": 'iwould ihad', "you'd": 'youwould youhad', "he'd": 'hewould hehad', "she'd": 'shewould shehad', "we'd": 'wewould wehad',
+  "they'd": 'theywould theyhad', "isn't": 'isnot', "aren't": 'arenot', "wasn't": 'wasnot', "weren't": 'werenot', "don't": 'donot',
+  "doesn't": 'doesnot', "didn't": 'didnot', "can't": 'cannot', "won't": 'willnot', "wouldn't": 'wouldnot', "shouldn't": 'shouldnot',
+  "couldn't": 'couldnot', "haven't": 'havenot', "hasn't": 'hasnot', "hadn't": 'hadnot', "mustn't": 'mustnot', "needn't": 'neednot',
+  gonna: 'goingto', wanna: 'wantto', gotta: 'gotto', cannot: 'cannot' };
+const RELLENO = new Set(['um', 'uh', 'umm', 'uhm', 'erm', 'hmm', 'mm', 'mhm', 'eh', 'ah']);
+
+// Los números que el reconocedor escribe con cifras: 21 → twentyone, 4th → fourth, 1990 → nineteen ninety.
+const UNI = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
+  'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const DEC = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+function cardinal(n) {
+  if (n < 20) return [UNI[n]];
+  if (n < 100) return [DEC[Math.floor(n / 10)], ...(n % 10 ? [UNI[n % 10]] : [])];
+  if (n < 1000) return [UNI[Math.floor(n / 100)], 'hundred', ...(n % 100 ? cardinal(n % 100) : [])];
+  return [...cardinal(Math.floor(n / 1000)), 'thousand', ...(n % 1000 ? cardinal(n % 1000) : [])];
+}
+const ORDINAL = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' };
+function numeros(tok) {
+  const m = /^(\d{1,6})(st|nd|rd|th|s)?$/.exec(tok);
+  if (!m) return null;
+  const n = +m[1], ws = cardinal(n), out = [];
+  if (m[2] === 's') out.push(ws.join('') + 's'); // 1990s, 20s
+  else if (m[2]) { const u = ws[ws.length - 1]; out.push([...ws.slice(0, -1), ORDINAL[u] || (u.endsWith('y') ? u.slice(0, -1) + 'ieth' : u + 'th')].join('')); }
+  else {
+    out.push(ws.join(''));
+    if (n >= 1100 && n < 2100 && n % 100) out.push(cardinal(Math.floor(n / 100)).join('') + (n % 100 < 10 ? 'oh' : '') + cardinal(n % 100).join(''));
+    if (n >= 1100 && n < 2100 && !(n % 100) && n % 1000) out.push(cardinal(n / 100).join('') + 'hundred');
+  }
+  return out;
+}
+// Cómo se escribe «de verdad» una palabra (la forma con que se compara y se muestra).
+const base = tok => VARIANTES[tok] || numeros(tok)?.[0] || tok;
+// Todo lo que una palabra puede valer.
+function formas(tok) {
+  const b = base(tok), out = new Set([b, b.replace(/'/g, '')]); // o'clock = o clock; its ≈ it's
+  for (const n of numeros(tok) || []) out.add(n);
+  const h = HOMO.get(b) || HOMO.get(tok);
+  if (h) out.add('#' + h);
+  for (const c of (CONTRAE[b] || '').split(' ')) if (c) out.add(c);
+  return out;
+}
+const comun = (a, b) => { for (const x of a) if (b.has(x)) return true; return false; };
+// Lo que dijo, preparado: sin muletillas y con «3:00», «50%» o «$5» en palabras.
+function prepararOido(oido, obj) {
+  const txt = String(oido || '').replace(/(\d),(\d{3})/g, '$1$2').replace(/\b(\d{1,2}):00\b/g, "$1 o'clock")
+    .replace(/\b(\d{1,2}):(\d{2})\b/g, '$1 $2').replace(/(\d)\s*%/g, '$1 percent').replace(/\$\s*(\d+)/g, '$1 dollars');
+  const quiere = new Set(obj);
+  return tokens(txt).filter(x => !RELLENO.has(x) || quiere.has(x));
+}
+
+// Alinea lo que quiso decir con lo que se oyó, en orden: una palabra puede valer por dos («It's» = «It is»,
+// «downtown» = «down town», «21» = «twenty-one») y al revés. Devuelve, por cada palabra, el índice de lo que oyó
+// (-1 si no se encontró) y qué palabras oídas quedaron usadas.
+function alinear(T, H) {
+  const n = T.length, m = H.length, F = T.map(formas), G = H.map(formas);
+  const unir = (arr, a, k) => arr.slice(a, a + k).map(base).join('');
+  // Cada palabra que sale vale 1; entre dos caminos con las mismas, gana el que no salta de sitio
+  // («Please seat in these sit»: mejor juntar «in» con «in» que «seat» del final con el «seat» del principio).
+  const eps = 1 / ((n + m + 1) ** 2), lejos = (i, j) => eps * Math.abs(i - j);
+  const best = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  const paso = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(null));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) {
+    let v = best[i + 1][j], p = ['t'];
+    if (best[i][j + 1] > v) { v = best[i][j + 1]; p = ['h']; }
+    for (let k = 1; k <= 3 && j + k <= m; k++) {
+      const ok = k === 1 ? comun(F[i], G[j]) : F[i].has(unir(H, j, k));
+      const val = 1 - lejos(i, j) + best[i + 1][j + k];
+      if (ok && val >= v) { v = val; p = ['m', 1, k]; }
+    }
+    for (let k = 2; k <= 4 && i + k <= n; k++) {
+      const val = k - k * lejos(i, j) + best[i + k][j + 1];
+      if (G[j].has(unir(T, i, k)) && val >= v) { v = val; p = ['m', k, 1]; }
+    }
+    best[i][j] = v; paso[i][j] = p;
+  }
+  const pareja = new Array(n).fill(-1), usado = new Array(m).fill(false);
+  for (let i = 0, j = 0; i < n && j < m;) {
+    const p = paso[i][j];
+    if (p[0] === 't') i++;
+    else if (p[0] === 'h') j++;
+    else { for (let x = 0; x < p[1]; x++) pareja[i + x] = j; for (let y = 0; y < p[2]; y++) usado[j + y] = true; i += p[1]; j += p[2]; }
+  }
+  return { pareja, usado };
+}
+
+// En un hueco (palabras que no salieron, entre dos que sí), qué se oyó en lugar de cada una: la más parecida de las
+// palabras sobrantes de ese mismo hueco, respetando el orden.
+function emparejarHueco(ts, cs, T, H) {
+  const a = ts.length, b = cs.length, uno = a === 1 && b === 1;
+  const sim = (i, j) => similarity(base(T[ts[i]]), base(H[cs[j]]));
+  const D = Array.from({ length: a + 1 }, () => new Array(b + 1).fill(0));
+  for (let i = a - 1; i >= 0; i--) for (let j = b - 1; j >= 0; j--) {
+    const s = sim(i, j);
+    D[i][j] = Math.max(D[i + 1][j], D[i][j + 1], s >= 0.25 || uno ? s + 0.01 + D[i + 1][j + 1] : 0);
+  }
+  const out = new Map();
+  for (let i = 0, j = 0; i < a && j < b;) {
+    const s = sim(i, j);
+    if ((s >= 0.25 || uno) && Math.abs(D[i][j] - (s + 0.01 + D[i + 1][j + 1])) < 1e-9) { out.set(ts[i], { x: H[cs[j]], s }); i++; j++; }
+    else if (D[i][j] === D[i + 1][j]) i++;
+    else j++;
+  }
+  return out;
 }
 
 // La nota de una frase: cada palabra con su estado ('ok' verde, 'close' ámbar, 'miss' rojo), lo que se oyó en su
-// lugar y el sonido que falló. Una palabra «casi» vale media.
+// lugar y el sonido que falló. Una palabra «casi» vale media. Si en su lugar no se oyó nada (omitida), cuenta 0 en
+// la nota pero no se culpa a ningún sonido: lo más probable es que la saltara o que el reconocedor la cortara.
 export function calificar(objetivo, oido) {
-  const obj = tokens(objetivo), heard = tokens(oido);
-  const { matched } = compareWords(objetivo, oido);
-  const palabras = obj.map((w, i) => {
-    if (matched[i]) return { w, estado: 'ok', oyo: w, sonido: null };
-    let mejor = '', sim = 0;
-    for (const x of heard) { const s = similarity(w, x); if (s > sim) { sim = s; mejor = x; } }
-    const estado = w.length >= 2 && sim >= 0.6 ? 'close' : 'miss';
-    return { w, estado, oyo: sim >= 0.4 ? mejor : '', sonido: sonidoFallado(w, sim >= 0.4 ? mejor : '') };
-  });
+  const obj = tokens(objetivo), heard = prepararOido(oido, obj);
+  const { pareja, usado } = alinear(obj, heard);
+  const palabras = obj.map((w, i) => (pareja[i] >= 0 ? { w, estado: 'ok', oyo: w, sonido: null } : null));
+  for (let i = 0; i < obj.length;) {
+    if (palabras[i]) { i++; continue; }
+    let f = i; while (f < obj.length && !palabras[f]) f++;
+    const antes = pareja.slice(0, i).filter(j => j >= 0), despues = pareja.slice(f).filter(j => j >= 0);
+    let lo = antes.length ? Math.max(...antes) + 1 : 0;
+    while (lo < heard.length && usado[lo] && (!despues.length || lo < Math.min(...despues))) lo++;
+    const hi = despues.length ? Math.min(...despues) : heard.length;
+    const cs = []; for (let j = lo; j < hi; j++) if (!usado[j]) cs.push(j);
+    const ts = []; for (let k = i; k < f; k++) ts.push(k);
+    const par = emparejarHueco(ts, cs, obj, heard);
+    for (const k of ts) {
+      const w = obj[k], e = par.get(k);
+      if (!e) { palabras[k] = { w, estado: 'miss', oyo: '', sonido: null, omitida: true }; continue; }
+      const oyo = base(e.x);
+      const estado = w.length >= 2 && e.s >= 0.5 ? 'close' : 'miss';
+      palabras[k] = { w, estado, oyo, sonido: sonidoFallado(base(w), e.s >= 0.4 ? oyo : '') };
+    }
+    i = f;
+  }
   const puntos = palabras.reduce((a, p) => a + (p.estado === 'ok' ? 1 : p.estado === 'close' ? 0.5 : 0), 0);
   const nota = obj.length ? Math.round((puntos / obj.length) * 100) : 0;
   const fallos = {};
@@ -101,9 +255,9 @@ export function etiqueta(pct) {
 
 // ------------------------------------------------------------------------------------------------
 // Lo guardado: s.pron = { sonidos: {id: [bien, total]}, semanas: {lunes: [suma, n]}, pruebas: [{at, pct, flojos}],
-// dia: {date, hechos: []}, charlas: [{at, pct}], acento: [bien, total] }.
+// dia: {date, hechos: []}, charlas: [{at, pct}], acento: [bien, total], entona: [bien, total] }.
 // ------------------------------------------------------------------------------------------------
-export const vacio = () => ({ sonidos: {}, semanas: {}, pruebas: [], dia: { date: '', hechos: [] }, charlas: [], acento: [0, 0] });
+export const vacio = () => ({ sonidos: {}, semanas: {}, pruebas: [], dia: { date: '', hechos: [] }, charlas: [], acento: [0, 0], entona: [0, 0] });
 export function normalizar(p) {
   const v = vacio();
   if (!p || typeof p !== 'object') return v;
@@ -117,6 +271,7 @@ export function normalizar(p) {
   v.charlas = lista(p.charlas, 60);
   if (p.dia && typeof p.dia === 'object') v.dia = { date: String(p.dia.date || ''), hechos: Array.isArray(p.dia.hechos) ? p.dia.hechos.map(String).slice(0, 10) : [] };
   v.acento = par(p.acento);
+  v.entona = par(p.entona);
   return v;
 }
 
@@ -133,6 +288,7 @@ export function lunes(at = Date.now()) {
 export function registrar(p, r, at = Date.now()) {
   const out = normalizar(p);
   for (const x of r.palabras) {
+    if (x.omitida) continue; // no se oyó: no dice nada de cómo pronuncia ese sonido
     const val = x.estado === 'ok' ? 1 : x.estado === 'close' ? 0.5 : 0;
     for (const id of sonidosDe(x.w)) {
       const [b, n] = out.sonidos[id] || [0, 0];
@@ -188,7 +344,18 @@ export function resultadoPrueba(resultados = []) {
   const cuenta = {};
   for (const r of ok) for (const [k, n] of Object.entries(r.fallos || {})) cuenta[k] = (cuenta[k] || 0) + n;
   const peores = Object.entries(cuenta).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 3);
-  return { pct, flojos: peores };
+  return { pct, flojos: peores, leidas: ok.length, total: resultados.length };
+}
+// Las frases de una ronda que quedaron por debajo de «se le entiende» (para repetir solo esas).
+export function frasesConFallos(items = [], resultados = [], limite = 75) {
+  return items.filter((_, i) => resultados[i] && resultados[i].nota < limite);
+}
+// La última prueba comparada con la anterior: { pct, antes, delta } (antes y delta null si es la primera).
+export function comparaPrueba(p) {
+  const t = normalizar(p).pruebas;
+  if (!t.length) return null;
+  const pct = t[t.length - 1].pct, antes = t.length > 1 ? t[t.length - 2].pct : null;
+  return { pct, antes, delta: antes == null ? null : pct - antes };
 }
 export function guardarPrueba(p, res, at = Date.now()) {
   const out = normalizar(p);
@@ -380,7 +547,21 @@ export function resumen(p, pares = {}) {
   const st = normalizar(p);
   const ult = st.pruebas[st.pruebas.length - 1];
   const debil = flojos(st, pares)[0];
-  return { pct: ult ? ult.pct : null, flojo: debil ? sonidoById(debil).label : '' };
+  return { pct: ult ? ult.pct : null, flojo: debil ? sonidoById(debil).label : '', acento: tasa(st.acento), entona: tasa(st.entona) };
+}
+// [bien, total] → porcentaje (null si todavía no hay).
+export const tasa = ([b, n] = [0, 0]) => (n ? Math.round((b / n) * 100) : null);
+// Suma una respuesta de entonación (¿sube o baja?).
+export function registrarEntonacion(p, bien) {
+  const out = normalizar(p);
+  out.entona = [out.entona[0] + (bien ? 1 : 0), out.entona[1] + 1];
+  return out;
+}
+// Suma una respuesta de acento (¿qué sílaba es la fuerte?).
+export function registrarAcento(p, bien) {
+  const out = normalizar(p);
+  out.acento = [out.acento[0] + (bien ? 1 : 0), out.acento[1] + 1];
+  return out;
 }
 
 export const GRUPOS_PARES = PAIR_GROUPS.map(g => g.id);
