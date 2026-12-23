@@ -392,6 +392,23 @@ ${coachRules()}Return ONLY JSON: {"items": [{"es": "...", "en": "... ___ ...", "
   ];
 }
 
+// ---- v107 · Temario: un diálogo corto con el tema y preguntas sobre él (como al final de una lección de Busuu) ----
+export function dialogoMessages({ topic, rankId }) {
+  const rank = rankById(rankId);
+  return [
+    { role: 'system', content: `Write a short, natural everyday dialogue for an English learner (native ${LEARNER_LANG}, level ${rank.code}).
+Topic: «${topic.title}». It practises: ${topic.ai}.
+- Two people with common first names talk about a real situation (work, family, travel, shopping, plans, health); choose a fresh situation and names.
+- 6 to 8 short lines in total, alternating speakers. Use the target structure at least 3 times, naturally. Level ${rank.code}: ${rank.prompt}
+- Each line: "who" (the first name), "en" (the English line), "es" (a natural ${LEARNER_LANG} translation of that line).
+- Then 3 comprehension questions in simple English about facts said in the dialogue. Each: "q" (the question), "es" (the question in ${LEARNER_LANG}),
+  "answer" (short, taken from the dialogue), "wrong" (2 short wrong answers that sound possible), "line" (index, from 0, of the line with the answer).
+Never use grammar labels.
+${coachRules()}Return ONLY JSON: {"lines": [{"who": "...", "en": "...", "es": "..."}], "questions": [{"q": "...", "es": "...", "answer": "...", "wrong": ["...", "..."], "line": 0}]}` },
+    { role: 'user', content: topic.title },
+  ];
+}
+
 // ---- Técnicas: «Mis frases» (islas de lenguaje) ----
 // Sus propias frases en español → inglés natural, a su nivel. Con STAR: una respuesta de entrevista.
 export function islasMessages({ lines, island = '', rankId, star = false }) {

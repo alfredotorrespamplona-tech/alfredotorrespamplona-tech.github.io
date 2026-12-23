@@ -497,6 +497,17 @@ async function demo(task, messages) {
       { es: '(demo) Ella vive aquí desde 2019.', en: 'She ___ here since 2019.', answer: 'has lived', wrong: ['lives', 'is living'], why: 'Desde 2019 hasta hoy → has + forma terminada.' },
       { es: '(demo) ¿Cuándo llegaste?', en: 'When ___ you arrive?', answer: 'did', wrong: ['have', 'do'], why: 'Cuándo pregunta por un momento exacto → did.' },
     ] };
+    case 'dialogo': return { lines: [
+      { who: 'Ana', en: '(demo) Hi Tom! Have you finished the report?', es: '¡Hola, Tom! ¿Ya terminaste el informe?' },
+      { who: 'Tom', en: "Not yet. I've been busy all morning.", es: 'Todavía no. He estado ocupado toda la mañana.' },
+      { who: 'Ana', en: 'The boss has asked for it twice.', es: 'El jefe lo ha pedido dos veces.' },
+      { who: 'Tom', en: "I know. I'll send it at three.", es: 'Lo sé. Lo mando a las tres.' },
+      { who: 'Ana', en: 'Great. Have you had lunch?', es: 'Genial. ¿Ya almorzaste?' },
+      { who: 'Tom', en: "No, I haven't eaten anything today.", es: 'No, no he comido nada hoy.' }],
+      questions: [
+        { q: 'When will Tom send the report?', es: '¿Cuándo mandará Tom el informe?', answer: 'At three', wrong: ['At two', 'Tomorrow'], line: 3 },
+        { q: 'How many times has the boss asked?', es: '¿Cuántas veces lo ha pedido el jefe?', answer: 'Twice', wrong: ['Once', 'Three times'], line: 2 },
+        { q: 'Has Tom had lunch?', es: '¿Tom ya almorzó?', answer: 'No', wrong: ['Yes', 'Only coffee'], line: 5 }] };
     case 'islas': {
       // Demo: frases de ejemplo (la IA real pasa a inglés lo que escribió).
       const lines = last.split('\n').filter(Boolean);

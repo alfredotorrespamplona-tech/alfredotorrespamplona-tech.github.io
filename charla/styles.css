@@ -21,7 +21,8 @@
   /* Seis colores alegres para tarjetas, listas y días. */
   --p1: #7c4dff; --p2: #00a9c9; --p3: #ff3d8b; --p4: #ffb000; --p5: #1fb870; --p6: #2f7bff;
   --r-sm: 12px; --r-md: 16px; --radius: 22px; --r-lg: 32px; --pill: 999px;
-  color-scheme: light;
+  /* «only»: que el modo oscuro forzado de Chrome o Xiaomi no invierta el tema claro (volvía negro el sol). */
+  color-scheme: only light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -308,6 +309,26 @@ label.check input { width: 20px; height: 20px; accent-color: var(--brand); }
 .temario .topic-nav { justify-content: space-between; gap: 8px; margin-top: 8px; }
 .temario .topic-nav button { max-width: 48%; }
 .temario-quiz .gap { display: inline-block; min-width: 3.2em; border-bottom: 2px solid var(--brand); padding: 0 4px; font-weight: 650; }
+/* v107 · Ejercicios como en Busuu: el nombre del ejercicio, emparejar, oír, ordenar, escribir y el diálogo. */
+.ex-kind { margin: 4px 0 0; font-weight: 750; color: var(--brand-ink, var(--brand)); }
+.listen-row { gap: 8px; margin: 14px 0 10px; }
+.listen-row button { flex: 1; }
+.tile-end { align-self: center; font-weight: 800; font-size: 1.2rem; padding: 0 2px; }
+.type-answer { width: 100%; font-size: 1.15rem; margin: 4px 0 10px; }
+.type-answer.right { border-color: var(--good); color: var(--good); }
+.type-answer.wrong { border-color: var(--bad); color: var(--bad); }
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.match-col { display: grid; gap: 10px; align-content: start; }
+.match-opt { min-height: 64px; padding: 10px; font-size: .92rem; line-height: 1.3; text-align: center; }
+.match-opt.sel { border-color: var(--brand); background: var(--brand-50); transform: translateY(-2px); }
+.match-opt.right:disabled { opacity: .75; }
+.dialog { display: grid; gap: 8px; margin: 10px 0; }
+.dlg-line { padding: 8px 10px; border-radius: 12px; line-height: 1.4; transition: background .2s; }
+.dlg-line:nth-child(even) { background: var(--brand-50); }
+.dlg-line.now { outline: 2px solid var(--brand); }
+.dlg-line.hint { outline: 2px solid var(--good); }
+.dlg-es { display: none; }
+.dialog.show-es .dlg-es { display: block; }
 .update-bar .icon { color: #fff; }
 
 .loading { display: flex; gap: 10px; align-items: center; color: var(--muted); padding: 10px 0; }
@@ -1772,7 +1793,7 @@ b, strong { font-weight: 800; }
 .home-header { --b: 0px; padding-bottom: 128px; background: var(--cielo); }
 .escena { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .escena > i { position: absolute; display: block; }
-.e-astro { right: 52px; bottom: calc(var(--b) + 152px); width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 42% 40%, #fffdf2, var(--astro) 62%); box-shadow: 0 0 18px 6px color-mix(in srgb, var(--astro) 70%, transparent), 0 0 80px 46px color-mix(in srgb, var(--astro) 30%, transparent); translate: calc(var(--gx, 0) * -5px) calc(var(--gy, 0) * -4px); animation: astro 6s ease-in-out infinite alternate; }
+.e-astro { right: 52px; bottom: calc(var(--b) + 152px); width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #fff7c4, #ffd83a 48%, #ffb300); box-shadow: 0 0 18px 6px rgba(255, 210, 60, .7), 0 0 80px 46px rgba(255, 200, 60, .3); translate: calc(var(--gx, 0) * -5px) calc(var(--gy, 0) * -4px); animation: astro 6s ease-in-out infinite alternate; }
 .home-header .e-astro { right: 34%; bottom: 96px; width: 44px; height: 44px; }
 /* De noche, luna creciente: la sombra interior dibuja la media luna y el resplandor sigue su forma. */
 body[data-hora="noche"] .e-astro { background: transparent; box-shadow: inset -12px 7px 0 0 var(--astro); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--astro) 70%, transparent)); }

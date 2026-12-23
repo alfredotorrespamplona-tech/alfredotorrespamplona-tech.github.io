@@ -59,6 +59,8 @@ export function topicScreen(topic, { back, startChat }) {
   const lesson = topic.lesson ? G.lessonById(topic.lesson) : null;
   const prev = list[topic.order - 1], next = list[topic.order + 1];
   const more = h('button.wide', { onclick: () => moreWithAI(topic, again, more) }, '✨ 6 preguntas nuevas con IA');
+  // v107: la lección como en Busuu: emparejar, elegir, oír, verdadero/falso, ordenar, escribir y (con IA) un diálogo.
+  const practice = () => T.lessonSet(topic, { dialog: hasAI() });
 
   mount(h('div.screen.temario', {},
     h('div.topbar', {}, h('button.icon', { 'aria-label': 'Volver', onclick: back }, '←'), h('h2', {}, `${topic.icon} ${topic.title}`)),
@@ -77,8 +79,8 @@ export function topicScreen(topic, { back, startChat }) {
       topic.traps.map(([wrong, right, why]) => h('div.trap', {},
         h('div', {}, h('s.bad', {}, wrong), ' → ', h('b.good', {}, right), ' ', listen(right)),
         h('small.muted', {}, why)))),
-    h('button.primary.wide', { onclick: () => runQuiz({ title: topic.title, items: T.practiceSet(topic), topic, back: again, startChat }) },
-      `✍ Practicar (${topic.quiz.length} preguntas)`),
+    h('button.primary.wide', { onclick: () => runQuiz({ title: topic.title, items: practice(), topic, back: again, startChat, otra: practice }) },
+      `✍ Practicar (${topic.quiz.length + 1} ejercicios${hasAI() ? ' y un diálogo' : ''})`),
     h('button.wide', { onclick: () => runSay({ topic, back: again, startChat }) }, `🎤 Dígalo usted (${T.SAY_SIZE} frases)`),
     h('button.wide', { onclick: () => startChat(T.practiceMission(topic)) }, '🗣 Charlar usando esto'),
     lesson ? h('button.wide', { onclick: () => openLesson(lesson, again) }, `🧩 Rompecabezas: ${lesson.title}`) : null,
@@ -135,6 +137,17 @@ export function levelExam(code, { back, startChat }) {
 // otra(): preguntas nuevas al repetir. cierre: [si aprueba, si no], para lo que no es un tema (atajos y reto).
 // onScore(nota): guarda la nota en otro lado (v102: el repaso de cada unidad de la ruta); muestra los temas flojos.
 // best: su mejor nota de antes (v104, para «¿Puede superarla?»); si no viene, la del tema o del examen.
+// v107: cada pregunta puede traer kind (ver T.withKinds): emparejar, elegir, oír, verdadero/falso, ordenar, escribir
+// o un diálogo corto de la IA. Sin kind es elegir, como antes (examen del nivel, atajos, reto).
+const KIND_LABEL = { match: '🔗 Una cada frase con su traducción', choice: '✍ Elija lo que falta', listen: '🎧 Escuche y elija lo que oyó',
+  tf: '🔎 ¿Está bien dicha?', order: '🧱 Ordene las palabras', type: '⌨ Escriba lo que falta', dialog: '💬 Escuche el diálogo y responda' };
+
+async function loadDialog(topic) {
+  if (!topic || !hasAI()) return null;
+  try { return T.asDialog(await chatJson('dialogo', P.dialogoMessages({ topic, rankId: topic.rank }), { temperature: 0.8, maxTokens: 900 })); }
+  catch { return null; }
+}
+
 export function runQuiz({ title, items, topic = null, level = null, back, startChat, otra = null, cierre = null, onScore = null, best = null }) {
   stopSpeaking();
   const s0 = store.get();
@@ -145,13 +158,137 @@ export function runQuiz({ title, items, topic = null, level = null, back, startC
   let i = 0;
   mount(screen);
   const leave = () => { stopSpeaking(); back(); };
+  // El diálogo se pide a la IA al empezar, para que esté listo al llegar a él.
+  const dlgItem = items.find(x => x.kind === 'dialog');
+  const dialog = dlgItem ? loadDialog(T.topicById(dlgItem.topic)) : null;
 
   function show() {
     if (i >= items.length) return finish();
     const q = items[i];
+    const kind = q.kind || 'choice';
     const result = h('div');
-    const sentence = h('p.sentence', {}, withGap(q.en));
     let answered = false;
+    const next = () => { stopSpeaking(); i++; show(); };
+    const nextBtn = () => h('button.primary.wide', { onclick: next }, i + 1 < items.length ? 'Seguir' : 'Ver resultado');
+    const frame = (...body) => fill(screen,
+      h('div.topbar', {}, h('button.icon', { 'aria-label': 'Salir', onclick: leave }, '✕'), h('h2', {}, title)),
+      progressBar(i / items.length),
+      h('p.muted.drill-step', {}, `${i + 1} de ${items.length}`),
+      i === 0 && prev != null ? h('p.beat-ask', {}, T.beatAsk(prev)) : null,
+      q.kind ? h('p.ex-kind', {}, KIND_LABEL[kind]) : null,
+      body, result);
+    // Lo mismo al responder cualquier pregunta: si está bien, la frase entera con su audio, el porqué y «No lo entiendo».
+    // said: lo que armó o escribió (para la explicación); bad: el aviso cuando no está bien.
+    function feedback(ok, { chosen = '', said = '', bad = `❌ Es «${q.answer}»`, extra = null } = {}) {
+      answers.push({ topic: q.topic, ok, q });
+      buzz(ok ? 'good' : 'bad');
+      const t = level && T.topicById(q.topic);
+      const why = T.explain(q, chosen);
+      fill(result,
+        h('p', { class: ok ? 'good' : 'bad' }, ok ? '✅ ¡Bien!' : bad),
+        extra,
+        h('p', {}, listen(q.full), ' ', q.full),
+        kind === 'listen' ? h('small.muted', {}, q.es) : null,
+        why ? h('p.why', {}, h('b', {}, '💡 Por qué: '), why) : null,
+        !ok && hasAI() ? h('button.tiny', { onclick: () => explainMore(q, { chosen, said }) }, '❓ No lo entiendo') : null,
+        t && !ok ? h('small.muted', {}, `Tema: ${t.title}`) : null,
+        nextBtn());
+      say(q.full);
+    }
+
+    if (kind === 'match') return showMatch(q, frame, result, nextBtn);
+    if (kind === 'dialog') return showDialog(q, frame, result, next, nextBtn);
+
+    if (kind === 'listen') {
+      // Oye la frase (sin verla) y elige cuál de las tres oyó: solo cambia la parte del tema.
+      const opts = T.shuffle([q.answer, ...q.wrong]).map(o => {
+        const btn = h('button.option', { onclick: () => {
+          if (answered) return;
+          answered = true;
+          const ok = o === q.answer;
+          btn.classList.add(ok ? 'right' : 'wrong');
+          if (!ok) opts.find(b => b.dataset.o === q.answer)?.classList.add('right');
+          feedback(ok, { chosen: o, bad: '❌ Oyó otra: era la marcada en verde' });
+        }, 'data-o': o }, q.en.replace('___', o));
+        return btn;
+      });
+      frame(h('div.row.listen-row', {},
+        h('button.wide', { onclick: () => say(q.full) }, '🔊 Escuchar'),
+        h('button.wide', { onclick: () => speak(q.full, { rate: 0.6 }) }, '🐢 Más lento')),
+        h('div.listen-options', {}, opts));
+      say(q.full);
+      return;
+    }
+
+    if (kind === 'tf') {
+      // ¿Está bien dicha? La mitad de las veces trae una opción equivocada en el hueco.
+      const pick = (saysRight, btn) => {
+        if (answered) return;
+        answered = true;
+        const ok = saysRight === q.right;
+        btn.classList.add(ok ? 'right' : 'wrong');
+        fill(sentence, q.right ? h('b.good', {}, q.shown) : h('s.bad', {}, q.shown));
+        feedback(ok, { said: q.shown, bad: q.right ? '❌ Estaba bien dicha' : '❌ Tenía un error; así se dice:' });
+      };
+      const sentence = h('p.sentence', {}, q.shown);
+      const yes = h('button.option', { onclick: () => pick(true, yes) }, '✓ Está bien');
+      const no = h('button.option', { onclick: () => pick(false, no) }, '✗ Tiene un error');
+      frame(h('p.sentence.es', {}, q.es), sentence, h('div.options', {}, yes, no));
+      return;
+    }
+
+    if (kind === 'order') {
+      // Toca las palabras en orden; tocando una de arriba vuelve abajo. El punto final ya está puesto.
+      const chips = T.orderChips(q).map((w, k) => ({ w, k }));
+      const end = T.orderEnd(q);
+      const chosen = [];
+      const area = h('div.tile-answer', {});
+      const tray = h('div.tile-tray', {});
+      const check = h('button.primary.wide', { onclick: () => {
+        answered = true;
+        const ok = T.orderOk(q, chosen.map(t => t.w));
+        area.classList.add(ok ? 'right' : 'wrong');
+        check.remove();
+        draw();
+        feedback(ok, { said: chosen.map(t => t.w).join(' ') + end, bad: '❌ El orden es otro; así va:' });
+      } }, 'Comprobar');
+      const draw = () => {
+        fill(area, chosen.length ? [chosen.map((t, j) => h('button.tile', { onclick: () => { if (answered) return; chosen.splice(j, 1); draw(); } }, t.w)),
+          chosen.length === chips.length && end ? h('span.tile-end', {}, end) : null] : h('small.muted', {}, 'Toque las palabras en orden…'));
+        fill(tray, chips.filter(t => !chosen.includes(t)).map(t => h('button.tile', { onclick: () => { if (answered) return; chosen.push(t); draw(); } }, t.w)));
+        check.disabled = chosen.length !== chips.length;
+      };
+      draw();
+      frame(h('p.sentence.es', {}, q.es), area, tray, check);
+      return;
+    }
+
+    const sentence = h('p.sentence', {}, withGap(q.en));
+    if (kind === 'type') {
+      // Escribe la parte que falta (o la frase entera). Una letra de más o de menos en una palabra larga vale, con aviso.
+      const input = h('input.text-input.type-answer', { type: 'text', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off',
+        spellcheck: 'false', enterkeyhint: 'done', placeholder: 'Escriba aquí lo que falta', 'aria-label': 'Lo que falta en inglés',
+        onkeydown: e => { if (e.key === 'Enter') check(false); } });
+      const check = giveUp => {
+        if (answered) return;
+        if (!giveUp && !input.value.trim()) { input.focus(); return; }
+        answered = true;
+        const c = giveUp ? { ok: false, typo: false } : T.typeCheck(q, input.value);
+        input.disabled = true;
+        input.classList.add(c.ok ? 'right' : 'wrong');
+        buttons.remove();
+        fill(sentence, withGap(q.en, q.answer));
+        feedback(c.ok, { chosen: input.value.trim(), said: q.en.replace('___', input.value.trim() || '…'),
+          extra: c.typo ? h('p.muted', {}, `✏️ Casi perfecto: se escribe «${q.answer}».`) : null });
+      };
+      const buttons = h('div.row', {}, h('button.primary', { onclick: () => check(false) }, 'Comprobar'),
+        h('button.small', { onclick: () => check(true) }, 'No lo sé'));
+      frame(h('p.sentence.es', {}, q.es), sentence, input, buttons);
+      input.focus();
+      return;
+    }
+
+    // Elegir lo que falta (lo de siempre).
     const opts = T.shuffle([q.answer, ...q.wrong]).map(o => {
       const btn = h('button.option', { onclick: () => pick(o, btn) }, o);
       return btn;
@@ -160,31 +297,106 @@ export function runQuiz({ title, items, topic = null, level = null, back, startC
       if (answered) return;
       answered = true;
       const ok = o === q.answer;
-      answers.push({ topic: q.topic, ok, q });
       btn.classList.add(ok ? 'right' : 'wrong');
       if (!ok) opts.find(b => b.textContent === q.answer)?.classList.add('right');
       fill(sentence, withGap(q.en, q.answer));
-      buzz(ok ? 'good' : 'bad');
-      const t = level && T.topicById(q.topic);
-      const why = T.explain(q, o);
-      fill(result,
-        h('p', { class: ok ? 'good' : 'bad' }, ok ? '✅ ¡Bien!' : `❌ Es «${q.answer}»`),
-        h('p', {}, listen(q.full), ' ', q.full),
-        why ? h('p.why', {}, h('b', {}, '💡 Por qué: '), why) : null,
-        !ok && hasAI() ? h('button.tiny', { onclick: () => explainMore(q, { chosen: o }) }, '❓ No lo entiendo') : null,
-        t && !ok ? h('small.muted', {}, `Tema: ${t.title}`) : null,
-        h('button.primary.wide', { onclick: () => { i++; show(); } }, i + 1 < items.length ? 'Seguir' : 'Ver resultado'));
-      say(q.full);
+      feedback(ok, { chosen: o });
     }
-    fill(screen,
-      h('div.topbar', {}, h('button.icon', { 'aria-label': 'Salir', onclick: leave }, '✕'), h('h2', {}, title)),
-      progressBar(i / items.length),
-      h('p.muted.drill-step', {}, `${i + 1} de ${items.length}`),
-      i === 0 && prev != null ? h('p.beat-ask', {}, T.beatAsk(prev)) : null,
-      h('p.sentence.es', {}, q.es),
-      sentence,
-      h('div.options', {}, opts),
-      result);
+    frame(h('p.sentence.es', {}, q.es), sentence, h('div.options', {}, opts));
+  }
+
+  // Emparejar: toque una frase en español y su traducción en inglés (o al revés). Cuenta bien si no se equivocó.
+  function showMatch(q, frame, result, nextBtn) {
+    const sel = { es: null, en: null };
+    const wrongPairs = new Set();
+    let done = 0, slips = 0;
+    const tryPair = () => {
+      if (!sel.es || !sel.en) return;
+      const [a, b] = [sel.es, sel.en];
+      sel.es = sel.en = null;
+      a.btn.classList.remove('sel'); b.btn.classList.remove('sel');
+      if (a.p === b.p) {
+        a.btn.classList.add('right'); b.btn.classList.add('right');
+        a.btn.disabled = b.btn.disabled = true;
+        buzz('good');
+        if (++done === q.pairs.length) end();
+        return;
+      }
+      wrongPairs.add(a.p); wrongPairs.add(b.p);
+      slips++;
+      buzz('bad');
+      for (const x of [a, b]) { x.btn.classList.add('wrong'); setTimeout(() => x.btn.classList.remove('wrong'), 700); }
+    };
+    const choose = (side, p, btn) => {
+      if (btn.disabled) return;
+      if (side === 'en') say(p.en);
+      sel[side]?.btn.classList.remove('sel');
+      sel[side] = sel[side]?.btn === btn ? null : { p, btn };
+      sel[side]?.btn.classList.add('sel');
+      tryPair();
+    };
+    const col = side => T.shuffle(q.pairs).map(p => { const btn = h('button.option.match-opt', { onclick: () => choose(side, p, btn) }, p[side]); return btn; });
+    function end() {
+      const ok = !wrongPairs.size;
+      const pairs = q.pairs.map(p => ({ full: p.en, es: p.es, topic: q.topic }));
+      answers.push({ topic: q.topic, ok, q, phrases: pairs, missed: pairs.filter((_, k) => wrongPairs.has(q.pairs[k])) });
+      fill(result, h('p', { class: ok ? 'good' : 'muted' }, ok ? '✅ ¡Todas a la primera!' : `Unidas. Se equivocó ${slips === 1 ? 'una vez' : `${slips} veces`}; esas frases van a «Las que falló».`), nextBtn());
+    }
+    frame(h('div.match', {}, h('div.match-col', {}, col('es')), h('div.match-col', {}, col('en'))));
+  }
+
+  // Diálogo corto de la IA con el tema y 2 a 4 preguntas sobre lo que dicen. Si la IA falla, se salta.
+  function showDialog(q, frame, result, next, nextBtn) {
+    frame(spinner('Preparando un diálogo corto…'));
+    dialog.then(d => {
+      if (items[i] !== q) return;          // ya salió de esta pantalla
+      if (!d) { toast('No se pudo preparar el diálogo; sigue sin él.'); return next(); }
+      const rows = d.lines.map(l => h('div.dlg-line', {}, h('b.dlg-who', {}, l.who), ' ', listen(l.en), ' ', l.en, h('small.muted.dlg-es', {}, l.es)));
+      const box = h('div.card.dialog', {}, rows);
+      let playing = false;
+      const playAll = async () => {
+        if (playing) { playing = false; stopSpeaking(); return; }
+        playing = true;
+        for (const [k, l] of d.lines.entries()) {
+          if (!playing || items[i] !== q) break;
+          rows.forEach((r, j) => r.classList.toggle('now', j === k));
+          await speak(l.en, { rate: 0.9 }).catch(() => {});
+        }
+        playing = false;
+        rows.forEach(r => r.classList.remove('now'));
+      };
+      const ask = h('div');
+      const askQ = k => {
+        const x = d.questions[k];
+        let done = false;
+        const line = d.lines[x.line];
+        const opts = T.shuffle([x.answer, ...x.wrong]).map(o => {
+          const btn = h('button.option', { onclick: () => {
+            if (done) return;
+            done = true;
+            const ok = o === x.answer;
+            btn.classList.add(ok ? 'right' : 'wrong');
+            if (!ok) opts.find(b => b.dataset.o === x.answer)?.classList.add('right');
+            if (line) rows[x.line].classList.add('hint');
+            answers.push({ topic: q.topic, ok, q: { topic: q.topic, full: line?.en || `${x.q} ${x.answer}`, es: line?.es || x.es } });
+            buzz(ok ? 'good' : 'bad');
+            fill(result,
+              h('p', { class: ok ? 'good' : 'bad' }, ok ? '✅ ¡Bien!' : `❌ Era «${x.answer}»`),
+              line ? h('p', {}, listen(line.en), ' ', h('b', {}, line.who), ': ', line.en) : null,
+              k + 1 < d.questions.length
+                ? h('button.primary.wide', { onclick: () => { fill(result); askQ(k + 1); } }, 'Siguiente pregunta')
+                : nextBtn());
+          }, 'data-o': o }, o);
+          return btn;
+        });
+        fill(ask, h('p.sentence', {}, `${k + 1}. ${x.q}`), h('small.muted', {}, x.es), h('div.options', {}, opts));
+      };
+      const start = h('button.primary.wide', { onclick: () => { start.remove(); askQ(0); } }, 'Responder las preguntas');
+      frame(h('div.row', {},
+        h('button.wide', { onclick: playAll }, '▶ Escuchar todo'),
+        h('button.wide', { onclick: () => box.classList.toggle('show-es') }, '👁 Ver en español')),
+        box, ask, start);
+    });
   }
 
   function finish() {
@@ -194,7 +406,8 @@ export function runQuiz({ title, items, topic = null, level = null, back, startC
     onScore?.(r.pct);
     store.logStudy('temario', (Date.now() - t0) / 1000);
     buzz(r.pct >= T.PASS ? 'good' : 'tap');
-    const missed = answers.filter(a => !a.ok).map(a => a.q);
+    // Emparejar trae varias frases: phrases (todas) y missed (las que unió mal).
+    const missed = answers.filter(a => !a.ok).flatMap(a => a.missed || [a.q]);
     const again = level ? T.examSet(level) : otra ? otra() : T.shuffle(items);
     const weak = level || onScore ? r.weak.map(T.topicById).filter(Boolean) : [];
     const verdict = cierre ? (r.pct >= T.PASS ? cierre[0] : cierre[1]) : r.pct >= T.PASS
@@ -220,7 +433,7 @@ export function runQuiz({ title, items, topic = null, level = null, back, startC
         missed.map(q => h('p', {}, listen(q.full), ' ', q.full, h('br'), h('small.muted', {}, q.es),
           T.explain(q) ? h('small.why', {}, '💡 ', T.explain(q)) : null)),
         reviewButton(missed)) : null,
-      phrasesCard(answers.map(a => ({ en: a.q.full, es: a.q.es })), 'temario'),
+      phrasesCard(answers.flatMap(a => a.phrases || [a.q]).map(q => ({ en: q.full, es: q.es })), 'temario'),
       topic ? h('button.primary.wide', { onclick: () => runSay({ topic, back, startChat }) }, '🎤 Ahora dígalas usted') : null,
       topic && startChat ? h('button.wide', { onclick: () => startChat(T.practiceMission(topic)) }, '🗣 Ahora úselo hablando') : null,
       h('button.wide', { onclick: () => runQuiz({ title, items: again, topic, level, back, startChat, otra, cierre, onScore,

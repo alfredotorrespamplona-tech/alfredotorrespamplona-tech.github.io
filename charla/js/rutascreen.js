@@ -38,7 +38,7 @@ export function openStep(step, back, go) {
     case 'chat': { const t = topicById(step.ref); if (t) chat(T.practiceMission(t)); return; }
     case 'exam': levelExam(step.ref, { back, startChat: chat }); return;
     case 'check': {
-      const set = () => T.mixSet(step.topics.map(topicById), R.CHECK_SIZE);
+      const set = () => T.withKinds(T.mixSet(step.topics.map(topicById), R.CHECK_SIZE));   // v107: de cinco formas, como en Busuu
       runQuiz({ title: step.title, items: set(), back, startChat: chat, otra: set, onScore: pct => saveBest('unit', step.ref, pct), best: s.temario?.unit?.[step.ref],
         cierre: ['🌟 ¡Unidad cerrada! Siga con la siguiente.', `Para cerrar la unidad hace falta el ${T.PASS * 100} %. Repase los temas de abajo y vuelva a intentarlo.`] });
       return;

@@ -84,6 +84,83 @@ export function sayCheck(q, said) {
 // La pista: la frase en inglés con la parte clave escondida.
 export const sayHint = q => q.en.replace('___', '…');
 
+// ---- v107 · Ejercicios como en Busuu: cada pregunta del tema se practica de una forma distinta ----
+// kind: 'choice' (elegir lo que falta), 'listen' (oír y elegir lo que oyó), 'tf' (¿está bien o tiene un error?),
+// 'order' (ordenar las palabras), 'type' (escribir lo que falta). Sin kind, runQuiz lo trata como 'choice'.
+const KIND_ORDER = ['match', 'choice', 'listen', 'tf', 'order', 'type', 'dialog'];   // reconocer → armar → producir
+const KIND_CYCLE = ['choice', 'listen', 'tf', 'order', 'type'];                       // 10 preguntas → 2 de cada una
+const pieces = full => String(full || '').trim().replace(/[.!?]+$/, '').split(/\s+/).filter(Boolean);
+export const canOrder = q => { const n = pieces(q.full).length; return n >= 3 && n <= 10; };
+
+export function withKinds(items, rnd = Math.random) {
+  const want = items.map((_, i) => KIND_CYCLE[i % KIND_CYCLE.length]);
+  const pool = shuffle(items, rnd);
+  const nOrder = want.filter(k => k === 'order').length;
+  const ordered = pool.filter(canOrder).slice(0, nOrder);
+  const rest = pool.filter(q => !ordered.includes(q));
+  // Si no hay suficientes frases para ordenar, esos turnos pasan a elegir.
+  const kinds = [...want.filter(k => k !== 'order'), ...Array(nOrder - ordered.length).fill('choice')];
+  let tf = rnd() < 0.5 ? 0 : 1;
+  const out = [...ordered.map(q => ({ ...q, kind: 'order' })), ...rest.map((q, i) => {
+    const kind = kinds[i];
+    if (kind !== 'tf') return { ...q, kind };
+    // Verdadero/falso: la mitad de las veces la frase bien hecha; la otra, con una opción equivocada en el hueco.
+    const right = tf++ % 2 === 0;
+    return { ...q, kind, right, shown: right ? q.full : q.en.replace('___', q.wrong[Math.floor(rnd() * q.wrong.length)]) };
+  })];
+  return out.sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
+}
+
+// Emparejar: los ejemplos del tema, en inglés y en español, para unir de a dos.
+export const matchItem = (topic, rnd = Math.random) => ({ kind: 'match', topic: topic.id,
+  pairs: shuffle(topic.ex, rnd).slice(0, 4).map(([en, es]) => ({ en, es })) });
+
+// La lección del tema: emparejar, las 10 preguntas de cinco formas y, con IA, un diálogo corto al final.
+export const lessonSet = (topic, { rnd = Math.random, dialog = false } = {}) =>
+  [matchItem(topic, rnd), ...withKinds(practiceSet(topic, rnd), rnd), dialog ? { kind: 'dialog', topic: topic.id } : null].filter(Boolean);
+
+// Ordenar: las palabras mezcladas (nunca en el orden correcto) y el signo final aparte.
+export function orderChips(q, rnd = Math.random) {
+  const p = pieces(q.full);
+  for (let k = 0; k < 6; k++) { const s = shuffle(p, rnd); if (s.join(' ') !== p.join(' ')) return s; }
+  return [...p].reverse();
+}
+export const orderEnd = q => (String(q.full).trim().match(/[.!?]+$/) || [''])[0];
+// shortcut: solo acepta el orden de la frase original (no otro orden también correcto); basta con frases cortas del temario.
+export const orderOk = (q, picked) => picked.join(' ') === pieces(q.full).join(' ');
+
+// ¿Una sola letra de diferencia (falta, sobra o cambia una)?
+function oneEdit(a, b) {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+}
+// Escribir lo que falta: vale la parte clave o la frase entera (con contracciones y números ya abiertos).
+// typo: una letra de diferencia en una respuesta de 5 letras o más; cuenta como bien, pero se le avisa.
+export function typeCheck(q, typed) {
+  const t = normalize(typed), a = normalize(q.answer);
+  if (!t) return { ok: false, typo: false };
+  if (t === a || t === normalize(q.full)) return { ok: true, typo: false };
+  const typo = a.length >= 5 && oneEdit(t, a);
+  return { ok: typo, typo };
+}
+
+// Diálogo corto de la IA: lo que llega se revisa y se limpia antes de mostrarlo (si no sirve, se salta).
+const str = (x, max = 200) => typeof x === 'string' && x.trim() && x.length <= max ? x.trim() : '';
+export function asDialog(r) {
+  const lines = (Array.isArray(r?.lines) ? r.lines : []).map(l => ({ who: str(l?.who, 30), en: str(l?.en), es: str(l?.es) }))
+    .filter(l => l.who && l.en && l.es);
+  if (lines.length < 4 || lines.length > 10) return null;
+  const questions = (Array.isArray(r?.questions) ? r.questions : []).map(x => {
+    const wrong = (Array.isArray(x?.wrong) ? x.wrong : []).map(w => str(w, 80)).filter(Boolean).slice(0, 2);
+    const q = { q: str(x?.q), es: str(x?.es), answer: str(x?.answer, 80), wrong, line: Number.isInteger(x?.line) && lines[x.line] ? x.line : -1 };
+    const opts = [q.answer, ...wrong].map(low);
+    return q.q && q.es && q.answer && wrong.length === 2 && new Set(opts).size === 3 ? q : null;
+  }).filter(Boolean).slice(0, 4);
+  return questions.length ? { lines, questions } : null;
+}
+
 // Examen del nivel: una pregunta de cada tema y, si faltan, una segunda de los temas que más tienen.
 export const examSet = (code, n = EXAM_SIZE, rnd = Math.random) => mixSet(levelTopics(code), n, rnd);
 // v102: lo mismo para cualquier lista de temas (el repaso de cada unidad de la ruta).
