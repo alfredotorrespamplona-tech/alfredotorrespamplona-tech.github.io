@@ -1,5 +1,5 @@
 // v89: un color para cada sección. La app dejó de ser «blanco y naranja»: cada parte tiene su tema (violeta,
-// aqua, rosa, azul, verde, sol, fucsia) y las fichas naranjas de siempre resaltan encima. Los colores en sí están
+// aqua, rosa, azul, verde, sol, fucsia) y las fichas (violetas desde v99) resaltan encima con su borde blanco. Los colores en sí están
 // en styles.css (body[data-tema="…"] y .tema-…); aquí solo se decide qué tema le toca a cada pantalla.
 // Sin importar nada, para que se pueda probar con node.
 

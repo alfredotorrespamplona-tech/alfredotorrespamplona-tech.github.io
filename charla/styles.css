@@ -3,7 +3,7 @@
 /* ==========================================================================
    Charla — diseño de colores (v89), con modo claro y modo oscuro
    - Cada sección tiene su color (js/colores.js pone body[data-tema]): violeta, aqua, rosa, azul, verde, sol y
-     fucsia. Los íconos en ficha naranja se quedan igual: resaltan porque ya no hay naranja alrededor.
+     fucsia. Los íconos en ficha (violeta-magenta desde v99, antes naranja) llevan borde blanco para resaltar.
    - Un tema son cuatro colores: --c1 y --c2 (el degradado de barras y botones), --ci (letra de color sobre fondo
      claro) y --cd (el mismo color, aclarado, para el modo oscuro); --on es la letra sobre el degradado.
      De ahí salen --brand, --brand-50, --brand-grad… que es lo que usa el resto de la hoja.
@@ -1088,9 +1088,9 @@ button.recording { background: var(--brand-700, var(--brand)); color: #fff; }
 .tec-topic.role-b { border-left: 4px solid var(--good); }
 .guion-hidden summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
 
-/* ---------- v53: blanco y naranja, modo claro / oscuro ---------- */
-/* El naranja es claro: un poco de sombra en el texto blanco lo hace leer mejor sin que se note. */
-button.primary, .dash-hero, .segmented button.sel, .chip.sel { text-shadow: 0 1px 2px rgba(122, 44, 0, .22); }
+/* ---------- v53: modo claro / oscuro ---------- */
+/* Un poco de sombra en el texto blanco lo hace leer mejor sobre los degradados sin que se note (v99: violeta). */
+button.primary, .dash-hero, .segmented button.sel, .chip.sel { text-shadow: 0 1px 2px rgba(40, 12, 90, .22); }
 .theme-toggle { width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; flex: none; }
 .theme-toggle .ic { width: 20px; height: 20px; }
 .dash-brand .theme-toggle.on-hero { margin-left: auto; background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .35); color: #fff; box-shadow: none; }
@@ -1098,7 +1098,7 @@ button.primary, .dash-hero, .segmented button.sel, .chip.sel { text-shadow: 0 1p
 .theme-picker { flex-wrap: wrap; margin: 6px 0 4px; }
 html { background: var(--bg); }
 
-/* ---------- v54: íconos propios (fichas naranjas en 3D, js/badges.js) ---------- */
+/* ---------- v54: íconos propios (fichas en 3D, violetas desde v99; js/badges.js) ---------- */
 .app-badge { display: inline-block; flex: none; object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .tile-badge { width: 38px; height: 38px; margin: -2px 2px -2px -2px; filter: drop-shadow(0 2px 3px rgba(60, 30, 120, .18)); }
 .dash-tile-top { gap: 8px; }
@@ -1316,7 +1316,7 @@ input + button.wide, textarea + button.wide, select + button.wide { margin-top: 
 .topbar > .teacher-toggle.on { background: #fff; color: #5a26d9; border-color: #fff; }
 .topbar .mil-counts { background: var(--surface); padding: 5px 16px; border-radius: var(--pill); }
 .convo .topbar { margin: -10px -12px 8px; padding: calc(8px + env(safe-area-inset-top)) 10px 10px; border-radius: 0 0 24px 24px; }
-/* Las fichas naranjas, como calcomanías: borde blanco para que resalten sobre cualquier color. */
+/* Las fichas, como calcomanías: borde blanco para que resalten sobre cualquier color. */
 .topbar .app-badge, .topbar .place-icon, .dash-tile .app-badge, .side-item.active .app-badge { background: #fff; padding: 2px; border-radius: 30%; }
 .topbar .title-badge { width: 38px; height: 38px; }
 

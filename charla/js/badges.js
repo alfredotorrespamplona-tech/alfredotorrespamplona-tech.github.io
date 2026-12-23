@@ -1,17 +1,18 @@
-// Íconos propios de la app (v54): fichas naranjas en 3D con un dibujo blanco, hechas con ChatGPT para Charla
-// (mismo estilo que las de los lugares). Las hojas originales están en herramientas/fuentes/ y
-// herramientas/cortar_hoja.py las corta en scenes/badges/app/<id>.webp.
+// Íconos propios de la app (v54): fichas en 3D con un dibujo blanco, hechas con ChatGPT para Charla
+// (mismo estilo que las de los lugares). v99: pasaron de naranja a violeta-magenta, el degradado de la app.
+// Las hojas originales están en herramientas/fuentes/ y herramientas/cortar_hoja.py las corta en
+// scenes/badges/app/<id>.webp.
 // Si un id no tiene ficha, se sigue usando el ícono de línea (icons.js) de siempre.
 // Sin importar ui.js (ui.js usa este archivo al montar cada pantalla).
 
 // Hoja 1 (iconos_secciones.png): una por sección del menú, con el mismo nombre que en sidenav.js.
 export const SECTION_BADGES = ['cover', 'ruta', 'map', 'listen', 'mock', 'ofertas', 'tecnicas', 'grabarse', 'diario', 'sonidos',
   'mil', 'review', 'essentials', 'vocab', 'grammar', 'levels', 'nivel', 'errors', 'stats', 'settings',
-  'pronunciacion'];   // v97: ficha suelta (hecha a partir de la de sonidos)
+  'pronunciacion'];   // v97: ficha suelta (v99: herramientas/fuentes/iconos_sueltos.png, cortada 2x1)
 // Hoja 2 (iconos_tecnicas.png): una por técnica (mismo id que en tecnicas.js) y cuatro de logros.
 export const TECH_BADGES = ['dictado', 'prediccion', 'sombra', 'jam', 'crece', 'capas', 'cuento', 'ida', 'islas', 'imprevisto',
   'responder', 'ensenar', 'telarana', 'consigo', 'pensar', 'pausas', 'racha', 'puntos', 'record', 'ideas',
-  'sencillo'];   // v71: ficha suelta (herramientas/fuentes/icono_sencillo.png, cortada 1x1)
+  'sencillo'];   // v71: ficha suelta (v99: la segunda de herramientas/fuentes/iconos_sueltos.png)
 export const BADGES = new Set([...SECTION_BADGES, ...TECH_BADGES]);
 
 export const badgeSrc = id => (BADGES.has(id) ? `scenes/badges/app/${id}.webp` : null);
