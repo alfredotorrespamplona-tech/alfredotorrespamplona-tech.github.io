@@ -1144,10 +1144,11 @@ function recordatoriosCard() {
       toast('Guardado. Para que suenen, abra Charla desde la app de Android 1.4 (vea abajo cómo instalarla).');
       return;
     }
-    location.href = rec.enlaceApk(cfg, { probar });
+    location.href = rec.enlaceApk(cfg, { probar, desde: rec.primeraSinVer(store.get().mil?.cards || {}) });
   };
   return h('div.card.rec-card', {}, h('b', {}, '🔔 Recordatorios para estudiar'),
     h('p.muted', {}, 'Le aviso a las horas que elija, con sonido. Cada aviso le propone una lección de gramática distinta y trae el botón «📚 Estudiar este tema», que la abre directo.'),
+    h('p.muted', {}, '🔤 Además trae 5 palabras de Mil palabras, en orden y desde la primera que aún no ha visto. Con «✅ Ya las vi · otras 5» pasa a las siguientes ahí mismo (necesita la app de Android 1.5).'),
     h('label.check', {}, onBox, ' Avisarme para estudiar'),
     h('label', {}, '¿Cuántas veces al día?'), veces,
     h('label', {}, '¿A qué horas?'), filaHoras,

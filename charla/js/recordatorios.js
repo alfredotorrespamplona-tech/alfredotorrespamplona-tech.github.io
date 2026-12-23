@@ -44,9 +44,17 @@ export const apkConAvisos = (v = apk()) => Number(v) >= 14;
 const limpio = s => String(s ?? '').replace(/;/g, ',').replace(/\|/g, '/');
 export const temasParaApk = (lista = LESSONS) => lista.map(l => `${limpio(l.id)}|${limpio(`${l.icon} ${l.title}`)}`).join(';');
 
+// v96: cada aviso trae 5 palabras de Mil palabras. La primera que aún no ha visto en el mazo (rank, desde 1):
+// el APK salta hasta ahí si va más atrás y desde allí avanza de 5 en 5 con «✅ Ya las vi · otras 5».
+export function primeraSinVer(cards = {}, total = 1000) {
+  for (let i = 1; i <= total; i++) if (!cards[i]) return i;
+  return 1;
+}
+
 // La dirección que abre la parte Android (intent de Chrome hacia el APK).
-export function enlaceApk(c, { probar = false } = {}) {
+export function enlaceApk(c, { probar = false, desde = 0 } = {}) {
   const q = new URLSearchParams();
+  if (desde > 0) q.set('p', String(desde));
   if (probar) q.set('probar', '1');
   else {
     q.set('on', c.on ? '1' : '0');
