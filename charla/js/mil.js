@@ -4,7 +4,7 @@
 // Avance por tarjeta (en store.mil.cards[id]): { ivl: días, ease, due, reps, lapses }.
 //  Sin avance = nueva · ivl 0 = aprendiéndola (toca hoy) · ivl ≥ 1 = en repaso · ivl ≥ 21 = madura.
 // Sin DOM: se prueba con node.
-import { dayStart, DAY } from './srs.js';
+import { dayStart, DAY, boxOf, dueOf, INTERVALS } from './srs.js';
 
 export const NEW_PER_DAY = [5, 10, 15, 20, 30];
 export const DEFAULT_NEW = 10;
@@ -42,6 +42,41 @@ let conjP = null;
 export function loadConjCards() {
   if (!conjP) conjP = import('./conjwords.js').then(m => m.CONJ_WORDS.map(rowToCard)).catch(e => { conjP = null; throw e; });
   return conjP;
+}
+
+// v110: mazo de Frases esenciales (js/phrases.js, sin el grupo de las mil, que ya tiene su mazo). Mismo repaso.
+// El id es el de la frase (texto, no cambia). Las nuevas salen por nivel (A1 primero) y alternando paquetes:
+// la 1.ª de cada paquete del nivel, luego la 2.ª… ord guarda ese orden y n el número que se muestra.
+const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+// ejemplos: { id: [oración, traducción] } (js/frases-ej.js). Sin ejemplo, la oración es la frase sola.
+export function fraseCards(phrases, packs, ejemplos = {}) {
+  const at = new Map(packs.map((p, i) => [p.id, i]));
+  const seen = {};
+  return phrases.filter(p => at.has(p.pack)).map(p => {
+    const k = seen[p.pack] = (seen[p.pack] ?? -1) + 1;
+    const pk = packs[at.get(p.pack)];
+    const note = [`${pk.icon} ${pk.name} · ${p.level}`, p.verb && `verbo «${p.verb}»`, p.trap && `ojo: no es «${p.trap}»`, p.said && `usted dijo: «${p.said}»`].filter(Boolean).join(' · ');
+    const [ex, tr] = ejemplos[p.id] || [];
+    const core = p.en.replace(/^[\s.…]+/, '').replace(/[\s.…?!,;:]+$/, '');   // «By the way...» → «By the way»
+    const hl = ex && ex.toLowerCase().includes(core.toLowerCase()) ? core : p.gap || '';
+    return { id: p.id, pack: p.pack, ord: LEVEL_ORDER.indexOf(p.level) * 1e6 + k * 1e3 + at.get(p.pack),
+      word: p.en, front: p.en, hl, defs: [p.es], forms: [], sentence: ex || p.en, translation: tr || '', note };
+  }).sort((a, b) => a.ord - b.ord).map((c, i) => ({ ...c, n: i + 1 }));
+}
+// Las frases que ya aprendió antes de v110 (en su vocabulario, con el repaso viejo) entran al mazo con su avance.
+// Devuelve los ids pasados: esas entradas del vocabulario dejan el repaso general para no repasarlas dos veces.
+export function seedFrases(m, vocab, ids, now = Date.now()) {
+  const moved = [];
+  for (const v of vocab) {
+    if (!v.coreId || !ids.has(v.coreId) || v.noReview || v.archived) continue;
+    if (!m.cards[v.coreId]) {
+      const box = boxOf(v);
+      m.cards[v.coreId] = { ivl: Math.max(1, INTERVALS[box]), ease: START_EASE, due: dueOf(v) || now, reps: v.reps || box || 1,
+        lapses: v.lapses || 0, last: v.lastReviewed || v.createdAt || now, first: v.createdAt || now };
+    }
+    moved.push(v.coreId);
+  }
+  return moved;
 }
 
 // Completa lo que falte (datos viejos o de un respaldo).
@@ -97,7 +132,8 @@ export function grade(st, answer, now = Date.now()) {
     ivl = Math.max(ivl0 + 2, Math.round(ivl0 * ease0 * 1.3));
   }
   ivl = Math.min(MAX_DAYS, ivl);
-  return { ivl, ease: +ease.toFixed(2), due: ivl ? dayStart(now, ivl) : now, reps, lapses, last: now };
+  // first: cuándo la vio por primera vez (v110, para el resumen del año); las de antes no lo tienen.
+  return { ivl, ease: +ease.toFixed(2), due: ivl ? dayStart(now, ivl) : now, reps, lapses, last: now, first: st?.first ?? now };
 }
 
 // Texto corto de cuándo vuelve (para los botones).
@@ -121,9 +157,10 @@ export function buildQueue(cards, m, now = Date.now(), iso = '') {
     else if (x.ivl < 1) learning.push(c);
     else if (x.due < end) reviews.push(c);
   }
-  reviews.sort((a, b) => (st(a.id).due - st(b.id).due) || (a.id - b.id));
+  const ord = c => c.ord ?? c.id;   // las frases tienen id de texto: su orden va en ord
+  reviews.sort((a, b) => (st(a.id).due - st(b.id).due) || (ord(a) - ord(b)));
   learning.sort((a, b) => st(a.id).due - st(b.id).due);
-  fresh.sort((a, b) => a.id - b.id);
+  fresh.sort((a, b) => ord(a) - ord(b));
   const newLeft = newLeftToday(m, iso);
   return { learning, reviews, fresh: fresh.slice(0, newLeft), newLeft };
 }
@@ -172,6 +209,9 @@ function variants(w) {
 }
 
 export function highlightParts(sentence, card) {
+  // Tarjeta de frase (v110): se marca el trozo clave tal cual («came up with»).
+  const i = card.hl ? sentence.toLowerCase().indexOf(card.hl.toLowerCase()) : -1;
+  if (i >= 0) return [{ text: sentence.slice(0, i), hit: false }, { text: sentence.slice(i, i + card.hl.length), hit: true }, { text: sentence.slice(i + card.hl.length), hit: false }];
   const bases = [card.word, ...String(card.front || '').split(/[,;/]/), ...(card.forms || []).flatMap(f => String(f).split(/[,;/]/))]
     .map(w => w.trim().toLowerCase()).filter(w => w.length > 1);
   if (!bases.length || !sentence) return [{ text: sentence, hit: false }];

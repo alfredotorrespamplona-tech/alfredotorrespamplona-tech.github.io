@@ -105,7 +105,7 @@ export function techCount(s, id) {
   return s.tecnicas?.done?.[id] || 0;
 }
 
-// ¿Está hecho este paso? ctx.learned = learnedIds(s.vocab), para no calcularlo en cada paso.
+// ¿Está hecho este paso? ctx.learned = learnedIds(s.vocab, s.frases), para no calcularlo en cada paso.
 export function stepDone(step, s, ctx = {}) {
   if (s.ruta?.done?.[step.id]) return true;
   switch (step.kind) {
@@ -114,7 +114,7 @@ export function stepDone(step, s, ctx = {}) {
     case 'pack': {
       const pack = PACKS.find(p => p.id === step.ref);
       if (!pack) return false;
-      const pr = packProgress(pack, s.vocab || [], ctx.learned || learnedIds(s.vocab || []));
+      const pr = packProgress(pack, s.vocab || [], ctx.learned || learnedIds(s.vocab || [], s.frases));
       return pr.total > 0 && pr.learned / pr.total >= PACK_DONE;
     }
     case 'mil': {
@@ -137,7 +137,7 @@ export function stepDone(step, s, ctx = {}) {
 // Avance de un nivel: pasos hechos, el siguiente (el primero sin hacer) y su unidad.
 export function routeProgress(code, s) {
   const route = levelRoute(code);
-  const ctx = { learned: learnedIds(s.vocab || []) };
+  const ctx = { learned: learnedIds(s.vocab || [], s.frases) };
   const done = new Set(route.steps.filter(st => stepDone(st, s, ctx)).map(st => st.id));
   const next = route.steps.find(st => !done.has(st.id)) || null;
   return { route, done, count: done.size, total: route.steps.length, pct: route.steps.length ? done.size / route.steps.length : 0, next,
@@ -197,7 +197,7 @@ export function planEstimate(s, now = new Date()) {
   const from = LEVELS.indexOf(currentLevel(s)), to = LEVELS.indexOf(plan.target);
   if (!days.length || from < 0 || to < 0) return null;
   if (to < from) return { target: plan.target, left: 0, date: null };   // ya pasó de nivel: plan cumplido
-  const ctx = { learned: learnedIds(s.vocab || []) };
+  const ctx = { learned: learnedIds(s.vocab || [], s.frases) };
   let left = 0;
   for (const code of LEVELS.slice(from, to + 1)) for (const st of levelRoute(code).steps) if (!stepDone(st, s, ctx)) left += STEP_MIN[st.kind] || 5;
   if (!left) return { target: plan.target, left, date: null };

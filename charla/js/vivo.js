@@ -97,19 +97,51 @@ function tocarCielo(e) {
 }
 
 // Inclinar el teléfono (o mover el ratón) desplaza las capas de la ciudad: lo cercano, más; lo lejano, menos.
+// v110: solo pide un cuadro nuevo si hay ciudad en pantalla y la inclinación cambió de verdad (en pasos de 0,05):
+// antes cada lectura del sensor (60 por segundo) hacía dibujar la pantalla, hubiera ciudad o no, y calentaba el teléfono.
 let gx = 0, gy = 0, pedido = false;
+export const paso = v => Math.round(Math.max(-1, Math.min(1, v)) * 20) / 20 || 0;
 function inclinar(x, y) {
-  gx = Math.max(-1, Math.min(1, x));
-  gy = Math.max(-1, Math.min(1, y));
-  if (pedido || document.hidden) return;
+  gx = paso(x);
+  gy = paso(y);
+  if (pedido || document.hidden || quieto() || scrollY > 460) return;
+  const c = document.querySelector('.escena');
+  if (!c || (c.style.getPropertyValue('--gx') === String(gx) && c.style.getPropertyValue('--gy') === String(gy))) return;
   pedido = true;
   requestAnimationFrame(() => {
     pedido = false;
-    const c = document.querySelector('.escena');
-    if (!c || quieto() || scrollY > 460) return;
-    c.style.setProperty('--gx', gx.toFixed(2));
-    c.style.setProperty('--gy', gy.toFixed(2));
+    c.style.setProperty('--gx', String(gx));
+    c.style.setProperty('--gy', String(gy));
   });
+}
+const alInclinar = e => { if (e.gamma != null) inclinar(e.gamma / 28, ((e.beta ?? 45) - 45) / 34); };
+
+// ------------------------------------------------------------------ Reposo (v110)
+// Una animación que nunca termina obliga al teléfono a dibujar 60 veces por segundo sin parar, y eso lo calienta.
+// Tras unos segundos sin tocar, se pausan las de adorno que no terminan (Kiko, la ciudad, el aire, la barra) y se
+// apaga el sensor de inclinación; el primer toque, una pantalla nueva o volver a la app las siguen donde iban.
+// No se pausan las que avisan algo (cargando, grabando, pendiente) ni las que siguen al dedo al bajar (view()).
+export const REPOSO_MS = 6000;
+const AVISO = '.spin, .recording, .pulse, .pending';
+export const esAdorno = (a, linea) => a.effect?.getTiming?.().iterations === Infinity && a.timeline === linea && !a.effect.target?.closest?.(AVISO);
+let dormidas = [], reposando = false, reloj = 0;
+function reposar() {
+  if (document.hidden) return;   // en segundo plano Chrome ya no dibuja; al volver, despierta
+  reposando = true;
+  dormidas = (document.getAnimations?.() || []).filter(a => esAdorno(a, document.timeline));
+  for (const a of dormidas) a.pause();
+  removeEventListener('deviceorientation', alInclinar);
+}
+export function despertar() {
+  if (!globalThis.document?.body) return;
+  clearTimeout(reloj);
+  if (reposando) {
+    reposando = false;
+    for (const a of dormidas) if (a.effect?.target?.isConnected) a.play();
+    dormidas = [];
+    addEventListener('deviceorientation', alInclinar);
+  }
+  reloj = setTimeout(reposar, REPOSO_MS);
 }
 
 // Números que suben contando (los puntos de una charla, la nota…).
@@ -154,5 +186,9 @@ export function vivir() {
     document.addEventListener('pointermove', e => { mirar(e.clientX, e.clientY); inclinar((e.clientX / innerWidth - 0.5) * 2, (e.clientY / innerHeight - 0.5) * 2); }, op);
   }
   setTimeout(medirFluidez, 4000);
-  globalThis.addEventListener('deviceorientation', e => { if (e.gamma != null) inclinar(e.gamma / 28, ((e.beta ?? 45) - 45) / 34); });
+  globalThis.addEventListener('deviceorientation', alInclinar);
+  document.addEventListener('pointerdown', despertar, op);
+  document.addEventListener('keydown', despertar, op);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) despertar(); });
+  despertar();
 }

@@ -51,7 +51,7 @@ export function levelStudy({ home, rank = store.get().rank, startTopic }) {
   const open = id => levelStudy({ home, rank: id, startTopic });
   const back = () => open(r.id);
   const best = s.grammar?.best || {};
-  const done = learnedIds(s.vocab);
+  const done = learnedIds(s.vocab, s.frases);
   const bar = (n, total) => progressBar(total ? n / total : 0, total && n === total ? 'var(--good)' : '');
   const chat = mission => startTopic?.(mission, r.id);
   const tp = T.levelProgress(r.code, s.temario);

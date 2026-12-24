@@ -2206,3 +2206,5 @@ button.profe-enviar { background: var(--brand-grad); color: var(--on); border: 0
 .pron-input { width: 100%; margin-bottom: 8px; }
 .pron-ellos { background: var(--brand-50); border-color: transparent; }
 .pron-plan { margin: 8px 0; }
+/* v110: en el mazo de Frases esenciales la tarjeta lleva una frase entera, no una palabra. */
+.mil-word.frase, .mil-detail .mil-word.frase { font-size: 1.45rem; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: break-word; }

@@ -98,7 +98,10 @@ const tile = (v, label) => h('div.stat', {}, h('b', {}, String(v)), h('small', {
 export function yearRecap(s = store.get(), year = new Date().getFullYear()) {
   const from = new Date(year, 0, 1).getTime(), to = new Date(year + 1, 0, 1).getTime();
   const st = periodStats(s, from, to);
-  const phrases = s.vocab.filter(v => v.source === 'core' && (v.createdAt || 0) >= from && (v.createdAt || 0) < to).length;
+  // v110: las frases nuevas van al mazo (s.frases, «first»); las de antes, en el vocabulario. Sin contarlas dos veces.
+  const fr = s.frases?.cards || {};
+  const inYear = t => (t || 0) >= from && (t || 0) < to;
+  const phrases = s.vocab.filter(v => v.source === 'core' && !fr[v.coreId] && inYear(v.createdAt)).length + Object.values(fr).filter(x => inYear(x.first)).length;
   const rel = st.friend ? store.get().relationships[st.friend.key] : null;
   return { year, ...st, phrases, record: s.streak.record || 0, friendLevel: rel?.level ?? null };
 }

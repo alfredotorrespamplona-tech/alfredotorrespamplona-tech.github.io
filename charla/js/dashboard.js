@@ -10,7 +10,7 @@ import { CHARACTERS, rankById } from './data.js';
 import * as scoring from './scoring.js';
 import * as srs from './srs.js';
 import * as G from './grammar.js';
-import { PHRASES, learnedIds } from './phrases.js';
+import { deckOf } from './milscreen.js';
 import { activeErrors } from './bitacora.js';
 import { practiceDays } from './stats.js';
 import * as M from './mil.js';
@@ -209,6 +209,7 @@ export function dashboard(go) {
   const weekSum = C.weekSummary(store.get().activity, now);
   const mil = M.normalize(s.mil);
   const deck = M.quickCounts(mil, now.getTime(), store.todayIso(now));
+  const frases = M.quickCounts(deckOf('frases', s), now.getTime(), store.todayIso(now));
   const planGo = { talk: draft ? () => go.resume(draft) : go.map, mil: go.mil, review: go.review, listen: go.listen, ruta: go.rutaNext };
   const mocks = s.entrevista?.mocks || [];
   const lastMock = mocks[mocks.length - 1];
@@ -286,7 +287,7 @@ export function dashboard(go) {
     group('Palabras y frases', 'Lo que se repasa cada día',
       tile({ icon: '📇', tint: 'violet', title: 'Mil palabras', value: `${deck.learned}/${deck.total}`, sub: deck.toStudy ? `${deck.toStudy} para hoy` : 'al día', badge: 'mil', onclick: go.mil, accent: deck.toStudy > 0 }),
       tile({ icon: '🧠', tint: 'violet', title: 'Repaso', value: due ? `${due} ${due === 1 ? 'tarjeta' : 'tarjetas'}` : 'Al día', sub: due ? 'Le toca hoy' : 'Nada pendiente', badge: 'review', onclick: go.review, accent: due > 0 }),
-      tile({ icon: '📚', tint: 'green', title: 'Frases', value: `${learnedIds(s.vocab).size}/${PHRASES.length}`, sub: 'frases esenciales', badge: 'essentials', onclick: go.essentials }),
+      tile({ icon: '📚', tint: 'green', title: 'Frases', value: `${frases.learned}/${frases.total}`, sub: frases.toStudy ? `${frases.toStudy} para hoy` : 'al día', badge: 'essentials', onclick: go.essentials, accent: frases.toStudy > 0 }),
       tile({ icon: '📖', tint: 'green', title: 'Vocabulario', value: String(s.vocab.filter(v => !v.archived).length), sub: 'palabras guardadas', badge: 'vocab', onclick: go.vocab })),
     group('Gramática', 'Armar bien la frase, pieza por pieza',
       tile({ icon: '🧱', tint: 'red', title: 'Gramática', value: lesson ? lesson.title : '¡Todo aprobado!', sub: `${passed}/${G.LESSONS.length} lecciones`, badge: 'grammar', onclick: go.grammar }),

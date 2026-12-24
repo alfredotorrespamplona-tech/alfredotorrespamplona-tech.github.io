@@ -204,7 +204,7 @@ export function rutaScreen(go, code = R.currentLevel(store.get())) {
   const r = p.route.rank;
   const mine = R.currentLevel(s);
   const self = () => rutaScreen(go, code);
-  const learned = learnedIds(s.vocab);
+  const learned = learnedIds(s.vocab, s.frases);
   const open = st => openStep(st, self, go);
   const markDone = st => { store.update(x => { x.ruta.done = { ...x.ruta.done, [st.id]: store.todayIso() }; }); toast('Marcado como hecho', 'good'); self(); };
 

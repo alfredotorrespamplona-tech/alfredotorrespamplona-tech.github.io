@@ -146,6 +146,7 @@ const DEFAULT = {
   pron: {},                // v97: el módulo de Pronunciación (sonidos, semanas, pruebas; ver pronunciacion.js)
   ofertas: [],             // v46: ofertas de trabajo preparadas (preguntas, palabras, respuestas)
   conj: emptyMil(CONJ_TOTAL),   // mazo de conjunciones (v70): mismo repaso que las mil, avance aparte
+  frases: emptyMil(0),     // v110: mazo de Frases esenciales (el total sale de phrases.js al abrirlo)
   mil: emptyMil(),         // mazo de mil palabras: avance de cada tarjeta (el mazo vive en IndexedDB)
 };
 

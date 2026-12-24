@@ -17,13 +17,12 @@ import * as scoring from './scoring.js';
 import { addVocab, tierBadge, practiceVocab } from './words.js';
 import { speak, stopSpeaking, rankedVoices, voiceLabel, canListen, onVoicesChanged, checkVoice, IS_ANDROID, SEND_PAUSES, sendPauseMs } from './speech.js';
 import { dashboard } from './dashboard.js';
-import { milScreen, milOf } from './milscreen.js';
+import { milScreen, frasesScreen, deckOf, migrarFrases } from './milscreen.js';
 import { quickCounts } from './mil.js';
 import { practicePronunciation } from './pronounce.js';
 import { review as startReview } from './review.js';
 import { essentials } from './essentials.js';
 import * as srs from './srs.js';
-import { PHRASES, learnedIds } from './phrases.js';
 import { openTranscript } from './transcript.js';
 import { DAILY_GOALS, AGE_GROUPS, GENDERS, INTERESTS, missionLevel, totalMissionLevel, missionSlots, STARS_PER_MISSION_LEVEL, MISSION_LEVEL_COINS } from './lessons.js';
 import { TOPICS, TOPIC_GROUPS, drawMissions } from './topics.js';
@@ -38,7 +37,7 @@ import * as pomo from './pomodoroui.js';
 import * as K from './claves.js';
 import { pintarPantalla } from './colores.js';
 import { festejar, confeti, sumarCombo } from './fiesta.js';
-import { vivir, escena, abrirPuerta, contar, ponerMovimiento } from './vivo.js';
+import { vivir, escena, abrirPuerta, contar, ponerMovimiento, despertar } from './vivo.js';
 import { asomar } from './loro.js';
 import { sonar, ponerSonidos } from './sonidos.js';
 import { micTestSheet } from './microfono.js';
@@ -310,7 +309,7 @@ export function home() {
     h('div.home-actions', {},
       h('button.action', { onclick: () => levelScreen() }, '🎓 Por nivel', h('small', {}, `su nivel: ${rankById(s.rank).code}`)),
       h('button.action', { onclick: () => milScreen({ home }) }, '📇 Mil palabras', h('small', {}, milLabel(s))),
-      h('button.action', { onclick: () => essentials({ home }) }, '📚 Frases', h('small', {}, `${learnedIds(s.vocab).size}/${PHRASES.length}`)),
+      h('button.action', { onclick: () => essentials({ home }) }, '📚 Frases', h('small', {}, milLabel(s, 'frases'))),
       h('button.action', { onclick: () => vocabScreen() }, '📒 Vocabulario', h('small', {}, `${s.vocab.filter(v => !v.archived).length}${pendingSuggestions(s).length ? ' · 💡' + pendingSuggestions(s).length : ''}`)),
       h('button.action', { onclick: () => gramatica(home) }, '🧱 Gramática', h('small', {}, grammarLabel(s))),
       h('button.action', { onclick: () => techniques() }, '🚀 Técnicas', h('small', {}, 'aprender más rápido')),
@@ -324,10 +323,9 @@ export function home() {
     !hasAI(s.settings) ? h('p.warn', {}, '⚠️ Falta su clave de IA (Groq gratis o DeepSeek): vaya a Ajustes.') : null));
 }
 
-// Etiqueta corta del mazo de mil palabras para el inicio.
-function milLabel(s) {
-  const m = milOf(s);
-  const c = quickCounts(m, Date.now(), store.todayIso());
+// Etiqueta corta de un mazo (mil palabras o frases) para el inicio.
+function milLabel(s, key = 'mil') {
+  const c = quickCounts(deckOf(key, s), Date.now(), store.todayIso());
   return c.toStudy ? `${c.toStudy} para hoy` : `${c.learned}/${c.total}`;
 }
 
@@ -1312,7 +1310,7 @@ let awayAt = 0;
 function noteAway() {
   awayAt = Date.now();
   const screen = document.querySelector('#app > .convo') ? 'convo' : document.querySelector('#app > .dashboard') ? 'cover'
-    : document.querySelector('#app > .mil') ? 'mil' : 'home';
+    : document.querySelector('#app > .mil.essentials') ? 'frases' : document.querySelector('#app > .mil') ? 'mil' : 'home';
   try { localStorage.setItem(AWAY_KEY, JSON.stringify({ at: awayAt, screen })); } catch {}
 }
 // En una charla o repasando, antes de actualizar se pregunta (la recarga vuelve a la misma pantalla).
@@ -1392,7 +1390,7 @@ onMount(el => {
   const total = el.querySelector('.total')?.firstChild;
   if (total?.nodeType === 3) contar(total, Number(total.nodeValue));
 });
-onMount(el => { if (abrirPuerta(el)) sonar('abrir'); });
+onMount(el => { despertar(); if (abrirPuerta(el)) sonar('abrir'); });   // pantalla nueva: sus adornos se mueven un rato
 // Algunas pantallas rehacen su barra por dentro (sin montar otra): se vuelve a poner el 🏠.
 function watchHomeButton() {
   const app = document.getElementById('app');
@@ -1415,6 +1413,7 @@ export function boot() {
   ponerSonidos(store.get().settings.sounds !== false);
   vivir();
   applyCast(store.get().settings.oneCharacter !== false);
+  try { migrarFrases(); } catch (e) { console.error(e); }   // v110: las frases ya aprendidas pasan a su mazo
   // Las mil palabras ya vienen en la app: si quedó un mazo importado de la versión anterior, se borra (~60 MB).
   try {
     if (!localStorage.getItem('charla.mazoBorrado')) { indexedDB?.deleteDatabase('charla-mazo'); localStorage.setItem('charla.mazoBorrado', '1'); }
@@ -1444,6 +1443,7 @@ export function boot() {
   if (s.onboarded) ofrecer(desafioOpts());   // v92: el desafío diario
   if (recent && away.screen === 'home' && s.onboarded) { markNav('map'); return home(); }
   if (recent && away.screen === 'mil' && s.onboarded) return milScreen({ home: cover });
+  if (recent && away.screen === 'frases' && s.onboarded) return frasesScreen({ home: cover });
   cover();
 }
 boot();

@@ -500,8 +500,10 @@ export function phraseById(id) { return BY_ID.get(id); }
 export function packPhrases(packId) { return BY_PACK.get(packId) || []; }
 
 // Frases ya aprendidas: las que están en el vocabulario (por id o porque guardó la misma frase).
-export function learnedIds(vocab) {
+// v110: frases = el mazo de Frases esenciales (s.frases): cuentan las que ya pasaron a repaso (ivl ≥ 1).
+export function learnedIds(vocab, frases) {
   const ids = new Set(vocab.map(v => v.coreId).filter(Boolean));
+  for (const [id, x] of Object.entries(frases?.cards || {})) if (x.ivl >= 1) ids.add(id);
   const texts = new Set(vocab.map(v => norm(v.text)));
   for (const p of PHRASES) if (texts.has(p.key)) ids.add(p.id);
   return ids;
