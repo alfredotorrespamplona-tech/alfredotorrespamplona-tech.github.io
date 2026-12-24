@@ -1759,7 +1759,7 @@ button.secondary:active:not(:disabled), button.wide:not(.primary):not(.link):not
 .round:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--kd, var(--c1)) 64%, #000); }
 .controls > :nth-child(1) { --kd: #ffb81f; --ko: #3a1c00; } .controls > :nth-child(2) { --kd: #04809b; } .controls > :nth-child(4) { --kd: #d81f70; } .controls > :nth-child(5) { --kd: #148a56; }
 .controls > .round:nth-child(n + 3) { border-radius: 20px 20px 8px 20px; }
-.idea-btn.has-idea::after { top: -3px; right: -3px; width: 16px; height: 16px; border: 3px solid #fff; background: #ff2f6e; box-shadow: none; animation: latido 1.4s ease-in-out infinite; }
+.idea-btn.has-idea::after { top: -3px; right: -3px; width: 16px; height: 16px; border: 3px solid #fff; background: #ff2f6e; box-shadow: none; animation: latido 1.4s ease-in-out 4; }   /* late al llegar la idea y se queda quieto */
 /* El micrófono: un aro de todos los colores que gira (más rápido al grabar). */
 .mic { width: 84px; height: 84px; box-shadow: 0 8px 20px color-mix(in srgb, var(--c1) 40%, transparent), 0 0 0 5px var(--surface); isolation: isolate; }
 .mic::before { content: ''; position: absolute; inset: -12px; border-radius: 50%; background: conic-gradient(#7c4dff, #ff3d8b, #ffb000, #1fb870, #00a9c9, #2f7bff, #7c4dff); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); animation: spin 9s linear infinite; pointer-events: none; }

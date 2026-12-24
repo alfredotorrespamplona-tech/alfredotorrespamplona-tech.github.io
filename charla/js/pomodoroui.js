@@ -24,13 +24,16 @@ function loadAll() {
 }
 
 // ---------- sonido propio ----------
-let ac = null;
+let ac = null, apagar = 0;
 function audio() {
   try {
     const AC = globalThis.AudioContext || globalThis.webkitAudioContext;
     if (!AC) return null;
     ac = ac || new AC();
     if (ac.state === 'suspended') ac.resume();
+    // Un AudioContext encendido sigue procesando aunque no suene: se apaga cuando ya terminó la campanita.
+    clearTimeout(apagar);
+    apagar = setTimeout(() => ac?.suspend(), 4000);
     return ac;
   } catch { return null; }
 }

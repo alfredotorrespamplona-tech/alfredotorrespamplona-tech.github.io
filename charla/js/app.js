@@ -37,7 +37,7 @@ import * as pomo from './pomodoroui.js';
 import * as K from './claves.js';
 import { pintarPantalla } from './colores.js';
 import { festejar, confeti, sumarCombo } from './fiesta.js';
-import { vivir, escena, abrirPuerta, contar, ponerMovimiento, despertar } from './vivo.js';
+import { vivir, escena, abrirPuerta, contar, ponerMovimiento, despertar, INTRO_MS } from './vivo.js';
 import { asomar } from './loro.js';
 import { sonar, ponerSonidos } from './sonidos.js';
 import { micTestSheet } from './microfono.js';
@@ -986,7 +986,7 @@ function settings({ back = home } = {}) {
   const voiceSel = h('select', {}, voiceOptions());
   const engineSel = h('select', {},
     h('option', { value: 'phone', selected: s.settings.voiceEngine !== 'natural' }, 'Voz del teléfono (inmediata)'),
-    h('option', { value: 'natural', selected: s.settings.voiceEngine === 'natural' }, 'Natural Kokoro (más bonita, tarda en responder)'));
+    h('option', { value: 'natural', selected: s.settings.voiceEngine === 'natural' }, 'Natural Kokoro (más bonita, tarda en responder y calienta el teléfono)'));
   const naturalSel = h('select', {}, h('option', { value: '' }, 'La de cada personaje'),
     NATURAL_VOICES.map(v => h('option', { value: v.id, selected: v.id === s.settings.naturalVoice }, `${v.name} · ${v.gender === 'female' ? 'mujer' : 'hombre'} · ${v.accent}`)));
   const naturalOut = h('p.muted', {}, '');
@@ -1390,7 +1390,7 @@ onMount(el => {
   const total = el.querySelector('.total')?.firstChild;
   if (total?.nodeType === 3) contar(total, Number(total.nodeValue));
 });
-onMount(el => { despertar(); if (abrirPuerta(el)) sonar('abrir'); });   // pantalla nueva: sus adornos se mueven un rato
+onMount(el => { despertar(el, INTRO_MS); if (abrirPuerta(el)) sonar('abrir'); });   // pantalla nueva: sus adornos se mueven un rato y quedan quietos
 // Algunas pantallas rehacen su barra por dentro (sin montar otra): se vuelve a poner el 🏠.
 function watchHomeButton() {
   const app = document.getElementById('app');

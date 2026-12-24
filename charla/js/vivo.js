@@ -116,32 +116,53 @@ function inclinar(x, y) {
 }
 const alInclinar = e => { if (e.gamma != null) inclinar(e.gamma / 28, ((e.beta ?? 45) - 45) / 34); };
 
-// ------------------------------------------------------------------ Reposo (v110)
+// ------------------------------------------------------------------ Quieto si no se usa (v112)
 // Una animación que nunca termina obliga al teléfono a dibujar 60 veces por segundo sin parar, y eso lo calienta.
-// Tras unos segundos sin tocar, se pausan las de adorno que no terminan (Kiko, la ciudad, el aire, la barra) y se
-// apaga el sensor de inclinación; el primer toque, una pantalla nueva o volver a la app las siguen donde iban.
-// No se pausan las que avisan algo (cargando, grabando, pendiente) ni las que siguen al dedo al bajar (view()).
-export const REPOSO_MS = 6000;
-const AVISO = '.spin, .recording, .pulse, .pending';
-export const esAdorno = (a, linea) => a.effect?.getTiming?.().iterations === Infinity && a.timeline === linea && !a.effect.target?.closest?.(AVISO);
-let dormidas = [], reposando = false, reloj = 0;
-function reposar() {
-  if (document.hidden) return;   // en segundo plano Chrome ya no dibuja; al volver, despierta
-  reposando = true;
-  dormidas = (document.getAnimations?.() || []).filter(a => esAdorno(a, document.timeline));
-  for (const a of dormidas) a.pause();
-  removeEventListener('deviceorientation', alInclinar);
-}
-export function despertar() {
-  if (!globalThis.document?.body) return;
+// Por eso los adornos que no terminan (Kiko, la ciudad, el aire, el dibujo de la barra, las fichas) están quietos:
+//   · una pantalla nueva mueve los suyos INTRO_MS y se quedan quietos;
+//   · tocar una de las ZONAS (Kiko, la ciudad, una ficha, el micrófono…) mueve solo lo de esa zona TOQUE_MS;
+//   · un adorno que empieza solo fuera de la zona tocada se queda quieto al momento (animationstart).
+// El sensor de inclinación solo escucha mientras algo se mueve. No se pausan las que avisan algo o están en uso
+// (cargando, grabando, pendiente, Kiko hablando, feliz o volando) ni las que siguen al dedo al bajar (view()).
+export const INTRO_MS = 3000, TOQUE_MS = 7000;
+const REVISA_MS = 1500;   // mientras algo está en uso, se mira cada tanto si ya terminó para dejarlo quieto
+export const ZONAS = '.loro, .dash-tile, .dash-cta, .dash-stat, .map-spot, .mic, .idea-btn, .avatar-frames, .topbar, .dash-hero, .home-header, .escena';
+const EN_USO = '.spin, .recording, .pulse, .pending, .habla, .feliz, .e-kiko';
+export const zonaDe = t => t?.closest?.(ZONAS) || null;
+export const esAdorno = (a, linea) => a.effect?.getTiming?.().iterations === Infinity && a.timeline === linea && !a.effect.target?.closest?.(EN_USO);
+let zona = null, hasta = 0, reloj = 0, cuando = 0;
+function programar(ms) {   // la próxima revisión solo se adelanta, nunca se atrasa
+  const t = Date.now() + ms;
+  if (reloj && t >= cuando) return;
   clearTimeout(reloj);
-  if (reposando) {
-    reposando = false;
-    for (const a of dormidas) if (a.effect?.target?.isConnected) a.play();
-    dormidas = [];
+  cuando = t;
+  reloj = setTimeout(dormir, ms);
+}
+export function dormir() {
+  clearTimeout(reloj);
+  reloj = 0;
+  const linea = document.timeline, ahora = Date.now(), viva = ahora < hasta && zona?.isConnected ? zona : null;
+  let enUso = false;
+  for (const a of document.getAnimations?.() || []) {
+    if (a.timeline !== linea || a.effect?.getTiming?.().iterations !== Infinity) continue;
+    if (!esAdorno(a, linea)) { enUso = true; if (a.playState === 'paused') a.play(); }   // empezó a grabar, a cargar…: que se vea
+    else if (a.playState === 'running' && !viva?.contains(a.effect.target)) a.pause();
+  }
+  if (viva) return programar(Math.min(hasta - ahora, enUso ? REVISA_MS : Infinity));
+  zona = null;
+  removeEventListener('deviceorientation', alInclinar);
+  if (enUso) programar(REVISA_MS);
+}
+// Mueve los adornos de el durante ms; sin el (o ya fuera de la pantalla) solo revisa que lo demás siga quieto.
+export function despertar(el, ms = TOQUE_MS) {
+  if (!globalThis.document?.body) return;
+  if (el?.isConnected) {
+    zona = el;
+    hasta = Date.now() + ms;
+    for (const a of document.getAnimations?.() || []) if (a.playState === 'paused' && el.contains(a.effect?.target) && esAdorno(a, document.timeline)) a.play();
     addEventListener('deviceorientation', alInclinar);
   }
-  reloj = setTimeout(reposar, REPOSO_MS);
+  programar(600);
 }
 
 // Números que suben contando (los puntos de una charla, la nota…).
@@ -186,9 +207,8 @@ export function vivir() {
     document.addEventListener('pointermove', e => { mirar(e.clientX, e.clientY); inclinar((e.clientX / innerWidth - 0.5) * 2, (e.clientY / innerHeight - 0.5) * 2); }, op);
   }
   setTimeout(medirFluidez, 4000);
-  globalThis.addEventListener('deviceorientation', alInclinar);
-  document.addEventListener('pointerdown', despertar, op);
-  document.addEventListener('keydown', despertar, op);
+  document.addEventListener('pointerdown', e => despertar(zonaDe(e.target)), op);
+  for (const ev of ['keydown', 'animationstart']) document.addEventListener(ev, () => despertar(), op);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) despertar(); });
   despertar();
 }
