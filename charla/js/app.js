@@ -7,7 +7,7 @@ import { applyCast, castNames, roleLine } from './cast.js';
 import { checkForUpdate } from './update.js';
 import { levelStudy, levelContent } from './levelscreen.js';
 import { shortVersion } from './version.js';
-import { buildSideNav, markNav, SIDE_KEYS } from './sidenav.js';
+import { buildSideNav, markNav, SIDE_KEYS, addMenuButton, menuOpen, setMenu } from './sidenav.js';
 import * as sync from './sync.js';
 import { applyTheme, watchSystemTheme, themePicker } from './theme.js';
 import { startConversation } from './conversation.js';
@@ -48,7 +48,9 @@ import { ponerProfe } from './profescreen.js';
 onMount(el => ponerProfe(el));   // v93: 🎓 el profesor, a la mano en todas las pantallas
 onMount(() => pomo.decorate());
 import { workshop } from './workshop.js';
-import { tecnicasScreen } from './tecnicasscreen.js';
+import { tecnicasScreen, openTechnique } from './tecnicasscreen.js';
+import { abrirAtajo } from './atajosscreen.js';
+import { atajo as atajoById } from './atajos.js';
 import { TECHNIQUES } from './tecnicas.js';
 import { expectSection, registerTitle } from './badges.js';
 import { rutaScreen, openStep, nextStepInfo } from './rutascreen.js';
@@ -160,6 +162,10 @@ function routes() {
     ruta: () => ruta(cover),
     rutaNext: () => { const n = nextStepInfo(); if (n.next) openStep(n.next, () => ruta(cover), rutaGo(cover)); else ruta(cover); },
     rutaStep: st => openStep(st, cover, rutaGo(cover)),   // v103: un tema flojo desde la portada
+    // v109: desde el menú ☰ (sidenav.js): una unidad de la ruta de cualquier nivel, un atajo o una técnica.
+    rutaUnit: (code, n) => { ruta(cover, code); if (n) abrirUnidad(n); },
+    atajo: id => { const a = atajoById(id); if (a) abrirAtajo(a, { volver: cover, startChat: m => rutaGo(cover).startChat(m) }); },
+    tecnica: id => openTechnique(id, { home: cover, startSim: rutaGo(cover).startSim }, cover),
     listen: () => escucharScreen({ home: cover }),
     mock: () => entrevistaScreen({ home: cover }),
     nivel: () => nivelScreen({ home: cover }),
@@ -227,6 +233,13 @@ function rutaGo(back = cover, code) {
   };
 }
 function ruta(back = cover, code) { markNav('ruta'); rutaScreen(rutaGo(back, code), code); }
+// Abre la unidad n de la ruta que se acaba de pintar y la deja a la vista.
+function abrirUnidad(n) {
+  const u = document.querySelectorAll('#app details.ruta-unit')[n - 1];
+  if (!u) return;
+  u.open = true;
+  requestAnimationFrame(() => u.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+}
 
 // Técnicas avanzadas. El simulacro con imprevisto se charla en su lugar (aeropuerto, entrevista…) con su personaje.
 function techniques(back = home) {
@@ -1333,6 +1346,7 @@ window.addEventListener('pagehide', noteAway);
 export const EXIT_WINDOW_MS = 2500;
 export function backTarget(doc = document) {
   if (doc.querySelector('.sheet-backdrop')) return { kind: 'sheet' };
+  if (doc.body?.classList.contains('menu-open')) return { kind: 'menu' };   // v109: primero cierra el menú ☰
   const equis = doc.querySelector('.desafio.abierto .desafio-x');   // v92: cierra el desafío diario
   if (equis) return { kind: 'click', el: equis };
   const skip = [...doc.querySelectorAll('.tut-layer button')].find(b => /Saltar/.test(b.textContent));
@@ -1355,6 +1369,7 @@ function setupBackButton() {
       exitAt = Date.now();
       toast('Toque atrás otra vez para salir de Charla');
     } else if (t.kind === 'sheet') closeSheet();
+    else if (t.kind === 'menu') setMenu(false);
     else if (t.kind === 'click') t.el.click();
     else { stopSpeaking(); cover(); }
     history.pushState({ charla: 'guard' }, '');
@@ -1367,6 +1382,7 @@ function addHomeButton(root) {
   bar.appendChild(h('button.icon.home-btn', { 'aria-label': 'Ir a la portada', title: 'Ir a la portada', onclick: () => { stopSpeaking(); closeSheet(); cover(); } }, '🏠'));
 }
 onMount(el => addHomeButton(el));
+onMount(el => { addMenuButton(el); if (menuOpen()) setMenu(false); });   // v109: ☰ en cada pantalla; abrir otra cierra el menú
 onMount(el => pintarPantalla(el));   // v89: cada sección con su color
 // v90–v91: al acertar, chispas, una nota y (si va en racha) Kiko; al lograr algo, confeti.
 onBuzz(tipo => { const combo = sumarCombo(tipo); festejar(tipo); sonar(tipo, combo); asomar(tipo, combo); });
@@ -1385,7 +1401,7 @@ function watchHomeButton() {
   new MutationObserver(() => {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; addHomeButton(app.firstElementChild); });
+    requestAnimationFrame(() => { queued = false; addHomeButton(app.firstElementChild); addMenuButton(app.firstElementChild); });
   }).observe(app, { childList: true, subtree: true });
 }
 
