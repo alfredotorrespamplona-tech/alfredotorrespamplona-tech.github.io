@@ -1500,9 +1500,12 @@ function stageMore(body, mod, pillar, ws) {
 /* ---------- Letrero de fin: al acabar las cartas, los retos, la misión o la técnica ----------
    Dice qué terminaste y ofrece seguir con la siguiente sección o con la siguiente técnica
    (en el orden del mapa: por pilar y nivel; tras la última técnica de un pilar, el siguiente pilar). */
-function nextModuleAfter(mod) {
+function moduleOrder() {
   const lv = (m) => Number(levelNum(m)) || 9;
-  const order = openPillars().flatMap(p => [...p.modules].sort((a, b) => lv(a) - lv(b)).map(m => ({ mod: m, pillar: p })));
+  return openPillars().flatMap(p => [...p.modules].sort((a, b) => lv(a) - lv(b)).map(m => ({ mod: m, pillar: p })));
+}
+function nextModuleAfter(mod) {
+  const order = moduleOrder();
   const i = order.findIndex(x => x.mod.id === mod.id);
   if (i < 0 || order.length < 2) return null;
   return order[(i + 1) % order.length];

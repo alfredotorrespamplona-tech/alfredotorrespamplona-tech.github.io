@@ -21,6 +21,7 @@ const MD_EJ = {
   conflicto: [["Los platos", "Llevaba un mes lavándolos con rabia. Dijo el martes: «me estoy molestando con los platos, ¿los repartimos?». Su compañero: «ah, dale». Un mes de rabia, ocho palabras."], ["La cuñada", "Comentaba su peso en cada almuerzo. «Cuando hablas de mi cuerpo, dejo de disfrutar. Hablemos de otra cosa.» Hubo un silencio feo de diez segundos. No volvió a pasar."]],
   dinero: [["El cajón de los recibos", "Los metía sin abrir. Puso un café, un cronómetro y los abrió todos. Debía la mitad de lo que imaginaba. Esa noche durmió seis horas seguidas."], ["La cena", "Todos querían el restaurante caro. Dijo: «este mes no me alcanza, ¿hacemos algo en mi casa?». Dos amigos contestaron: «gracias, a mí tampoco»."]],
   muerte: [["El lunar", "Llevaba semanas mirándolo en internet. Sacó la cita en cinco minutos. Esperó ocho días. Era un lunar. Lo que más le había dolido eran las semanas."], ["El abuelo", "Le preguntó si le daba miedo morirse. El abuelo se quedó pensando. «Me da más miedo que se enfríe el café». Se rieron. Después hablaron en serio, por fin."]],
+  ansiedad: [["El domingo por la tarde", "Sin motivo claro, el pecho apretado. Antes revisaba el correo del trabajo para «adelantar», y la noche era peor. Esta vez: cinco minutos de suspiros, una caminata y una sola tarea anotada para el lunes. La tensión no se fue del todo. Ya no mandó en la noche."], ["Los cuatro tintos", "Cuatro tintos antes de las once y, toda la tarde, la sensación de que algo iba mal. Bajó a dos, el último antes del mediodía. A la semana, la «ansiedad sin razón» de las tardes era la mitad."]],
   miedo: [["El ascensor", "Subió un piso con su hermano. Le palpitó el corazón y no se bajó: contó las luces. A la semana, dos pisos. El corazón todavía corre a veces. Él ya no."], ["El supermercado", "Siempre dejaba el carrito lleno y salía corriendo. Un jueves se quedó al lado de las verduras, sintiendo la ola, cuatro minutos. Bajó. Compró tomates."]]
 };
 
@@ -42,6 +43,7 @@ const MD_DES = {
   conflicto: ["Di una molestia pequeña el mismo día, en una frase.", "Pide una conversación con hora: «¿hablamos el sábado a las diez?».", "Ten la conversación que has evitado. Una sola cosa, sin sacar el pasado. Si te sientes en peligro, no la tengas: busca ayuda."],
   dinero: ["Abre tu cuenta y mira el número sin apagar la pantalla.", "Di en voz alta: «este mes no me alcanza para eso».", "Arma tu hoja con lo que entra, lo que sale y lo que debes, y habla con quien tengas que hablar."],
   muerte: ["Pide el chequeo que estás aplazando.", "Dile a alguien cuánto lo quieres, sin motivo.", "Habla con los tuyos de lo que querrías si un día te enfermas. Media hora, con algo rico en la mesa."],
+  ansiedad: ["Mide tu ansiedad del cero al diez a las nueve, a las tres y a las nueve de la noche, durante tres días. Solo mide.", "Cinco minutos de suspiro cíclico al día durante una semana, en calma, no solo en los malos momentos.", "Escoge algo que evitas por nervios y haz el primer escalón esta semana, sin muletas."],
   miedo: ["Haz el suspiro dos veces al día, en calma, durante una semana.", "Cuéntale a alguien qué te pasa cuando te asustas y cómo puede acompañarte.", "Vuelve por un minuto a un lugar seguro que evitas, con alguien. Solo si un médico ya descartó otra cosa, y mejor con un psicólogo."]
 };
 
@@ -49,10 +51,12 @@ const MD_LINK = {
   rechazo: ["esc:no", "tal:pedir"], fracaso: ["tal:aliada", "tal:excepcion"], agradar: ["tal:sinrabia", "tal:linea"], anticipar: ["tal:camara", "esc:noche"], metas: ["tal:filmar", "tal:brujula"],
   juicio: ["esc:grupo", "tal:linea"], publico: ["tal:sientonces", "esc:capitana"], abandono: ["tal:camara", "tal:pedir"], confiar: ["tal:sinrabia", "esc:volver"], suficiente: ["esc:noche", "tal:valor"],
   exito: ["tal:excepcion", "esc:sueno"], cambio: ["tal:brujula", "tal:genero"], decidir: ["tal:brujula", "tal:prisa"], conflicto: ["esc:pareja", "tal:sinrabia"], dinero: ["tal:pedir", "tal:capas"],
-  muerte: ["esc:silla", "tal:acompanar"], miedo: ["tal:camara", "tal:sientonces"]
+  muerte: ["esc:silla", "tal:acompanar"], miedo: ["tal:camara", "tal:sientonces"], ansiedad: ["tal:camara", "tal:prisa", "esc:noche"]
 };
 
 Object.assign(MT_EJ, {
+  dividida: "Mañana tienes que decirle a tu socio que el proyecto va atrasado. A las once de la noche sigues ensayando la pelea. Flotas cinco minutos; en la pantalla, a un lado la cara de tu socio y al otro «llevar las cifras y una fecha nueva». Te duermes con un plan, no con un pleito.",
+  despacio: "Querías tener el emprendimiento facturando en seis meses y cada mes flojo era una crisis. Le pones doce meses a la misma meta. Sigues vendiendo igual, pero dejas de revisar las ventas cada hora.",
   suspiro: "El niño no para de llorar y ya casi gritas. Te volteas hacia la ventana, dos respiraciones largas. Vuelves con la misma paciencia de las ocho de la mañana.",
   volante: "En el carro, con un camión atrás pitando. Tu volante es ir a tu velocidad y mirar adelante. Que pite.",
   ola: "Quieres comprar esa chaqueta ya. Pones tres minutos. La ola sube, se queda, baja. La chaqueta sigue en la tienda. La plata, en tu bolsillo.",

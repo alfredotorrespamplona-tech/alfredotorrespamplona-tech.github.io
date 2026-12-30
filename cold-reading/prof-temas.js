@@ -228,16 +228,20 @@ function ptPaint(t) {
     // Algunas pantallas cambian sin pasar por go(): al repintarse, se revisa el tema.
     new MutationObserver(() => ptPaint(pfTopic())).observe(document.getElementById("workspace"), { childList: true });
   }
-  const hide = ptHidden(t), L = hide ? [] : ptList(t), sig = hide ? "" : [t.key, t.title, aiHasKey(), ...L.map(q => q.label)].join("|");
+  const hide = ptHidden(t), L = hide ? [] : ptList(t), S = hide ? {} : ptSeq(t);
+  const sig = hide ? "" : [t.key, t.title, aiHasKey(), S.prev?.n, S.next?.n, ...L.map(q => q.label)].join("|");
   if (el.dataset.sig === sig) return; // no borra lo que se esté escribiendo
   el.dataset.sig = sig;
   el.hidden = hide;
   if (hide) { el.innerHTML = ""; return; }
   el.style.setProperty("--pc", t.color);
-  el.innerHTML = `${t.key === "v:home" ? "" : ptNotesHtml(t)}<div class="pt-box"><div class="pt-top">${pfImg("happy")}<div><h3>¿Quieres profundizar?</h3><p>Pregúntale al profesor sobre <b>${esc(t.title)}</b>. Ya sabe qué estás mirando.</p></div></div>
+  el.innerHTML = `${t.key.startsWith("v:") ? "" : ptMoreHtml(t)}${t.key === "v:home" ? "" : ptNotesHtml(t)}<div class="pt-box"><div class="pt-top">${pfImg("happy")}<div><h3>¿Quieres profundizar?</h3><p>Pregúntale al profesor sobre <b>${esc(t.title)}</b>. Ya sabe qué estás mirando.</p></div></div>
     ${L.length ? `<div class="pt-qs">${L.map((q, i) => `<button type="button" data-ptq="${i}">${ico(q.icon)}<span>${esc(q.label)}</span></button>`).join("")}</div>` : ""}
     <form class="pt-form"><label for="pt-in">Tu pregunta</label><div><input id="pt-in" type="text" maxlength="500" autocomplete="off" placeholder="Lo que no te quedó claro"><button type="submit" class="btn-primary">Preguntar</button></div></form>
-    ${aiHasKey() ? "" : `<p class="pt-key">Sin la clave de la IA te leo lo que dice la lección. Con tu clave gratis respondo cualquier pregunta y miramos tu caso. <button type="button" class="mi-link" data-ptkey>Poner mi clave</button></p>`}</div>`;
+    ${aiHasKey() ? "" : `<p class="pt-key">Sin la clave de la IA te leo lo que dice la lección. Con tu clave gratis respondo cualquier pregunta y miramos tu caso. <button type="button" class="mi-link" data-ptkey>Poner mi clave</button></p>`}</div>${ptNavHtml(S)}`;
+  el.querySelectorAll("[data-ptnav]").forEach(b => { b.onclick = () => { sfx("click"); (b.dataset.ptnav === "prev" ? S.prev : S.next).go(); }; });
+  const more = el.querySelector("#pt-more-go");
+  if (more) more.onclick = () => ptMore(t, more, el.querySelector("#pt-more-out"));
   el.querySelectorAll("[data-ptq]").forEach(b => { b.onclick = () => { const q = L[b.dataset.ptq]; ptAsk({ shown: q.label, ask: q.ask, local: q.local, about: true }); }; });
   el.querySelector("form").onsubmit = (e) => {
     e.preventDefault();
@@ -246,9 +250,63 @@ function ptPaint(t) {
     if (!PF.busy) x.value = "";
     ptAsk({ ask: v });
   };
-  const k = el.querySelector("[data-ptkey]");
-  if (k) k.onclick = () => { sfx("click"); pfOpen("quiet"); document.querySelector("#prof-nokey button").click(); };
+  el.querySelectorAll("[data-ptkey]").forEach(k => { k.onclick = () => { sfx("click"); pfOpen("quiet"); document.querySelector("#prof-nokey button").click(); }; });
   ptNotesBind(el, t);
+}
+
+/* ---------- Lección anterior y siguiente ----------
+   En los pilares, el orden del mapa (el mismo de «Siguiente técnica»); en Mente y Miedo, la lista de esa clase de página. */
+function ptSeq(t) {
+  const v = state.activeView, [k, id] = (state.miPage || "").split(":");
+  let L = [], at = id;
+  if (v === "module" && t.mod) {
+    L = moduleOrder().map(x => ({ id: x.mod.id, n: prName(x.mod), go: () => go("module", { activeModuleId: x.mod.id, activePillar: x.pillar.id, expandedPillar: x.pillar.id }) }));
+    at = t.mod.id;
+  } else if (v === "fear" || v === "mind") {
+    const src = { l: MX, tr: TRUCOS, t: miTecList(), m: v === "mind" ? MV : miFears(), tal: MX_TALLER, esc: MX_ESC, rt: MX_RETOS }[k] || [];
+    L = src.map(x => ({ id: x.code || x.id, n: x.n, go: () => go(v, { miPage: `${k}:${x.code || x.id}` }) }));
+  }
+  const i = L.findIndex(x => x.id === at);
+  return i < 0 ? {} : { prev: L[i - 1], next: L[i + 1] };
+}
+function ptNavHtml(S) {
+  if (!S.prev && !S.next) return "";
+  const b = (x, d) => x ? `<button type="button" class="pt-nav-${d}" data-ptnav="${d}"><small>${d === "prev" ? "← Lección anterior" : "Siguiente lección →"}</small><span>${esc(x.n)}</span></button>` : "<span></span>";
+  return `<nav class="pt-nav" aria-label="Cambiar de lección">${b(S.prev, "prev")}${b(S.next, "next")}</nav>`;
+}
+
+/* ---------- Dame 5 ejemplos más con IA ----------
+   Como en Charla: la IA crea 5 ejemplos nuevos del tema, cada uno con tres opciones para escoger la correcta.
+   Las palabras de la estructura vienen entre [[ ]] y se resaltan (estrAi en ai.js). */
+const PT_SEEN = {};
+function ptMoreHtml(t) {
+  return `<div class="pt-box pt-more"><div class="pt-top">${ico("sparkles")}<div><h3>Dame 5 ejemplos más con IA</h3><p>Ejemplos nuevos de <b>${esc(t.title)}</b>. En cada uno escoges la respuesta correcta.</p></div></div>
+    ${aiHasKey() ? `<div><button type="button" class="btn-primary" id="pt-more-go">${ico("sparkles")} Dame 5 ejemplos más</button></div><div id="pt-more-out" class="pt-more-out" hidden></div>`
+    : `<p class="pt-key">Con tu clave gratis de la IA puedes pedir 5 ejemplos más de esta lección. <button type="button" class="mi-link" data-ptkey>Poner mi clave</button></p>`}</div>`;
+}
+async function ptMore(t, btn, out) {
+  const seen = PT_SEEN[t.key] ||= [], f = t.mod ? prOf(t.mod.id)?.f || [] : [];
+  btn.disabled = true;
+  btn.innerHTML = `${ico("sparkles")} Creando…`;
+  const ask = `Crea 5 ejemplos nuevos de «${t.title}», distintos entre sí y de los que ya trae la lección: trabajo, familia, pareja o amistad, calle, internet.${seen.length ? `\nNo repitas estos: ${seen.slice(-15).join(" | ")}` : ""}
+Cada ejemplo es una situación corta de la vida real (1 a 3 frases, en español de Latinoamérica, de tú, sin nombres de personas reales) y una pregunta: qué decir, qué hacer o qué notar ahí. Da 3 opciones de largo parecido: la que aplica bien la técnica y dos errores típicos creíbles. Varía la posición de la correcta.
+En la opción correcta, y en la situación si aparece, encierra entre [[ y ]] las palabras o frases de la estructura de la técnica, 1 a 3 trozos cortos${f.length ? `. La estructura de esta técnica es: ${f.join(" / ")}` : ""}.
+Si la técnica sirve para influir, la correcta es ética: con respeto, sin engañar, presionar ni manipular. Si es una técnica de engaño o manipulación, los ejemplos enseñan a reconocerla y a defenderse.${t.pillar?.id === "sexual" ? "" : " Nada de contenido sexual."}
+Devuelve SOLO un objeto JSON con la clave "items": un array de 5 objetos con "scenario", "question", "options" (array de 3 textos), "correct_index" (0, 1 o 2) y "explanation" (1 o 2 frases: por qué es la correcta).`;
+  try {
+    const d = await aiChat([{ role: "system", content: pfBase(t) }, { role: "user", content: ask }], { json: true, maxTokens: 3200, temperature: 0.7 });
+    const items = (Array.isArray(d?.items) ? d.items : d?.scenario ? [d] : []).filter(x => x && x.scenario && Array.isArray(x.options) && x.options.length >= 2).slice(0, 5);
+    if (!items.length) throw new AiError("Los ejemplos no vinieron completos. Pide otros.");
+    seen.push(...items.map(x => String(x.scenario).replace(/\[\[|\]\]/g, "").slice(0, 90)));
+    out.hidden = false;
+    aiQuizPlay(out, items, { label: "Ejemplo de la IA", again: () => ptMore(t, btn, out) });
+    out.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } catch (e) {
+    out.hidden = false;
+    out.innerHTML = `<p class="ai-err">${ico("warning")} ${esc(e.message)}</p>`;
+  }
+  btn.disabled = false;
+  btn.innerHTML = `${ico("sparkles")} Dame 5 ejemplos más`;
 }
 
 /* ---------- Tus apuntes ----------

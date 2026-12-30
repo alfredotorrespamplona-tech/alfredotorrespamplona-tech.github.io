@@ -30,11 +30,11 @@ function lecUsesHtml(u) {
 }
 
 /* Un ejemplo línea a línea: lo que se dice (o se hace), qué paso es y qué está logrando. */
-function lecLinesHtml(rows) {
+function lecLinesHtml(rows, parts) {
   return `<ol class="lec-lines">${rows.map((r, i) => `
     <li style="--sc:${PR_COLORS[i % 6]}">
       <span class="lec-step"><span class="pr-num">${i + 1}</span>${esc(r.t)}</span>
-      <p class="lec-said">${prTxt(r.s)}</p>
+      <p class="lec-said">${estrMark(prTxt(r.s), parts)}</p>
       ${r.w ? `<p class="lec-why">${esc(r.w)}</p>` : ""}
     </li>`).join("")}</ol>`;
 }
@@ -42,11 +42,11 @@ function lecLinesHtml(rows) {
 function lecRows1(d, l) { return d.st.map((s, i) => ({ t: s.t, s: s.s, w: l.w[i] })); }
 function lecRows2(d, l) { return d.st.map((s, i) => ({ t: s.t, s: l.s[i]?.[0] || "", w: l.s[i]?.[1] })); }
 
-function lecErrorHtml(b, k) {
+function lecErrorHtml(b, k, parts) {
   return `
     <div class="pr-versus">
       <div class="pr-say bad"><small>${ico("cross")} Así falla</small><p>${prTxt(b[0])}</p></div>
-      <div class="pr-say good"><small>${ico("check")} Así funciona</small><p>${prTxt(b[2])}</p></div>
+      <div class="pr-say good"><small>${ico("check")} Así funciona</small><p>${estrMark(prTxt(b[2]), parts)}</p></div>
     </div>
     <p class="pr-why"><b>¿Por qué?</b> ${esc(b[1])}</p>`;
 }
@@ -61,12 +61,12 @@ function lecMoreExamples(mod) {
 /* La teoría de la técnica como en los cerebros (data/libro): «## título», párrafos, «- » listas, «> » ejemplos, **negrita** y *cursiva*. */
 function libOf(id) { return state.lecciones?._libro?.[id] || ""; }
 function libInline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>"); }
-function libHtml(text) {
+function libHtml(text, parts) {
   const out = [];
   let list = null, ex = null;
   const flush = () => {
     if (list) out.push(`<ul class="lib-ul">${list.map(t => `<li>${libInline(t)}</li>`).join("")}</ul>`);
-    if (ex) out.push(`<div class="lib-ex">${ex.map(t => `<p>${libInline(t)}</p>`).join("")}</div>`);
+    if (ex) out.push(`<div class="lib-ex">${ex.map(t => `<p>${estrMark(libInline(t), parts)}</p>`).join("")}</div>`);
     list = ex = null;
   };
   for (const raw of text.split("\n")) {
@@ -88,7 +88,7 @@ function lecIntroHtml(l, id) {
   const fig = id ? fgFigure(id) : "";
   const lib = id ? libOf(id) : "";
   return `
-    ${lib ? libHtml(lib) : `<section class="lec-sec"><h4>${ico("question")} De qué trata</h4><p class="lec-p">${esc(l.q)}</p></section>
+    ${lib ? libHtml(lib, estrParts(prOf(id)?.f)) : `<section class="lec-sec"><h4>${ico("question")} De qué trata</h4><p class="lec-p">${esc(l.q)}</p></section>
     <section class="lec-sec lec-concept"><h4>${ico("bulb")} La idea, explicada fácil</h4><p class="lec-p">${esc(l.f)}</p></section>`}
     ${fig || l.g?.length ? `<section class="lec-sec"><h4>${ico("chart")} Míralo</h4>${fig}${l.g?.length ? gfHtml(l.g) : ""}</section>` : ""}
     <section class="lec-sec"><h4>${ico("map")} Para qué la usas en la vida</h4>${lecUsesHtml(l.u)}</section>`;
@@ -106,16 +106,16 @@ function lecHtml(mod) {
       <section class="lec-sec"><h4>${ico(doing ? "stopwatch" : "speech")} ${doing ? "Cómo se hace y por qué" : "Ejemplo 1, explicado línea a línea"}</h4>
         ${doing ? "" : `${prSceneHtml(d.e, d.n, d.k)}<p class="lec-bad">${ico("cross")} <span>Casi todos hacen esto: <q>${prTxt(d.x)}</q></span></p>`}
         ${doing ? gfDurations(d) : ""}
-        ${lecLinesHtml(lecRows1(d, l))}
+        ${lecLinesHtml(lecRows1(d, l), estrParts(d.f))}
         ${doing ? gfGain(prData().t[mod.id], d.q) : ""}
       </section>
       <section class="lec-sec"><h4>${ico("sparkles")} ${doing ? "Así lo hizo otra persona" : "Ejemplo 2, en otra situación"}</h4>
         ${prSceneHtml(lecScene2(d, l), `${d.n}2`, d.k)}
-        ${lecLinesHtml(lecRows2(d, l))}
+        ${lecLinesHtml(lecRows2(d, l), estrParts(d.f))}
       </section>
-      <section class="lec-sec"><h4>${ico("warning")} El error más común</h4>${lecErrorHtml(l.b, d.k)}</section>
+      <section class="lec-sec"><h4>${ico("warning")} El error más común</h4>${lecErrorHtml(l.b, d.k, estrParts(d.f))}</section>
       ${more.length ? `<details class="pr-more-details lec-more"><summary>${ico("books")} ${more.length} ejemplos más, resueltos</summary><ol class="lec-ex">${more.map(x => `
-        <li><p>${esc(x.scenario)}</p><p class="lec-ans">${ico("check")} <span>${esc(x.options[x.correct_index])}</span></p><p class="lec-why">${esc(x.explanation)}</p></li>`).join("")}</ol></details>` : ""}
+        <li><p>${esc(x.scenario)}</p><p class="lec-ans">${ico("check")} <span>${estrMark(esc(x.options[x.correct_index]), estrParts(d.f))}</span></p><p class="lec-why">${esc(x.explanation)}</p></li>`).join("")}</ol></details>` : ""}
       <p class="pr-bigmission">${ico("map")} <span><small>Tu misión</small>${esc(d.m)}</span></p>
       <div class="row-actions lec-go">
         <button type="button" class="btn-primary pr-ficha-go">${ico("bolt")} Entrenarla · ${prMins(d)} min</button>
@@ -201,7 +201,7 @@ function lecSpot(host, mod, done) {
       hunt.remove();
       tip.className = `pr-tip ${bad ? "" : "good"}`;
       tip.textContent = bad ? "Ya los tienes todos. Mira el ejemplo completo:" : "¡Todos a la primera! Mira el ejemplo completo:";
-      host.querySelector(".pr-post").innerHTML = lecLinesHtml(rows);
+      host.querySelector(".pr-post").innerHTML = lecLinesHtml(rows, estrParts(d.f));
       done(bad <= 1, { bad });
     };
   });
@@ -234,7 +234,7 @@ function lecFix(host, mod, done) {
     const post = host.querySelector(".pr-post");
     post.innerHTML = `
       <p class="pr-why"><b>El fallo:</b> ${esc(falla)}</p>
-      <div class="pr-say good"><small>${ico("check")} Una buena versión</small><p>${prTxt(bien)}</p></div>
+      <div class="pr-say good"><small>${ico("check")} Una buena versión</small><p>${prEx(bien, d)}</p></div>
       <div class="pr-coach-slot"></div>
       <p class="pr-q">¿Arreglaste el fallo?</p>
       <div class="pr-grades">
@@ -266,7 +266,7 @@ function lecLife(host, mod, done) {
     <div class="lec-plan" hidden>
       <p class="pr-q">${d.k === "hazlo" ? "¿Cuándo y dónde harás cada paso?" : "Escribe qué dirás o harás en cada paso."}</p>
       <div class="pr-fields">${d.st.map((s, i) => `
-        <div class="pr-field" style="--sc:${PR_COLORS[i % 6]}"><label for="lec-p${i}"><span class="pr-num">${i + 1}</span> ${esc(s.t)}</label><p class="pr-ex">Por ejemplo: ${prTxt(s.s)}</p><textarea id="lec-p${i}" rows="2" placeholder="En tu caso…"></textarea></div>`).join("")}</div>
+        <div class="pr-field" style="--sc:${PR_COLORS[i % 6]}"><label for="lec-p${i}"><span class="pr-num">${i + 1}</span> ${esc(s.t)}</label><p class="pr-ex">Por ejemplo: ${prEx(s.s, d)}</p><textarea id="lec-p${i}" rows="2" placeholder="En tu caso…"></textarea></div>`).join("")}</div>
     </div>
     <p class="pr-tip lec-msg" role="status" aria-live="polite"></p>
     <div class="row-actions"><button type="button" class="btn-primary pr-ok">Seguir ▶</button>${prMicHtml("lec-case")}</div>

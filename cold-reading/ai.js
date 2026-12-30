@@ -654,8 +654,14 @@ ${focus ? `Céntrate en esto: ${focus}\n` : ""}Devuelve SOLO un objeto JSON con 
   }
 }
 
+/* Las palabras de la estructura llegan entre [[ ]]: se resaltan, o se quitan donde darían la respuesta. */
+function estrAi(s) { return esc(s).replace(/\[\[(.+?)\]\]/g, '<mark class="estr">$1</mark>'); }
+function estrOff(s) { return String(s || "").replace(/\[\[|\]\]/g, ""); }
+
+/* ctx: mod, system y opts (retos de la técnica) o label y again (los «5 ejemplos más»). */
 function aiQuizPlay(host, items, ctx) {
   let k = 0, hits = 0;
+  ctx.opts ||= {};
   const levelName = { facil: "fácil", medio: "medio", dificil: "difícil" }[ctx.opts.level || "medio"];
   const paint = () => {
     const d = items[k];
@@ -663,12 +669,12 @@ function aiQuizPlay(host, items, ctx) {
     const order = d.options.map((o, i) => i).sort(() => Math.random() - 0.5);
     host.innerHTML = `
       <div class="ai-quiz-head">
-        <span class="level-pill">${ico("sparkles")} Reto de la IA · nivel ${levelName}${items.length > 1 ? ` · ${k + 1} de ${items.length}` : ""}</span>
+        <span class="level-pill">${ico("sparkles")} ${ctx.label || `Reto de la IA · nivel ${levelName}`}${items.length > 1 ? ` · ${k + 1} de ${items.length}` : ""}</span>
         ${items.length > 1 ? `<span class="muted small">Aciertos: <b>${hits}</b></span>` : ""}
       </div>
-      <p class="scenario" style="margin-top:10px;">${esc(d.scenario)}</p>
-      <p><strong>${esc(d.question || "¿Qué es lo más acertado?")}</strong></p>
-      <div class="options">${order.map(i => `<button class="option-btn" data-i="${i}">${esc(d.options[i])}</button>`).join("")}</div>
+      <p class="scenario" style="margin-top:10px;">${estrAi(d.scenario)}</p>
+      <p><strong>${esc(estrOff(d.question) || "¿Qué es lo más acertado?")}</strong></p>
+      <div class="options">${order.map(i => `<button class="option-btn" data-i="${i}">${esc(estrOff(d.options[i]))}</button>`).join("")}</div>
       <div class="ai-drill-out"></div>`;
     host.querySelectorAll(".option-btn").forEach(b => {
       b.onclick = () => {
@@ -676,17 +682,17 @@ function aiQuizPlay(host, items, ctx) {
         if (ok) hits += 1;
         host.querySelectorAll(".option-btn").forEach(x => {
           x.disabled = true;
-          if (Number(x.dataset.i) === correct) x.classList.add("correct");
+          if (Number(x.dataset.i) === correct) { x.classList.add("correct"); x.innerHTML = estrAi(d.options[correct]); }
         });
         if (!ok) b.classList.add("wrong");
         reward(ok, b, { base: 5 });
         persistProgress();
         const last = k + 1 >= items.length;
         host.querySelector(".ai-drill-out").innerHTML = `
-          <div class="explanation ${ok ? "good" : "bad"}">${ok ? "¡Bien visto!" : "No era esa."} ${esc(d.explanation || "")}</div>
-          ${last && items.length > 1 ? `<div class="gain">${ico(hits === items.length ? "trophy" : "chart")} Ronda terminada: ${hits} de ${items.length}. ${hits === items.length ? "¡Perfecta! Sube de nivel." : hits >= items.length * 0.6 ? "Bien. Repasa la explicación de los fallos." : "Vuelve a las cartas y repite en nivel más fácil."}</div>` : ""}
+          <div class="explanation ${ok ? "good" : "bad"}">${ok ? "¡Bien visto!" : "No era esa."} ${esc(estrOff(d.explanation))}</div>
+          ${last && items.length > 1 ? `<div class="gain">${ico(hits === items.length ? "trophy" : "chart")} Ronda terminada: ${hits} de ${items.length}. ${hits === items.length ? `¡Perfecta!${ctx.again ? "" : " Sube de nivel."}` : hits >= items.length * 0.6 || ctx.again ? "Bien. Repasa la explicación de los fallos." : "Vuelve a las cartas y repite en nivel más fácil."}</div>` : ""}
           <div class="row-actions" style="margin-top:10px;">
-            ${last ? `
+            ${last && ctx.again ? `<button class="btn-primary" data-more>${ico("sparkles")} Dame 5 ejemplos más</button>` : last ? `
               <button class="btn-primary" data-again="${ctx.opts.level || "medio"}">${ico("dice")} ${items.length > 1 ? "Otra ronda" : "Otro reto"}</button>
               ${ctx.opts.level !== "dificil" ? `<button class="btn-secondary" data-again="dificil">${ico("flame")} Más difícil</button>` : ""}
               ${ctx.opts.level !== "facil" ? `<button class="btn-secondary" data-again="facil">${ico("bulb")} Más fácil</button>` : ""}`
@@ -694,6 +700,8 @@ function aiQuizPlay(host, items, ctx) {
           </div>`;
         const nx = host.querySelector("#ai-quiz-next");
         if (nx) nx.onclick = () => { k += 1; paint(); };
+        const more = host.querySelector("[data-more]");
+        if (more) more.onclick = () => { more.disabled = true; more.innerHTML = `${ico("sparkles")} Creando…`; ctx.again(); };
         host.querySelectorAll("[data-again]").forEach(a => {
           a.onclick = () => aiDrill(host, ctx.mod, ctx.system, { ...ctx.opts, level: a.dataset.again });
         });

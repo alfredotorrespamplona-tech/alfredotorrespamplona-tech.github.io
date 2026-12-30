@@ -87,6 +87,17 @@ function prPick(list) { return list[Math.floor(Math.random() * list.length)]; }
 /* ---------- Texto: entre paréntesis va lo que se hace, no lo que se dice ---------- */
 
 function prTxt(s) { return esc(s).replace(/\(([^()]*)\)/g, '<em class="pr-do">$1</em>'); }
+/* Las piezas de la fórmula (d.f) que aparecen en un ejemplo se subrayan y resaltan, para aprender la estructura. */
+function estrParts(f) {
+  return (f || []).flatMap(x => x.replace(/\([^()]*\)/g, " ").split("…"))
+    .map(y => y.replace(/^[\s¿¡?!.,;:«»"]+|[\s¿¡?!.,;:«»"]+$/g, "")).filter(y => (y.match(/[\p{L}\p{N}]/gu) || []).length >= 3);
+}
+function estrMark(html, parts) {
+  if (!parts?.length) return html;
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(${parts.map(p => esc(p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a, b) => b.length - a.length).join("|")})(?![\\p{L}\\p{N}])`, "giu");
+  return html.split(/(<[^>]+>)/).map(x => x.startsWith("<") ? x : x.replace(re, '<mark class="estr">$1</mark>')).join("");
+}
+function prEx(s, d) { return estrMark(prTxt(s), estrParts(d?.f)); }
 function prSpoken(s) { return String(s || "").replace(/\([^()]*\)/g, " ").replace(/…/g, "... ").replace(/\s+/g, " ").trim(); }
 function prWords(s) { return srchNorm(prSpoken(s)).split(/[^a-z0-9ñ]+/).filter(w => w.length > 2); }
 
@@ -197,7 +208,7 @@ function prBlocksHtml(d, { shown = d.st.length, examples = true, why = null } = 
   return `<ol class="pr-blocks">${d.st.map((s, i) => `
     <li style="--sc:${PR_COLORS[i % 6]}" class="${i < shown ? "" : "off"}">
       <span class="pr-num">${i + 1}</span>
-      <div><b>${i < shown ? esc(s.t) : "¿?"}</b>${examples && i < shown ? `<span>${prTxt(s.s)}</span>` : ""}${why?.[i] && i < shown ? `<em class="lec-why">${esc(why[i])}</em>` : ""}</div>
+      <div><b>${i < shown ? esc(s.t) : "¿?"}</b>${examples && i < shown ? `<span>${prEx(s.s, d)}</span>` : ""}${why?.[i] && i < shown ? `<em class="lec-why">${esc(why[i])}</em>` : ""}</div>
     </li>`).join("")}</ol>`;
 }
 
@@ -298,7 +309,7 @@ function prFill(host, d, old, done) {
       ${d.st.map((s, i) => `
         <div class="pr-field" style="--sc:${PR_COLORS[i % 6]}">
           <div class="pr-field-top"><label for="pr-f${i}"><span class="pr-num">${i + 1}</span> ${esc(s.t)}</label><button type="button" class="link-btn pr-see" data-i="${i}">Ver ejemplo</button></div>
-          <p class="pr-ex" id="pr-ex${i}" hidden>En la otra escena: «${prTxt(s.s)}»</p>
+          <p class="pr-ex" id="pr-ex${i}" hidden>En la otra escena: «${prEx(s.s, d)}»</p>
           ${starts[i].fixed ? `<p class="pr-fixed">${prTxt(starts[i].fixed)}</p>` : `${starts[i].dir ? `<p class="pr-fixed"><em class="pr-do">${esc(starts[i].dir)}</em></p>` : ""}<textarea id="pr-f${i}" rows="2" placeholder="${esc(starts[i].hint || "Escribe aquí…")}">${esc(old?.[i] ?? starts[i].pre)}</textarea>`}
         </div>`).join("")}
     </div>

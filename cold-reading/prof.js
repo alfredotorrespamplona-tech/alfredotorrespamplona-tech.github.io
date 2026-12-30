@@ -150,13 +150,18 @@ FIN DE LOS EXTRACTOS.
 - Muchos extractos pueden no venir al caso: no los fuerces. Al final escribe SIEMPRE una última línea, que no se leerá en voz alta, con los números de los extractos que usaste de verdad: «FUENTES: 1, 3» o «FUENTES: ninguna».`;
 }
 
-function pfSystem(t, found = [], topic = false, sexQ = null) {
+/* Reglas y contexto del tema, sin el formato de voz del profesor (también lo usan los «5 ejemplos más»). */
+function pfBase(t, sexQ = null) {
   const rules = sexQ !== null ? aiRulesFor({ id: "sexual" }) : t.pillar?.id === "voice" && typeof VZ_RULES !== "undefined" ? VZ_RULES : aiRulesFor(t.pillar);
   let ctx;
   if (t.mod) ctx = aiModuleContext(t.mod, t.pillar);
   else if (t.key.startsWith("p:")) ctx = `El alumno está viendo el módulo «${t.title}»: ${t.pillar.description || ""}\nTécnicas del módulo:\n- ${t.pillar.modules.map(m => `${m.title}: ${m.essence || ""}`).join("\n- ")}`;
   else ctx = `El alumno está en la pantalla «${t.title}» de la app. ${t.say.join(" ")}${t.pillar ? `\nTécnicas relacionadas: ${t.pillar.modules.map(m => m.title).join("; ")}.${t.rule ? `\n${t.rule}` : ""}${t.facts?.length ? `\nMÁS DATOS DE ESTA PANTALLA:\n- ${t.facts.join("\n- ")}` : ""}` : `\nMódulos de la app: ${state.curriculum.pillars.map(shortName).join("; ")}.`}`;
-  return `${rules}\n\n${ctx}${sexQ ? pfSexHint(sexQ) : ""}${pfExercise()}${pfBrainPrompt(found, topic, t)}
+  return `${rules}\n\n${ctx}`;
+}
+
+function pfSystem(t, found = [], topic = false, sexQ = null) {
+  return `${pfBase(t, sexQ)}${sexQ ? pfSexHint(sexQ) : ""}${pfExercise()}${pfBrainPrompt(found, topic, t)}
 
 AHORA ERES EL PROFESOR y hablas EN VOZ ALTA con tu alumno. Estas reglas mandan sobre el formato anterior:
 - Escribe solo lo que vas a decir: sin títulos, listas, asteriscos, emojis ni paréntesis. Frases cortas que se entiendan al oírlas una vez.
