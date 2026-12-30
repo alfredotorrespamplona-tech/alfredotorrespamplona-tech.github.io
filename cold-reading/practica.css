@@ -316,3 +316,11 @@ button.pr-chip:hover { border-color: var(--sc, var(--accent)); }
   .lec { padding: 18px 16px; }
   .lec-go button, .lec-top .btn-secondary { width: 100%; }
 }
+
+/* Teoría al estilo de los cerebros (data/libro) */
+.lib .lib-h { margin: 18px 0 2px; font-size: 16px; font-weight: 900; color: var(--accent, #ffd23f); }
+.lib .lec-p, .lib-ul { margin: 8px 0; }
+.lib-ul { padding-left: 22px; font-size: 16px; line-height: 1.55; max-width: 66ch; }
+.lib-ul li { margin: 4px 0; }
+.lib-ex { margin: 10px 0 14px; padding: 12px 16px; border-left: 4px solid #4cc9f0; border-radius: 12px; background: rgba(76, 201, 240, 0.1); max-width: 66ch; }
+.lib-ex p { margin: 4px 0; font-size: 15.5px; line-height: 1.55; }

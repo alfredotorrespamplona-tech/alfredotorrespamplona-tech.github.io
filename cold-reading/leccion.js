@@ -58,11 +58,38 @@ function lecMoreExamples(mod) {
 
 /* ---------- Pestaña «Lección» ---------- */
 
+/* La teoría de la técnica como en los cerebros (data/libro): «## título», párrafos, «- » listas, «> » ejemplos, **negrita** y *cursiva*. */
+function libOf(id) { return state.lecciones?._libro?.[id] || ""; }
+function libInline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>"); }
+function libHtml(text) {
+  const out = [];
+  let list = null, ex = null;
+  const flush = () => {
+    if (list) out.push(`<ul class="lib-ul">${list.map(t => `<li>${libInline(t)}</li>`).join("")}</ul>`);
+    if (ex) out.push(`<div class="lib-ex">${ex.map(t => `<p>${libInline(t)}</p>`).join("")}</div>`);
+    list = ex = null;
+  };
+  for (const raw of text.split("\n")) {
+    const s = raw.trim();
+    if (s.startsWith("- ")) { if (ex) flush(); (list ||= []).push(s.slice(2)); continue; }
+    if (s.startsWith(">")) { if (list) flush(); (ex ||= []).push(s.replace(/^>\s?/, "")); continue; }
+    flush();
+    if (s.startsWith("## ")) out.push(`<h5 class="lib-h">${libInline(s.slice(3))}</h5>`);
+    else if (s) out.push(`<p class="lec-p">${libInline(s)}</p>`);
+  }
+  flush();
+  return `<section class="lec-sec lib"><h4>${ico("books")} Teoría</h4>${out.join("")}</section>`;
+}
+function libSpeech(text) {
+  return text.split("\n").map(s => s.trim().replace(/^(## |- |>\s?)/, "").replace(/\*/g, "")).filter(Boolean).map(s => s.replace(/([^.!?…:»])$/, "$1."));
+}
+
 function lecIntroHtml(l, id) {
   const fig = id ? fgFigure(id) : "";
+  const lib = id ? libOf(id) : "";
   return `
-    <section class="lec-sec"><h4>${ico("question")} De qué trata</h4><p class="lec-p">${esc(l.q)}</p></section>
-    <section class="lec-sec lec-concept"><h4>${ico("bulb")} La idea, explicada fácil</h4><p class="lec-p">${esc(l.f)}</p></section>
+    ${lib ? libHtml(lib) : `<section class="lec-sec"><h4>${ico("question")} De qué trata</h4><p class="lec-p">${esc(l.q)}</p></section>
+    <section class="lec-sec lec-concept"><h4>${ico("bulb")} La idea, explicada fácil</h4><p class="lec-p">${esc(l.f)}</p></section>`}
     ${fig || l.g?.length ? `<section class="lec-sec"><h4>${ico("chart")} Míralo</h4>${fig}${l.g?.length ? gfHtml(l.g) : ""}</section>` : ""}
     <section class="lec-sec"><h4>${ico("map")} Para qué la usas en la vida</h4>${lecUsesHtml(l.u)}</section>`;
 }
@@ -125,7 +152,8 @@ function lecSpeech(mod) {
   if (!d || !l) return [];
   const end = (s) => String(s).trim().replace(/([^.!?…])$/, "$1.");
   const N = ["Uno", "Dos", "Tres", "Cuatro", "Cinco", "Seis"];
-  const out = [`${d.n}.`, end(l.q), "Para entenderlo fácil.", end(l.f), "¿Y para qué la usas?", ...l.u.map(([a, t]) => `${lecArea(a)[1]}: ${end(t)}`)];
+  const lib = libOf(mod.id);
+  const out = [`${d.n}.`, ...(lib ? libSpeech(lib) : [end(l.q), "Para entenderlo fácil.", end(l.f)]), "¿Y para qué la usas?", ...l.u.map(([a, t]) => `${lecArea(a)[1]}: ${end(t)}`)];
   if (d.k === "hazlo") out.push("Se hace así.", ...d.st.map((s, i) => `${N[i]}. ${end(s.s)} ${end(l.w[i] || "")}`));
   else out.push("Un ejemplo.", end(d.e), ...d.st.map((s, i) => `${N[i]}: ${end(s.t)} ${prSpoken(s.s) ? `Dices: «${prSpoken(s.s).replace(/[.…]+$/, "")}».` : ""} ${end(l.w[i] || "")}`));
   out.push("Otro ejemplo.", end(lecScene2(d, l)), ...l.s.map(x => `${end(prSpoken(x[0]) || x[0])} ${end(x[1] || "")}`));
