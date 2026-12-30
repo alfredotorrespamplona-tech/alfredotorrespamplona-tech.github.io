@@ -184,7 +184,7 @@ function miBest(f, p) {
 
 function miFear(ws, f) {
   const d = miData(), last = d.tests[f.id]?.last, best = last && miBest(f, last.p), done = d.steps[f.id] || {};
-  const n = f.route.filter(r => done[r[0]]).length;
+  const n = f.route.filter(r => done[r[0]]).length, lib = libOf(`mf_${f.id}`);
   ws.innerHTML = `
     <div class="mi" style="${pc(f.color)}">
       ${miBack(f.zone ? `p:${mxPartOf(f.id).id}` : "", f.zone ? mxPartOf(f.id).n : "Todos los miedos")}
@@ -199,10 +199,10 @@ function miFear(ws, f) {
         </div>
       </header>
 
-      <section class="mi-cols">
+      ${lib ? libHtml(lib) : `<section class="mi-cols">
         <div><h3>Qué intenta cuidar</h3><p>${esc(f.care_)}</p></div>
         <div><h3>De dónde suele venir</h3><p>${esc(f.root)}</p></div>
-      </section>
+      </section>`}
 
       <section class="mi-cols">
         <div><h3>El círculo que lo mantiene vivo</h3><ol class="mi-loop">${f.loop.map(x => `<li>${esc(x)}</li>`).join("")}</ol><p class="mi-dim">Y vuelve a empezar. Basta con cambiar un solo eslabón para romperlo.</p></div>
@@ -230,7 +230,7 @@ function miFear(ws, f) {
       <p class="pl-note mi-safe">${ico("warning")}<span><b>Cuándo pedir ayuda.</b> ${esc(f.help)}</span></p>
     </div>`;
   const read = ws.querySelector(".mi-read");
-  if (read) read.onclick = () => miRead([`${f.n}. Se transforma en ${f.to}.`, f.hook, "¿Qué intenta cuidar?", f.care_, "¿De dónde suele venir?", f.root, "El círculo que lo mantiene vivo.", ...f.loop.map(miDot), ...(MD_EJ[f.id] ? ["Así se ve en la vida.", ...MD_EJ[f.id].map(([a, b]) => `${miDot(a)} ${b}`)] : []), f.zone ? "Lo que te dice:" : "Lo que te dice el miedo:", f.lie, "Lo que es verdad:", f.truth, f.zone ? "El camino, paso a paso." : "La transmutación, paso a paso.", ...f.route.flatMap((r, i) => [`Paso ${i + 1}. ${r[1]}.`, r[2]]), "Tu frase.", f.frase, "Si vuelve.", f.back], read);
+  if (read) read.onclick = () => miRead([`${f.n}. Se transforma en ${f.to}.`, f.hook, ...(lib ? libSpeech(lib) : ["¿Qué intenta cuidar?", f.care_, "¿De dónde suele venir?", f.root]), "El círculo que lo mantiene vivo.", ...f.loop.map(miDot), ...(MD_EJ[f.id] ? ["Así se ve en la vida.", ...MD_EJ[f.id].map(([a, b]) => `${miDot(a)} ${b}`)] : []), f.zone ? "Lo que te dice:" : "Lo que te dice el miedo:", f.lie, "Lo que es verdad:", f.truth, f.zone ? "El camino, paso a paso." : "La transmutación, paso a paso.", ...f.route.flatMap((r, i) => [`Paso ${i + 1}. ${r[1]}.`, r[2]]), "Tu frase.", f.frase, "Si vuelve.", f.back], read);
   mdPracBind(ws, f);
   ws.querySelectorAll("[data-mistep]").forEach(b => { b.onclick = () => {
     const S = miData().steps, rec = S[f.id] || (S[f.id] = {}), k = b.dataset.mistep, on = !rec[k];
@@ -278,11 +278,11 @@ function miTecs(ws) {
 }
 
 function miTecPage(ws, t) {
-  const fears = [...miFears(), ...MV].filter(f => f.route.some(r => r[0] === t.id)), mods = t.mod.map(findModule).filter(x => x && !pillarLocked(x.pillar));
+  const lib = libOf(`mt_${t.id}`), fears = [...miFears(), ...MV].filter(f => f.route.some(r => r[0] === t.id)), mods = t.mod.map(findModule).filter(x => x && !pillarLocked(x.pillar));
   ws.innerHTML = `<div class="mi">${miBack("tecs", "Todas las técnicas")}
     <header class="mi-tech"><div class="mi-fico">${ico(t.icon)}</div><div><h2>${esc(t.n)}</h2><p>${esc(t.w)}</p></div></header>
     <div class="row-actions">${t.rs ? `<button type="button" class="btn-primary" data-mirs="${t.rs}">Hacerlo con el círculo</button>` : ""}${miReadBtn()}</div>
-    <section class="mi-cols"><div><h3>Por qué funciona</h3><p>${esc(t.why)}</p></div><div><h3>Cuándo usarla</h3><p>${esc(t.when)}</p><p class="mi-ev mi-${t.ev}"><i aria-hidden="true"></i>${MT_EV[t.ev]} · ${t.mins > 1 ? `unos ${t.mins} minutos` : "un minuto"}</p></div></section>
+    ${lib ? `${libHtml(lib)}<p class="mi-ev mi-${t.ev}"><i aria-hidden="true"></i>${MT_EV[t.ev]} · ${t.mins > 1 ? `unos ${t.mins} minutos` : "un minuto"}</p>` : `<section class="mi-cols"><div><h3>Por qué funciona</h3><p>${esc(t.why)}</p></div><div><h3>Cuándo usarla</h3><p>${esc(t.when)}</p><p class="mi-ev mi-${t.ev}"><i aria-hidden="true"></i>${MT_EV[t.ev]} · ${t.mins > 1 ? `unos ${t.mins} minutos` : "un minuto"}</p></div></section>`}
     <section><h3 class="mi-h">Paso a paso</h3><div class="card">${miStepsHtml(t)}</div></section>
     <section class="mi-force"><small>Para decirte</small><blockquote>${esc(t.say)}</blockquote></section>
     <section class="mi-cols"><div><h3>Así se ve en la vida</h3><p>${esc(t.ex)}</p>${MT_EJ[t.id] ? `<p>${esc(MT_EJ[t.id])}</p>` : ""}</div><div><h3>Cuidado</h3><p>${esc(t.no)}</p></div></section>
@@ -290,7 +290,7 @@ function miTecPage(ws, t) {
     <section class="mi-foot">${mods.length ? `<p>Para profundizar: ${mods.map(x => `<button type="button" class="mi-link" data-mod="${x.mod.id}">${esc(prName(x.mod))}</button>`).join(" ")}</p>` : ""}<p class="mi-dim">De dónde sale: ${esc(t.src.join(" · "))}</p></section>
   </div>`;
   const read = ws.querySelector(".mi-read");
-  if (read) read.onclick = () => miRead([`${miDot(t.n)} ${t.w}`, t.why, t.when, "Paso a paso.", ...t.st.map(([a, b], i) => `Paso ${i + 1}. ${miDot(a)} ${b}`), "Para decirte:", t.say, "Así se ve en la vida.", t.ex, MT_EJ[t.id], "Cuidado.", t.no], read);
+  if (read) read.onclick = () => miRead([`${miDot(t.n)} ${t.w}`, ...(lib ? libSpeech(lib) : [t.why, t.when]), "Paso a paso.", ...t.st.map(([a, b], i) => `Paso ${i + 1}. ${miDot(a)} ${b}`), "Para decirte:", t.say, "Así se ve en la vida.", t.ex, MT_EJ[t.id], "Cuidado.", t.no], read);
 }
 
 /* ---------- Test ---------- */

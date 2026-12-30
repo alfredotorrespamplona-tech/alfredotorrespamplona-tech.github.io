@@ -68,7 +68,7 @@ function mxTrickPage(ws, t) {
     <header class="mx-con mx-tr"><code>${t.code}</code><h2>${esc(t.n)}</h2><p>${esc(t.get)}</p><ul><li>${esc(c.n)}</li><li>${esc(t.t)}</li>${r.n ? `<li>Ejecutado ${r.n} ${r.n === 1 ? "vez" : "veces"}</li>` : ""}</ul>
       <div class="row-actions"><button type="button" class="btn-primary" id="jg-go">Ejecutar ahora</button>${r.on ? "" : `<button type="button" class="btn-secondary" id="jg-later">Lo haré más tarde</button>`}</div></header>
     <div id="jg-run"></div>
-    <section><h3 class="mi-h">Qué es lo que dobla</h3><p class="mx-why">${esc(t.why)}</p><p class="mi-ev mi-${t.ev} mx-ev"><i aria-hidden="true"></i>${MT_EV[t.ev]}</p></section>
+    <section>${libOf(`tr_${t.code}`) ? libHtml(libOf(`tr_${t.code}`)) : `<h3 class="mi-h">Qué es lo que dobla</h3><p class="mx-why">${esc(t.why)}</p>`}<p class="mi-ev mi-${t.ev} mx-ev"><i aria-hidden="true"></i>${MT_EV[t.ev]}</p></section>
     <section class="card"><h3>La secuencia</h3>${miStepsHtml(t)}</section>
     <section><h3 class="mi-h">Así lo ejecutaron</h3><div class="tl-ej">${TR_EJ[t.code].map(x => `<article><p>${esc(x)}</p></article>`).join("")}</div></section>
     ${t.tool ? `<section class="card"><h3>${esc(MX_TOOLS[t.tool].n)}</h3><div class="mx-tool" id="mx-tool"></div></section>` : ""}

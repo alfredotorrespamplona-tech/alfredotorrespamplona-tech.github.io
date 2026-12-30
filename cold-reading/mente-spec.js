@@ -268,6 +268,7 @@ function mxSpecPage(ws) {
   const li = (L, c) => `<ul class="mi-list ${c}">${L.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
   ws.innerHTML = `<div class="mi mx">${miBack("p:manifestar", "Manifestar en serio")}
     <header class="pl-head"><h2>El método SPEC, paso a paso</h2><p>Cuatro letras de Helene Hadsell para pasar de un deseo a tenerlo en la mano. En español también se conoce como SPER: seleccionar, proyectar, esperar y recibir.</p></header>
+    ${libOf("xs_spec") ? libHtml(libOf("xs_spec")) : ""}
     <nav class="sp-word" aria-label="Las cuatro letras">${MX_SPEC.map((s, i) => `<button type="button" data-sp="${i}"><b>${s.l}</b><span>${esc(s.n)}</span></button>`).join("")}</nav>
     <div class="row-actions"><button type="button" class="btn-primary" data-mi="tool:spec">Hacer mi SPEC</button>${miReadBtn("Oír los cuatro pasos")}</div>
     ${MX_SPEC.map((s, i) => `<section class="card sp-step" id="sp-${i}" tabindex="-1"><header><b aria-hidden="true">${s.l}</b><div><h3>${esc(s.n)}</h3><p>${esc(s.r)}</p></div></header>
@@ -288,6 +289,7 @@ function mxFrenos() { const D = mxData(); if (!D.frenos || typeof D.frenos !== "
 function mxFrenoPage(ws) {
   ws.innerHTML = `<div class="mi mx">${miBack("p:manifestar", "Manifestar en serio")}
     <header class="pl-head"><h2>Lo que frena que se vuelva real</h2><p>${MX_FRENOS.length} cosas que conviene evitar y qué hacer en su lugar. Marca las que te pasan hoy.</p></header>
+    ${libOf("xs_frenos") ? libHtml(libOf("xs_frenos")) : ""}
     <section class="mi-seven mx-seven" id="fr-mine" aria-live="polite"></section>
     ${MX_FR_G.map(([g, n, i]) => `<section><h3 class="mi-h mx-cat">${ico(i)} ${esc(n)}</h3><div class="fr-list">${MX_FRENOS.filter(f => f[1] === g).map(([id, , no, see, why, yes, page]) => `<article class="fr"><h4>${esc(no)}</h4><p class="fr-see">${esc(see)}</p><p><b>Haz esto:</b> ${esc(yes)}</p><details><summary>Por qué frena</summary><p>${esc(why)}</p>${ptDeepBtn(`fr:${id}`)}</details><div class="fr-act"><button type="button" class="mi-tick" data-fr="${id}" aria-pressed="false"><i aria-hidden="true"></i><span>Me pasa</span></button><button type="button" class="mi-link" data-mi="${page}">Practicarlo</button></div></article>`).join("")}</div></section>`).join("")}
     <section><h3 class="mi-h">Esto no lo frena, aunque te lo hayan dicho</h3><dl class="mx-ap">${MX_NOFRENA.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></section>

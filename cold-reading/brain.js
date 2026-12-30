@@ -27,7 +27,7 @@ const BR_NAMES = { persuasion: "Cerebro de persuasión", hipnosis: "Cerebro de h
 /* Qué cerebro pesa más según el módulo. */
 const BR_FAVOR = {
   hipnosis: ["pnl", "hypnotic", "imagery", "reprog", "life"],
-  segundo: ["sales", "negotiation", "influence", "frames", "charisma"],
+  segundo: ["sales", "negotiation", "voss", "influence", "frames", "charisma"],
   persuasion: ["sherlock", "jane", "forensic", "l_method", "verbal", "defense", "senses", "persuasion"],
   tercero: ["sexual"],
   "c-tercer-cerebro-notebooklm": ["sexual"]

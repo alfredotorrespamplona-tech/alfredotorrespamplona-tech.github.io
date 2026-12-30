@@ -99,7 +99,20 @@ Object.assign(MT_EJ, {
   decirlo: "«Me da pena mi barriga». «A mí me encanta, y a mí me da pena la mía». Apagaron una luz, no todas.",
   mitos: "Regla vieja: «tiene que pasar en los dos al mismo tiempo». Regla nueva: «por turnos también se disfruta, y a veces más».",
   soltarcuerpo: "Antes de dormir aprieta los pies, las piernas, la barriga. Suelta. Esa noche descubrió que dormía con los puños cerrados.",
-  cuerpolisto: "Antes de llamar al banco camina como el sábado que ganó el torneo. Contesta con esa voz."
+  cuerpolisto: "Antes de llamar al banco camina como el sábado que ganó el torneo. Contesta con esa voz.",
+  ordenes: "Te para un policía de tránsito. Por dentro: «quieto, respira, mira». Ves que solo pide los papeles. «Actúa»: los sacas despacio y contestas con calma.",
+  tierra: "A las tres de la mañana no puedes dejar de pensar en el examen. Tocas la sábana, oyes la nevera, ves la luz del poste. Te vuelves a dormir antes de llegar a los olores.",
+  anticipa: "Cada vez que vas de visita donde tus suegros se te cierra el pecho en la puerta. Esta vez, dos cuadras antes, pones tu canción y respiras largo en el carro. Llegas en cuatro, no en ocho.",
+  evalua: "Tu pareja no contesta en tres horas. El miedo dice «tiene rabia conmigo». Otras opciones: está en una reunión, se quedó sin batería, está manejando. Esperas. Era la batería.",
+  estudia: "Te da miedo hacer la declaración de renta. Ves un video oficial, haces la lista de papeles y la llenas al lado de alguien que ya la hizo. Al año siguiente la haces sin ayuda.",
+  caja: "Antes de la cita médica, la cabeza no para con las cuentas del mes. Las guardas en la caja: un costal pesado. Cierras. Escuchas al médico completo y abres la caja en el bus de vuelta.",
+  fundamental: "Siempre dices que sí a todo en el trabajo, nunca pides ayuda y te cuesta delegar. Debajo aparece el mismo miedo: que vean que no eres suficiente. Con nombre, ya lo puedes revisar.",
+  pilar: "En el centro comercial alguien grita y la gente empieza a correr. Te pegas a una columna y miras tres segundos: es una pelea lejos de ti. Caminas a la salida sin empujar a nadie.",
+  acompana: "Tu hermana le tiene miedo a manejar en carretera. Le cuentas que tú les tenías pánico a los camiones. Le propones ir un domingo temprano, con poco tráfico, y que maneje con tu compañía.",
+  riesgo: "Te ofrecen un trabajo en otra ciudad. No ir: seguir cerca de tu familia, con el sueldo de siempre. Ir: más sueldo y nadie conocido. Pides un mes de prueba antes de mudarlo todo.",
+  ensayo: "Te asusta pensionarte y vivir con menos. Pruebas tres meses con lo que sería tu pensión y ahorras la diferencia. Descubres qué gastos sí extrañas y cuáles no.",
+  crisis: "Tu socio te escribe con rabia a las once de la noche. Quieres contestarle con todo. Miedo en nueve. Lo dejas para mañana, lo hablas con alguien de confianza y al otro día contestas en tres líneas.",
+  quedarse: "En el gimnasio donde trabajas te pagan tarde por tercer mes y ya cerraron otra sede. Dejas de decir «ya va a mejorar»: actualizas tu hoja de vida y aplicas a dos trabajos esta semana."
 });
 
 /* Lo mismo para los once caminos de «Tu mente a tu favor». */

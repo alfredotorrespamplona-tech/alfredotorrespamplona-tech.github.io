@@ -625,7 +625,7 @@ function djOwnScreen(ws) {
 
 /* ---------- En la página de cada módulo ---------- */
 
-const DJ_WORLDS = { persuasion: "per", sales: "per", charisma: "per", hypnotic: "per", frames: "per", influence: "per", negotiation: "neg", verbal: "neg" };
+const DJ_WORLDS = { persuasion: "per", sales: "per", charisma: "per", hypnotic: "per", frames: "per", influence: "per", negotiation: "neg", voss: "neg", verbal: "neg" };
 function djWorldHtml(pillar) {
   if (!DJ_WORLDS[pillar.id]) return "";
   return `<button type="button" class="pl-item ts-world" style="${pc(pillar.color)}" data-djgo="1"><span class="pl-ico">${ico("swords")}</span><span class="pl-txt"><b>Simulador: hazlo de verdad</b><span>Dieciséis personas difíciles, y la IA haciendo de ellas. O ensaya tu caso real.</span></span></button>`;

@@ -234,7 +234,7 @@ function ptPaint(t) {
   el.hidden = hide;
   if (hide) { el.innerHTML = ""; return; }
   el.style.setProperty("--pc", t.color);
-  el.innerHTML = `<div class="pt-box"><div class="pt-top">${pfImg("happy")}<div><h3>¿Quieres profundizar?</h3><p>Pregúntale al profesor sobre <b>${esc(t.title)}</b>. Ya sabe qué estás mirando.</p></div></div>
+  el.innerHTML = `${t.key === "v:home" ? "" : ptNotesHtml(t)}<div class="pt-box"><div class="pt-top">${pfImg("happy")}<div><h3>¿Quieres profundizar?</h3><p>Pregúntale al profesor sobre <b>${esc(t.title)}</b>. Ya sabe qué estás mirando.</p></div></div>
     ${L.length ? `<div class="pt-qs">${L.map((q, i) => `<button type="button" data-ptq="${i}">${ico(q.icon)}<span>${esc(q.label)}</span></button>`).join("")}</div>` : ""}
     <form class="pt-form"><label for="pt-in">Tu pregunta</label><div><input id="pt-in" type="text" maxlength="500" autocomplete="off" placeholder="Lo que no te quedó claro"><button type="submit" class="btn-primary">Preguntar</button></div></form>
     ${aiHasKey() ? "" : `<p class="pt-key">Sin la clave de la IA te leo lo que dice la lección. Con tu clave gratis respondo cualquier pregunta y miramos tu caso. <button type="button" class="mi-link" data-ptkey>Poner mi clave</button></p>`}</div>`;
@@ -248,6 +248,36 @@ function ptPaint(t) {
   };
   const k = el.querySelector("[data-ptkey]");
   if (k) k.onclick = () => { sfx("click"); pfOpen("quiet"); document.querySelector("#prof-nokey button").click(); };
+  ptNotesBind(el, t);
+}
+
+/* ---------- Tus apuntes ----------
+   Cada tema (t.key) tiene su cuadro para escribir con tus palabras lo que entendiste. Se guarda solo, dentro del progreso
+   (state.progress.apuntes, entra en el respaldo), y «Preguntar al profesor IA» lo lleva al chat para que lo revise. */
+function ptNotesHtml(t) {
+  const n = state.progress.apuntes?.[t.key];
+  return `<div class="pt-box pt-notes"><div class="pt-top">${ico("notebook")}<div><h3>Tus apuntes</h3><p>Escribe con tus palabras lo que entendiste de <b>${esc(t.title)}</b>. Se guarda solo.</p></div></div>
+    <textarea id="pt-note" rows="5" maxlength="4000" aria-label="Tus apuntes de ${esc(t.title)}" placeholder="Lo que entendí es que…">${esc(n?.t || "")}</textarea>
+    <div class="pt-note-foot"><span class="pt-note-st" role="status">${n ? `Guardado el ${new Date(n.at).toLocaleDateString("es", { day: "numeric", month: "short" })}` : ""}</span>
+    <button type="button" class="btn-primary" id="pt-note-ask">${ico("question")} Preguntar al profesor IA</button></div></div>`;
+}
+function ptNotesBind(el, t) {
+  const box = el.querySelector("#pt-note");
+  if (!box) return;
+  const st = el.querySelector(".pt-note-st");
+  box.oninput = () => {
+    const all = state.progress.apuntes ||= {}, v = box.value;
+    if (v.trim()) all[t.key] = { t: v, n: t.title, at: Date.now() }; else delete all[t.key];
+    saveSoon();
+    st.textContent = v.trim() ? "Guardado" : "";
+  };
+  el.querySelector("#pt-note-ask").onclick = () => {
+    const v = box.value.trim();
+    if (!v) { st.textContent = "Escribe primero lo que entendiste."; box.focus(); return; }
+    ptAsk({ shown: `Mi apunte: ${v}`, about: true, long: true,
+      ask: `Este es mi apunte de lo que entendí de «${t.title}», con mis palabras:\n«${v}»\nRevísalo como mi profesor: dime qué entendí bien, qué falta o está equivocado según la lección y tus fuentes, y dame una versión corregida de mi apunte en dos o tres frases. Termina con una sola pregunta corta para comprobar que lo entendí.`,
+      local: () => `Para revisar tu apunte necesito tu clave gratis de la IA. Mientras tanto, compáralo con lo que dice la lección: ${(t.say || []).filter(x => x && !x.startsWith("¿")).slice(0, 4).join(" ")}` });
+  };
 }
 
 /* Abre el panel y pregunta. about = la pregunta va del tema de la pantalla. */

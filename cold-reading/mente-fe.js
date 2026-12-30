@@ -63,6 +63,7 @@ function fePage(ws) {
       <div class="row-actions"><button type="button" class="btn-primary" data-mi="fe:pedir">${began ? "Seguir mi petición" : "Llevarle algo a Dios"}</button><button type="button" class="btn-secondary" id="fe-pray">${ico("sound")}<span>Oír la oración</span></button></div></div><div class="mx-hico">${ico(FE_ICON)}</div></header>
     <p class="fe-note">Esta parte es de fe cristiana y es opcional. Las demás partes tienen estudios o práctica detrás; esto se vive desde la fe y no se puede demostrar igual. Si no es tu camino, el resto del módulo funciona igual.</p>
 
+    ${libOf("fe_biblia") ? libHtml(libOf("fe_biblia")) : ""}
     <section><h3 class="mi-h">Lo que enseña la Biblia</h3><div class="mx-books fe-ideas">${FE_IDEAS.map(([a, b, r], i) => `<article><h4>${esc(a)}</h4><p>${esc(b)}</p>${feRef(r)}${ptDeepBtn(`fi:${i}`)}</article>`).join("")}</div></section>
 
     ${fvHomeHtml()}

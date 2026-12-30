@@ -74676,6 +74676,696 @@
           ]
         }
       ]
+    },
+    {
+      "id": "voss",
+      "name": "Pilar XXI: Negociación con Chris Voss",
+      "description": "Lo que faltaba del curso de Chris Voss para negociar en el trabajo: practicar sin riesgo, preguntas de «no», resúmenes que logran el «eso es», el valor que no es dinero, la palabra «justo», plazos, negociar tu éxito y los tres estilos de negociación. Lo básico de su método (espejo, etiquetas, preguntas calibradas, auditoría de acusaciones) sigue en el Pilar XII.",
+      "modules": [
+        {
+          "id": "vs_practice",
+          "title": "Practica donde no hay nada en juego",
+          "level": "Nivel 1 — Practicar y ganar confianza",
+          "gif": "assets/gifs/vs_practice.gif",
+          "icon": "repeat",
+          "essence": "Estas habilidades se aprenden con intentos pequeños en charlas sin riesgo, no leyendo ni en la reunión más importante del año.",
+          "purpose": "Aprender las herramientas de negociación con muchos intentos pequeños en charlas donde no te juegas nada, antes de usarlas cuando importa.",
+          "when": "En la tienda, el transporte o la cafetería. Con un servicio de atención al cliente. En charlas de pasillo antes que en la reunión grande. Apuntando cuántos intentos llevas y qué pasó.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Aprender las herramientas de negociación con muchos intentos pequeños en charlas donde no te juegas nada, antes de usarlas cuando importa.",
+            "Las habilidades se vuelven automáticas con muchos intentos pequeños y sin riesgo (práctica deliberada, N2)."
+          ],
+          "protocol": [
+            "Elige el terreno: «Parece que hoy hay mucha gente.» (a quien te atiende en la cafetería). Donde no hay nada en juego, fallar no cuesta y te atreves a probar.",
+            "Cuenta los intentos: Primero, segundo, tercero, cuarto: apuntas cómo reaccionó cada vez. Los primeros intentos siempre salen torpes; al cuarto ya notas confianza.",
+            "Copia, luego adapta: Usas la frase tal cual la aprendiste; cuando sale sola, la haces tuya. Primero se copia la forma exacta; la versión propia llega cuando ya sale sin pensar."
+          ],
+          "errors": [
+            "Lo estreno en la reunión del año. Con nervios, una herramienta nueva sale forzada y se nota. Mejor: Practícala antes veinte veces donde no importe."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "K. Anders Ericsson y otros (1993), sobre la práctica deliberada"
+          ],
+          "drills": [
+            {
+              "scenario": "Mañana tienes una reunión importante y acabas de aprender a etiquetar emociones. Quieres estrenarlo allí.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Probarlo hoy en la tienda y en la cafetería, contar los intentos y estrenarlo en la reunión cuando ya salga solo.",
+                "Lo pruebo directamente en la reunión; si sale mal, ya veré.",
+                "Leer más sobre la técnica y no probarla hasta sentirte listo."
+              ],
+              "correct_index": 0,
+              "explanation": "Con nervios, una herramienta nueva sale forzada y se nota. Practícala antes veinte veces donde no importe."
+            }
+          ]
+        },
+        {
+          "id": "vs_label_shift",
+          "title": "De «no quiero que pienses» a «probablemente pienses»",
+          "level": "Nivel 1 — Practicar y ganar confianza",
+          "gif": "assets/gifs/vs_label_shift.gif",
+          "icon": "speech",
+          "essence": "Negar lo que el otro piensa se lo planta en la cabeza; nombrarlo tú lo desactiva. Cambian dos palabras y cambia todo.",
+          "purpose": "Convertir la frase «no quiero que pienses que…» en una etiqueta: «probablemente pienses que…».",
+          "when": "Al pedir un cambio de puesto o de proyecto. Al decir que no podrás ir a una celebración. Al dar un precio más alto de lo esperado.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Convertir la frase «no quiero que pienses que…» en una etiqueta: «probablemente pienses que…».",
+            "Negar una idea la trae a la mente; nombrarla le quita fuerza (supresión del pensamiento y etiquetado afectivo, N2)."
+          ],
+          "protocol": [
+            "Detecta la negación: «No quiero que pienses que…»: eso es justo lo que va a pensar. Escucharte decir «no quiero que pienses» es la señal de que vas a negar algo.",
+            "Conviértela en etiqueta: «Probablemente pienses que me quiero escapar de lo difícil.» Nombrar tú lo peor que puede pensar le quita fuerza a esa idea.",
+            "Calla: (silencio de dos o tres segundos). El silencio deja que el otro responda a la etiqueta, casi siempre suavizándola."
+          ],
+          "errors": [
+            "No quiero que pienses que… La negación coloca la idea en la cabeza del otro. Mejor: Probablemente pienses que… (y silencio)."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Daniel Wegner y otros (1987); Matthew Lieberman y otros (2007)"
+          ],
+          "drills": [
+            {
+              "scenario": "Vas a pedirle a tu jefatura cambiar de proyecto y temes que piense que huyes del trabajo difícil.",
+              "question": "¿Qué haces?",
+              "options": [
+                "«Probablemente pienses que me quiero escapar de lo difícil.» Y silencio.",
+                "No quiero que pienses que me quiero escapar del trabajo duro, pero…",
+                "Explicar durante cinco minutos todas las razones antes de pedirlo."
+              ],
+              "correct_index": 0,
+              "explanation": "La negación coloca la idea en la cabeza del otro. Probablemente pienses que… (y silencio)."
+            }
+          ]
+        },
+        {
+          "id": "vs_unsure_label",
+          "title": "Etiqueta aunque no estés seguro",
+          "level": "Nivel 1 — Practicar y ganar confianza",
+          "gif": "assets/gifs/vs_unsure_label.gif",
+          "icon": "target",
+          "essence": "Si aciertas, el otro se siente entendido; si fallas, te corrige y te da información. Y si el malestar es contigo, dilo tú: «parece que te estresé».",
+          "purpose": "Usar etiquetas aunque no sepas si aciertas, porque la corrección del otro también te da información, y nombrar tú el malestar cuando la causa eres tú.",
+          "when": "Con un cliente que responde seco. Con alguien del equipo que se queda callado. Cuando notas a tu pareja rara y no sabes por qué.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Usar etiquetas aunque no sepas si aciertas, porque la corrección del otro también te da información, y nombrar tú el malestar cuando la causa eres tú.",
+            "Una etiqueta equivocada invita a corregirla, y la corrección trae información (N3)."
+          ],
+          "protocol": [
+            "Etiqueta lo que crees: «Parece que el precio te frena.» Una etiqueta equivocada no rompe nada: el otro te corrige y aprendes.",
+            "Recibe la corrección: «No, el precio está bien; es que el último proveedor nos falló.» (ahí está la información). La corrección te lleva directo al problema real, que no habrías adivinado.",
+            "Si eres la causa, dilo: «Parece que te estresé con tantas condiciones.» Si el enfado es contigo, nombrarlo tú lo desactiva antes de que crezca."
+          ],
+          "errors": [
+            "No digo nada hasta estar seguro. Esperar a estar seguro te deja sin información y la charla se enfría. Mejor: Etiqueta lo que intuyes y deja que te corrijan."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Chris Voss y Tahl Raz, «Rompe la barrera del no» (2016)"
+          ],
+          "drills": [
+            {
+              "scenario": "Un cliente responde seco a tu propuesta: «Ya veremos». No sabes si es el precio, la calidad o el momento.",
+              "question": "¿Qué haces?",
+              "options": [
+                "«Parece que el precio te frena.» Y escuchar lo que te corrige.",
+                "Bueno, cualquier cosa me dices.",
+                "Bajar el precio por si acaso."
+              ],
+              "correct_index": 0,
+              "explanation": "Esperar a estar seguro te deja sin información y la charla se enfría. Etiqueta lo que intuyes y deja que te corrijan."
+            }
+          ]
+        },
+        {
+          "id": "vs_three_types",
+          "title": "Asertivo, analista o complaciente",
+          "level": "Nivel 1 — Practicar y ganar confianza",
+          "gif": "assets/gifs/vs_three_types.gif",
+          "icon": "cards",
+          "essence": "Hay tres formas de negociar. Saber cuál tiene el otro, y cuál tienes tú, cambia cómo usas el tiempo, el silencio y las preguntas.",
+          "purpose": "Reconocer si la otra persona negocia de forma asertiva, analítica o complaciente, y adaptar tu tiempo, tus silencios y tus preguntas.",
+          "when": "Con un jefe, un cliente o un equipo nuevo. En una primera reunión con otra empresa. Con cada miembro de tu familia en un conflicto. Al entender por qué cada quien discute a su manera.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Reconocer si la otra persona negocia de forma asertiva, analítica o complaciente, y adaptar tu tiempo, tus silencios y tus preguntas.",
+            "Los tres estilos son un modelo práctico del Black Swan Group, útil para adaptarse, no un test de personalidad (N3)."
+          ],
+          "protocol": [
+            "Toma la temperatura: «Parece que vienes de una semana cargada.» (en vez de «¿cómo estás?»). «¿Cómo estás?» se contesta en automático; una etiqueta, en cambio, provoca una reacción que se puede leer.",
+            "Lee la reacción: Te corrige con datos: analista. Te cuenta su vida: complaciente. Va al grano: asertivo. Cada estilo deja su pista: corrige con datos, cuenta su vida o va al grano.",
+            "Ajústate: Analista: tiempo y datos. Complaciente: compruebas que de verdad puede cumplir. Asertivo: le escuchas primero. Lo que a ti te funciona puede molestar al otro; tratarle a su manera abre la puerta."
+          ],
+          "errors": [
+            "Trato a todos como me gustaría que me trataran. Cada estilo vive el silencio y la prisa de forma distinta: lo que a ti te calma puede enfadar al otro. Mejor: Trata a cada uno como necesita ser tratado."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Chris Voss y Tahl Raz, «Rompe la barrera del no» (2016)"
+          ],
+          "drills": [
+            {
+              "scenario": "Te reúnes con alguien de otra empresa a quien no conoces para cerrar una colaboración.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Etiquetar («parece que vienes de una semana cargada»), leer la reacción y ajustar el ritmo a su estilo.",
+                "Le trato como me gustaría que me trataran a mí.",
+                "Ir directo al contrato para no hacerle perder el tiempo."
+              ],
+              "correct_index": 0,
+              "explanation": "Cada estilo vive el silencio y la prisa de forma distinta: lo que a ti te calma puede enfadar al otro. Trata a cada uno como necesita ser tratado."
+            }
+          ]
+        },
+        {
+          "id": "vs_what_makes_ask",
+          "title": "«¿Qué te hace preguntar?»",
+          "level": "Nivel 2 — Preguntas y resúmenes",
+          "gif": "assets/gifs/vs_what_makes_ask.gif",
+          "icon": "question",
+          "essence": "Ante una pregunta que te pone en un aprieto, no contestes todavía: pregunta qué la motiva. La respuesta te dice qué le preocupa de verdad.",
+          "purpose": "Ante una pregunta que te pone en un aprieto, preguntar «¿qué te hace preguntar?» antes de contestar.",
+          "when": "Cuando un cliente pregunta por la competencia. Cuando tu jefatura pregunta por tus planes. Cuando alguien de tu familia pregunta algo delicado. Ante una pregunta trampa en una entrevista.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Ante una pregunta que te pone en un aprieto, preguntar «¿qué te hace preguntar?» antes de contestar.",
+            "Detrás de cada pregunta hay un interés; descubrirlo da mejores acuerdos (negociación por intereses, N2)."
+          ],
+          "protocol": [
+            "Responde con curiosidad: «¿Qué te hace preguntar?» (tono suave, nada defensivo). Contestar enseguida te pone a la defensiva; preguntar te da tiempo.",
+            "Escucha el motivo: «Es que nos copiaron un producto el año pasado.» El motivo real casi nunca es la pregunta: suele ser un miedo o una experiencia anterior.",
+            "Etiqueta lo que hay detrás: «Parece que proteger lo tuyo es lo primero.» Nombrar la preocupación muestra que la entendiste, y ahora sí puedes responder a lo que importa."
+          ],
+          "errors": [
+            "Contesto rápido para no parecer que escondo algo. Una respuesta rápida a la pregunta equivocada no calma el miedo de fondo. Mejor: Pregunta primero qué la motiva; luego responde a eso."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Roger Fisher y William Ury, «Obtenga el sí» (1981)"
+          ],
+          "drills": [
+            {
+              "scenario": "Un comprador te pregunta de golpe: «¿Le venden también a la competencia?».",
+              "question": "¿Qué haces?",
+              "options": [
+                "«¿Qué le hace preguntar?», escuchar el motivo y etiquetarlo.",
+                "Sí, pero no te preocupes, es distinto.",
+                "Cambiar de tema para no comprometerte."
+              ],
+              "correct_index": 0,
+              "explanation": "Una respuesta rápida a la pregunta equivocada no calma el miedo de fondo. Pregunta primero qué la motiva; luego responde a eso."
+            }
+          ]
+        },
+        {
+          "id": "vs_no_sheet",
+          "title": "Del sí al no: tu hoja de preguntas",
+          "level": "Nivel 2 — Preguntas y resúmenes",
+          "gif": "assets/gifs/vs_no_sheet.gif",
+          "icon": "clipboard",
+          "essence": "Antes de hablar, escribe las preguntas de sí que ibas a hacer y conviértelas en preguntas de no. Añade una lista de «qué» para descubrir problemas y otra de «cómo» para ponerlo en marcha.",
+          "purpose": "Preparar antes de la charla una hoja de preguntas: las de sí convertidas en preguntas de no, una lista de «qué» para descubrir problemas y otra de «cómo» para ponerlo en marcha.",
+          "when": "Antes de proponer un cambio a tu jefatura. Antes de pedirle algo a quien te alquila la vivienda. Antes de una llamada con un cliente. Al escribir un correo o un mensaje que necesita respuesta.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Preparar antes de la charla una hoja de preguntas: las de sí convertidas en preguntas de no, una lista de «qué» para descubrir problemas y otra de «cómo» para ponerlo en marcha.",
+            "El «no» da sensación de control; «qué» descubre problemas y «cómo» implica al otro en la solución (N3)."
+          ],
+          "protocol": [
+            "Pasa el sí a no: «¿Sería una locura probarlo un mes?» Un «no» hace sentir a salvo y con control; un «sí» forzado pone en guardia.",
+            "Lista de «qué»: «¿Qué es lo que más te preocupa de cambiar los turnos?» Las preguntas de «qué» sacan a la luz los problemas que el otro no te contaría.",
+            "Lista de «cómo»: «¿Cómo lo hacemos para que nadie se quede sin cubrir?» Las de «cómo» hacen que el otro piense en ponerlo en marcha, y así lo hace suyo."
+          ],
+          "errors": [
+            "¿Te parece bien? ¿Sí? ¿Lo hacemos? Encadenar síes huele a trampa y el otro se cierra. Mejor: Lleva escritas preguntas de no, de qué y de cómo."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Chris Voss y Tahl Raz, «Rompe la barrera del no» (2016)"
+          ],
+          "drills": [
+            {
+              "scenario": "Mañana le propones a tu jefatura un cambio de turnos y llevas preparado: «¿Te parece bien si probamos un mes?».",
+              "question": "¿Qué haces?",
+              "options": [
+                "«¿Sería una locura probarlo un mes?», y después un «qué» y un «cómo».",
+                "¿Te parece bien? ¿Sí? ¿Lo hacemos?",
+                "«Es lo mejor para todos, ¿verdad que sí?»"
+              ],
+              "correct_index": 0,
+              "explanation": "Encadenar síes huele a trampa y el otro se cierra. Lleva escritas preguntas de no, de qué y de cómo."
+            }
+          ]
+        },
+        {
+          "id": "vs_paraphrase",
+          "title": "Parafrasear para bajar el enojo",
+          "level": "Nivel 2 — Preguntas y resúmenes",
+          "gif": "assets/gifs/vs_paraphrase.gif",
+          "icon": "sound",
+          "essence": "Ante alguien muy enfadado no discutas: con voz baja y lenta, devuélvele en pocas palabras lo que dice. Cada frase que le devuelves le quita presión.",
+          "purpose": "Ante alguien muy enfadado, devolverle con tus palabras y en pocas frases lo que dice, con voz baja y lenta, hasta que se le pase el enojo.",
+          "when": "Con un compañero que te acusa de algo. Con un cliente furioso al teléfono. Con alguien de tu familia que llega gritando. En cualquier discusión que se calienta.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Ante alguien muy enfadado, devolverle con tus palabras y en pocas frases lo que dice, con voz baja y lenta, hasta que se le pase el enojo.",
+            "Una voz calmada y la escucha activa reducen la escalada en conversaciones tensas (negociación en crisis, N2)."
+          ],
+          "protocol": [
+            "Baja la voz: (voz de locutor nocturno: lenta, grave, terminando hacia abajo). La voz grave y lenta calma el sistema nervioso del otro sin que se dé cuenta.",
+            "Devuelve lo que dice: «Te quitaron el cliente sin avisarte.» Oír sus propias quejas en tu boca le demuestra que le escuchas, y deja de subir el volumen.",
+            "Otra vez, más corto: «Y lo trabajaste durante meses.» Frases cada vez más cortas le dejan espacio para vaciarse.",
+            "Deja que se vacíe: (callas hasta que baje el volumen; luego, tu versión). Solo cuando el enojo baja, el otro puede escuchar tu versión."
+          ],
+          "errors": [
+            "¡Eso no es verdad! Déjame explicarte. Discutir con alguien muy enfadado le hace sentir atacado y sube más el enojo. Mejor: Primero parafrasea y calla; tu versión, al final."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Gregory Vecchi y otros (2005), sobre la negociación en crisis"
+          ],
+          "drills": [
+            {
+              "scenario": "Alguien del equipo entra en tu oficina gritando que le has quitado el cliente más importante.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Con voz lenta y grave: «Te quitaron el cliente sin avisarte». «Y lo trabajaste durante meses». Y callar.",
+                "¡Eso no es verdad! Déjame que te explique…",
+                "Pedirle que se calme antes de seguir hablando."
+              ],
+              "correct_index": 0,
+              "explanation": "Discutir con alguien muy enfadado le hace sentir atacado y sube más el enojo. Primero parafrasea y calla; tu versión, al final."
+            }
+          ]
+        },
+        {
+          "id": "vs_summary",
+          "title": "El resumen en cinco momentos",
+          "level": "Nivel 2 — Preguntas y resúmenes",
+          "gif": "assets/gifs/vs_summary.gif",
+          "icon": "check",
+          "essence": "Un buen resumen junta lo que el otro dijo y lo que siente, hasta que responde «eso es». Úsalo al empezar, antes de afirmar algo, al aclarar, antes de una contraoferta y al cerrar.",
+          "purpose": "Hacer un resumen que junta lo que el otro dijo y lo que siente, hasta que responde «eso es», en cinco momentos clave de la charla.",
+          "when": "Antes de dar un nuevo presupuesto. En una discusión que se repite. Al cerrar una reunión de equipo. Cuando cada parte siente que no la escuchan.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Hacer un resumen que junta lo que el otro dijo y lo que siente, hasta que responde «eso es», en cinco momentos clave de la charla.",
+            "Sentirse comprendido abre a escuchar otra postura; el «eso es» marca ese momento (N3)."
+          ],
+          "protocol": [
+            "Lo que dijo: «Hasta ahora me has dicho que el plazo te parece largo y que ya pagaste una vez por un trabajo que salió mal.» Repetir lo que dijo demuestra que escuchaste, no solo que esperabas tu turno.",
+            "Lo que siente: «Como resultado, sientes que te arriesgas otra vez.» Nombrar lo que siente toca la parte que de verdad le importa.",
+            "Espera el «eso es»: (silencio) «Eso es.» Ahora sí, tu contraoferta. El «eso es» marca que el otro se siente comprendido; «tienes razón», en cambio, suele significar «cállate ya»."
+          ],
+          "errors": [
+            "Entiendo, entiendo. Pero mira… Decir «entiendo» no lo demuestra; el «pero» borra lo anterior. Mejor: Resume lo que dijo y lo que siente, y espera el «eso es»."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Chris Voss y Tahl Raz, «Rompe la barrera del no» (2016)"
+          ],
+          "drills": [
+            {
+              "scenario": "Alguien a quien le hiciste un presupuesto lleva diez minutos explicándote por qué no le convence.",
+              "question": "¿Qué haces?",
+              "options": [
+                "«Hasta ahora me has dicho… Como resultado, sientes…», y esperar el «eso es».",
+                "Entiendo, entiendo. Pero mira, lo que yo te ofrezco es…",
+                "Repetir tu oferta más despacio."
+              ],
+              "correct_index": 0,
+              "explanation": "Decir «entiendo» no lo demuestra; el «pero» borra lo anterior. Resume lo que dijo y lo que siente, y espera el «eso es»."
+            }
+          ]
+        },
+        {
+          "id": "vs_value",
+          "title": "El valor que no es dinero",
+          "level": "Nivel 3 — Acuerdos, plazos y justicia",
+          "gif": "assets/gifs/vs_value.gif",
+          "icon": "gem",
+          "essence": "El precio no cierra el trato, pero puede romperlo. Suele pesar más el tiempo, lo fácil que es ponerlo en marcha y los dolores de cabeza que se ahorra el otro.",
+          "purpose": "Buscar el valor que no es dinero: el tiempo, lo fácil que es ponerlo en marcha y los dolores de cabeza que el otro se ahorra.",
+          "when": "Cuando un cliente dice que eres más caro. Al elegir entre un proveedor barato y uno fiable. Al negociar condiciones que no son sueldo. Al decidir en familia algo que cuesta dinero.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Buscar el valor que no es dinero: el tiempo, lo fácil que es ponerlo en marcha y los dolores de cabeza que el otro se ahorra.",
+            "El tiempo, la comodidad y evitar problemas pesan tanto como el precio (aversión a la pérdida, N1)."
+          ],
+          "protocol": [
+            "Pregunta qué le cuesta lo de ahora: «¿Qué te está costando lo que tienes ahora, aparte del dinero?» Preguntar qué le cuesta lo de ahora destapa gastos que el otro no estaba contando.",
+            "Pon nombre al desgaste: «Parece que cada error te cuesta una tarde de llamadas.» Poner nombre al desgaste lo hace visible y real.",
+            "Ofrece lo que no es precio: «¿Y si me encargo yo de la instalación, para que no pierdas ni una tarde?» Ofrecer algo que no es precio cambia la charla y protege tu margen."
+          ],
+          "errors": [
+            "Te hago un descuento. Bajar el precio te quita margen y no resuelve lo que de verdad le preocupa. Mejor: Pregunta qué le cuesta lo de ahora y ofrece valor que no es dinero."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Daniel Kahneman y Amos Tversky (1979), «Prospect Theory»"
+          ],
+          "drills": [
+            {
+              "scenario": "Un cliente te dice que tu servicio es más caro que el de la competencia.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Preguntar qué le cuesta lo de ahora, aparte del dinero, y ofrecer lo que no es precio.",
+                "Te lo dejo un diez por ciento más barato.",
+                "Hablar mal de la competencia."
+              ],
+              "correct_index": 0,
+              "explanation": "Bajar el precio te quita margen y no resuelve lo que de verdad le preocupa. Pregunta qué le cuesta lo de ahora y ofrece valor que no es dinero."
+            }
+          ]
+        },
+        {
+          "id": "vs_fair",
+          "title": "La palabra «justo»",
+          "level": "Nivel 3 — Acuerdos, plazos y justicia",
+          "gif": "assets/gifs/vs_fair.gif",
+          "icon": "flag",
+          "essence": "«Te hago una oferta justa» suena a ataque y daña tu reputación. Mejor di al principio que quieres que el otro se sienta tratado con justicia y que puede pararte si no es así.",
+          "purpose": "Manejar la palabra «justo»: no usarla para presionar y, en cambio, decir desde el principio que quieres que el otro se sienta tratado con justicia.",
+          "when": "Al vender o comprar algo de segunda mano. En el reparto de tareas o de una herencia. En una negociación de condiciones. Ante un cliente que dice «solo quiero que sea justo».",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Manejar la palabra «justo»: no usarla para presionar y, en cambio, decir desde el principio que quieres que el otro se sienta tratado con justicia.",
+            "La gente rechaza ofertas que le convienen si las siente injustas (juego del ultimátum, N2)."
+          ],
+          "protocol": [
+            "Declárala al empezar: «Quiero que sientas que te traté con justicia. Si en algún momento no, me lo dices y paramos.» Decirlo al principio te protege: el otro sabe que puede pararte.",
+            "Si te lanzan la «bomba F»: «Parece que sientes que no te he tratado bien.» (sin defenderte). Si te acusan de injusto, una etiqueta calma más que defenderte.",
+            "Pregunta: «¿Qué sería justo para ti?» … «¿Cómo llegaste a esa cifra?» Preguntar qué sería justo para el otro te dice sus números y sus motivos."
+          ],
+          "errors": [
+            "Es una oferta justa. Dicho así, suena a «si no aceptas, eres injusto», y el otro se pone en guardia. Mejor: Promete trato justo al empezar y pregunta qué es justo para el otro."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Werner Güth y otros (1982), sobre el juego del ultimátum"
+          ],
+          "drills": [
+            {
+              "scenario": "Vendes tu carro y quien lo compra te dice: «Solo quiero que sea justo».",
+              "question": "¿Qué haces?",
+              "options": [
+                "«Quiero que sientas que te traté con justicia. ¿Qué te parecería justo y cómo llegaste a esa cifra?»",
+                "Es justo: es el precio del mercado, y punto.",
+                "Aceptar su primera cifra para que no piense que eres injusto."
+              ],
+              "correct_index": 0,
+              "explanation": "Dicho así, suena a «si no aceptas, eres injusto», y el otro se pone en guardia. Promete trato justo al empezar y pregunta qué es justo para el otro."
+            }
+          ]
+        },
+        {
+          "id": "vs_deadline_test",
+          "title": "¿Es real ese plazo?",
+          "level": "Nivel 3 — Acuerdos, plazos y justicia",
+          "gif": "assets/gifs/vs_deadline_test.gif",
+          "icon": "stopwatch",
+          "essence": "Muchos plazos son más blandos de lo que parecen. Comprueba si es concreto (qué, cuándo, quién, cómo), nómbralo y pregunta qué pasa si no se cumple.",
+          "purpose": "Comprobar si un plazo es real preguntando qué, cuándo, quién y cómo, nombrando la prisa y preguntando qué pasa si no se cumple.",
+          "when": "Ante una oferta que «caduca hoy». Cuando te dicen que hay otra persona interesada en la vivienda. Ante una entrega urgente que nadie explica. Cuando un cliente o proveedor mete prisa.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Comprobar si un plazo es real preguntando qué, cuándo, quién y cómo, nombrando la prisa y preguntando qué pasa si no se cumple.",
+            "La prisa empuja a ceder, y muchos plazos son más flexibles de lo que se dicen (N2)."
+          ],
+          "protocol": [
+            "Prueba lo concreto: «¿Qué pasa exactamente el viernes? ¿Quién lo decide?» Un plazo real tiene detalles; si nadie sabe explicarlos, suele ser flexible.",
+            "Nombra el plazo: «Parece que el tiempo es muy importante para ti.» Nombrar la prisa saca a la luz el motivo de quien la tiene.",
+            "Pregunta por el después: «Esto te va a sonar ingenuo: ¿qué pasa si llegamos al lunes?» Preguntar qué pasa después suele revelar que no pasa tanto."
+          ],
+          "errors": [
+            "Si hay plazo, firmo ya. Las prisas hacen tomar malas decisiones, y muchas son inventadas. Mejor: Haz las preguntas de qué, cuándo, quién y cómo antes de decidir."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Don Moore (2004), sobre los plazos en la negociación"
+          ],
+          "drills": [
+            {
+              "scenario": "Un proveedor te dice: «La oferta solo vale hasta el viernes».",
+              "question": "¿Qué haces?",
+              "options": [
+                "Preguntar qué pasa, cuándo, quién lo decide y cómo, y luego: «¿qué pasa si llegamos al lunes?».",
+                "¡Ay! Entonces lo firmo ya.",
+                "Acusarle de inventarse el plazo."
+              ],
+              "correct_index": 0,
+              "explanation": "Las prisas hacen tomar malas decisiones, y muchas son inventadas. Haz las preguntas de qué, cuándo, quién y cómo antes de decidir."
+            }
+          ]
+        },
+        {
+          "id": "vs_my_problem",
+          "title": "«Es mi problema, no el tuyo»",
+          "level": "Nivel 3 — Acuerdos, plazos y justicia",
+          "gif": "assets/gifs/vs_my_problem.gif",
+          "icon": "calendar",
+          "essence": "Cuando el plazo es tuyo, no se lo cargues al otro. Dilo como un problema tuyo, sin culpas, y avisa con tiempo de lo que harás para que no le tome por sorpresa.",
+          "purpose": "Cuando el plazo es tuyo, decirlo como un problema tuyo, sin culpar al otro, y avisar con tiempo de lo que harás.",
+          "when": "Con un cliente que no se decide. Con amistades que no confirman un plan. Cuando necesitas una respuesta para seguir. Al reservar algo para un grupo.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Cuando el plazo es tuyo, decirlo como un problema tuyo, sin culpar al otro, y avisar con tiempo de lo que harás.",
+            "La presión despierta resistencia; asumir el límite como propio deja al otro libre para decidir (reactancia, N2)."
+          ],
+          "protocol": [
+            "Etiqueta la duda: «Parece que te cuesta decidirte.» Nombrar la duda muestra que entiendes por qué le cuesta decidir.",
+            "Asume el problema: «Aquí va mi problema, y no es culpa tuya: tengo que cerrar el calendario el jueves.» «Es mi problema, no el tuyo» quita la culpa y la presión al otro.",
+            "Avisa de lo que harás: «Si no sé nada, tendré que dar tu fecha a otra persona. No quiero que te tome por sorpresa.» Avisar de lo que harás es respetuoso: nadie se lleva una sorpresa."
+          ],
+          "errors": [
+            "Necesito que me digas algo ya. Meter prisa hace que el otro se sienta presionado y se cierre más. Mejor: Di que el problema es tuyo y avisa con tiempo de lo que harás."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Jack Brehm (1966), sobre la reactancia psicológica"
+          ],
+          "drills": [
+            {
+              "scenario": "Un cliente lleva tres semanas sin decidirse y tú necesitas cerrar el calendario de este mes.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Etiquetar la duda, decir que el plazo es problema tuyo y avisar de lo que harás para no tomarle por sorpresa.",
+                "Necesito que me digas algo ya, que me estás retrasando todo.",
+                "Seguir esperando sin decir nada."
+              ],
+              "correct_index": 0,
+              "explanation": "Meter prisa hace que el otro se sienta presionado y se cierre más. Di que el problema es tuyo y avisa con tiempo de lo que harás."
+            }
+          ]
+        },
+        {
+          "id": "vs_success_terms",
+          "title": "Negocia tu éxito, no solo tu sueldo",
+          "level": "Nivel 4 — Carrera, equipos y respeto",
+          "gif": "assets/gifs/vs_success_terms.gif",
+          "icon": "ladder",
+          "essence": "En un trabajo, el sueldo es como el precio: no hace el trato, pero puede romperlo. Negocia también lo que te hará triunfar y deja claros por adelantado los criterios para subir.",
+          "purpose": "En una oferta de trabajo o una evaluación, negociar también lo que te hará triunfar: proyectos, apoyo y criterios claros para subir.",
+          "when": "Al final de una entrevista de trabajo. En tu reunión anual de evaluación. Al empezar unas prácticas.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "En una oferta de trabajo o una evaluación, negociar también lo que te hará triunfar: proyectos, apoyo y criterios claros para subir.",
+            "Negociar varias condiciones a la vez permite acuerdos mejores que discutir solo el dinero (N2)."
+          ],
+          "protocol": [
+            "Pregunta por el éxito: «¿Qué hace aquí la gente a la que le va muy bien en este puesto?» Preguntar qué hacen quienes triunfan te da el mapa del éxito en ese sitio.",
+            "Pide estar donde importa: «¿Cómo puedo asegurarme de estar en los proyectos clave?» Estar en los proyectos clave hace visible tu trabajo.",
+            "Fija los criterios: «¿Qué tendría que ser cierto para que dentro de un año hablemos de una subida?» Pactar por adelantado los criterios para subir evita sorpresas y discusiones después."
+          ],
+          "errors": [
+            "No, todo bien. ¿Cuándo empiezo? Aceptar solo el sueldo deja sin hablar lo que decidirá tu futuro allí. Mejor: Haz las tres preguntas del éxito antes de aceptar."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "David Lax y James Sebenius, «The Manager as Negotiator» (1986)"
+          ],
+          "drills": [
+            {
+              "scenario": "Te ofrecen un puesto y ya sabes el sueldo. Te preguntan si tienes alguna duda.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Preguntar qué hacen quienes triunfan, cómo estar en los proyectos clave y qué tendría que ser cierto para una subida.",
+                "No, todo bien. ¿Cuándo empiezo?",
+                "Pedir más sueldo y aceptar lo demás tal cual."
+              ],
+              "correct_index": 0,
+              "explanation": "Aceptar solo el sueldo deja sin hablar lo que decidirá tu futuro allí. Haz las tres preguntas del éxito antes de aceptar."
+            }
+          ]
+        },
+        {
+          "id": "vs_champion",
+          "title": "De protector a defensor",
+          "level": "Nivel 4 — Carrera, equipos y respeto",
+          "gif": "assets/gifs/vs_champion.gif",
+          "icon": "medal",
+          "essence": "Quien te entrevista o te escucha puede ser tu aliado ante quien decide. Siempre hay un equipo detrás: dale lo que necesita para defenderte en esa sala.",
+          "purpose": "Convertir a quien te entrevista o escucha en tu aliado ante quien decide, dándole lo que necesita para defenderte.",
+          "when": "Cuando decide un comité. Cuando tu propuesta la aprueba dirección. Cuando tu cliente tiene que convencer a su jefe.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Convertir a quien te entrevista o escucha en tu aliado ante quien decide, dándole lo que necesita para defenderte.",
+            "Las decisiones importantes se toman en grupo; tu contacto influye si tiene argumentos (N3)."
+          ],
+          "protocol": [
+            "Pregunta por el equipo: «¿Quién más participa en la decisión?» Siempre hay más gente detrás de una decisión, aunque no la veas.",
+            "Pregunta qué le importa: «¿Qué es lo que más le preocupa al comité?» Saber qué le preocupa a quien decide te deja preparar las respuestas.",
+            "Dale munición: «¿Qué necesitarías de mí para defender mi candidatura ahí dentro?» Si tu contacto tiene argumentos, puede defenderte cuando tú no estás."
+          ],
+          "errors": [
+            "Ya depende de ellos. Si nadie te defiende en la sala, decides poco. Mejor: Pregunta quién decide y qué necesita tu contacto para defenderte."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Brent Adamson y otros, «The Challenger Customer» (2015)"
+          ],
+          "drills": [
+            {
+              "scenario": "Pasaste la entrevista con quien dirige el área, pero la decisión la toma un comité que no conoces.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Preguntar quién más decide, qué le preocupa al comité y qué necesita tu contacto para defenderte.",
+                "Bueno, ya depende de ellos; yo hice lo que pude.",
+                "Escribir al comité directamente, saltándote a tu contacto."
+              ],
+              "correct_index": 0,
+              "explanation": "Si nadie te defiende en la sala, decides poco. Pregunta quién decide y qué necesita tu contacto para defenderte."
+            }
+          ]
+        },
+        {
+          "id": "vs_complement",
+          "title": "La habilidad que te falta",
+          "level": "Nivel 4 — Carrera, equipos y respeto",
+          "gif": "assets/gifs/vs_complement.gif",
+          "icon": "levelup",
+          "essence": "Lo que te trajo hasta aquí no te llevará al siguiente nivel. Celebra tu estilo natural y entrena el contrario: la incomodidad te señala cuál es.",
+          "purpose": "Reconocer tu estilo natural de negociar y entrenar a propósito el estilo contrario, porque lo que te trajo hasta aquí no te llevará al siguiente nivel.",
+          "when": "Cuando tus resultados se estancan. Cuando tus clientes se enfrían después de firmar. Cuando las discusiones de pareja siempre acaban igual. Al revisar qué te cuesta más hacer.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Reconocer tu estilo natural de negociar y entrenar a propósito el estilo contrario, porque lo que te trajo hasta aquí no te llevará al siguiente nivel.",
+            "Quien domina varios estilos se adapta mejor a personas distintas (N3)."
+          ],
+          "protocol": [
+            "Reconoce tu fuerza: «Mi rapidez cierra tratos; eso no lo pierdo.» Tu fuerza sigue siendo tuya: no la pierdes por aprender otra.",
+            "Busca la incomodidad: Lo que más te cuesta (callar, preguntar, esperar) es tu habilidad complementaria. La incomodidad te señala justo la habilidad que te falta.",
+            "Practícala en pequeño: En la próxima reunión, una etiqueta y tres segundos de silencio antes de proponer. Practicar en pequeño hace que lo incómodo se vuelva natural poco a poco."
+          ],
+          "errors": [
+            "Así soy yo; que se adapten. Quedarte solo con tu estilo te deja ciego ante lo que necesita el otro. Mejor: Celebra tu estilo y entrena el contrario en pequeño."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Chris Voss y Tahl Raz, «Rompe la barrera del no» (2016)"
+          ],
+          "drills": [
+            {
+              "scenario": "Tu estilo es ir al grano y cerrar rápido, pero tus clientes se enfrían después de firmar.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Reconocer tu fuerza, detectar lo que te incomoda y practicarlo en pequeño en la próxima reunión.",
+                "Así soy yo; que se adapten.",
+                "Cambiar de golpe tu forma de ser."
+              ],
+              "correct_index": 0,
+              "explanation": "Quedarte solo con tu estilo te deja ciego ante lo que necesita el otro. Celebra tu estilo y entrena el contrario en pequeño."
+            }
+          ]
+        },
+        {
+          "id": "vs_respect_label",
+          "title": "Etiqueta de frente ante el desprecio",
+          "level": "Nivel 4 — Carrera, equipos y respeto",
+          "gif": "assets/gifs/vs_respect_label.gif",
+          "icon": "eye",
+          "essence": "Ante un comentario que te falta al respeto, nombra lo que hace el otro con voz calmada y deja que el silencio trabaje. Úsala pocas veces: pesa mucho.",
+          "purpose": "Ante un comentario que te falta al respeto, usar silencio, cara neutra y una etiqueta de frente con voz calmada, pocas veces y con cuidado.",
+          "when": "Ante un apodo o un comentario que te resta autoridad. Cuando alguien te interrumpe una y otra vez. Ante un comentario que te humilla en una comida.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Ante un comentario que te falta al respeto, usar silencio, cara neutra y una etiqueta de frente con voz calmada, pocas veces y con cuidado.",
+            "Describir con calma la conducta del otro marca un límite sin escalar el conflicto (N3)."
+          ],
+          "protocol": [
+            "Silencio y cara neutra: (miras con calma dos o tres segundos). El silencio con cara neutra muestra que lo notaste sin perder la calma.",
+            "Etiqueta de frente, voz baja: «Parece que crees que está bien llamarme así.» Nombrar lo que el otro hace, sin insultar, le obliga a escucharse.",
+            "Vuelve al tema: (silencio) «Sigamos con las cifras.» Volver al tema deja claro que no vas a pelear y que sigues al mando."
+          ],
+          "errors": [
+            "Me río para no crear tensión, o grito. Reírte lo permite; gritar te quita autoridad. Mejor: Silencio, etiqueta de frente con calma y vuelta al tema."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Chris Voss y Tahl Raz, «Rompe la barrera del no» (2016)"
+          ],
+          "drills": [
+            {
+              "scenario": "En una reunión, alguien te llama «niña» o «muchachito» delante de todo el equipo para restarte autoridad.",
+              "question": "¿Qué haces?",
+              "options": [
+                "Silencio con cara neutra, «parece que crees que está bien llamarme así» con voz baja, y volver al tema.",
+                "(Te ríes para no crear tensión, o contestas gritando.)",
+                "Responder con otro apodo para que vea lo que se siente."
+              ],
+              "correct_index": 0,
+              "explanation": "Reírte lo permite; gritar te quita autoridad. Silencio, etiqueta de frente con calma y vuelta al tema."
+            }
+          ]
+        },
+        {
+          "id": "vs_curiosity",
+          "title": "Curiosidad contra el prejuicio",
+          "level": "Nivel 4 — Carrera, equipos y respeto",
+          "gif": "assets/gifs/vs_curiosity.gif",
+          "icon": "telescope",
+          "essence": "Si alguien te mira por encima o te tiene manía por cómo eres, la curiosidad abre más que el enfado: escucha, di con tus palabras lo que crees que piensa y deja que te devuelva el gesto.",
+          "purpose": "Cuando alguien te mira con prejuicio, responder con curiosidad: escuchar, decir con tus palabras lo que crees que piensa y dejar que te devuelva el gesto.",
+          "when": "Con alguien veterano que te ignora. Con un cliente que desconfía de ti por tu edad o tu origen. Con familiares que no entienden tu forma de vivir. Con un vecino que te mira mal.",
+          "author": "Chris Voss (MasterClass «Win Workplace Negotiations»; Black Swan Group).",
+          "theory": [
+            "Cuando alguien te mira con prejuicio, responder con curiosidad: escuchar, decir con tus palabras lo que crees que piensa y dejar que te devuelva el gesto.",
+            "Conversar y conocerse reduce el prejuicio entre grupos (hipótesis del contacto, N1)."
+          ],
+          "protocol": [
+            "Pregunta con curiosidad: «¿Qué necesitaría ver para quedarse con tranquilidad?» Una pregunta curiosa desarma más que una defensa.",
+            "Di lo que crees que piensa: «Parece que le preocupa que alguien joven no sepa lo que hace.» Decir lo que crees que piensa muestra que no te da miedo escucharlo.",
+            "Deja que corresponda: (escuchas lo que cuenta sin defenderte; luego, una prueba concreta). Cuando te sientes escuchado, tiendes a escuchar de vuelta: el otro también."
+          ],
+          "errors": [
+            "Pues tengo más experiencia de la que cree. Defenderte confirma que hay una pelea y el otro se cierra más. Mejor: Pregunta, nombra lo que piensa y escucha."
+          ],
+          "sources": [
+            "Chris Voss, MasterClass «Win Workplace Negotiations» (Black Swan Group)",
+            "Thomas Pettigrew y Linda Tropp (2006), metaanálisis sobre el contacto entre grupos"
+          ],
+          "drills": [
+            {
+              "scenario": "Un cliente de bastante edad deja claro que no se fía de ti «por ser tan joven».",
+              "question": "¿Qué haces?",
+              "options": [
+                "Preguntar qué necesitaría ver, decir en voz alta lo que crees que le preocupa y escuchar.",
+                "Pues tengo más experiencia de la que cree, ¿sabe?",
+                "Ignorarle y buscar a otra persona que te atienda."
+              ],
+              "correct_index": 0,
+              "explanation": "Defenderte confirma que hay una pelea y el otro se cierra más. Pregunta, nombra lo que piensa y escucha."
+            }
+          ]
+        }
+      ],
+      "icon": "pe_voss_calibrated",
+      "color": "#7c9cff"
     }
   ]
 }

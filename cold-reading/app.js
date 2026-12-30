@@ -2525,6 +2525,7 @@ function renderGuideView(ws) {
       <h2>Mapa del Programa, Mitos y Reglas de Oro</h2>
       <p class="muted small" style="margin-top:6px;">${esc(state.curriculum.program.philosophy)}</p>
     </div>
+    ${libOf("gd_guia") ? `<div class="card lec" style="margin-bottom:18px;">${libHtml(libOf("gd_guia"))}</div>` : ""}
 
     <div class="pillar-map">
       ${pillars.map(p => {

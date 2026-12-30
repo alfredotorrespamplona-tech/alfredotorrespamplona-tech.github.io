@@ -172,13 +172,13 @@ function mxVs(v) {
 
 function mxLesson(ws, l) {
   const r = mxLes(l.id), part = MX_PARTS.find(p => p.id === l.part), L = MX.filter(x => x.part === l.part), i = L.indexOf(l), next = MX[MX.indexOf(l) + 1];
-  const tool = l.do.tool, inline = tool && tool !== "trucos";
+  const tool = l.do.tool, inline = tool && tool !== "trucos", lib = libOf(`mx_${l.id}`);
   ws.innerHTML = `<div class="mi mx mx-lesson">${miBack(`p:${part.id}`, part.n)}
     <header class="mi-tech"><div class="mi-fico">${ico(l.icon)}</div><div><h2>${esc(l.n)}</h2><p>Lección ${i + 1} de ${L.length} · unos ${l.mins} minutos</p></div></header>
-    <section class="mx-idea"><p>${esc(l.idea)}</p><p class="mx-ex">${esc(l.ex)}</p>${miReadBtn()}</section>
+    ${lib ? `<div class="mx-idea mx-libro">${libHtml(lib)}<p class="mi-ev mi-${l.ev} mx-ev"><i aria-hidden="true"></i>${MT_EV[l.ev]}</p>${miReadBtn()}</div>` : `<section class="mx-idea"><p>${esc(l.idea)}</p><p class="mx-ex">${esc(l.ex)}</p>${miReadBtn()}</section>
 
     <section><h3 class="mi-h">Lo que conviene saber</h3><ul class="mi-list mx-know">${l.know.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      <p class="mi-ev mi-${l.ev} mx-ev"><i aria-hidden="true"></i>${MT_EV[l.ev]}</p></section>
+      <p class="mi-ev mi-${l.ev} mx-ev"><i aria-hidden="true"></i>${MT_EV[l.ev]}</p></section>`}
     ${tlExamples(l)}
 
     <section class="card mx-do"><h3>Ejercicio: ${esc(miUncap(l.do.t))}</h3>${miStepsHtml(l.do)}
@@ -204,7 +204,7 @@ function mxLesson(ws, l) {
   if (inline) MX_TOOLS[tool].mount(ws.querySelector("#mx-tool"), true);
   ws.querySelectorAll(".mx-do > .mi-lab [data-txt]").forEach(x => { x.oninput = () => { r.a[x.dataset.txt] = x.value; saveSoon(); }; });
   const read = ws.querySelector(".mx-idea .mi-read");
-  if (read) read.onclick = () => miRead([miDot(l.n), l.idea, l.ex, "Lo que conviene saber.", ...l.know, "Así se ve en la vida.", ...MX_EJ[l.id].map(([a, b]) => `${miDot(a)} ${b}`), `El ejercicio: ${miDot(miUncap(l.do.t))}`, ...l.do.st.map(([a, b], k) => `Paso ${k + 1}. ${miDot(a)} ${b}`), "Cómo aplicarlo.", ...l.ap.map(([a, b]) => `${miDot(a)} ${b}`), "Tu misión.", l.mi], read);
+  if (read) read.onclick = () => miRead([miDot(l.n), ...(lib ? libSpeech(lib) : [l.idea, l.ex, "Lo que conviene saber.", ...l.know]), "Así se ve en la vida.", ...MX_EJ[l.id].map(([a, b]) => `${miDot(a)} ${b}`), `El ejercicio: ${miDot(miUncap(l.do.t))}`, ...l.do.st.map(([a, b], k) => `Paso ${k + 1}. ${miDot(a)} ${b}`), "Cómo aplicarlo.", ...l.ap.map(([a, b]) => `${miDot(a)} ${b}`), "Tu misión.", l.mi], read);
 
   tlBindDes(ws, l);
   const fb = ws.querySelector(".mx-fb"), opts = [...ws.querySelectorAll("[data-o]")];

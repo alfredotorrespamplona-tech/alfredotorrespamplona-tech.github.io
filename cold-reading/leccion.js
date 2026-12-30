@@ -316,13 +316,13 @@ function lecCaseHtml(mod) {
 /* ---------- El módulo: qué es, para qué sirve y un caso explicado ---------- */
 
 function lecModuleHtml(pillar) {
-  const l = lecModule(pillar.id);
+  const l = lecModule(pillar.id), lib = libOf(`mp_${pillar.id}`);
   if (!l) return "";
   return `
     <details class="card lec lec-mod" ${pillar.modules.some(m => prDone(m.id)) ? "" : "open"}>
       <summary><h3>${ico("question")} De qué trata y cómo te cambia la vida</h3></summary>
-      <p class="lec-p">${esc(l.q)}</p>
-      <section class="lec-sec lec-concept"><h4>${ico("bulb")} La idea, explicada fácil</h4><p class="lec-p">${esc(l.f)}</p></section>
+      ${lib ? libHtml(lib) : `<p class="lec-p">${esc(l.q)}</p>
+      <section class="lec-sec lec-concept"><h4>${ico("bulb")} La idea, explicada fácil</h4><p class="lec-p">${esc(l.f)}</p></section>`}
       ${gfHtml(l.g)}
       <section class="lec-sec"><h4>${ico("map")} Para qué lo usas en la vida</h4>${lecUsesHtml(l.u)}</section>
       <section class="lec-sec"><h4>${ico("speech")} Un caso, explicado</h4><p class="pr-bub">${esc(l.v)}</p>${lecLinesHtml(l.s.map(x => ({ t: x[0], s: x[1], w: x[2] })))}</section>
