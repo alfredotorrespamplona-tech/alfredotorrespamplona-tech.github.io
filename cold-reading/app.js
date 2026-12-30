@@ -138,6 +138,8 @@ function setMastery(modId, key) {
   return !already;
 }
 
+function doneIn(mods) { return mods.filter(m => state.progress.completed_modules.includes(m.id)).length; }
+
 function masteryDots(modId) {
   const m = getMastery(modId);
   return `<span class="mini-dots" title="${MASTERY_KEYS.map(k => `${MASTERY_LABELS[k]}: ${m[k] ? "sí" : "no"}`).join(" · ")}">${MASTERY_KEYS.map(k => `<i class="${m[k] ? "on" : ""}">${ico("star")}</i>`).join("")}</span>`;
@@ -583,7 +585,9 @@ function updateStats() {
   document.getElementById("stat-xp").textContent = `${info.into} / ${info.need} XP · total ${xp}`;
   document.getElementById("xp-bar").style.width = `${info.pct}%`;
   document.getElementById("stat-streak").innerHTML = `${ico("flame")} ${liveStreak()} días`;
-  document.getElementById("stat-modules").innerHTML = `${ico("star")} ${stars}/${total * 4}`;
+  const sm = document.getElementById("stat-modules"), done = doneIn(allModules());
+  sm.innerHTML = `${ico("check")} ${done}/${total} lecciones`;
+  sm.title = `${done} de ${total} lecciones dominadas (con sus 4 estrellas) · ${stars} estrellas`;
   document.getElementById("top-streak").innerHTML = `${ico("flame")} ${liveStreak()}`;
   document.getElementById("top-level").textContent = `Nv ${info.level}`;
 }
@@ -1011,14 +1015,14 @@ function renderSidebar() {
     group.className = "pillar-group";
     group.style.cssText = pc(pillar.color);
     const isExpanded = Boolean(q) || state.expandedPillar === pillar.id;
-    const starsInPillar = pillar.modules.reduce((a, m) => a + masteryCount(m.id), 0);
+    const done = doneIn(pillar.modules), total = pillar.modules.length;
 
     const header = document.createElement("button");
     header.className = "pillar-header";
     header.innerHTML = `
       <span class="pillar-emoji">${ico(pillar.icon)}</span>
       <span class="pillar-name">${esc(shortName(pillar))}</span>
-      <span class="pillar-count">${ico("star")}${starsInPillar}/${pillar.modules.length * 4} ${isExpanded ? "▾" : "▸"}</span>
+      <span class="pillar-count" title="${done} de ${total} lecciones dominadas (con sus 4 estrellas)">${done}/${total} ${isExpanded ? "▾" : "▸"}</span>
     `;
     header.onclick = () => {
       const onWorld = state.activeView === "world" && state.activePillar === pillar.id;
@@ -1285,7 +1289,7 @@ function renderHomeView(ws) {
             <div>
               <div class="w-roman">${esc(roman(p))}</div>
               <div class="w-name"><span class="w-ico">${ico(p.icon)}</span> ${esc(shortName(p))}</div>
-              <div class="w-meta">${p.modules.length} técnicas · ${ico("star")} ${stars}/${max}</div>
+              <div class="w-meta">${p.modules.length} lecciones · ${doneIn(p.modules)} dominadas · ${ico("star")} ${stars}</div>
             </div>
             <div class="ring" style="--p:${pct}"><span class="ring-num">${pct}%</span></div>
           </button>
@@ -1325,12 +1329,11 @@ function renderWorldView(ws) {
   const pillar = state.curriculum.pillars.find(p => p.id === state.activePillar) || state.curriculum.pillars[0];
   if (pillarLocked(pillar)) { rsGateView(ws, pillar); return; }
   const stars = pillar.modules.reduce((a, m) => a + masteryCount(m.id), 0);
-  const max = pillar.modules.length * 4;
   const mods = [...pillar.modules].sort((a, b) => levelNum(a) - levelNum(b));
 
   ws.innerHTML = `
     <div class="world-banner" style="${pc(pillar.color)}">${ico(pillar.icon, "wm")}
-      <span class="level-pill">${esc(roman(pillar))} · ${ico("star")} ${stars}/${max}</span>
+      <span class="level-pill">${esc(roman(pillar))} · ${doneIn(pillar.modules)}/${pillar.modules.length} lecciones dominadas · ${ico("star")} ${stars}</span>
       <h2 style="margin-top:8px;">${ico(pillar.icon)} ${esc(shortName(pillar))}</h2>
       <p>${esc(pillar.description || "")}</p>
       <div class="row-actions" style="margin-top:14px;">
