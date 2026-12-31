@@ -1089,7 +1089,8 @@ async function prFinish(body, mod, pillar, ws) {
   delete prData().run;
   delete rec.pause;
   rec.r = today();
-  if (!run.quick) {
+  if (run.quick) rec.rv = (rec.rv || 0) + 1;
+  else {
     rec.n = (rec.n || 0) + 1;
     rec.at = today();
     if (run.parts) rec.mine = run.parts.join(" ").slice(0, 600);
@@ -1296,13 +1297,15 @@ function prDrill(body, mod, pillar, ws) {
 
 /* ---------- Base: «Tu entrenamiento de hoy» ---------- */
 
+const PR_GAPS = [1, 3, 7, 21];
 function prHomeData() {
   const d = prData();
   const run = d.run && findModule(d.run.mod) ? d.run : null;
   const paused = Object.entries(d.t).find(([id, r]) => r.pause && findModule(id));
   const anchor = findModule(d.last) || findModule(state.progress.resume?.module);
   const go1 = run ? findModule(run.mod) : paused ? findModule(paused[0]) : prNext(anchor?.pillar.id || state.curriculum.pillars[0].id);
-  const review = Object.entries(d.t).filter(([id, r]) => r.n && prOf(id) && findModule(id) && (r.r || r.at || "") <= today(3)).sort((a, b) => ((a[1].r || a[1].at) < (b[1].r || b[1].at) ? -1 : 1))[0];
+  // Repaso espaciado: 1, 3, 7 y 21 días tras cada repaso (Cepeda y colegas, 2006).
+  const review = Object.entries(d.t).filter(([id, r]) => r.n && prOf(id) && findModule(id) && (r.r || r.at || "") <= today(PR_GAPS[Math.min(r.rv || 0, 3)])).sort((a, b) => ((a[1].r || a[1].at) < (b[1].r || b[1].at) ? -1 : 1))[0];
   return { resume: Boolean(run || paused), next: go1, review: review ? findModule(review[0]).mod : null, pending: prPending() };
 }
 
@@ -1331,7 +1334,7 @@ function prHomeHtml() {
         </div>` : ""}
       <div class="pr-home-foot">
         <span>${ico("check")} ${trained} de ${total} técnicas entrenadas</span>
-        ${review ? `<button type="button" class="btn-secondary btn-sm" data-review="${esc(review.id)}">${ico("repeat")} Repaso de 1 min: ${esc(prName(review))}</button>` : ""}
+        ${review ? `<button type="button" class="btn-secondary btn-sm" data-review="${esc(review.id)}" title="Repasar a los 1, 3, 7 y 21 días fija mejor lo aprendido (Cepeda y colegas, 2006)">${ico("repeat")} Repaso de 1 min: ${esc(prName(review))}</button>` : ""}
       </div>
     </section>`;
 }

@@ -5,7 +5,7 @@
    en el sitio de speechSynthesis: el resto del código no cambia. La APK ligera se conecta por postMessage,
    y la APK sin conexión por su plugin. Sin APK se usan las del navegador. */
 
-const VOZ = { native: false, list: [], send: null, q: new Map(), n: 0, changed: [] };
+const VOZ = { native: false, avisos: false, permiso: true, list: [], send: null, q: new Map(), n: 0, changed: [] };
 
 /* Voces de Google en español. Su nombre no dice si son de hombre o de mujer: está medido por su tono. */
 const VOZ_GOOGLE = { eea: "f", eec: "f", eed: "m", eee: "f", eef: "m", ana: "f", esc: "f", esd: "m", esf: "m", sfb: "f" };
@@ -105,6 +105,7 @@ function vozGot(data) {
   let m;
   try { m = typeof data === "string" ? JSON.parse(data) : data; } catch { return; }
   if (m?.crl !== "voz") return;
+  if (m.ev === "avisos") { VOZ.avisos = true; VOZ.permiso = m.permiso !== false; return; } // esta APK programa los avisos (estoicos.js)
   if (m.ev === "voices") {
     if (!m.list?.length) return;
     VOZ.list = vozNames(m.list);

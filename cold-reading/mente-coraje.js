@@ -171,10 +171,76 @@ MX_GYM.push({ id: "coraje", n: "Valentía y determinación", icon: "flame", L: [
   ["El mínimo", 1, "Define el mínimo de hoy para tu meta y hazlo ya."],
   ["Con tu nombre", 1, "Pregúntate con tu nombre: «¿qué va a hacer [tu nombre] ahora?»."],
   ["Incomodidad pequeña", 2, "Haz algo pequeño e incómodo a propósito: escaleras, agua fría al final, una hora sin quejarte."],
-  ["Paquete", 1, "Junta una tarea que evitas con un gusto que solo te das mientras la haces."]
+  ["Paquete", 1, "Junta una tarea que evitas con un gusto que solo te das mientras la haces."],
+  ["Realidad y fe", 2, "Escribe cómo está hoy algo difícil, sin adornos, y una línea de fe en el final, sin fecha."],
+  ["Soy alguien que…", 2, "Completa la frase y úsala para una cosa difícil de hoy."],
+  ["Te atiendo luego", 1, "Nombra una emoción que te distrae, ponle una hora y vuelve a la tarea."],
+  ["Un desconocido", 2, "Hazle una pregunta del momento a alguien en una fila o en una sala de espera."]
 ] });
 MX_BOOKS.push(
   { g: "Hoy", n: "«Grit»", who: "Angela Duckworth, 2016", idea: "En metas largas, la pasión y la perseverancia pesan más que el talento.", use: "Quédate con la regla de lo difícil y con seguir en los días feos.", care: "Estudios posteriores encontraron que el efecto es menor de lo que dice el libro.", go: "l:n22" },
   { g: "Hoy", n: "«The 5 Second Rule»", who: "Mel Robbins, 2017", idea: "Cuenta de cinco a uno y muévete antes de que la cabeza te frene.", use: "Como señal de arranque para algo que ya sabes que quieres hacer.", care: "No tiene estudios propios. Es un truco, no una ley.", go: "t:cuentaregresiva" },
   { g: "Con cuidado", n: "«Can't Hurt Me»", who: "David Goggins, 2018", idea: "Endurecer la mente con retos duros y acordarte de lo que ya aguantaste.", use: "El frasco de batallas ganadas.", care: "Su regla del 40 % y forzar el cuerpo con dolor causan lesiones. Toma la idea, no el extremo.", go: "t:frasco" }
+);
+
+/* ---------- Aguantar lo largo y valor social ----------
+   Stockdale y Pilecki (casos históricos del cerebro de persuasión), compartimentar la emoción (SOP de decisión bajo amenaza)
+   y hablar con desconocidos (Epley y Schroeder, 2014). */
+MT.push(
+  { id: "stockdale", g: "coraje", p: "cabeza", n: "La paradoja de Stockdale: realidad dura, fe en el final", icon: "flag", ev: "N3", mins: 5, mod: ["rp_defusion", "rp_values"],
+    w: "Aceptar sin adornos cómo están las cosas hoy, sin perder la fe en que al final vas a salir bien.",
+    why: "El almirante Jim Stockdale pasó siete años y medio preso en Vietnam. Contó que los que no aguantaron fueron los optimistas puros: se ponían una fecha de salida y, cuando no llegaba una y otra vez, se quebraban. Los que salieron aceptaban la realidad brutal y no perdían la fe en el final. Evy Poumpouras lo usa en su trabajo: optimista con el plan, sin creerse infalible. Hay estudios afines: soñar solo con el final feliz, sin mirar los obstáculos, se asocia con menos esfuerzo (Oettingen y Mayer, 2002).",
+    when: "En un proceso largo e incierto: buscar trabajo, una recuperación, un proyecto que se retrasa.",
+    st: [["Escribe la realidad sin adornos", "Con datos: «llevo cinco meses buscando trabajo y van doce entrevistas sin respuesta»."], ["Cambia la pregunta", "De «no puedo creer que me pase esto» a «esto me está pasando; ¿y ahora qué?»."], ["Escribe tu fe en el final, sin fecha", "«Voy a conseguir trabajo», no «para marzo ya lo tengo»."], ["Escoge el paso de hoy", "Uno que dependa de ti."], ["Si pones una fecha, que sea de revisión", "«El 1 de marzo reviso cómo voy», no «el 1 de marzo tiene que estar resuelto»."]],
+    say: "Esto es lo que hay. Y voy a salir bien.",
+    ex: "Su mamá empezó una recuperación larga. Dejó de decir «en un mes está como nueva» y escribió: «puede tardar un año; hoy la acompaño a la terapia». Los días malos ya no la tumbaban.",
+    no: "Aceptar la realidad no es resignarte ni quedarte en algo que te hace daño. Si estás en peligro o en una relación que te lastima, aceptar es reconocerlo y pedir ayuda.",
+    src: ["Cerebro persuasión · SOP Miedo y blindaje mental (Evy Poumpouras, «Becoming Bulletproof»), pasos 23 y 24", "Cerebro persuasión · casos/historicos/caso-10-paradoja-de-stockdale", "Oettingen y Mayer (2002), Journal of Personality and Social Psychology: expectativas frente a fantasías"] },
+  { id: "pilecki", g: "coraje", p: "raiz", n: "La pregunta de Pilecki: valor que nace de quién eres", icon: "medal", ev: "N3", mins: 5, mod: ["rp_values", "rp_hero_story"],
+    w: "Sostener algo difícil por mucho tiempo porque expresa quién eres, y revisar cada tanto si todavía lo eliges.",
+    why: "Witold Pilecki, oficial polaco, se dejó arrestar en 1940 para entrar a Auschwitz y organizar la resistencia desde adentro durante casi tres años. No lo pensó como supervivencia ni como premio: era quién era como soldado. Cuando algo pasa de «apoyo esto» a «soy alguien que defiende esto», dar por ello deja de sentirse como pérdida. El cerebro avisa la parte incómoda: el mismo mecanismo empujó a otras personas a causas terribles, así que la fuerza de una convicción no prueba que la causa lo merezca. Lo que separa lo sano de lo dañino es que la duda siga permitida.",
+    when: "Cuando algo que vale la pena se pone largo y pesado.",
+    st: [["Escribe tu frase de identidad", "«Soy alguien que…» cumple su palabra, no abandona a los suyos, termina lo que empieza."], ["Únela a lo difícil de hoy", "«Hago esta llamada porque soy alguien que…»."], ["Hazlo", "Una acción hoy."], ["Revisa con ojos claros cada mes", "«¿Sigo recibiendo algo que compensa lo que doy? ¿Lo elegiría hoy otra vez?»."], ["Deja la puerta abierta a la duda", "Si dudar se siente como traición, para y habla con alguien de afuera."]],
+    say: "Lo hago porque soy alguien que ___.",
+    ex: "Cuidaba de noche a su papá enfermo y ya no daba más. Escribió: «soy alguien que no abandona a los suyos», y eso le dio fuerza. Al mes se hizo la pregunta con ojos claros y le pidió a su hermana dos noches por semana: seguir eligiendo también es pedir ayuda.",
+    no: "No es aguantar cualquier cosa. Si un grupo, un trabajo o una pareja trata tu duda como traición o te pide cada vez más, esa es la señal de alarma. Nada que te ponga en peligro.",
+    src: ["Cerebro persuasión · casos/historicos/caso-06-witold-pilecki", "Cerebro persuasión · SOP Influencia, reclutamiento y lealtad, pasos 31 a 37"] },
+  { id: "compartimentar", g: "coraje", p: "cabeza", n: "Compartimentar: te atiendo después", icon: "package", ev: "N3", mins: 2, mod: ["rp_worry_box", "rp_defusion"],
+    w: "Apartar un rato una emoción fuerte para poder actuar bien, con una hora fija para volver a ella.",
+    why: "Los protocolos de decisión bajo amenaza lo enseñan así: el miedo, la duda o la rabia no desaparecen, pero no deben meterse en la decisión del momento; se reconocen, se guardan y se atienden después. No es suprimir: hacer como si no sintieras nada sube la activación del cuerpo aunque por fuera parezcas en calma (Gross y Levenson, 1997). Ponerle nombre a la emoción ayuda a pensar en vez de solo reaccionar (Lieberman y colegas, 2007). Y la cabeza no hace dos cosas difíciles a la vez: llevar una preocupación a una tarea exigente le quita precisión.",
+    when: "Cuando tienes que rendir ya (una reunión, un examen, manejar una situación) y algo te está moviendo por dentro.",
+    st: [["Nómbrala", "«Siento miedo», «siento rabia». Sin pelear con ella."], ["Guárdala con hora", "«Esto lo pienso hoy a las siete.» Anótalo."], ["Haz una sola cosa", "La tarea que tienes delante, completa."], ["Cierra con un ritual", "Un gesto que diga «esto termina aquí»: caminar dos minutos, lavarte la cara, cambiarte de ropa."], ["Vuelve a la hora", "Abre el compartimento: escribe, habla con alguien, decide. Si nunca vuelves, no es compartimentar: es evitar."]],
+    say: "Te veo. Te atiendo a las siete.",
+    ex: "Le llamaron del colegio de su hijo diez minutos antes de presentarle a un cliente. Se dijo: «siento miedo; lo atiendo a las once». Lo anotó, presentó, y a las once llamó al colegio con la cabeza clara.",
+    no: "Si es una emergencia real, atiéndela ya. No decidas nada importante en el pico de la emoción. Si cargas algo pesado por mucho tiempo, háblalo con alguien de confianza o con un profesional.",
+    src: ["Cerebro persuasión · SOP Decisión y rendimiento bajo amenaza extrema, pasos 11 a 13", "Cerebro persuasión · SOP Compartimentación y cooperación sin confianza total, pasos 22 a 27", "Gross y Levenson (1997), Journal of Abnormal Psychology: esconder la emoción", "Lieberman y colegas (2007), Psychological Science: ponerle nombre a lo que sientes"] },
+  { id: "desconocidos", g: "coraje", p: "actos", n: "Hablar con desconocidos", icon: "speech", ev: "N2", mins: 3, mod: ["rp_exposure", "rp_act_first"],
+    w: "Hablar un minuto, a propósito, con alguien que no conoces para entrenar el valor social.",
+    why: "Nicholas Epley y Juliana Schroeder (2014) les pidieron a pasajeros de tren y de bus en Chicago que hablaran con un desconocido. Antes, la gente predijo que sería incómodo y que la otra persona no querría hablar. Después, los que hablaron disfrutaron más el viaje que los que se quedaron callados. Gillian Sandstrom y Elizabeth Dunn (2014) vieron algo parecido con una charla corta y amable con quien atiende en un café: más ánimo y más sensación de pertenecer. Solemos subestimar cuánto le gusta a la otra persona hablar con nosotros.",
+    when: "En una fila, una sala de espera, la tienda del barrio. Una vez al día.",
+    st: [["Escoge un lugar público y seguro", "La fila del banco, la tienda, la sala de espera."], ["Predice", "Del 0 al 10, ¿qué tan incómodo va a ser? Anótalo."], ["Abre con algo del momento", "«¿Esta fila siempre es así de lenta?», «qué bonito su perro»."], ["Una pregunta más y escucha", "Con un minuto basta. Despídete amable."], ["Compara", "¿Cómo fue de verdad, del 0 al 10?"]],
+    say: "Un minuto. Una pregunta. Ya.",
+    ex: "En la sala de espera del médico le preguntó a la señora de al lado por el libro que leía. Hablaron de novelas hasta que la llamaron. Había predicho un 8 de incomodidad; fue un 2.",
+    no: "En lugares y horas seguras. Lee las señales: audífonos puestos, respuestas cortas o la mirada en el celular quieren decir «ahora no»; despídete con una sonrisa. No des datos personales ni te vayas a otro lugar con alguien que acabas de conocer.",
+    src: ["Epley y Schroeder (2014), Journal of Experimental Psychology: General: subestimamos lo agradable de hablar con desconocidos", "Sandstrom y Dunn (2014), Personality and Social Psychology Bulletin: charlas cortas y sensación de pertenecer"] }
+);
+Object.assign(MT_EJ, {
+  stockdale: "Iba en el sexto mes sin conseguir clientes. Escribió: «hoy no tengo ninguno; voy a tenerlo». Dejó de mirar el calendario y mandó tres propuestas.",
+  pilecki: "«Soy alguien que termina lo que empieza.» Con eso terminó la tesis un domingo sin ganas. En enero revisó la pregunta y decidió que la maestría sí la seguía eligiendo.",
+  compartimentar: "Discutió con su pareja antes del examen. «Siento rabia; lo hablamos a las ocho.» Hizo el examen y a las ocho hablaron, más tranquilos.",
+  desconocidos: "En la fila del supermercado le preguntó al señor de atrás cómo se cocinaba la yuca que llevaba. Salió con una receta y de mejor ánimo."
+});
+MX_RETOS.push(
+  { id: "desconocidos7", lv: 2, n: "Siete días hablando con desconocidos", icon: "speech", d: "Una charla corta al día, cada vez un poco más larga.", st: [
+    "Saluda y sonríe a tres personas que no conoces: quien vigila el edificio, quien te cobra, alguien en el ascensor. Antes, predice del 0 al 10 qué tan incómodo será.",
+    "Hazle a alguien en una fila una pregunta del momento.",
+    "Pregúntale a quien te atiende cómo va su día y escucha la respuesta.",
+    "Elogia algo concreto de un desconocido: su perro, la camiseta de su equipo, su bicicleta.",
+    "Pídele a alguien una recomendación: un plato, un libro, una ruta.",
+    "Conversa dos minutos con alguien en una sala de espera o en el bus.",
+    "Repite el reto que más miedo te dio. Compara tus predicciones con lo que pasó de verdad."
+  ], win: "¿Cuántos días lo que predijiste fue peor que lo que pasó?", lim: "Solo en lugares públicos y seguros. Si alguien no quiere hablar, despídete amable: eso también es entrenar." }
+);
+MX_BOOKS.push(
+  { g: "Hoy", n: "«Becoming Bulletproof»", who: "Evy Poumpouras, 2020", idea: "Una agente del Servicio Secreto cuenta cómo usar el miedo y armar resiliencia mental.", use: "La paradoja de Stockdale y la pregunta «esto me está pasando; ¿y ahora qué?».", care: "Son lecciones de su experiencia, no estudios.", go: "t:stockdale" }
 );

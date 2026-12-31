@@ -998,8 +998,9 @@ function moduleMatches(mod, q) {
 
 function renderSidebar() {
   updateStats();
+  const navOn = NAV_PARENT[state.activeView] || state.activeView;
   document.querySelectorAll("#topbar-nav .nav-pill[data-view]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.view === state.activeView);
+    btn.classList.toggle("active", btn.dataset.view === navOn);
   });
 
   const nav = document.getElementById("sidebar-nav");
@@ -1090,7 +1091,17 @@ const VIEWS = {
   forensic: renderForensicView,
   stats: renderStatsView,
   log: renderLogView,
-  ai: renderAiView
+  ai: renderAiView,
+  play: renderPlayView,
+  gym: renderGymView
+};
+
+// Pantallas que ya no tienen botón arriba: encienden el botón del índice que las abre.
+const NAV_PARENT = {
+  daily: "play", surprise: "play", challenges: "play", simulator: "play", verbal: "play", flash: "play", silent: "play",
+  forensic: "play", guide: "play", routine: "play", levels: "play", dojo: "play", ai: "play", brains: "play", tests: "play",
+  memory: "gym", senses: "gym", imagery: "gym", voice: "gym", calib: "gym", reprog: "gym", breath: "gym",
+  log: "stats"
 };
 
 function renderWorkspace() {
@@ -1129,15 +1140,6 @@ function renderHomeView(ws) {
   const xp = computeXp();
   const info = levelInfo(xp);
   const g = state.progress.game;
-  const d = dailyState();
-  const quests = todaysQuests();
-  const srs = state.progress.srs || {};
-  const now = Date.now();
-  const due = state.forensicCards.filter(c => srs[c.id] && srs[c.id].due <= now).length;
-  const fresh = state.forensicCards.filter(c => !srs[c.id]).length;
-  const unsolved = state.cases.filter(c => !(state.progress.case_results[c.id]?.best === 3)).length;
-  const next = suggestModule();
-  const chestOpen = d.claimed.includes("chest");
   const streak = liveStreak();
 
   ws.innerHTML = `
@@ -1157,6 +1159,7 @@ function renderHomeView(ws) {
     </section>
 
     ${plHomeHtml()}
+    ${esHomeHtml()}
     ${prHomeHtml()}
 
     <h3 class="pr-tiles-title">Juega y practica</h3>
@@ -1165,116 +1168,10 @@ function renderHomeView(ws) {
         <span class="t-ico">${ico("calendar")}</span>
         <span><span class="t-name">Tus 10 de hoy</span><br><span class="t-sub">10 ejercicios cortos de cada módulo: armar, decir, completar…</span></span>
       </button>
-      <button class="play-tile big" style="--tc:#ff4fa3" data-go="surprise">
-        <span class="t-badge">combo = +XP</span>
-        <span class="t-ico">${ico("dice")}</span>
-        <span><span class="t-name">Reto sorpresa</span><br><span class="t-sub">Una escena al azar de cualquier mundo. ¿Qué harías tú?</span></span>
-      </button>
-      <button class="play-tile" style="--tc:#ff9f1c" data-go="challenges">
-        <span class="t-ico">${ico("swords")}</span>
-        <span><span class="t-name">Arena 60s</span><br><span class="t-sub">5 preguntas · 3 vidas</span></span>
-      </button>
-      <button class="play-tile" style="--tc:#38c6ff" data-go="search">
-        <span class="t-ico">${ico("search")}</span>
-        <span><span class="t-name">Buscador</span><br><span class="t-sub">¿No sabes dónde está una técnica? Búscala (también con IA)</span></span>
-      </button>
-      <button class="play-tile" style="--tc:#a855f7" data-go="ai">
-        <span class="t-ico">${ico("ai_lab")}</span>
-        <span><span class="t-name">Pregúntale a la IA</span><br><span class="t-sub">Cuéntale lo que viste y deduce contigo</span></span>
-      </button>
-      <button class="play-tile" style="--tc:#14b8a6" data-go="simulator">
-        <span class="t-badge">${unsolved} abiertos</span>
-        <span class="t-ico">${ico("detective")}</span>
-        <span><span class="t-name">Casos</span><br><span class="t-sub">Pistas → explicación → qué hacer</span></span>
-      </button>
-      <button class="play-tile" style="--tc:#1e9bd7" data-go="verbal">
-        <span class="t-ico">${ico("speech")}</span>
-        <span><span class="t-name">Lab verbal</span><br><span class="t-sub">Caza frases-trampa</span></span>
-      </button>
-      <button class="play-tile" style="--tc:#14b8a6" data-go="memory">
-        <span class="t-badge">9 juegos</span>
-        <span class="t-ico">${ico("sh_mind_palace")}</span>
-        <span><span class="t-name">Memoria</span><br><span class="t-sub">Palacio mental, Kim, caras y números</span></span>
-      </button>
-      <button class="play-tile" style="--tc:#e0a800" data-go="senses">
-        <span class="t-badge">5 sentidos</span>
-        <span class="t-ico">${ico("pillar_senses")}</span>
-        <span><span class="t-name">Sentidos</span><br><span class="t-sub">Vista, oído, olfato, gusto y tacto</span></span>
-      </button>
-      <button class="play-tile" style="--tc:#5ad1e6" data-go="imagery">
-        <span class="t-badge">${(state.progress.imagery?.sessions || []).length} sesiones</span>
-        <span class="t-ico">${ico("pillar_imagery")}</span>
-        <span><span class="t-name">Imaginación</span><br><span class="t-sub">Visualiza con todos los sentidos: del limón al dragón</span></span>
-      </button>
       ${mxHomeTile()}
-      ${rqHomeTile()}
       ${miHomeTile()}
-      <button class="play-tile" style="--tc:#f5b93b" data-go="reprog">
-        <span class="t-badge">${Object.keys(state.progress.reprog?.tests || {}).length}/6 tests</span>
-        <span class="t-ico">${ico("pillar_reprog")}</span>
-        <span><span class="t-name">Reprogramación</span><br><span class="t-sub">Tests, alter ego, programa de 6 semanas y agente de IA</span></span>
-      </button>
-      <button class="play-tile" style="--tc:#ff7a59" data-go="voice">
-        <span class="t-badge">${(state.progress.voice?.sessions || []).length} tomas</span>
-        <span class="t-ico">${ico(state.curriculum.pillars.find(p => p.id === "voice")?.icon || "sound")}</span>
-        <span><span class="t-name">Voz</span><br><span class="t-sub">Analiza tu voz con el micrófono, partituras y ritmo</span></span>
-      </button>
-      <button class="play-tile" style="--tc:#9b6bff" data-go="calib">
-        <span class="t-badge">${(state.progress.calib?.rounds || 0)} rondas</span>
-        <span class="t-ico">${ico("cal_game")}</span>
-        <span><span class="t-name">Calibración</span><br><span class="t-sub">¿Cuánto de seguro estás? Demuéstralo</span></span>
-      </button>
-      <button class="play-tile" style="--tc:#d18a00" data-go="flash">
-        <span class="t-ico">${ico("bolt")}</span>
-        <span><span class="t-name">Flash</span><br><span class="t-sub">Microseñales en 200 ms</span></span>
-      </button>
-      <button class="play-tile" style="--tc:#7c4dff" data-go="forensic">
-        <span class="t-badge">${due} vencidas</span>
-        <span class="t-ico">${ico("cards")}</span>
-        <span><span class="t-name">Tarjetas</span><br><span class="t-sub">${fresh} nuevas por descubrir</span></span>
-      </button>
-      <button class="play-tile" style="--tc:#e0446a" data-go="silent">
-        <span class="t-ico">${ico("mute")}</span>
-        <span><span class="t-name">Sin audio</span><br><span class="t-sub">60 s de observación pura</span></span>
-      </button>
-    </div>
-
-    <div class="grid-2 grid-even">
-      <div class="card">
-        <h3>${ico("clipboard")} Misiones de hoy</h3>
-        ${quests.map(q => {
-          const have = Math.min(d.counters[q.id] || 0, q.target);
-          const done = d.claimed.includes(q.id);
-          return `
-            <div class="quest ${done ? "done" : ""}">
-              <span class="quest-ico">${ico(done ? "check" : q.icon)}</span>
-              <div>
-                <div class="quest-text">${esc(q.text)}</div>
-                <div class="bar ${done ? "ok" : "gold"}"><div style="width:${Math.round((have / q.target) * 100)}%"></div></div>
-              </div>
-              <span class="quest-xp">${have}/${q.target} · +${q.xp}</span>
-            </div>
-          `;
-        }).join("")}
-        <div class="chest ${chestOpen ? "open" : ""}">
-          <span class="chest-ico">${ico(chestOpen ? "party" : "gift")}</span>
-          <span>${chestOpen ? `Cofre diario abierto (+${CHEST_XP} XP). Vuelve mañana para mantener la racha.` : `Completa las 3 misiones para abrir el cofre: +${CHEST_XP} XP.`}</span>
-        </div>
-      </div>
-      <div class="card" style="${pc(next.pillarColor)}">
-        <h3>${ico(next.icon)} Te faltan pocas estrellas</h3>
-        <p style="font-size:18px;font-weight:800;">${esc(prName(next))}</p>
-        <p class="muted" style="margin:4px 0 10px;">${esc(prIdea(next))}</p>
-        ${masteryStars(next.id)}
-        <div class="row-actions" style="margin-top:14px;">
-          <button class="btn-primary" data-mod="${esc(next.id)}">${ico("bolt")} Abrir técnica</button>
-        </div>
-        <div class="quick-links">
-          <button class="btn-secondary btn-sm" data-go="routine">${ico("stopwatch")} Rutina de 12 min</button>
-          <button class="btn-secondary btn-sm" data-go="levels">${ico("ladder")} Ruta por niveles</button>
-          <button class="btn-secondary btn-sm" data-go="guide">${ico("compass")} Mitos y ética</button>
-        </div>
-      </div>
+      ${hubTile("play", "#ff9f1c", "trophy", "Jugar", "Arena, reto sorpresa, casos, tarjetas, tests y práctica con la IA")}
+      ${hubTile("gym", "#14b8a6", "bolt", "Gimnasios", "Memoria, sentidos, imaginación, voz, calibración, reprogramación y respiración")}
     </div>
 
     <h3 class="section-title">${ico("globe")} Mundos <span class="muted small">— entra por donde quieras, no hay orden obligatorio</span></h3>
@@ -1296,20 +1193,12 @@ function renderHomeView(ws) {
         `;
       }).join("")}
     </div>
-
-    <h3 class="section-title">${ico("medal")} Logros <span class="muted small">— ${g.achievements.length} de ${ACHIEVEMENTS.length} · +${ACHIEVEMENT_XP} XP cada uno</span></h3>
-    <div class="badge-grid">
-      ${ACHIEVEMENTS.map(a => {
-        const got = g.achievements.includes(a.id);
-        return `<div class="badge ${got ? "unlocked" : "locked"}"><span class="b-ico">${ico(got ? a.icon : "lock")}</span><span class="b-name">${esc(a.name)}</span><span class="b-desc">${esc(a.desc)}</span></div>`;
-      }).join("")}
-    </div>
   `;
 
   plHomeBind(ws);
+  esHomeBind(ws);
   prHomeBind(ws);
-  document.getElementById("tile-d10").onclick = () => { sfx("click"); d10Popup(true); };
-  ws.querySelectorAll("[data-go]").forEach(el => { el.onclick = () => { sfx("click"); go(el.dataset.go, { miPage: "" }); }; });
+  hubBind(ws);
   ws.querySelectorAll("[data-mod]").forEach(el => {
     el.onclick = () => {
       sfx("click");
@@ -1321,6 +1210,105 @@ function renderHomeView(ws) {
   ws.querySelectorAll("[data-world]").forEach(el => {
     el.onclick = () => { sfx("click"); go("world", { activePillar: el.dataset.world, expandedPillar: el.dataset.world }); };
   });
+}
+
+/* ---------- Jugar y Gimnasios: índices de las pantallas que salieron de la barra de arriba ---------- */
+
+function hubTile(view, color, icon, name, sub, badge = "") {
+  return `<button class="play-tile" style="--tc:${color}" data-go="${view}">
+        ${badge ? `<span class="t-badge">${badge}</span>` : ""}
+        <span class="t-ico">${ico(icon)}</span>
+        <span><span class="t-name">${name}</span><br><span class="t-sub">${sub}</span></span>
+      </button>`;
+}
+
+function hubBind(ws) {
+  const d10 = ws.querySelector("#tile-d10");
+  if (d10) d10.onclick = () => { sfx("click"); d10Popup(true); };
+  ws.querySelectorAll("[data-go]").forEach(el => { el.onclick = () => { sfx("click"); go(el.dataset.go, { miPage: "" }); }; });
+}
+
+function renderPlayView(ws) {
+  const P = state.progress, d = dailyState(), quests = todaysQuests(), chestOpen = d.claimed.includes("chest");
+  const srs = P.srs || {}, now = Date.now();
+  const due = state.forensicCards.filter(c => srs[c.id] && srs[c.id].due <= now).length;
+  const fresh = state.forensicCards.filter(c => !srs[c.id]).length;
+  const unsolved = state.cases.filter(c => !(P.case_results[c.id]?.best === 3)).length;
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">Jugar</span>
+      <h2>Juega y practica</h2>
+      <p class="muted">Juegos cortos, práctica con la IA, repaso y tests.</p>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
+      <h3>${ico("clipboard")} Misiones de hoy</h3>
+      ${quests.map(q => {
+        const have = Math.min(d.counters[q.id] || 0, q.target);
+        const done = d.claimed.includes(q.id);
+        return `
+          <div class="quest ${done ? "done" : ""}">
+            <span class="quest-ico">${ico(done ? "check" : q.icon)}</span>
+            <div>
+              <div class="quest-text">${esc(q.text)}</div>
+              <div class="bar ${done ? "ok" : "gold"}"><div style="width:${Math.round((have / q.target) * 100)}%"></div></div>
+            </div>
+            <span class="quest-xp">${have}/${q.target} · +${q.xp}</span>
+          </div>
+        `;
+      }).join("")}
+      <div class="chest ${chestOpen ? "open" : ""}">
+        <span class="chest-ico">${ico(chestOpen ? "party" : "gift")}</span>
+        <span>${chestOpen ? `Cofre diario abierto (+${CHEST_XP} XP). Vuelve mañana para mantener la racha.` : `Completa las 3 misiones para abrir el cofre: +${CHEST_XP} XP.`}</span>
+      </div>
+    </div>
+    <h3 class="pr-tiles-title">Juegos rápidos</h3>
+    <div class="play-grid">
+      <button class="play-tile" style="--tc:#22c08a" id="tile-d10">
+        <span class="t-ico">${ico("calendar")}</span>
+        <span><span class="t-name">Tus 10 de hoy</span><br><span class="t-sub">10 ejercicios cortos de cada módulo: armar, decir, completar…</span></span>
+      </button>
+      ${hubTile("surprise", "#ff4fa3", "dice", "Reto sorpresa", "Una escena al azar de cualquier mundo. ¿Qué harías tú?", "combo = +XP")}
+      ${hubTile("challenges", "#ff9f1c", "swords", "Arena 60s", "5 preguntas · 3 vidas")}
+      ${hubTile("simulator", "#14b8a6", "detective", "Casos", "Pistas → explicación → qué hacer", `${unsolved} abiertos`)}
+      ${hubTile("verbal", "#1e9bd7", "speech", "Lab verbal", "Caza frases-trampa")}
+      ${hubTile("flash", "#d18a00", "bolt", "Flash", "Microseñales en 200 ms")}
+      ${hubTile("silent", "#e0446a", "mute", "Sin audio", "60 s de observación pura")}
+    </div>
+    <h3 class="pr-tiles-title">Practica con la IA</h3>
+    <div class="play-grid">
+      ${hubTile("dojo", "#ff7a59", "pillar_negotiation", "Simulador", "Convence y negocia con gente difícil")}
+      ${hubTile("ai", "#a855f7", "ai_lab", "Pregúntale a la IA", "Cuéntale lo que viste y deduce contigo")}
+      ${rqHomeTile()}
+    </div>
+    <h3 class="pr-tiles-title">Repasa y conócete</h3>
+    <div class="play-grid">
+      ${hubTile("forensic", "#7c4dff", "cards", "Tarjetas", `${fresh} nuevas por descubrir`, `${due} vencidas`)}
+      ${hubTile("tests", "#38c6ff", "clipboard", "Tests y plan de acción", "Cuatro minutos y sales con un plan hecho para ti")}
+      ${hubTile("guide", "#22c08a", "compass", "Mitos y ética", "Qué tiene respaldo, qué no y dónde están los límites")}
+      ${hubTile("routine", "#f5b93b", "stopwatch", "Rutina de 12 min", "Rutina diaria de observación")}
+      ${hubTile("levels", "#9b6bff", "ladder", "Ruta por niveles", "Ruta de entrenamiento del nivel 1 al 4")}
+    </div>`;
+  hubBind(ws);
+}
+
+function renderGymView(ws) {
+  const P = state.progress;
+  ws.innerHTML = `
+    <div class="module-header">
+      <span class="level-pill">Gimnasios</span>
+      <h2>Entrena una capacidad</h2>
+      <p class="muted">Ejercicios para una sola capacidad. Las lecciones también te traen aquí con «Entrénalo».</p>
+    </div>
+    <div class="play-grid">
+      ${hubTile("memory", "#14b8a6", "sh_mind_palace", "Memoria", "Palacio mental, Kim, caras y números", "9 juegos")}
+      ${hubTile("senses", "#e0a800", "pillar_senses", "Sentidos", "Vista, oído, olfato, gusto y tacto", "5 sentidos")}
+      ${hubTile("imagery", "#5ad1e6", "pillar_imagery", "Imaginación", "Visualiza con todos los sentidos: del limón al dragón", `${(P.imagery?.sessions || []).length} sesiones`)}
+      ${hubTile("voice", "#ff7a59", state.curriculum.pillars.find(p => p.id === "voice")?.icon || "sound", "Voz", "Analiza tu voz con el micrófono, partituras y ritmo", `${(P.voice?.sessions || []).length} tomas`)}
+      ${hubTile("calib", "#9b6bff", "cal_game", "Calibración", "¿Cuánto de seguro estás? Demuéstralo", `${P.calib?.rounds || 0} rondas`)}
+      ${hubTile("reprog", "#f5b93b", "pillar_reprog", "Reprogramación", "Tests, alter ego, programa de 6 semanas y agente de IA", `${Object.keys(P.reprog?.tests || {}).length}/6 tests`)}
+      ${hubTile("breath", "#38c6ff", "pj_breathing_physiology", "Respira", "Ejercicios con círculo, tiempos, voz y vibración")}
+    </div>`;
+  hubBind(ws);
 }
 
 /* ---------- Mundo: mapa de técnicas de un pilar ---------- */
@@ -2809,6 +2797,7 @@ function renderStatsView(ws) {
     <div class="module-header">
       <span class="level-pill">Tu progreso · ${computeXp()} XP</span>
       <h2>Desempeño por Habilidad y Pilar</h2>
+      <div class="row-actions" style="margin-top:10px;"><button class="btn-secondary btn-sm" data-go="log">${ico("notebook")} Abrir la bitácora</button></div>
     </div>
     <div class="kpi-grid">
       <div class="kpi"><span class="kpi-label">Tarjetas estudiadas</span><span class="kpi-value">${Object.keys(srs).length}<small>/${state.forensicCards.length}</small></span></div>
@@ -2834,7 +2823,15 @@ function renderStatsView(ws) {
       <h3>Dominio por pilar</h3>
       ${pillarRows}
     </div>
+    <h3 class="section-title">${ico("medal")} Logros <span class="muted small">— ${p.game.achievements.length} de ${ACHIEVEMENTS.length} · +${ACHIEVEMENT_XP} XP cada uno</span></h3>
+    <div class="badge-grid">
+      ${ACHIEVEMENTS.map(a => {
+        const got = p.game.achievements.includes(a.id);
+        return `<div class="badge ${got ? "unlocked" : "locked"}"><span class="b-ico">${ico(got ? a.icon : "lock")}</span><span class="b-name">${esc(a.name)}</span><span class="b-desc">${esc(a.desc)}</span></div>`;
+      }).join("")}
+    </div>
   `;
+  hubBind(ws);
 }
 
 /* ---------- Flash test ---------- */

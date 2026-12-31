@@ -1,4 +1,4 @@
-const CACHE_NAME = "cold-reading-lab-v64";
+const CACHE_NAME = "cold-reading-lab-v65";
 const CORE_ASSETS = [
   "./",
   "index.html",
@@ -48,6 +48,7 @@ const CORE_ASSETS = [
   "mente-spec.js",
   "mente-neville.js",
   "mente-coraje.js",
+  "mente-trance.js",
   "miedo-ejemplos.js",
   "mente-fe-practica.js",
   "mente-fe-versiculos.js",
@@ -63,6 +64,7 @@ const CORE_ASSETS = [
   "figura.js",
   "respira.js",
   "daily.js",
+  "estoicos.js",
   "manifest.json",
   "data/curriculum.json",
   "data/practica.json",
@@ -76,6 +78,15 @@ const CORE_ASSETS = [
 self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));
+});
+
+// Al tocar el aviso de la frase estoica: vuelve a la app (o la abre).
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+    const win = list.find((c) => "focus" in c);
+    return win ? win.focus() : self.clients.openWindow("./");
+  }));
 });
 
 self.addEventListener("activate", (event) => {
