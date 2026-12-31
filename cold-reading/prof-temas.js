@@ -241,7 +241,7 @@ function ptPaint(t) {
     ${aiHasKey() ? "" : `<p class="pt-key">Sin la clave de la IA te leo lo que dice la lección. Con tu clave gratis respondo cualquier pregunta y miramos tu caso. <button type="button" class="mi-link" data-ptkey>Poner mi clave</button></p>`}</div>${ptNavHtml(S)}`;
   el.querySelectorAll("[data-ptnav]").forEach(b => { b.onclick = () => { sfx("click"); (b.dataset.ptnav === "prev" ? S.prev : S.next).go(); }; });
   const more = el.querySelector("#pt-more-go");
-  if (more) more.onclick = () => ptMore(t, more, el.querySelector("#pt-more-out"));
+  if (more) more.onclick = () => ptMoreAi(t, more, el.querySelector("#pt-more-out"));
   el.querySelectorAll("[data-ptq]").forEach(b => { b.onclick = () => { const q = L[b.dataset.ptq]; ptAsk({ shown: q.label, ask: q.ask, local: q.local, about: true }); }; });
   el.querySelector("form").onsubmit = (e) => {
     e.preventDefault();
@@ -284,7 +284,7 @@ function ptMoreHtml(t) {
     ${aiHasKey() ? `<div><button type="button" class="btn-primary" id="pt-more-go">${ico("sparkles")} Dame 5 ejemplos más</button></div><div id="pt-more-out" class="pt-more-out" hidden></div>`
     : `<p class="pt-key">Con tu clave gratis de la IA puedes pedir 5 ejemplos más de esta lección. <button type="button" class="mi-link" data-ptkey>Poner mi clave</button></p>`}</div>`;
 }
-async function ptMore(t, btn, out) {
+async function ptMoreAi(t, btn, out) {
   const seen = PT_SEEN[t.key] ||= [], f = t.mod ? prOf(t.mod.id)?.f || [] : [];
   btn.disabled = true;
   btn.innerHTML = `${ico("sparkles")} Creando…`;
@@ -299,7 +299,7 @@ Devuelve SOLO un objeto JSON con la clave "items": un array de 5 objetos con "sc
     if (!items.length) throw new AiError("Los ejemplos no vinieron completos. Pide otros.");
     seen.push(...items.map(x => String(x.scenario).replace(/\[\[|\]\]/g, "").slice(0, 90)));
     out.hidden = false;
-    aiQuizPlay(out, items, { label: "Ejemplo de la IA", again: () => ptMore(t, btn, out) });
+    aiQuizPlay(out, items, { label: "Ejemplo de la IA", again: () => ptMoreAi(t, btn, out) });
     out.scrollIntoView({ behavior: "smooth", block: "nearest" });
   } catch (e) {
     out.hidden = false;

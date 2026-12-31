@@ -152,7 +152,7 @@ const MX_MORE = {
   identidad: [["cuantovale"], ["tal:valor", "esc:aumento", "esc:no", "rt:sietevotos", "tool:carta", "gym"]],
   matrix: [["quienmaneja", "npcjugador"], ["tal:capas", "tal:camara", "esc:milagro", "rt:agentes7", "trucos", "reto", "tool:radar", "tool:stroop"]],
   soltar: [["mapavoz"], ["esc:tresam", "esc:volver", "esc:silla", "tal:disculpa", "tal:excepcion", "rt:soltar7", "tool:valores", "tool:alter", "tool:buzon", "gym"]],
-  manifestar: [[], ["spec", "tool:spec", "frenos", "tal:spec4", "tal:destrabar", "rt:spec7", "tal:filmar", "tal:sientonces", "tal:pedir", "rt:manifiesta7", "mundo", "tool:sentir", "tool:marcador", "tool:plano"]]
+  manifestar: [[], ["spec", "tool:spec", "frenos", "tal:spec4", "tal:destrabar", "rt:spec7", "tal:filmar", "tal:sientonces", "tal:pedir", "rt:manifiesta7", "tal:escenafinal", "tal:revisar", "esc:sp", "esc:tresd", "rt:revision3", "rt:neville7", "tal:primerpaso", "esc:renunciar", "rt:diacero7", "mundo", "tool:sentir", "tool:marcador", "tool:plano"]]
 };
 const MX_PAGES = {
   trucos: [TR_ICON, TR_NAME, `${TRUCOS.length} trucos para malear la partida.`], reto: ["ladder", "De NPC a jugador en 21 días", "Una acción corta al día: ver, romper y crear."],
